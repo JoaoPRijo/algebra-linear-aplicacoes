@@ -1,0 +1,2002 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Álgebra Linear e Aplicações, Iscte Sintra: produto interno, norma, distância, ângulo, ortogonalidade, projeções, Gram–Schmidt e distância a um subespaço. Slides interativos com animações, exercícios aleatórios passo a passo e flashcards.">
+<title>Produto interno e ortogonalidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}[hidden]{display:none!important}
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --ink:#14233A; --muted:#4F5D73; --line:#D5DCE6; --soft:#E8EEF5; --grid:#E6EBF2;
+  --blue:#1F4E8C; --accent:#C8521F; --teal:#0B6F7E; --green:#1F7A4D; --red:#B3261E; --purple:#6B3FA0;
+  --shadow:0 1px 2px rgba(20,35,58,.05),0 10px 28px rgba(20,35,58,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1420; --surface:#152032; --ink:#E7EDF5; --muted:#A7B4C6; --line:#2A3A52; --soft:#1B293E; --grid:#1D2A3D;
+    --blue:#8DB6F2; --accent:#F08A4B; --teal:#4CC6D3; --green:#5BC98E; --red:#F2867E; --purple:#B79AE6;
+    --shadow:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1420; --surface:#152032; --ink:#E7EDF5; --muted:#A7B4C6; --line:#2A3A52; --soft:#1B293E; --grid:#1D2A3D;
+  --blue:#8DB6F2; --accent:#F08A4B; --teal:#4CC6D3; --green:#5BC98E; --red:#F2867E; --purple:#B79AE6;
+  --shadow:none; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button{font:inherit;color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+
+/* barras */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:6;background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.tb-in{height:42px;display:flex;align-items:center;gap:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.brand{font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;font-weight:600;color:var(--ink)}
+.brand i{font-style:normal;color:var(--accent)}
+.sec{text-transform:uppercase;letter-spacing:.09em;font-size:11px;color:var(--teal);font-weight:600}
+.ttl{margin-left:auto;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:3px}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s ease}
+.stage{position:fixed;left:0;right:0;top:calc(43px + env(safe-area-inset-top,0px));bottom:calc(54px + env(safe-area-inset-bottom,0px));overflow:hidden}
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bb-in{height:54px;display:flex;align-items:center;gap:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-size:13.5px}
+.nbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--ink);white-space:nowrap}
+.nbtn:hover{background:var(--soft)}
+.nbtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nbtn.round{width:40px;padding:0;justify-content:center}
+.nbtn[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.counter{min-width:64px;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted)}
+.bb-in .sp{flex:1}
+@media (max-width:620px){.keys{display:none}.nbtn .lb{display:none}.nbtn:not(.round){padding:0 10px}.brand{display:none}.ttl{margin-left:0}}
+
+/* diapositivos */
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding-block:1.1em 1.6em;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  font-size:clamp(15px,min(1.4vw,2.5vh),30px);line-height:1.45;
+  visibility:hidden;opacity:0;transform:translateX(22px);transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s}
+.slide.past{transform:translateX(-22px)}
+.slide.active{visibility:visible;opacity:1;transform:none;transition:opacity .35s ease,transform .35s ease,visibility 0s}
+.wrap{max-width:62em;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.slide h1{font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;font-weight:700;font-size:2.55em;line-height:1.06;margin:.15em 0 .35em;text-wrap:balance;letter-spacing:-.015em}
+.slide h2{font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;font-weight:600;font-size:1.55em;line-height:1.15;margin:0 0 .5em;text-wrap:balance;letter-spacing:-.005em}
+.slide h3{font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;font-weight:600;font-size:1em;line-height:1.25;margin:0 0 .4em;text-wrap:balance}
+.slide p{margin:.4em 0}
+.slide ul,.slide ol{margin:.3em 0;padding-left:1.25em}
+.slide li{margin:.18em 0}
+.box li{margin:.4em 0}
+.lead{font-size:1.08em;color:var(--muted);max-width:44em}
+.muted{color:var(--muted)}
+.small{font-size:.86em}
+.tiny{font-size:.76em}
+.kicker{font-size:.8em;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);font-weight:600;margin:0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5em;align-items:start}
+.cols.c64{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}
+.cols.c46{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr)}
+.cols.mid{align-items:center}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em}
+.cols3>*,.cols>*{min-width:0}
+@media (max-width:880px){.cols,.cols.c64,.cols.c46,.cols3{grid-template-columns:minmax(0,1fr)}}
+
+/* caixas */
+.box{--c:var(--blue);border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 7%,var(--surface));padding:.55em .9em .6em;border-radius:0 12px 12px 0;margin:.55em 0}
+.box>.k{display:block;font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;font-weight:600;color:var(--c);font-size:.72em;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.15em}
+.def,.teo,.prop{--c:var(--blue)}
+.ex{--c:var(--green)}
+.nota{--c:var(--muted)}
+.erro{--c:var(--accent)}
+.ideia{--c:var(--purple)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:.8em .95em;box-shadow:var(--shadow);margin:.4em 0}
+.good{color:var(--green);font-weight:600}
+.bad{color:var(--red);font-weight:600}
+kbd{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8em;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:.05em .4em;background:var(--surface);color:var(--ink)}
+
+/* passos */
+.step{opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease;pointer-events:none}
+.step.on,body.study .step{opacity:1;transform:none;pointer-events:auto}
+
+/* controlos */
+.seg{display:flex;flex-wrap:wrap;gap:.35em;margin:.35em 0 .5em}
+.seg button,.btn{font-size:.82em;padding:.32em .85em;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;line-height:1.3}
+.seg button:hover,.btn:hover{background:var(--soft)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:var(--surface);font-weight:600}
+.btn.primary:hover{filter:brightness(1.08);background:var(--teal)}
+.btn:disabled{opacity:.45;cursor:default}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:.5em .7em;margin:.45em 0}
+.ctrl label{display:inline-flex;align-items:center;gap:.5em;font-size:.85em;color:var(--muted)}
+input[type=range]{accent-color:var(--teal);width:min(260px,52vw)}
+.stack{display:grid;grid-template-columns:minmax(0,1fr)}
+.stack>*{min-width:0;grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .3s ease}
+.stack>.on{visibility:visible;opacity:1}
+.reg{opacity:0;transition:opacity .4s ease}
+.reg.on{opacity:1}
+
+/* matemática */
+mjx-container[display="true"]{margin:.45em 0!important;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.1em 0}
+mjx-container{color:inherit}
+mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.2em 0;padding:.1em 0}
+.pp,.pp *{fill:var(--accent);stroke:var(--accent)}
+.tl,.tl *{fill:var(--teal);stroke:var(--teal)}
+.gr,.gr *{fill:var(--green);stroke:var(--green)}
+.bl,.bl *{fill:var(--blue);stroke:var(--blue)}
+
+/* SVG */
+svg.fig{width:100%;height:auto;display:block;max-height:52vh}
+.fig text{font-family:"IBM Plex Sans",system-ui,sans-serif;fill:var(--ink);font-size:14px}
+.fig text.m{font-style:italic;font-family:"STIX Two Text","Times New Roman",serif;font-size:16px}
+.fig text.lbl{fill:var(--muted);font-size:12.5px}
+.ax{stroke:var(--muted);stroke-width:1.2;fill:none}
+.gl{stroke:var(--grid);stroke-width:1;fill:none}
+.cur{stroke:var(--teal);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cur2{stroke:var(--accent);stroke-width:2.4;fill:none;stroke-linecap:round}
+.curb{stroke:var(--blue);stroke-width:2.4;fill:none;stroke-linecap:round}
+.dash{stroke-dasharray:5 5}
+.ah{fill:var(--teal)}
+.pole{fill:var(--accent)}
+.pole.out{fill:var(--muted);opacity:.55}
+.dot{fill:var(--teal)}
+.hole{fill:var(--surface);stroke:var(--accent);stroke-width:2}
+.area{fill:color-mix(in srgb,var(--teal) 16%,transparent)}
+.areaA{fill:color-mix(in srgb,var(--accent) 10%,transparent)}
+.areaG{fill:color-mix(in srgb,var(--green) 10%,transparent)}
+.draw{stroke-dasharray:1;stroke-dashoffset:1}
+.draw.run{animation:draw 2.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pulse{animation:pulse 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+
+/* capa */
+.cover{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2em;align-items:center}
+@media (max-width:880px){.cover{grid-template-columns:minmax(0,1fr)}}
+.cover .date{font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;font-weight:500;color:var(--ink);margin-top:1em}
+.keys{font-size:.78em;color:var(--muted);margin-top:1.6em!important;line-height:2}
+.keys kbd{margin-right:.25em}
+.keys span{margin-right:1em;white-space:nowrap}
+figure{margin:0}
+figcaption{font-size:.9em;color:var(--muted);text-align:center;margin-top:.3em}
+
+/* plano */
+.plan{list-style:none;padding:0!important;margin:0;counter-reset:p}
+.plan li{counter-increment:p;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:.2em .6em;align-items:baseline;padding:.5em .6em;border-radius:12px;cursor:pointer;margin:.1em 0}
+.plan li:hover{background:var(--soft)}
+.plan li::before{content:counter(p,decimal-leading-zero);font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:500}
+.plan li b{display:block;font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;font-weight:600}
+.plan li .tag{font-size:.7em;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-weight:600;margin-left:.4em}
+.chain{display:flex;flex-wrap:wrap;gap:.3em;align-items:center;font-size:.8em;margin-top:.6em}
+.chain span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.2em .7em}
+.chain i{font-style:normal;color:var(--muted)}
+
+/* cartões */
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c,var(--blue));border-radius:12px;padding:.7em .9em;box-shadow:var(--shadow)}
+.card h3{color:var(--c,var(--blue))}
+.card .feel{font-size:.86em;color:var(--muted);border-top:1px dashed var(--line);margin-top:.5em;padding-top:.45em}
+.linkcard{cursor:pointer}
+.linkcard:hover{border-color:var(--c,var(--blue))}
+
+/* quiz */
+.qf{font-size:1.15em;min-height:3.2em;display:flex;align-items:center;justify-content:center}
+.opts{display:flex;flex-wrap:wrap;gap:.4em;justify-content:center;margin:.5em 0}
+.opts button{font-size:.86em;padding:.45em .9em;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.opts button:hover:not(:disabled){background:var(--soft)}
+.opts button.right{background:color-mix(in srgb,var(--green) 18%,var(--surface));border-color:var(--green);color:var(--ink);font-weight:600}
+.opts button.wrong{background:color-mix(in srgb,var(--red) 14%,var(--surface));border-color:var(--red)}
+.opts button:disabled{cursor:default}
+.fb{min-height:4.5em;font-size:.92em}
+
+/* passos dos exercícios */
+.xsteps{position:relative}
+.xstep{border-left:3px solid var(--line);padding:.15em 0 .3em .85em;margin:.35em 0}
+.xsteps .xstep:not(.on){position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none}
+.xsteps .xstep.on{animation:fadeUp .4s ease both}
+.xstep.last{border-left-color:var(--teal)}
+.xs-k{display:block;font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;font-size:.7em;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-weight:600}
+.xstep.fin{background:color-mix(in srgb,var(--green) 8%,var(--surface));border-left-color:var(--green);border-radius:0 10px 10px 0;padding-right:.6em}
+.xstep.fin .xs-k{color:var(--green)}
+.check{font-size:.8em;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.enun{font-size:1.02em}
+.hint{font-size:.8em;color:var(--muted)}
+
+/* tabela */
+table.vals{border-collapse:collapse;width:100%;font-size:.88em}
+table.vals td,table.vals th{padding:.28em .45em;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.vals th{font-weight:600;color:var(--muted);font-size:.85em}
+table.vals td.num{font-family:"IBM Plex Mono",monospace;text-align:right;white-space:nowrap}
+table.vals tr.hl td{background:color-mix(in srgb,var(--teal) 9%,transparent)}
+.warn{color:var(--accent);font-size:.85em;min-height:1.3em}
+.tbl-wrap{overflow-x:auto}
+
+/* domain coloring */
+.dcw{position:relative;max-width:min(100%,58vh);margin:0 auto}
+.dcw canvas{width:100%;aspect-ratio:1/1;display:block;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.dcw .axl{position:absolute;font-size:.7em;color:#fff;text-shadow:0 0 3px #000;font-family:"IBM Plex Mono",monospace}
+.vseg{display:flex;flex-direction:column;align-items:stretch;gap:.35em}
+.vseg button{text-align:left;font-size:.9em;padding:.4em .8em;border-radius:10px}
+
+/* índice */
+.idx{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:calc(56px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(70px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));overflow:auto}
+.idx-in{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:1em 1.2em;width:min(720px,100%)}
+.idx-in h3{font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;margin:.2em 0 .5em;font-size:1.1em}
+.idx-in h4{margin:.8em 0 .2em;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--teal)}
+.idx-in ol{list-style:none;margin:0;padding:0;columns:2 260px;column-gap:1.2em}
+.idx-in li{break-inside:avoid}
+.idx-in li button{display:flex;gap:.6em;width:100%;text-align:left;background:none;border:0;padding:.3em .4em;border-radius:8px;cursor:pointer;font-size:14px}
+.idx-in li button:hover{background:var(--soft)}
+.idx-in li button span{font-family:"IBM Plex Mono",monospace;color:var(--muted);min-width:1.6em}
+.idx-in li.cur button{background:var(--soft);font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:.5em 1em;border-radius:999px;font-size:13px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.loading{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--muted);font-size:14px;transition:opacity .4s}
+.loading.off{opacity:0;pointer-events:none}
+.loading .sp{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){
+  .slide,.step,.stack>*,.reg{transition:none!important}
+  .draw.run{animation:none;stroke-dashoffset:0}
+  .pulse,.xsteps .xstep.on{animation:none}
+}
+
+/* ---------- ALA: acrescentos ---------- */
+svg.pl{width:min(100%,var(--plw,50vh));height:auto;display:block;aspect-ratio:1/1;margin:0 auto;touch-action:none;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+svg.pl.sm{width:min(100%,38vh)}
+svg.pl .g0{stroke:var(--grid);stroke-width:1;fill:none}
+svg.pl .g1{stroke:color-mix(in srgb,var(--teal) 38%,transparent);stroke-width:1.1;fill:none}
+svg.pl .gax{stroke:color-mix(in srgb,var(--teal) 75%,transparent);stroke-width:1.6;fill:none}
+svg.pl .ax0{stroke:var(--muted);stroke-width:1;fill:none;opacity:.55}
+svg.pl .sq{fill:color-mix(in srgb,var(--accent) 13%,transparent);stroke:none}
+svg.pl .eig{stroke-width:2;stroke-dasharray:7 6;fill:none}
+svg.pl .eA{stroke:var(--green)} svg.pl .eB{stroke:var(--purple)}
+svg.pl .circ0{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4;opacity:.7}
+svg.pl .circ1{fill:color-mix(in srgb,var(--blue) 8%,transparent);stroke:var(--blue);stroke-width:2}
+svg.pl text{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:13px;fill:var(--ink)}
+svg.pl text.m{font-style:italic;font-family:"STIX Two Text","Times New Roman",serif;font-size:16px}
+svg.pl .handle{fill:var(--blue);stroke:var(--surface);stroke-width:2;cursor:grab}
+svg.pl .handle:active{cursor:grabbing}
+svg.pl .tr{fill:none;stroke:var(--accent);stroke-width:1.6;opacity:.55}
+svg.pl .hot{filter:drop-shadow(0 0 6px var(--green))}
+.mtx{display:inline-grid;grid-template-columns:repeat(2,3.6em);gap:.25em;padding:.2em .45em;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:6px;vertical-align:middle}
+.mtx input{width:3.6em;font:inherit;font-size:.85em;font-family:"IBM Plex Mono",monospace;text-align:center;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);padding:.15em 0}
+.readout{font-family:"IBM Plex Mono",monospace;font-size:.8em;color:var(--muted);min-height:2.6em;line-height:1.5}
+.readout b{color:var(--ink);font-weight:500}
+.readout .good{font-family:"IBM Plex Sans",sans-serif}
+.tog{display:flex;flex-wrap:wrap;gap:.3em;margin:.3em 0}
+.tog button{font-size:.75em;padding:.25em .7em;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.tog button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink);background:var(--soft)}
+.lgd{display:flex;flex-wrap:wrap;gap:.3em 1em;font-size:.75em;color:var(--muted);margin:.25em 0}
+.lgd i{display:inline-block;width:1.4em;height:3px;vertical-align:middle;margin-right:.35em;border-radius:2px}
+.big{font-size:1.25em}
+.hlbox{display:inline-block;border:2px solid var(--accent);border-radius:8px;padding:.05em .45em}
+.stagebar{display:flex;gap:.35em;flex-wrap:wrap;margin:.35em 0}
+.stagebar button{font-size:.8em;padding:.3em .8em;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.stagebar button.on{background:var(--teal);color:var(--surface);border-color:var(--teal)}
+.stagetxt{min-height:3em;font-size:.9em}
+.bars{display:flex;gap:1.2em;align-items:flex-end;height:11em;padding:.4em .6em 0;border-bottom:1px solid var(--line)}
+.bars>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bars .b{width:70%;border-radius:8px 8px 0 0;transition:height .35s ease}
+.bars .v{font-family:"IBM Plex Mono",monospace;font-size:.85em;margin-bottom:.2em}
+.barlbl{display:flex;gap:1.2em;padding:0 .6em;font-size:.8em;color:var(--muted)}
+.barlbl span{flex:1;text-align:center}
+.xstep mjx-container[display="true"]{margin:.25em 0!important}
+.xsteps{font-size:.9em}
+.sticky{position:sticky;top:.4em}
+.chainx{overflow-x:auto}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4em;margin:.5em 0}
+.qopts button{font-size:.88em;padding:.5em .8em;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-align:left;color:var(--ink)}
+.qopts button:hover:not(:disabled){background:var(--soft)}
+.qopts button.right{background:color-mix(in srgb,var(--green) 18%,var(--surface));border-color:var(--green);font-weight:600}
+.qopts button.wrong{background:color-mix(in srgb,var(--red) 14%,var(--surface));border-color:var(--red)}
+.qopts button:disabled{cursor:default}
+@media (max-width:620px){.qopts{grid-template-columns:minmax(0,1fr)}}
+.qnum{font-size:.75em;color:var(--teal);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.src{font-size:.7em;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400;margin-left:.4em}
+.angplot{width:100%;height:auto;display:block;max-height:16vh}
+.found{color:var(--green);font-weight:600}
+
+/* flashcards */
+.flashcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75em}
+.flash{perspective:1100px;height:clamp(7.4em,20.5vh,12em);cursor:pointer;outline:none;border-radius:14px}
+.flash:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 60%,transparent)}
+.flash .in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.flash.virado .in{transform:rotateY(180deg)}
+.flash .fc-f,.flash .fc-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:.55em .8em;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.32;overflow:hidden}
+.flash .fc-f{background:var(--blue);color:var(--surface);font-weight:600;font-size:.96em;box-shadow:var(--shadow)}
+.flash .fc-b{background:var(--surface);color:var(--ink);border:2px solid var(--green);transform:rotateY(180deg);font-size:.88em}
+.flash:hover .fc-f{filter:brightness(1.08)}
+@media (max-width:1100px){.flashcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.flashcards{grid-template-columns:repeat(2,minmax(0,1fr))}.flash{height:11em}}
+@media (prefers-reduced-motion:reduce){.flash .in{transition:none}}
+/* ecrã preto (tecla B ou botão do apontador) */
+.blank{position:fixed;inset:0;background:#000;z-index:1000;cursor:pointer}
+.pu,.pu *{fill:var(--purple);stroke:var(--purple)}
+
+/* Fibonacci: espaço reservado para a tabela e para u_k */
+.fibk{display:inline-block;min-width:14em;white-space:nowrap}
+table.vals tr.fill{visibility:hidden}
+table.vals tr.fill td{border-bottom-color:transparent}
+table.fibt{table-layout:fixed}
+table.fibt th{text-align:right}
+
+.nw{white-space:nowrap}
+svg.pl text.m{font-size:19px}
+.slide[data-id=aleatorio-gs] .xsteps{font-size:.92em}
+.slide[data-id=aleatorio-gs] .xsteps.dense{font-size:.87em}
+.slide[data-id=aleatorio-gs] .xsteps.dense2{font-size:.84em}
+mjx-container .kv{color:var(--blue)}
+mjx-container .kw{color:var(--purple)}
+mjx-container g.kv,mjx-container g.kv *{fill:var(--blue);stroke:var(--blue)}
+mjx-container g.kw,mjx-container g.kw *{fill:var(--purple);stroke:var(--purple)}
+button.on mjx-container .kv,button.on mjx-container .kw,button[aria-pressed=true] mjx-container .kv,button[aria-pressed=true] mjx-container .kw{color:inherit}
+button.on mjx-container g.kv,button.on mjx-container g.kv *,button.on mjx-container g.kw,button.on mjx-container g.kw *,button[aria-pressed=true] mjx-container g.kv,button[aria-pressed=true] mjx-container g.kv *,button[aria-pressed=true] mjx-container g.kw,button[aria-pressed=true] mjx-container g.kw *{fill:currentColor;stroke:currentColor}
+@media (max-width:520px){.flash .fc-b mjx-container{font-size:84%}}
+</style>
+<script>
+window.MathJax={
+  tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],packages:{'[+]':['html']},
+    macros:{R:'\\mathbb{R}',N:'\\mathbb{N}',Id:'\\mathrm{I}',tr:'\\operatorname{tr}',nul:'\\operatorname{nul}',car:'\\operatorname{car}',norm:['\\lVert #1\\rVert',1],ip:['\\langle #1,#2\\rangle',2],vv:['\\class{kv}{v_{#1}}',1],ww:['\\class{kw}{w_{#1}}',1]}},
+  svg:{fontCache:'global'},
+  options:{enableMenu:false},
+  startup:{typeset:true,pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){document.documentElement.classList.add('mj-ok');var l=document.getElementById('loading');if(l)l.classList.add('off');});}}
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body>
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<header class="topbar">
+  <div class="tb-in"><span class="brand">Álgebra Linear e Aplicações <i>·</i> 2026/2027</span><span class="sec" id="secLbl"></span><span class="ttl" id="ttlLbl"></span></div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<main class="stage" id="stage">
+
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 7 · Licenciatura em MATD</p>
+      <h1>Produto interno e ortogonalidade</h1>
+      <p class="lead">Como medir comprimentos, distâncias e ângulos em qualquer espaço linear? E qual é o vetor de um subespaço mais próximo de um vetor dado?</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span><span><kbd>B</kbd> ecrã preto</span></p>
+    </div>
+    <figure>
+      <svg class="pl cv" viewBox="0 0 400 400" aria-label="Dois vetores u e v, a projeção de u sobre v e o vetor u menos a projeção, perpendicular a v"></svg>
+      <figcaption><span data-out="cap" style="display:block;min-height:2.6em"></span>\(u=(1,2),\quad v=(3,1)\)</figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="pi-usual"><span><b>Produto interno usual</b><span class="small muted">Produto interno, norma e distância em \(\R^2\) e <span class="nw">\(\R^3\),</span> e as propriedades do produto interno.</span></span></li>
+      <li data-go="pi-def"><span><b>Produto interno num espaço linear</b><span class="small muted">A definição geral, dois exemplos em \(\R^2\) e o produto interno dado pelo integral.</span></span></li>
+      <li data-go="norma"><span><b>Norma, distância e ângulo</b><span class="small muted">A desigualdade de Cauchy–Schwarz e o ângulo entre dois vetores.</span></span></li>
+      <li data-go="ortogonais"><span><b>Ortogonalidade e projeções</b><span class="small muted">Vetores ortogonais e projeção ortogonal de um vetor sobre outro.</span></span></li>
+      <li data-go="bases-orto"><span><b>Bases ortogonais e Gram–Schmidt</b><span class="small muted">Coordenadas sem resolver sistemas e como obter uma base ortogonal a partir de uma base qualquer.</span></span></li>
+      <li data-go="proj-sub"><span><b>Projeção num subespaço</b><span class="small muted">A projeção é a melhor aproximação: distância a um subespaço.</span></span></li>
+    </ol>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="pi-usual" data-title="Produto interno, norma e distância" data-sec="Produto interno usual" data-w="vec2">
+<div class="wrap">
+  <h2>Produto interno, norma e distância em \(\R^2\) e \(\R^3\)</h2>
+  <div class="cols c64 mid">
+    <div>
+      <div class="box def"><span class="k">Produto interno usual</span>O <b>produto interno usual</b> (ou produto escalar) é o número real
+        \[\begin{aligned}\text{em }\R^2:&\quad u\cdot v=u_1v_1+u_2v_2,\\ \text{em }\R^3:&\quad u\cdot v=u_1v_1+u_2v_2+u_3v_3,\\ \text{em }\R^n:&\quad u\cdot v=u_1v_1+\dots+u_nv_n.\end{aligned}\]</div>
+      <div class="box def step"><span class="k">Norma e distância</span>A <b>norma</b> de \(u\) e a <b>distância</b> entre \(u\) e \(v\) são
+        \[\norm{u}=\sqrt{u\cdot u},\qquad d(u,v)=\norm{v-u}.\]
+        Em <span class="nw">\(\R^2\),</span> \(\norm{u}=\sqrt{u_1^2+u_2^2}\) é o comprimento de \(u\) (Pitágoras), e \(d(u,v)\) é o comprimento do segmento entre as extremidades de \(u\) e <span class="nw">\(v\).</span></div>
+      <div class="box ex step"><span class="k">No exemplo</span>\(u=(1,2)\) e <span class="nw">\(v=(3,1)\):</span> <span class="nw">\(u\cdot v=3+2=5\),</span> <span class="nw">\(\norm{u}=\sqrt5\),</span> \(\norm{v}=\sqrt{10}\) e, como <span class="nw">\(v-u=(2,-1)\),</span> <span class="nw">\(d(u,v)=\sqrt5\).</span></div>
+    </div>
+    <div class="panel nosw" style="--plw:min(42vh,calc(100vh - 430px))" data-cfg='{"u":[1,2],"v":[3,1],"box":[-1.6,4.4,-1.6,4.4],"show":{"len":1,"dist":1,"ang":0,"proj":0},"tog":["len","dist"]}'>
+      <svg class="pl" viewBox="0 0 400 400" aria-label="Plano com dois vetores arrastáveis, os seus comprimentos e a distância entre eles"></svg>
+      <div class="tog" data-out="tog"></div>
+      <div class="readout" data-out="ro" style="min-height:4.6em"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="pi-props" data-title="Propriedades do produto interno usual" data-sec="Produto interno usual">
+<div class="wrap">
+  <h2>Propriedades do produto interno usual</h2>
+  <div class="cols">
+    <div>
+      <div class="box prop"><span class="k">Propriedades</span>Para quaisquer \(u,v,w\in\R^n\) e <span class="nw">\(\alpha\in\R\):</span>
+        <ol>
+          <li><b>Simetria:</b> \(u\cdot v=v\cdot u\)</li>
+          <li><b>Positividade:</b> <span class="nw">\(u\cdot u\ge0\),</span> e \(u\cdot u=0\) só para \(u=0\)</li>
+          <li><b>Linearidade:</b> \((\alpha u)\cdot v=\alpha\,(u\cdot v)\)</li>
+          <li><b>Distributividade:</b> \(u\cdot(v+w)=u\cdot v+u\cdot w\)</li>
+        </ol></div>
+      <div class="box ideia step"><span class="k">Uma consequência</span>Só com estas propriedades:
+        \[\norm{u+v}^2=(u+v)\cdot(u+v)=\norm{u}^2+2\,u\cdot v+\norm{v}^2.\]</div>
+    </div>
+    <div>
+      <div class="box nota step"><span class="k">Porquê (em <span class="nw">\(\R^2\))</span></span>
+        <ol>
+          <li><span class="nw">\(u_1v_1+u_2v_2=v_1u_1+v_2u_2\).</span></li>
+          <li>\(u\cdot u=u_1^2+u_2^2\) é uma soma de quadrados: é <span class="nw">\(\ge0\),</span> e só é \(0\) se <span class="nw">\(u_1=u_2=0\).</span></li>
+          <li><span class="nw">\((\alpha u_1)v_1+(\alpha u_2)v_2=\alpha\,(u_1v_1+u_2v_2)\).</span></li>
+          <li>\(u_1(v_1+w_1)+u_2(v_2+w_2)\) <span class="nw">\(=(u_1v_1+u_2v_2)+(u_1w_1+u_2w_2)\).</span></li>
+        </ol></div>
+      <div class="box ex step"><span class="k">Em forma matricial</span>Com \(u\) e \(v\) em coluna, \(u\cdot v=u^Tv\) (linha × coluna):
+        \[\begin{bmatrix}2&1&-1\end{bmatrix}\begin{bmatrix}1\\3\\2\end{bmatrix}=2+3-2=3.\]</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="pi-def" data-title="Produto interno num espaço linear" data-sec="Produto interno">
+<div class="wrap">
+  <h2>Produto interno num espaço linear qualquer</h2>
+  <div class="cols">
+    <div>
+      <div class="box def"><span class="k">Definição</span>Seja \(V\) um espaço linear. Uma operação \(\langle\cdot,\cdot\rangle\colon V\times V\to\R\) é um <b>produto interno</b> se, para quaisquer \(u,v,w\in V\) e <span class="nw">\(\alpha\in\R\):</span>
+        <ol>
+          <li><b>Simetria:</b> \(\ip{u}{v}=\ip{v}{u}\)</li>
+          <li><b>Positividade:</b> <span class="nw">\(\ip{u}{u}\ge0\),</span> e \(\ip{u}{u}=0\) só para \(u=0_V\)</li>
+          <li><b>Linearidade:</b> \(\ip{\alpha u}{v}=\alpha\ip{u}{v}\)</li>
+          <li><b>Distributividade:</b> \(\ip{u}{v+w}=\ip{u}{v}+\ip{u}{w}\)</li>
+        </ol>
+        Um espaço linear com um produto interno chama-se <b>espaço euclidiano</b>.</div>
+    </div>
+    <div>
+      <div class="box ideia step"><span class="k">A ideia</span>As quatro propriedades do produto interno usual passam a ser a definição. O que se deduzir só a partir delas (normas, distâncias, ângulos, projeções) vale em qualquer espaço euclidiano.</div>
+      <div class="box nota step"><span class="k">Como verificar</span>
+        <ul>
+          <li>Para mostrar que uma operação <b>é</b> um produto interno, verificam-se as quatro propriedades para vetores quaisquer.</li>
+          <li>Para mostrar que <b>não é</b>, basta um exemplo concreto em que uma das propriedades falhe.</li>
+        </ul></div>
+      <div class="box ex step"><span class="k">Exemplos</span>O produto interno usual é um produto interno em <span class="nw">\(\R^n\).</span> A seguir, dois exemplos em \(\R^2\) (um é produto interno, o outro não) e um no espaço das funções contínuas.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="pi-exemplos" data-title="Dois exemplos em ℝ²" data-sec="Produto interno">
+<div class="wrap">
+  <h2>Dois exemplos em \(\R^2\)</h2>
+  <p style="margin-top:0">Sejam <span class="nw">\(u=(a,b)\),</span> \(v=(c,d)\) e \(w=(e,f)\) vetores quaisquer de <span class="nw">\(\R^2\),</span> e <span class="nw">\(\alpha\in\R\).</span></p>
+  <div class="cols">
+    <div class="box ex"><span class="k">É produto interno: \(\ip{u}{v}=ac+2bd\)</span>
+      <ol>
+        <li class="step"><b>Simetria:</b> <span class="nw">\(\ip{v}{u}=ca+2db=ac+2bd=\ip{u}{v}\).</span></li>
+        <li class="step"><b>Positividade:</b> <span class="nw">\(\ip{u}{u}=a^2+2b^2\ge0\),</span> e \(a^2+2b^2=0\) só se <span class="nw">\(a=b=0\),</span> isto é, <span class="nw">\(u=(0,0)\).</span></li>
+        <li class="step"><b>Linearidade:</b> <span class="nw">\(\alpha u=(\alpha a,\alpha b)\),</span> logo <span class="nw">\(\ip{\alpha u}{v}=\alpha ac+2\alpha bd=\alpha\ip{u}{v}\).</span></li>
+        <li class="step"><b>Distributividade:</b> <span class="nw">\(v+w=(c+e,d+f)\),</span> logo \(\ip{u}{v+w}=a(c+e)+2b(d+f)\) <span class="nw">\(=(ac+2bd)+(ae+2bf)=\ip{u}{v}+\ip{u}{w}\).</span></li>
+      </ol></div>
+    <div>
+      <div class="box erro step"><span class="k">Não é produto interno: \(\ip{u}{v}=ac-bd\)</span>Simetria, linearidade e distributividade verificam-se com as mesmas contas. Mas a <b>positividade falha</b>: \(\ip{u}{u}=a^2-b^2\) pode ser negativo, por exemplo
+        \[\ip{(0,1)}{(0,1)}=0-1=-1\lt0.\]
+        E <span class="nw">\(\ip{(1,1)}{(1,1)}=0\),</span> com <span class="nw">\((1,1)\neq(0,0)\).</span></div>
+      <div class="box nota step"><span class="k">Os valores dependem do produto interno</span>Com <span class="nw">\(ac+2bd\),</span> para \(u=(1,2)\) e <span class="nw">\(v=(3,1)\):</span> \(\ip{u}{v}=3+4=7\) e <span class="nw">\(\ip{u}{u}=1+8=9\).</span> No produto interno usual eram \(5\) e <span class="nw">\(5\).</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="pi-integral" data-title="Produto interno dado pelo integral" data-sec="Produto interno">
+<div class="wrap">
+  <h2>Produto interno no espaço das funções contínuas</h2>
+  <div class="cols">
+    <div>
+      <div class="box def"><span class="k">Proposição</span>No espaço \(C^0([a,b])\) das funções contínuas em <span class="nw">\([a,b]\),</span>
+        \[\ip{f}{g}=\int_a^b f(t)\,g(t)\,dt\]
+        é um produto interno. Por exemplo, em <span class="nw">\(C^0([0,1])\),</span> <span class="nw">\(\ip{1}{x}=\int_0^1t\,dt=\frac12\).</span></div>
+      <div class="box ex step"><span class="k">Simetria, linearidade e distributividade</span>Vêm das propriedades do integral:
+        \[\begin{aligned}\ip{f}{g}&=\int_a^bf(t)g(t)\,dt=\int_a^bg(t)f(t)\,dt=\ip{g}{f},\\ \ip{\alpha f}{g}&=\int_a^b\alpha f(t)g(t)\,dt=\alpha\ip{f}{g},\\ \ip{f}{g+h}&=\int_a^b\big(f(t)g(t)+f(t)h(t)\big)\,dt\\&=\ip{f}{g}+\ip{f}{h}.\end{aligned}\]</div>
+    </div>
+    <div>
+      <div class="box prop step"><span class="k">Positividade</span><span class="nw">\(\ip{f}{f}=\int_a^bf(t)^2\,dt\ge0\),</span> porque \(f(t)^2\ge0\) para todo o <span class="nw">\(t\).</span>
+        <p style="margin:.4em 0 0">Se \(f\) não é a função nula, existe \(t_0\) com <span class="nw">\(f(t_0)\neq0\).</span> Como \(f\) é contínua, \(f(t)^2\ge\frac12f(t_0)^2\) num intervalo \([c,d]\subseteq[a,b]\) à volta de <span class="nw">\(t_0\),</span> com <span class="nw">\(c\lt d\).</span> Então</p>
+        \[\int_a^bf(t)^2\,dt\ge\int_c^df(t)^2\,dt\ge(d-c)\,\tfrac12f(t_0)^2\gt0.\]
+        Logo \(\ip{f}{f}=0\) só para a função nula.</div>
+      <div class="box nota step"><span class="k">Onde entra a continuidade</span>A função que vale \(1\) em \(t=0\) e \(0\) no resto de \([-1,1]\) não é nula, mas <span class="nw">\(\int_{-1}^1f(t)^2\,dt=0\).</span> Sem continuidade, a positividade falhava.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="norma" data-title="Norma e distância" data-sec="Norma, distância e ângulo">
+<div class="wrap">
+  <h2>Norma e distância num espaço euclidiano</h2>
+  <div class="cols">
+    <div>
+      <div class="box def"><span class="k">Definição</span>Num espaço euclidiano <span class="nw">\(V\),</span> a <b>norma</b> de \(u\) e a <b>distância</b> entre \(u\) e \(v\) definem-se como em <span class="nw">\(\R^n\):</span>
+        \[\norm{u}=\sqrt{\ip{u}{u}},\qquad d(u,v)=\norm{v-u}.\]</div>
+      <div class="box ex step"><span class="k">Exemplos</span>
+        <ul>
+          <li>Em <span class="nw">\(\R^3\):</span> <span class="nw">\(\norm{(1,2,2)}=\sqrt{1+4+4}=3\).</span></li>
+          <li>Em <span class="nw">\(\R^3\):</span> <span class="nw">\(d\big((1,0,1),(2,1,-1)\big)=\norm{(1,1,-2)}=\sqrt6\).</span></li>
+          <li>Com <span class="nw">\(\ip{(a,b)}{(c,d)}=ac+2bd\):</span> <span class="nw">\(\norm{(1,2)}=\sqrt{1+8}=3\),</span> e não <span class="nw">\(\sqrt5\).</span></li>
+        </ul></div>
+    </div>
+    <div>
+      <div class="box prop step"><span class="k">Propriedades</span>Para quaisquer \(u,v\in V\) e <span class="nw">\(\alpha\in\R\):</span>
+        <ol>
+          <li><span class="nw">\(\norm{u}\ge0\),</span> e \(\norm{u}=0\) se e só se \(u=0_V\)</li>
+          <li>\(\norm{\alpha u}=|\alpha|\,\norm{u}\)</li>
+          <li>Desigualdade triangular: \(\norm{u+v}\le\norm{u}+\norm{v}\)</li>
+        </ol></div>
+      <div class="box def step"><span class="k">Vetor unitário</span>\(u\) é unitário se <span class="nw">\(\norm{u}=1\).</span> Para <span class="nw">\(u\neq0\),</span> o vetor \(\dfrac{u}{\norm{u}}\) é unitário (<b>normalizar</b>). Exemplo: <span class="nw">\(\dfrac{(1,2,2)}{3}=\Big(\dfrac13,\dfrac23,\dfrac23\Big)\).</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="cauchy" data-title="Desigualdade de Cauchy–Schwarz" data-sec="Norma, distância e ângulo" data-w="cs">
+<div class="wrap">
+  <h2>Desigualdade de Cauchy–Schwarz</h2>
+  <div class="cols c64 mid">
+    <div>
+      <div class="box teo"><span class="k">Teorema</span>Num espaço euclidiano, para quaisquer \(u\) e <span class="nw">\(v\),</span>
+        \[|\ip{u}{v}|\le\norm{u}\,\norm{v},\]
+        com igualdade se e só se um dos vetores é múltiplo do outro.</div>
+      <div class="box ex step"><span class="k">Exemplos</span><span class="nw">\(|(1,2)\cdot(3,1)|=5\le\sqrt5\,\sqrt{10}=\sqrt{50}\approx7{,}07\).</span> Em <span class="nw">\(\R^3\):</span> <span class="nw">\(|(1,2,2)\cdot(2,1,2)|=8\le3\cdot3=9\).</span></div>
+      <div class="box ideia step"><span class="k">Ideia da demonstração</span>Para todo o <span class="nw">\(t\in\R\),</span> <span class="nw">\(0\le\norm{u+tv}^2=\norm{v}^2t^2+2\ip{u}{v}t+\norm{u}^2\).</span> Um polinómio de grau \(2\) que nunca é negativo tem <span class="nw">\(\Delta\le0\):</span> <span class="nw">\(4\ip{u}{v}^2-4\norm{u}^2\norm{v}^2\le0\).</span></div>
+      <div class="box nota step"><span class="k">Consequência: desigualdade triangular</span>\[\begin{aligned}\norm{u+v}^2&=\norm{u}^2+2\ip{u}{v}+\norm{v}^2\\&\le\norm{u}^2+2\norm{u}\norm{v}+\norm{v}^2=(\norm{u}+\norm{v})^2.\end{aligned}\]</div>
+    </div>
+    <div class="panel nosw">
+      <svg class="pl" style="--plw:min(36vh,calc(100vh - 470px))" viewBox="0 0 400 400" aria-label="Vetores u e v e comparação entre o valor absoluto do produto interno e o produto das normas"></svg>
+      <div class="ctrl"><button class="btn primary" data-act="play">▶ Rodar \(v\)</button><span class="small muted">ou arraste \(u\) e \(v\)</span></div>
+      <svg class="fig" viewBox="0 0 400 74" data-out="bars" aria-label="Barras: valor absoluto de u·v e produto das normas"></svg>
+      <div class="readout" data-out="ro" style="min-height:2.8em"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="angulo" data-title="Ângulo entre dois vetores" data-sec="Norma, distância e ângulo" data-w="vec2">
+<div class="wrap">
+  <h2>Ângulo entre dois vetores</h2>
+  <div class="cols c64 mid">
+    <div>
+      <div class="box def"><span class="k">Definição</span>Para <span class="nw">\(u,v\neq0\),</span> o <b>ângulo</b> entre \(u\) e \(v\) é
+        \[\angle(u,v)=\arccos\frac{\ip{u}{v}}{\norm{u}\,\norm{v}}.\]
+        Por Cauchy–Schwarz, a fração está sempre entre \(-1\) e <span class="nw">\(1\).</span></div>
+      <div class="box ex step"><span class="k">Exemplos</span>
+        <ul>
+          <li><span class="nw">\(\angle\big((1,2),(3,1)\big)=\arccos\frac{5}{\sqrt5\,\sqrt{10}}=\arccos\frac{\sqrt2}{2}=45^\circ\).</span></li>
+          <li><span class="nw">\(\angle\big((1,1,0),(1,0,1)\big)=\arccos\frac{1}{\sqrt2\,\sqrt2}=\arccos\frac12=60^\circ\).</span></li>
+          <li>\((1,1,0)\cdot(-1,0,1)=-1\) e as duas normas são <span class="nw">\(\sqrt2\):</span> o ângulo é <span class="nw">\(\arccos\big(-\frac12\big)=120^\circ\).</span></li>
+        </ul></div>
+      <div class="box nota step"><span class="k">O sinal de \(\ip{u}{v}\)</span><span class="nw">\(\ip{u}{v}\gt0\):</span> ângulo agudo. <span class="nw">\(\ip{u}{v}=0\):</span> ângulo reto. <span class="nw">\(\ip{u}{v}\lt0\):</span> ângulo obtuso.</div>
+    </div>
+    <div class="panel nosw" style="--plw:min(40vh,calc(100vh - 430px))" data-cfg='{"u":[1,2],"v":[3,1],"box":[-3.2,4.2,-2.2,4.2],"show":{"len":0,"dist":0,"ang":1,"proj":0},"tog":["len","ang"]}'>
+      <svg class="pl" viewBox="0 0 400 400" aria-label="Plano com dois vetores arrastáveis e o ângulo entre eles"></svg>
+      <div class="tog" data-out="tog"></div>
+      <div class="readout" data-out="ro" style="min-height:4.6em"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exn" data-title="Exercício aleatório: norma, distância e ângulo" data-sec="Norma, distância e ângulo" data-w="exn" data-mode="ang">
+<div class="wrap">
+  <h2>Exercício aleatório: norma, distância e ângulo</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="nseg"></div>
+      <div class="enun" data-out="enun" style="min-height:5.2em"></div>
+      <div class="box nota" style="margin-top:.6em"><span class="k">Fórmulas</span><span class="nw">\(u\cdot v=u_1v_1+\dots+u_nv_n\),</span> <span class="nw">\(\norm{u}=\sqrt{u\cdot u}\),</span> <span class="nw">\(d(u,v)=\norm{v-u}\),</span> <span class="nw">\(\cos\theta=\dfrac{u\cdot v}{\norm{u}\norm{v}}\).</span></div>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-pi" data-title="Perguntas rápidas" data-sec="Norma, distância e ângulo" data-w="mcq" data-set="pi">
+<div class="wrap">
+  <h2>Perguntas rápidas</h2>
+  <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="ortogonais" data-title="Vetores ortogonais" data-sec="Ortogonalidade e projeções">
+<div class="wrap">
+  <h2>Vetores ortogonais</h2>
+  <div class="cols">
+    <div>
+      <div class="box def"><span class="k">Definição</span>Num espaço euclidiano, \(u\) e \(v\) são <b>ortogonais</b>, e escreve-se <span class="nw">\(u\perp v\),</span> se <span class="nw">\(\ip{u}{v}=0\).</span> Se <span class="nw">\(u,v\neq0\),</span> isto significa que <span class="nw">\(\angle(u,v)=90^\circ\).</span></div>
+      <div class="box ex step"><span class="k">Exemplos</span>
+        <ul>
+          <li>\((1,1)\perp(1,-1)\) e <span class="nw">\((3,1)\perp(-1,3)\).</span></li>
+          <li><span class="nw">\((1,1,0)\perp(-1,1,1)\):</span> <span class="nw">\(-1+1+0=0\).</span></li>
+          <li><span class="nw">\((1,2,2)\perp(2,1,-2)\):</span> <span class="nw">\(2+2-4=0\).</span></li>
+          <li>O vetor nulo é ortogonal a todos os vetores.</li>
+        </ul></div>
+    </div>
+    <div>
+      <div class="box teo step"><span class="k">Teorema de Pitágoras</span>Se <span class="nw">\(u\perp v\),</span> então <span class="nw">\(\norm{u+v}^2=\norm{u}^2+\norm{v}^2\).</span>
+        <p class="small" style="margin:.4em 0 0">Porquê: \(\norm{u+v}^2=\ip{u+v}{u+v}=\norm{u}^2+2\ip{u}{v}+\norm{v}^2\) e <span class="nw">\(\ip{u}{v}=0\).</span></p></div>
+      <div class="box ex step"><span class="k">Verificar</span><span class="nw">\((3,1)+(-1,3)=(2,4)\):</span> <span class="nw">\(\norm{(2,4)}^2=20=10+10\).</span> ✓</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exame-k" data-title="Exercício de exame: ortogonais e com a mesma norma" data-sec="Ortogonalidade e projeções" data-w="ortk">
+<div class="wrap">
+  <h2>Exercício de exame: ortogonais e com a mesma norma</h2>
+  <div class="cols c64 mid">
+    <div>
+  <div class="box erro"><span class="k">2.º Teste 2025/26, ex. 4 (e 1.º Exame, ex. 5)</span>Para cada <span class="nw">\(k\in\R\),</span> considere os vetores de \(\R^3\) \(u_1=(k-1,2,k)\) e <span class="nw">\(u_2=(k,-1,2)\).</span>
+    <ol type="a" style="margin:.2em 0 0"><li>Quais os valores de \(k\) tais que \(u_1\) e \(u_2\) são ortogonais?</li><li>Quais os valores de \(k\) tais que \(u_1\) e \(u_2\) têm a mesma norma?</li></ol></div>
+      <div class="box ex step"><span class="k">a) Ortogonais</span>\(u_1\cdot u_2=(k-1)k-2+2k\) <span class="nw">\(=k^2+k-2=(k+2)(k-1)\),</span> logo \(u_1\perp u_2\iff k=-2\) ou <span class="nw">\(k=1\).</span></div>
+      <div class="box ex step"><span class="k">b) Mesma norma</span>\(\norm{u_1}^2=(k-1)^2+4+k^2=2k^2-2k+5\) e <span class="nw">\(\norm{u_2}^2=k^2+5\).</span> Como as normas são <span class="nw">\(\ge0\),</span> basta comparar os quadrados: \(k^2-2k=0\iff k=0\) ou <span class="nw">\(k=2\).</span></div>
+      <div class="box nota step"><span class="k">Confirmação</span>Com <span class="nw">\(k=1\):</span> <span class="nw">\((0,2,1)\cdot(1,-1,2)=0\).</span> Com <span class="nw">\(k=2\):</span> <span class="nw">\(\norm{(1,2,2)}=\norm{(2,-1,2)}=3\).</span></div>
+    </div>
+    <div class="panel nosw">
+      <svg class="pl" style="--plw:min(46vh,calc(100vh - 400px))" viewBox="0 0 400 400" aria-label="Os vetores u1 e u2 de R3, que dependem de k"></svg>
+      <div class="ctrl"><label>\(k\) <input type="range" min="-2.5" max="2.5" step="0.05" value="-1" data-in="k" aria-label="Valor de k" style="width:10em"></label><span class="mono small" data-out="k" style="min-width:6em"></span><button class="btn" data-act="spin" aria-pressed="false">⟳ Rodar a vista</button></div>
+      <div class="readout" data-out="ro" style="min-height:4.6em"></div>
+      <p class="tiny muted" style="margin:.3em 0 0">A tracejado, a circunferência de raio \(\norm{u_2}\) no plano de \(u_1\) e <span class="nw">\(u_2\):</span> fica verde quando a ponta de \(u_1\) está nela.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-orto" data-title="Treino: agudo, reto ou obtuso?" data-sec="Ortogonalidade e projeções" data-w="ortq">
+<div class="wrap">
+  <h2>Treino: agudo, reto ou obtuso?</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="seg" data-out="nseg"></div>
+      <div class="qf" data-out="q"></div>
+      <div class="opts" data-out="opts"></div>
+      <div class="fb" data-out="fb" style="min-height:3.4em"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div class="box nota"><span class="k">Como decidir</span>
+      <ol>
+        <li>Calcular <span class="nw">\(u\cdot v\).</span></li>
+        <li>Ver o sinal: positivo, ângulo agudo; zero, ortogonais; negativo, ângulo obtuso.</li>
+        <li>Não é preciso calcular as normas: \(\norm{u}\norm{v}\gt0\) não muda o sinal de <span class="nw">\(\cos\theta\).</span></li>
+      </ol>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="projecao" data-title="Projeção ortogonal sobre um vetor" data-sec="Ortogonalidade e projeções" data-w="vec2">
+<div class="wrap">
+  <h2>Projeção ortogonal sobre um vetor</h2>
+  <div class="cols c64 mid">
+    <div>
+      <div class="box def"><span class="k">Definição</span>Para <span class="nw">\(v\neq0\),</span> a <b>projeção ortogonal</b> de \(u\) sobre \(v\) é
+        \[P_v(u)=\frac{\ip{u}{v}}{\norm{v}^2}\,v.\]</div>
+      <div class="box ideia step"><span class="k">De onde vem</span>A "sombra" de \(u\) na direção de \(v\) tem comprimento <span class="nw">\(\norm{u}\cos\theta=\frac{\ip{u}{v}}{\norm{v}}\).</span> Multiplica-se pelo vetor unitário <span class="nw">\(\frac{v}{\norm{v}}\).</span></div>
+      <div class="box ex step"><span class="k">No exemplo: <span class="nw">\(u=(1,2)\),</span> \(v=(3,1)\)</span><span class="nw">\(P_v(u)=\frac{(1,2)\cdot(3,1)}{\norm{(3,1)}^2}(3,1)=\frac{5}{10}(3,1)=\big(\frac32,\frac12\big)\).</span> E \(u-P_v(u)=\big(-\frac12,\frac32\big)\) é ortogonal a <span class="nw">\(v\):</span> <span class="nw">\(-\frac32+\frac32=0\).</span></div>
+      <div class="box def step"><span class="k">Decomposição</span><span class="nw">\(u=P_v(u)+\big(u-P_v(u)\big)\):</span> a primeira parcela tem a direção de \(v\) e a segunda é ortogonal a <span class="nw">\(v\).</span> No exemplo, <span class="nw">\((1,2)=\big(\frac32,\frac12\big)+\big(-\frac12,\frac32\big)\).</span></div>
+    </div>
+    <div class="panel nosw" style="--plw:min(40vh,calc(100vh - 430px))" data-cfg='{"u":[1,2],"v":[3,1],"box":[-1.6,4.4,-1.6,4.4],"show":{"len":0,"dist":0,"ang":0,"proj":1},"tog":["ang","proj"]}'>
+      <svg class="pl" viewBox="0 0 400 400" aria-label="Plano com a projeção de u sobre v"></svg>
+      <div class="tog" data-out="tog"></div>
+      <div class="readout" data-out="ro" style="min-height:4.6em"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exn-proj" data-title="Exercício aleatório: projeção sobre um vetor" data-sec="Ortogonalidade e projeções" data-w="exn" data-mode="proj">
+<div class="wrap">
+  <h2>Exercício aleatório: projeção sobre um vetor</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="nseg"></div>
+      <div class="enun" data-out="enun" style="min-height:5.2em"></div>
+      <div class="box nota" style="margin-top:.6em"><span class="k">Fórmulas</span>\(P_v(u)=\dfrac{u\cdot v}{\norm{v}^2}\,v\) e <span class="nw">\(\ u-P_v(u)\perp v\).</span></div>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="bases-orto" data-title="Conjuntos ortogonais e ortonormados" data-sec="Bases ortogonais">
+<div class="wrap">
+  <h2>Conjuntos ortogonais e ortonormados</h2>
+  <div class="cols">
+    <div>
+      <div class="box def"><span class="k">Definição</span>Um conjunto \(S\) de vetores de um espaço euclidiano é <b>ortogonal</b> se os seus vetores são ortogonais dois a dois. Se, além disso, todos têm norma <span class="nw">\(1\),</span> é <b>ortonormado</b>. Uma base ortogonal (ou ortonormada) é uma base que é um conjunto ortogonal (ou ortonormado).</div>
+      <div class="box prop step"><span class="k">Propriedade</span>Um conjunto ortogonal de vetores não nulos é linearmente independente.
+        <p class="small" style="margin:.4em 0 0">Porquê: se <span class="nw">\(c_1v_1+\dots+c_kv_k=0\),</span> fazendo o produto interno com \(v_j\) fica <span class="nw">\(c_j\norm{v_j}^2=0\),</span> logo <span class="nw">\(c_j=0\).</span></p></div>
+    </div>
+    <div>
+      <div class="box ex step"><span class="k">Exemplos</span>
+        <ul>
+          <li>A base canónica de \(\R^n\) é ortonormada.</li>
+          <li>\(\{(1,0,0),(0,2,0),(0,0,3)\}\) é ortogonal, mas não é ortonormado.</li>
+          <li>\(\{(1,1),(1,-1)\}\) é ortogonal. Dividindo cada vetor pela norma, <span class="nw">\(\sqrt2\),</span> obtém-se a base ortonormada <span class="nw">\(\big\{(\frac{\sqrt2}{2},\frac{\sqrt2}{2}),(\frac{\sqrt2}{2},-\frac{\sqrt2}{2})\big\}\).</span></li>
+          <li>\(\{(1,2,2),(2,1,-2),(2,-2,1)\}\) é uma base ortogonal de <span class="nw">\(\R^3\).</span> Os três vetores têm norma <span class="nw">\(3\):</span> divididos por <span class="nw">\(3\),</span> dão uma base ortonormada.</li>
+        </ul></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="coordenadas" data-title="Coordenadas numa base ortogonal" data-sec="Bases ortogonais" data-w="coord">
+<div class="wrap">
+  <h2>Coordenadas numa base ortogonal</h2>
+  <div class="cols c64 mid">
+    <div>
+      <div class="box prop"><span class="k">Proposição</span>Se \(B=\{v_1,\dots,v_n\}\) é uma base ortogonal, então \(v=c_1v_1+\dots+c_nv_n\) com
+        \[c_i=\frac{\ip{v}{v_i}}{\norm{v_i}^2}.\]
+        Se \(B\) é ortonormada, <span class="nw">\(c_i=\ip{v}{v_i}\).</span>
+        <p class="small step" style="margin:.4em 0 0">Porquê: <span class="nw">\(\ip{v}{v_1}=c_1\ip{v_1}{v_1}+c_2\ip{v_2}{v_1}+\dots=c_1\norm{v_1}^2\),</span> porque os outros termos são <span class="nw">\(0\).</span></p></div>
+      <div class="box ex step"><span class="k">Exemplo</span>\(B=\{(1,1),(1,-1)\}\) e <span class="nw">\(v=(3,1)\):</span> <span class="nw">\(c_1=\frac{3+1}{2}=2\),</span> <span class="nw">\(c_2=\frac{3-1}{2}=1\),</span> logo <span class="nw">\((3,1)=2(1,1)+1(1,-1)\).</span> <b>Sem resolver nenhum sistema!</b></div>
+      <div class="box nota step"><span class="k">Outra leitura</span><span class="nw">\(c_iv_i=P_{v_i}(v)\):</span> numa base ortogonal, \(v\) é a soma das suas projeções sobre os vetores da base.</div>
+    </div>
+    <div class="panel nosw">
+      <div class="seg" data-out="bseg"></div>
+      <svg class="pl" style="--plw:min(36vh,calc(100vh - 450px))" viewBox="0 0 400 400" aria-label="Um vetor decomposto segundo uma base ortogonal"></svg>
+      <div class="readout" data-out="ro" style="min-height:4.4em"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="gs-ideia" data-title="Gram–Schmidt: a ideia" data-sec="Gram–Schmidt" data-w="gs2">
+<div class="wrap">
+  <h2>Como obter uma base ortogonal? A ideia</h2>
+  <div class="cols c46 mid">
+    <div>
+      <div class="box ideia"><span class="k">Ideia</span>Dada uma base \(\{\vv{1},\vv{2}\}\) que não é ortogonal, fica \(\ww{1}=\vv{1}\) e tira-se a \(\vv{2}\) a sua projeção sobre <span class="nw">\(\ww{1}\):</span>
+        \[\ww{2}=\vv{2}-P_{\ww{1}}(\vv{2}).\]</div>
+      <div class="box ex step"><span class="k">No exemplo</span>\(\vv{1}=(3,1)\) e <span class="nw">\(\vv{2}=(1,2)\):</span> \(\ww{1}=(3,1)\) e <span class="nw">\(\ww{2}=(1,2)-\big(\frac32,\frac12\big)=\big(-\frac12,\frac32\big)\).</span> Multiplicando por <span class="nw">\(2\):</span> <span class="nw">\(\ww{2}=(-1,3)\).</span> O conjunto \(\{(3,1),(-1,3)\}\) é ortogonal e gera o mesmo espaço.</div>
+      <div class="box nota step"><span class="k">Porque é que \(\ww{2}\perp\ww{1}\)</span>\[\begin{aligned}\ip{\ww{2}}{\ww{1}}&=\ip{\vv{2}}{\ww{1}}-\frac{\ip{\vv{2}}{\ww{1}}}{\norm{\ww{1}}^2}\ip{\ww{1}}{\ww{1}}\\&=\ip{\vv{2}}{\ww{1}}-\ip{\vv{2}}{\ww{1}}=0.\end{aligned}\]</div>
+    </div>
+    <div class="panel nosw" style="--plw:min(40vh,calc(100vh - 440px))">
+      <div class="stagebar" data-out="sb"></div>
+      <svg class="pl" viewBox="0 0 400 400" aria-label="Gram–Schmidt no plano em três etapas"></svg>
+      <div class="stagetxt" data-out="st"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="gs-metodo" data-title="Método de Gram–Schmidt" data-sec="Gram–Schmidt">
+<div class="wrap">
+  <h2>Método de ortogonalização de Gram–Schmidt</h2>
+  <div class="cols c64">
+    <div>
+      <div class="box def"><span class="k">Método</span>Seja \(\{\vv{1},\vv{2},\dots,\vv{n}\}\) uma base de um subespaço \(W\) de um espaço euclidiano. Calcula-se
+        \[\begin{aligned}\ww{1}&=\vv{1}\\ \ww{2}&=\vv{2}-P_{\ww{1}}(\vv{2})\\ \ww{3}&=\vv{3}-P_{\ww{1}}(\vv{3})-P_{\ww{2}}(\vv{3})\\ &\ \ \vdots\\ \ww{n}&=\vv{n}-P_{\ww{1}}(\vv{n})-\dots-P_{\ww{n-1}}(\vv{n})\end{aligned}\]
+        Então \(\{\ww{1},\dots,\ww{n}\}\) é uma <b>base ortogonal</b> de <span class="nw">\(W\).</span></div>
+    </div>
+    <div>
+      <div class="box ex step"><span class="k">Por extenso</span>Cada projeção é <span class="nw">\(P_{\ww{j}}(\vv{k})=\dfrac{\ip{\vv{k}}{\ww{j}}}{\norm{\ww{j}}^2}\,\ww{j}\).</span> Por exemplo,
+        \[\ww{2}=\vv{2}-\frac{\ip{\vv{2}}{\ww{1}}}{\norm{\ww{1}}^2}\,\ww{1}.\]</div>
+      <div class="box nota step"><span class="k">Dicas</span>
+        <ol>
+          <li>Pode multiplicar-se cada \(\ww{k}\) por um número diferente de \(0\) para evitar frações, antes de passar ao seguinte.</li>
+          <li>Para uma base <b>ortonormada</b>, divide-se cada \(\ww{k}\) pela sua norma no fim.</li>
+        </ol></div>
+      <div class="box prop step"><span class="k">Consequência</span>Todo o espaço euclidiano de dimensão finita (diferente de <span class="nw">\(\{0\}\))</span> tem uma base ortonormada.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="gs-exemplo" data-title="Exemplo: Gram–Schmidt num plano de ℝ³" data-sec="Gram–Schmidt" data-w="gs3">
+<div class="wrap">
+  <h2>Exemplo: Gram–Schmidt num plano de \(\R^3\)</h2>
+  <div class="cols c64 mid">
+    <div>
+      <p style="margin-top:0">Base ortogonal de <span class="nw">\(W=L(\{\vv{1},\vv{2}\})\),</span> com \(\vv{1}=(1,1,0)\) e <span class="nw">\(\vv{2}=(1,0,1)\).</span></p>
+      <div class="box ex step"><span class="k">1.º vetor</span><span class="nw">\(\ww{1}=\vv{1}=(1,1,0)\),</span> com <span class="nw">\(\norm{\ww{1}}^2=2\).</span></div>
+      <div class="box ex step"><span class="k">2.º vetor</span><span class="nw">\(\vv{2}\cdot\ww{1}=1+0+0=1\):</span>
+        \[\begin{aligned}\ww{2}&=\vv{2}-\frac{\vv{2}\cdot\ww{1}}{\norm{\ww{1}}^2}\,\ww{1}=(1,0,1)-\tfrac12(1,1,0)\\&=\big(\tfrac12,-\tfrac12,1\big).\end{aligned}\]
+        Multiplicando por \(2\) para evitar frações: <span class="nw">\(\ww{2}=(1,-1,2)\).</span></div>
+      <div class="box def step"><span class="k">Base ortogonal de \(W\)</span>\(\{(1,1,0),\ (1,-1,2)\}\)</div>
+    </div>
+    <div class="panel nosw">
+      <div class="stagebar" data-out="sb"></div>
+      <svg class="pl" style="--plw:min(44vh,calc(100vh - 430px))" viewBox="0 0 400 400" aria-label="Gram–Schmidt num plano de R3"></svg>
+      <div class="ctrl"><button class="btn" data-act="spin" aria-pressed="false">⟳ Rodar a vista</button><span class="tiny muted">Arraste para rodar.</span></div>
+      <div class="stagetxt small" data-out="st" style="min-height:2.8em"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="gs-verificar" data-title="Verificar e normalizar" data-sec="Gram–Schmidt">
+<div class="wrap">
+  <h2>Verificar e normalizar</h2>
+  <div class="cols">
+    <div>
+      <div class="box ex"><span class="k">Verificação</span><span class="nw">\(\ww{1}\cdot\ww{2}=(1,1,0)\cdot(1,-1,2)=1-1+0=0\).</span> ✓
+        <p style="margin:.4em 0 0">E \(\ww{2}\) continua em <span class="nw">\(W\):</span> <span class="nw">\((1,-1,2)=-(1,1,0)+2(1,0,1)=-\vv{1}+2\vv{2}\).</span></p></div>
+      <div class="box ex step"><span class="k">Base ortonormada de \(W\)</span>As normas são \(\sqrt2\) e <span class="nw">\(\sqrt6\):</span>
+        \[\Big\{\tfrac{1}{\sqrt2}(1,1,0),\ \tfrac{1}{\sqrt6}(1,-1,2)\Big\}.\]</div>
+    </div>
+    <div>
+      <div class="box nota step"><span class="k">A ordem importa</span>Começando por <span class="nw">\(\vv{2}\):</span> \(\ww{1}=(1,0,1)\) e <span class="nw">\(\ww{2}=(1,1,0)-\frac12(1,0,1)=\big(\frac12,1,-\frac12\big)\to(1,2,-1)\).</span> Obtém-se outra base ortogonal de <span class="nw">\(W\),</span> <span class="nw">\(\{(1,0,1),(1,2,-1)\}\),</span> também correta.</div>
+      <div class="box ideia step"><span class="k">Com três vetores</span>Num subespaço de dimensão \(3\) (de <span class="nw">\(\R^4\),</span> por exemplo), o 3.º passo tira a \(\vv{3}\) as projeções sobre \(\ww{1}\) e sobre <span class="nw">\(\ww{2}\):</span> <span class="nw">\(\ww{3}=\vv{3}-P_{\ww{1}}(\vv{3})-P_{\ww{2}}(\vv{3})\).</span> Pode experimentar no exercício aleatório.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exame-gs" data-title="Exercício de exame: Gram–Schmidt" data-sec="Gram–Schmidt">
+<div class="wrap">
+  <h2>Exercício de exame: Gram–Schmidt</h2>
+  <div class="box erro"><span class="k">2.º Teste 2025/26, ex. 4c)</span>Com \(u_1=(k-1,2,k)\) e \(u_2=(k,-1,2)\) e considerando <span class="nw">\(k=0\),</span> use o método de Gram–Schmidt para obter uma base <b>ortogonal</b> do subespaço gerado por \(u_1\) e <span class="nw">\(u_2\).</span></div>
+  <div class="cols">
+    <div>
+      <div class="box ex step"><span class="k">Os vetores</span>Com <span class="nw">\(k=0\):</span> \(\vv{1}=u_1=(-1,2,0)\) e <span class="nw">\(\vv{2}=u_2=(0,-1,2)\).</span> Formam uma base do subespaço, mas não são ortogonais: <span class="nw">\(\vv{1}\cdot\vv{2}=-2\).</span></div>
+      <div class="box ex step"><span class="k">Gram–Schmidt</span><span class="nw">\(\ww{1}=\vv{1}=(-1,2,0)\),</span> \(\norm{\ww{1}}^2=5\) e <span class="nw">\(\vv{2}\cdot\ww{1}=-2\):</span>
+        \[\ww{2}=(0,-1,2)-\frac{-2}{5}(-1,2,0)=\Big(-\frac25,-\frac15,2\Big).\]
+        Multiplicando por <span class="nw">\(5\):</span> <span class="nw">\(\ww{2}=(-2,-1,10)\).</span></div>
+    </div>
+    <div>
+      <div class="box ex step"><span class="k">Verificação</span><span class="nw">\(\ww{1}\cdot\ww{2}=(-1,2,0)\cdot(-2,-1,10)=2-2+0=0\).</span> ✓</div>
+      <div class="box def step"><span class="k">Resposta</span>\(\{(-1,2,0),\ (-2,-1,10)\}\) é uma base ortogonal de <span class="nw">\(L(\{u_1,u_2\})\).</span></div>
+      <div class="box nota step"><span class="k">Atenção</span>Pede-se uma base ortogonal: não é preciso normalizar. Com <span class="nw">\(k=0\),</span> \(u_1\) e \(u_2\) têm a mesma norma, \(\sqrt5\) (alínea b).</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-gs" data-title="Exercício aleatório: Gram–Schmidt" data-sec="Gram–Schmidt" data-w="exgs">
+<div class="wrap">
+  <h2>Exercício aleatório: Gram–Schmidt</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun" style="min-height:5.4em"></div>
+      <div class="box nota" style="margin-top:.6em"><span class="k">Lembrete</span><span class="nw">\(\ww{k}=\vv{k}-\displaystyle\sum_{j\lt k}\frac{\vv{k}\cdot\ww{j}}{\norm{\ww{j}}^2}\,\ww{j}\).</span> Pode multiplicar para evitar frações.</div>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-orto" data-title="Perguntas rápidas: ortogonalidade" data-sec="Gram–Schmidt" data-w="mcq" data-set="orto">
+<div class="wrap">
+  <h2>Perguntas rápidas: ortogonalidade e Gram–Schmidt</h2>
+  <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="proj-sub" data-title="Projeção ortogonal num subespaço" data-sec="Projeção num subespaço" data-w="proj3">
+<div class="wrap">
+  <h2>Projeção ortogonal num subespaço</h2>
+  <div class="cols c64 mid">
+    <div>
+      <div class="box def"><span class="k">Definição</span>Seja \(W\) um subespaço com uma base <b>ortogonal</b> <span class="nw">\(\{w_1,\dots,w_k\}\).</span> A <b>projeção ortogonal</b> de \(u\) sobre \(W\) é
+        \[\begin{aligned}P_W(u)&=\frac{\ip{u}{w_1}}{\norm{w_1}^2}\,w_1+\dots+\frac{\ip{u}{w_k}}{\norm{w_k}^2}\,w_k\\&=P_{w_1}(u)+\dots+P_{w_k}(u).\end{aligned}\]</div>
+      <div class="box prop step"><span class="k">Propriedade</span>\(u-P_W(u)\) é ortogonal a <b>todos</b> os vetores de <span class="nw">\(W\).</span>
+        <p class="small" style="margin:.4em 0 0">Porquê: <span class="nw">\(\ip{u-P_W(u)}{w_j}=\ip{u}{w_j}-\frac{\ip{u}{w_j}}{\norm{w_j}^2}\ip{w_j}{w_j}=0\),</span> porque os outros \(w_i\) são ortogonais a <span class="nw">\(w_j\).</span> Logo é ortogonal a qualquer combinação linear dos <span class="nw">\(w_j\).</span></p></div>
+      <div class="box erro step"><span class="k">Atenção</span>A fórmula só vale com uma base <b>ortogonal</b> de <span class="nw">\(W\).</span> Se a base dada não for ortogonal, aplica-se primeiro Gram–Schmidt.</div>
+    </div>
+    <div class="panel nosw">
+      <div class="stagebar" data-out="sb"></div>
+      <svg class="pl" style="--plw:min(40vh,calc(100vh - 470px))" viewBox="0 0 400 400" aria-label="Um vetor u, um plano W e a projeção de u sobre W"></svg>
+      <div class="ctrl"><button class="btn" data-act="spin" aria-pressed="true">⟳ Rodar a vista</button><span class="tiny muted">Arraste para rodar.</span></div>
+      <div class="stagetxt small" data-out="st" style="min-height:2.8em"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="proj-exemplo" data-title="Exemplo: projeção num plano" data-sec="Projeção num subespaço">
+<div class="wrap">
+  <h2>Exemplo: projeção num plano de \(\R^3\)</h2>
+  <div class="box erro"><span class="k">Exemplo</span>Determine a projeção ortogonal de \(u=(1,2,3)\) sobre <span class="nw">\(W=L(\{(1,1,0),(1,0,1)\})\).</span></div>
+  <div class="cols">
+    <div>
+      <div class="box ex step"><span class="k">1. Base ortogonal de \(W\)</span>A base dada não é ortogonal: <span class="nw">\((1,1,0)\cdot(1,0,1)=1\).</span> Já a obtivemos por Gram–Schmidt: \(w_1=(1,1,0)\) e <span class="nw">\(w_2=(1,-1,2)\).</span></div>
+      <div class="box ex step"><span class="k">2. Projeção</span><span class="nw">\(u\cdot w_1=3\),</span> <span class="nw">\(\norm{w_1}^2=2\),</span> <span class="nw">\(u\cdot w_2=5\),</span> <span class="nw">\(\norm{w_2}^2=6\):</span>
+        \[P_W(u)=\tfrac32(1,1,0)+\tfrac56(1,-1,2)=\big(\tfrac73,\tfrac23,\tfrac53\big).\]</div>
+    </div>
+    <div>
+      <div class="box ex step"><span class="k">3. A parte ortogonal</span><span class="nw">\(u-P_W(u)=\big(-\frac43,\frac43,\frac43\big)\),</span> e é ortogonal a \((1,1,0)\) e a <span class="nw">\((1,0,1)\):</span> \(-\frac43+\frac43=0\) e <span class="nw">\(-\frac43+\frac43=0\).</span> ✓</div>
+      <div class="box nota step"><span class="k">Erro frequente</span>Com a base não ortogonal, a "fórmula" daria <span class="nw">\(\frac32(1,1,0)+\frac42(1,0,1)=\big(\frac72,\frac32,2\big)\),</span> mas \(u-\big(\frac72,\frac32,2\big)=\big(-\frac52,\frac12,1\big)\) não é ortogonal a <span class="nw">\((1,1,0)\).</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="melhor-aprox" data-title="Distância a um subespaço" data-sec="Projeção num subespaço" data-w="best">
+<div class="wrap">
+  <h2>Melhor aproximação e distância a um subespaço</h2>
+  <div class="cols c64 mid">
+    <div>
+      <div class="box teo"><span class="k">Teorema: a projeção é a melhor aproximação</span>\(P_W(u)\) é o vetor de \(W\) mais próximo de <span class="nw">\(u\):</span> \(\norm{u-P_W(u)}\le\norm{u-w}\) para todo o <span class="nw">\(w\in W\).</span></div>
+      <div class="box def step"><span class="k">Definição</span>A <b>distância</b> de \(u\) a \(W\) é <span class="nw">\(d(u,W)=\norm{u-P_W(u)}\),</span> a distância de \(u\) ao vetor de \(W\) mais próximo.</div>
+      <div class="box ideia step"><span class="k">Porquê: Pitágoras</span><span class="nw">\(u-w=\big(u-P_W(u)\big)+\big(P_W(u)-w\big)\),</span> e as duas parcelas são ortogonais (a segunda está em <span class="nw">\(W\)):</span>
+        \[\begin{aligned}\norm{u-w}^2&=\norm{u-P_W(u)}^2+\norm{P_W(u)-w}^2\\&\ge\norm{u-P_W(u)}^2.\end{aligned}\]</div>
+      <div class="box ex step"><span class="k">No exemplo</span><span class="nw">\(d(u,W)=\norm{\big(-\frac43,\frac43,\frac43\big)}=\frac{4\sqrt3}{3}\approx2{,}31\).</span> Arraste \(w\) no plano: \(\norm{u-w}\) é mínima quando <span class="nw">\(w=P_W(u)\).</span></div>
+    </div>
+    <div class="panel nosw">
+      <svg class="pl" style="--plw:min(46vh,calc(100vh - 400px))" viewBox="0 0 400 400" data-az="2.356" data-el="-.3" data-rot=".5" data-zoom="3.4" aria-label="O plano W, o vetor u, a sua projeção sobre W e um ponto w arrastável no plano"></svg>
+      <div class="ctrl"><button class="btn" data-act="spin" aria-pressed="false">⟳ Rodar a vista</button><span class="tiny muted">Arraste \(w\) no plano, ou o fundo para rodar.</span></div>
+      <div class="readout" data-out="ro" style="min-height:4.4em"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="projecao-ex" data-title="Exemplo: distância de um ponto a uma reta" data-sec="Projeção num subespaço">
+<div class="wrap">
+  <h2>Exemplo em <span class="nw">\(\R^3\):</span> distância de um ponto a uma reta</h2>
+  <div class="box erro"><span class="k">Exemplo (Engrácia e Cruz-Filipe)</span>Determine a distância de \(u=(2,1,-2)\) à reta definida por \(y=2x\) e <span class="nw">\(z=x\).</span></div>
+  <div class="cols">
+    <div>
+      <div class="box ex step"><span class="k">1. A reta como subespaço</span>Os pontos da reta são <span class="nw">\((x,2x,x)=x(1,2,1)\),</span> logo a reta é \(W=L(\{v\})\) com <span class="nw">\(v=(1,2,1)\).</span> Com um só vetor, \(\{v\}\) é uma base ortogonal de <span class="nw">\(W\).</span></div>
+      <div class="box ex step"><span class="k">2. Projeção</span>\(u\cdot v=2+2-2=2\) e <span class="nw">\(\norm{v}^2=6\):</span>
+        \[P_W(u)=P_v(u)=\frac26(1,2,1)=\Big(\frac13,\frac23,\frac13\Big).\]</div>
+    </div>
+    <div>
+      <div class="box ex step"><span class="k">3. A parte ortogonal</span>\[u-P_W(u)=\Big(\frac53,\frac13,-\frac73\Big),\]
+        e <span class="nw">\(\big(\frac53,\frac13,-\frac73\big)\cdot(1,2,1)=\frac{5+2-7}{3}=0\).</span> ✓</div>
+      <div class="box def step"><span class="k">4. Distância</span>\[\begin{aligned}d(u,W)&=\norm{u-P_W(u)}=\frac{\sqrt{25+1+49}}{3}\\&=\frac{\sqrt{75}}{3}=\frac{5\sqrt3}{3}\approx2{,}89.\end{aligned}\]</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exame-dist" data-title="Exercício de exame: distância a um subespaço" data-sec="Projeção num subespaço">
+<div class="wrap">
+  <h2>Exercício de exame: distância a um subespaço</h2>
+  <div class="box erro"><span class="k">2.º Exame 2025/26, ex. 5</span>Considere os vetores \(v_1=(1,2,0)\) e \(v_2=(4,3,-1)\) em <span class="nw">\(\R^3\).</span>
+    <ol type="a" style="margin:.2em 0 0"><li>Use o método de Gram–Schmidt para obter uma base <b>ortogonal</b> do subespaço gerado por \(v_1\) e <span class="nw">\(v_2\).</span></li><li>Determine a distância do vetor \(u=(1,1,-1)\) ao subespaço gerado por \(v_1\) e <span class="nw">\(v_2\).</span></li></ol></div>
+  <div class="cols">
+    <div>
+      <div class="box ex step"><span class="k">a) Gram–Schmidt</span><span class="nw">\(\ww{1}=\vv{1}=(1,2,0)\),</span> \(\norm{\ww{1}}^2=5\) e <span class="nw">\(\vv{2}\cdot\ww{1}=10\):</span> <span class="nw">\(\ww{2}=(4,3,-1)-2(1,2,0)=(2,-1,-1)\).</span> Base ortogonal: <span class="nw">\(\{(1,2,0),(2,-1,-1)\}\).</span></div>
+      <div class="box ex step"><span class="k">b) Projeção</span><span class="nw">\(u\cdot w_1=3\),</span> <span class="nw">\(\norm{w_1}^2=5\),</span> <span class="nw">\(u\cdot w_2=2\),</span> <span class="nw">\(\norm{w_2}^2=6\):</span>
+        \[P_W(u)=\tfrac35(1,2,0)+\tfrac13(2,-1,-1)=\big(\tfrac{19}{15},\tfrac{13}{15},-\tfrac13\big).\]</div>
+    </div>
+    <div>
+      <div class="box ex step"><span class="k">b) Parte ortogonal</span><span class="nw">\(u-P_W(u)=\big(-\frac{4}{15},\frac{2}{15},-\frac{10}{15}\big)=\frac{2}{15}(-2,1,-5)\).</span> Confirmação: \((-2,1,-5)\cdot(1,2,0)=0\) e <span class="nw">\((-2,1,-5)\cdot(2,-1,-1)=0\).</span> ✓</div>
+      <div class="box def step"><span class="k">b) Distância</span>\[d(u,W)=\tfrac{2}{15}\norm{(-2,1,-5)}=\frac{2\sqrt{30}}{15}\approx0{,}730.\]</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-proj" data-title="Exercício aleatório: projeção num subespaço" data-sec="Projeção num subespaço" data-w="exproj">
+<div class="wrap">
+  <h2>Exercício aleatório: projeção num subespaço</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun" style="min-height:5.4em"></div>
+      <div class="box nota" style="margin-top:.6em"><span class="k">Lembrete</span>Com uma base ortogonal \(\{w_1,\dots,w_k\}\) de <span class="nw">\(W\):</span> \(P_W(u)=\sum\frac{u\cdot w_i}{\norm{w_i}^2}w_i\) e <span class="nw">\(d(u,W)=\norm{u-P_W(u)}\).</span></div>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-proj" data-title="Perguntas rápidas: projeções" data-sec="Projeção num subespaço" data-w="mcq" data-set="proj">
+<div class="wrap">
+  <h2>Perguntas rápidas: projeções</h2>
+  <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quais são as quatro propriedades de um produto interno?</div></div><div class="fc-b"><div>Simetria, positividade (<span class="nw">\(\ip{u}{u}\ge0\),</span> \(=0\) só para <span class="nw">\(u=0\)),</span> linearidade e distributividade.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o produto interno usual em <span class="nw">\(\R^n\)?</span></div></div><div class="fc-b"><div>\(u\cdot v=u_1v_1+\dots+u_nv_n\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calculam a norma e a distância?</div></div><div class="fc-b"><div>\(\norm{u}=\sqrt{\ip{u}{u}}\) e <span class="nw">\(d(u,v)=\norm{v-u}\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que diz a desigualdade de Cauchy–Schwarz?</div></div><div class="fc-b"><div><span class="nw">\(|\ip{u}{v}|\le\norm{u}\norm{v}\),</span> com igualdade se um vetor é múltiplo do outro.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula o ângulo entre \(u\) e <span class="nw">\(v\)?</span></div></div><div class="fc-b"><div>\(\angle(u,v)=\arccos\dfrac{\ip{u}{v}}{\norm{u}\norm{v}}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a projeção ortogonal de \(u\) sobre <span class="nw">\(v\)?</span></div></div><div class="fc-b"><div><span class="nw">\(P_v(u)=\dfrac{\ip{u}{v}}{\norm{v}^2}\,v\),</span> e <span class="nw">\(u-P_v(u)\perp v\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é uma base ortonormada?</div></div><div class="fc-b"><div>Uma base de vetores ortogonais dois a dois e todos com norma <span class="nw">\(1\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Coordenadas de \(v\) numa base ortogonal <span class="nw">\(\{v_1,\dots,v_n\}\)?</span></div></div><div class="fc-b"><div><span class="nw">\(c_i=\dfrac{\ip{v}{v_i}}{\norm{v_i}^2}\),</span> sem resolver sistemas.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o passo \(k\) de Gram–Schmidt?</div></div><div class="fc-b"><div>\(\ww{k}=\vv{k}-P_{\ww{1}}(\vv{k})\)<br>\(\qquad-\dots-P_{\ww{k-1}}(\vv{k})\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se projeta \(u\) sobre um subespaço <span class="nw">\(W\)?</span></div></div><div class="fc-b"><div>Com uma base ortogonal \(\{w_i\}\) de <span class="nw">\(W\):</span> <span class="nw">\(P_W(u)=\sum\frac{\ip{u}{w_i}}{\norm{w_i}^2}w_i\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que se sabe sobre <span class="nw">\(u-P_W(u)\)?</span></div></div><div class="fc-b"><div>É ortogonal a todos os vetores de <span class="nw">\(W\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula a distância de \(u\) a <span class="nw">\(W\)?</span></div></div><div class="fc-b"><div><span class="nw">\(d(u,W)=\norm{u-P_W(u)}\):</span> a projeção é a melhor aproximação.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo">
+<div class="wrap">
+  <h2>Resumo</h2>
+  <div class="cols3">
+    <div class="card" style="--c:var(--blue)"><h3>Produto interno</h3><p class="small">Simétrico, positivo, linear e distributivo. Em <span class="nw">\(\R^n\):</span> <span class="nw">\(u\cdot v=\sum u_iv_i\).</span> Em <span class="nw">\(C^0([a,b])\):</span> <span class="nw">\(\int_a^bfg\).</span></p></div>
+    <div class="card" style="--c:var(--blue)"><h3>Norma, distância e ângulo</h3><p class="small"><span class="nw">\(\norm{u}=\sqrt{\ip{u}{u}}\),</span> <span class="nw">\(d(u,v)=\norm{v-u}\).</span> Cauchy–Schwarz: <span class="nw">\(|\ip{u}{v}|\le\norm{u}\norm{v}\).</span></p></div>
+    <div class="card" style="--c:var(--green)"><h3>Ortogonalidade</h3><p class="small"><span class="nw">\(u\perp v\iff\ip{u}{v}=0\).</span> Numa base ortogonal, <span class="nw">\(c_i=\frac{\ip{v}{v_i}}{\norm{v_i}^2}\).</span></p></div>
+    <div class="card" style="--c:var(--accent)"><h3>Projeção sobre um vetor</h3><p class="small">\(P_v(u)=\frac{\ip{u}{v}}{\norm{v}^2}v\) é a melhor aproximação de \(u\) em <span class="nw">\(L(\{v\})\),</span> e <span class="nw">\(u-P_v(u)\perp v\).</span></p></div>
+    <div class="card" style="--c:var(--purple)"><h3>Gram–Schmidt</h3><p class="small"><span class="nw">\(\ww{k}=\vv{k}-\sum_{j\lt k}P_{\ww{j}}(\vv{k})\):</span> de uma base a uma base ortogonal do mesmo subespaço.</p></div>
+    <div class="card" style="--c:var(--teal)"><h3>Projeção num subespaço</h3><p class="small">Com uma base ortogonal de <span class="nw">\(W\),</span> \(P_W(u)=\sum P_{w_i}(u)\) e <span class="nw">\(d(u,W)=\norm{u-P_W(u)}\).</span></p></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo">
+<div class="wrap">
+  <h2>Para casa</h2>
+  <div class="cols">
+    <div>
+      <div class="box erro"><span class="k">Exercício</span>Considere os vetores \(v_1=(1,2,2)\) e \(v_2=(3,0,3)\) de \(\R^3\) e <span class="nw">\(W=L(\{v_1,v_2\})\).</span>
+        <ol type="a" style="margin:.2em 0 0"><li>Use o método de Gram–Schmidt para obter uma base ortogonal de <span class="nw">\(W\).</span></li><li>Determine a projeção ortogonal de \(u=(5,1,1)\) sobre \(W\) e a distância de \(u\) a <span class="nw">\(W\).</span></li></ol></div>
+      <div class="box nota step"><span class="k">Solução (para confirmar)</span>a) \(w_1=(1,2,2)\) e <span class="nw">\(w_2=(3,0,3)-(1,2,2)=(2,-2,1)\).</span> b) <span class="nw">\(P_W(u)=w_1+w_2=(3,0,3)\),</span> \(u-P_W(u)=(2,1,-2)\) e <span class="nw">\(d(u,W)=3\).</span></div>
+    </div>
+    <div>
+      <div class="box ex"><span class="k">Mais exercícios</span>Apontamentos de L. Cruz-Filipe e P. Engrácia, secção 2.6: exercícios 38, 40, 41, 42, 46, 47, 49, 50, 51, 53 e 54; problemas 96 e 97.</div>
+      <div class="box ideia"><span class="k">Treinar</span>Os exercícios aleatórios geram sempre exemplos novos, com a resolução passo a passo: <span class="linkcard" data-go="exn" style="text-decoration:underline">norma, distância e ângulo</span>, <span class="linkcard" data-go="treino-orto" style="text-decoration:underline">agudo, reto ou obtuso</span>, <span class="linkcard" data-go="exn-proj" style="text-decoration:underline">projeção sobre um vetor</span>, <span class="linkcard" data-go="aleatorio-gs" style="text-decoration:underline">Gram–Schmidt</span> e <span class="linkcard" data-go="aleatorio-proj" style="text-decoration:underline">projeção num subespaço</span>.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="explorar" data-title="Para explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Para explorar em casa</h2>
+  <p class="lead">Quatro diapositivos interativos para experimentar com calma.</p>
+  <div class="cols">
+    <div class="card linkcard" data-go="outro-pi" style="--c:var(--teal)"><h3>Outro produto interno</h3><p class="small">Com <span class="nw">\(\ip{(a,b)}{(c,d)}=ac+k\,bd\),</span> a "circunferência" de raio \(1\) e a noção de perpendicular mudam.</p></div>
+    <div class="card linkcard" data-go="cs-prova" style="--c:var(--blue)"><h3>Ver Cauchy–Schwarz</h3><p class="small">A parábola \(t\mapsto\norm{u+tv}^2\) nunca fica abaixo do eixo: daí vem a desigualdade.</p></div>
+    <div class="card linkcard" data-go="gs-funcoes" style="--c:var(--purple)"><h3>Gram–Schmidt com polinómios</h3><p class="small">Aplique Gram–Schmidt a \(1,x,x^2,x^3\) com o produto interno dado pelo integral.</p></div>
+    <div class="card linkcard" data-go="aprox-funcoes" style="--c:var(--accent)"><h3>Aproximar funções</h3><p class="small">Projetar \(e^x\) ou \(\sin(\pi x)\) no espaço dos polinómios de grau <span class="nw">\(\le n\),</span> com o produto interno dado pelo integral.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="outro-pi" data-title="Outro produto interno em ℝ²" data-sec="Explorar em casa" data-w="ipk">
+<div class="wrap">
+  <h2>Outro produto interno em \(\R^2\)</h2>
+  <div class="cols c46 mid">
+    <div>
+      <div class="box def"><span class="k">O produto interno</span><span class="nw">\(\ip{(a,b)}{(c,d)}_k=ac+k\,bd\),</span> com <span class="nw">\(k\gt0\).</span> Para \(k=1\) é o produto usual.</div>
+      <div class="box ideia"><span class="k">O que observar</span>
+        <ul>
+          <li>Os vetores de norma <span class="nw">\(1\),</span> <span class="nw">\(x^2+ky^2=1\),</span> formam uma elipse.</li>
+          <li>Os vetores ortogonais a \(u\) formam uma reta que, em geral, <b>não</b> é a perpendicular que se vê no desenho.</li>
+        </ul></div>
+      <div class="box nota"><span class="k">Conclusão</span>Comprimentos, ângulos e ortogonalidade dependem do produto interno escolhido.</div>
+    </div>
+    <div class="panel nosw" style="--plw:min(42vh,calc(100vh - 420px))">
+      <svg class="pl" viewBox="0 0 400 400" aria-label="Elipse de norma 1 e reta dos vetores ortogonais a u para outro produto interno"></svg>
+      <div class="ctrl"><label>\(k\) <input type="range" min="-200" max="200" value="140" data-in="k" aria-label="k"></label><span class="mono small" data-out="k"></span></div>
+      <div class="readout" data-out="ro" style="min-height:3em"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="cs-prova" data-title="Ver Cauchy–Schwarz" data-sec="Explorar em casa" data-w="csp">
+<div class="wrap">
+  <h2>Ver a demonstração de Cauchy–Schwarz</h2>
+  <div class="cols c64 mid">
+    <div>
+      <div class="box ideia"><span class="k">A parábola</span>Para cada <span class="nw">\(t\in\R\),</span> seja <span class="nw">\(p(t)=\norm{u+tv}^2\ge0\).</span> Desenvolvendo,
+        \[p(t)=\norm{v}^2t^2+2\ip{u}{v}\,t+\norm{u}^2.\]
+        Como \(p(t)\ge0\) para todo o <span class="nw">\(t\),</span> a parábola toca no eixo no máximo uma vez: <span class="nw">\(\Delta=4\ip{u}{v}^2-4\norm{u}^2\norm{v}^2\le0\).</span></div>
+      <div class="box nota"><span class="k">Experimente</span>Arraste \(u\) e \(v\) até ficarem colineares: a parábola toca no eixo, <span class="nw">\(\Delta=0\),</span> e há igualdade em Cauchy–Schwarz.</div>
+    </div>
+    <div class="panel nosw">
+      <svg class="pl sm" style="width:min(100%,30vh,calc(100vh - 560px))" viewBox="0 0 400 400" aria-label="Vetores u e v arrastáveis"></svg>
+      <svg class="fig" viewBox="0 0 400 170" data-out="par" style="max-height:20vh" aria-label="Gráfico da parábola p(t)"></svg>
+      <div class="readout" data-out="ro" style="min-height:2.8em"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="gs-funcoes" data-title="Gram–Schmidt com polinómios" data-sec="Explorar em casa" data-w="leg">
+<div class="wrap">
+  <h2>Gram–Schmidt com polinómios</h2>
+  <div class="cols c46 mid">
+    <div>
+      <div class="box def"><span class="k">O problema</span>Aplicar Gram–Schmidt a \(\{1,x,x^2,x^3\}\) com <span class="nw">\(\ip{f}{g}=\int_a^bf(t)g(t)\,dt\).</span></div>
+      <div class="seg" data-out="iseg"></div>
+      <div class="box ex" data-out="res" style="min-height:8.2em"></div>
+      <div class="box nota"><span class="k">Curiosidade</span>Em <span class="nw">\([-1,1]\),</span> a menos de constantes, estes são os <b>polinómios de Legendre</b>, usados em física e em métodos numéricos de integração.</div>
+    </div>
+    <div class="panel">
+      <svg class="fig" viewBox="0 0 400 300" style="max-height:min(50vh,calc(100vh - 300px))" aria-label="Gráficos dos polinómios ortogonais"></svg>
+      <div class="lgd" data-out="lgd"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aprox-funcoes" data-title="Aproximar funções por polinómios" data-sec="Explorar em casa" data-w="apx">
+<div class="wrap">
+  <h2>Aproximar funções por polinómios</h2>
+  <div class="cols c46 mid">
+    <div>
+      <div class="box ideia"><span class="k">A ideia</span>Em <span class="nw">\(C^0([-5,5])\),</span> com <span class="nw">\(\ip{f}{g}=\int_{-5}^5f(t)g(t)\,dt\),</span> o polinómio de grau \(\le n\) mais próximo de \(f\) é a projeção de \(f\) sobre <span class="nw">\(P_n\).</span> Usa-se a base ortogonal que Gram–Schmidt dá a partir de <span class="nw">\(1,x,x^2,\dots\):</span> <span class="nw">\(1\),</span> <span class="nw">\(x\),</span> <span class="nw">\(x^2-\frac{25}{3}\),</span> <span class="nw">\(x^3-15x\),</span> …</div>
+      <div class="box ex step"><span class="k">Exemplo</span>A melhor aproximação de \(x^2\) por polinómios de grau \(\le1\) é
+        \[\frac{\ip{x^2}{1}}{\norm{1}^2}\,1+\frac{\ip{x^2}{x}}{\norm{x}^2}\,x=\frac{250/3}{10}+0\cdot x=\frac{25}{3},\]
+        porque <span class="nw">\(\ip{x^2}{x}=\int_{-5}^5t^3\,dt=0\).</span> Fica à distância <span class="nw">\(\norm{x^2-\frac{25}{3}}=\frac{50\sqrt2}{3}\approx23{,}57\).</span></div>
+    </div>
+    <div class="panel nosw">
+      <div class="seg" data-out="fseg"></div>
+      <svg class="fig" viewBox="0 0 400 260" style="max-height:min(45vh,calc(100vh - 390px))" aria-label="Uma função e a sua melhor aproximação polinomial"></svg>
+      <div class="ctrl"><label>grau \(n\) <input type="range" min="0" max="5" step="1" value="1" data-in="n" aria-label="Grau"></label><span class="mono small" data-out="n"></span></div>
+      <div class="readout" data-out="ro" style="min-height:4.5em"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+</main>
+
+<nav class="bottombar" aria-label="Navegação">
+  <div class="bb-in">
+    <button class="nbtn round" id="bPrev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <span class="counter" id="counter">1 / 41</span>
+    <button class="nbtn round" id="bNext" aria-label="Seguinte"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+    <span class="sp"></span>
+    <button class="nbtn" id="bIdx" aria-label="Índice"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="lb">Índice</span></button>
+    <button class="nbtn" id="bStudy" aria-pressed="false" aria-label="Modo estudo: mostrar todos os passos"><svg viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg><span class="lb">Modo estudo</span></button>
+    <button class="nbtn" id="bFs" aria-label="Ecrã inteiro"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span class="lb">Ecrã inteiro</span></button>
+  </div>
+</nav>
+
+<div class="idx" id="idx" hidden><div class="idx-in" role="dialog" aria-label="Índice"><div style="display:flex;align-items:center;justify-content:space-between;gap:1em"><h3>Índice</h3><button class="btn" id="idxClose">Fechar</button></div><div id="idxList"></div></div></div>
+<div class="toast" id="toast"></div>
+<div class="blank" id="blank" hidden></div>
+
+<script>
+(function(){
+'use strict';
+/* ---------- utilitários ---------- */
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const NS='http://www.w3.org/2000/svg';
+function S(tag,at,par){const e=document.createElementNS(NS,tag);if(at)for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e}
+function T(par,x,y,txt,cls,extra){const t=S('text',Object.assign({x:x,y:y},cls?{class:cls}:{},extra||{}),par);t.textContent=txt;return t}
+const rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
+const AH='M0 0 L-11 -6 L-11 6Z';
+function arrowAt(el,x,y,deg){el.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+deg.toFixed(1)+')')}
+/* seta tangente a uma circunferência (coordenadas de ecrã), sentido positivo se dir>0 */
+function tanDeg(th,dir){return Math.atan2(-Math.cos(th),-Math.sin(th))*180/Math.PI+(dir>0?0:180)}
+
+/* ---------- MathJax ---------- */
+let mjQ=Promise.resolve();
+function mjReady(){return new Promise(res=>{let n=0;(function poll(){const M=window.MathJax;if(M&&M.startup&&M.startup.promise&&M.typesetPromise){M.startup.promise.then(res,res)}else if(n++<500)setTimeout(poll,50);else res()})()})}
+function fixWide(root){$$('mjx-container:not([display="true"])',root).forEach(m=>{const sv=m.firstElementChild,p=m.parentElement&&m.parentElement.classList.contains('nw')?m.parentElement.parentElement:m.parentElement;if(!sv||!p)return;const w=sv.getBoundingClientRect().width,pw=p.clientWidth;if(pw>0)m.classList.toggle('wide',w>pw+1)})}
+function typeset(els){mjQ=mjQ.then(mjReady).then(()=>{if(window.MathJax&&MathJax.typesetPromise)return MathJax.typesetPromise(els)}).then(()=>{(els||[document]).forEach(e=>fixWide(e))}).catch(e=>console.warn('MathJax',e));return mjQ}
+function setTeX(el,html){try{if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear([el])}catch(e){}el.innerHTML=html;return typeset([el])}
+
+/* ---------- números ---------- */
+function fx(x,d){if(d==null)d=4;if(!isFinite(x))return '—';if(Math.abs(x)<0.5*Math.pow(10,-d))x=0;return x.toFixed(d).replace('-','−').replace('.',',')}
+function fc(re,im,d){if(d==null)d=4;const t=0.5*Math.pow(10,-d);if(Math.abs(im)<t)return fx(re,d);if(Math.abs(re)<t)return fx(im,d)+'i';return fx(re,d)+(im<0?' − ':' + ')+fx(Math.abs(im),d)+'i'}
+const C=(re,im)=>({re:re,im:im||0});
+const cadd=(a,b)=>C(a.re+b.re,a.im+b.im), csub=(a,b)=>C(a.re-b.re,a.im-b.im);
+const cmul=(a,b)=>C(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re);
+const cdiv=(a,b)=>{const d=b.re*b.re+b.im*b.im;return C((a.re*b.re+a.im*b.im)/d,(a.im*b.re-a.re*b.im)/d)};
+const cabs=a=>Math.hypot(a.re,a.im);
+const csin=a=>C(Math.sin(a.re)*Math.cosh(a.im),Math.cos(a.re)*Math.sinh(a.im));
+function cpow(a,n){let r=C(1,0);for(let i=0;i<n;i++)r=cmul(r,a);return r}
+function cint(f,g,dg,t0,t1,N){const h=(t1-t0)/N;let sr=0,si=0;for(let j=0;j<=N;j++){const t=t0+j*h,w=(j===0||j===N)?1:(j%2?4:2);const v=cmul(f(g(t)),dg(t));sr+=w*v.re;si+=w*v.im}return C(sr*h/3,si*h/3)}
+function rint(f,a,b,N){const h=(b-a)/N;let s=0;for(let j=0;j<=N;j++){const w=(j===0||j===N)?1:(j%2?4:2);s+=w*f(a+j*h)}return s*h/3}
+
+/* ---------- aritmética exata (racionais de Gauss) ---------- */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a}
+function lcm(a,b){return a/gcd(a,b)*b}
+function Q(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;return{n:n/g,d:d/g}}
+const qadd=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d), qsub=(a,b)=>Q(a.n*b.d-b.n*a.d,a.d*b.d);
+const qmul=(a,b)=>Q(a.n*b.n,a.d*b.d), qdiv=(a,b)=>Q(a.n*b.d,a.d*b.n);
+function G(re,im){if(im===undefined)im=0;return{re:typeof re==='object'?re:Q(re),im:typeof im==='object'?im:Q(im)}}
+const gadd=(a,b)=>G(qadd(a.re,b.re),qadd(a.im,b.im)), gsub=(a,b)=>G(qsub(a.re,b.re),qsub(a.im,b.im));
+const gmul=(a,b)=>G(qsub(qmul(a.re,b.re),qmul(a.im,b.im)),qadd(qmul(a.re,b.im),qmul(a.im,b.re)));
+const gconj=a=>G(a.re,Q(-a.im.n,a.im.d)), gneg=a=>G(Q(-a.re.n,a.re.d),Q(-a.im.n,a.im.d));
+const gabs2=a=>qadd(qmul(a.re,a.re),qmul(a.im,a.im));
+function gdiv(a,b){const d=gabs2(b),n=gmul(a,gconj(b));return G(qdiv(n.re,d),qdiv(n.im,d))}
+const gzero=a=>a.re.n===0&&a.im.n===0;
+const gnum=a=>C(a.re.n/a.re.d,a.im.n/a.im.d);
+const gscale=(a,k)=>G(qmul(a.re,typeof k==='object'?k:Q(k)),qmul(a.im,typeof k==='object'?k:Q(k)));
+
+/* ---------- TeX de números ---------- */
+function giT(p,q){if(q===0)return String(p);const qa=Math.abs(q),qi=(qa===1?'':qa)+'i';if(p===0)return(q<0?'-':'')+qi;return p+(q<0?'-':'+')+qi}
+function cT(z){const L=lcm(z.re.d,z.im.d),p=z.re.n*(L/z.re.d),q=z.im.n*(L/z.im.d);
+  if(L===1)return giT(p,q);
+  if(q===0)return(p<0?'-':'')+'\\frac{'+Math.abs(p)+'}{'+L+'}';
+  if(p===0)return(q<0?'-':'')+'\\frac{'+(Math.abs(q)===1?'':Math.abs(q))+'i}{'+L+'}';
+  if(p<0&&q<0)return'-\\frac{'+giT(-p,-q)+'}{'+L+'}';
+  return'\\frac{'+giT(p,q)+'}{'+L+'}'}
+function par(t){return /^[0-9]+$|^[0-9]*i$|^\\frac\{[^{}]*\}\{[0-9]+\}$/.test(t)?t:'\\left('+t+'\\right)'}
+function parPow(t){return /^[0-9]+$|^i$/.test(t)?t:'('+t+')'}
+function parSub(t){return /^[0-9]+$|^[0-9]*i$/.test(t)?t:'('+t+')'}
+function piT(w){if(gzero(w))return'0';const L=lcm(w.re.d,w.im.d),p=w.re.n*(L/w.re.d),q=w.im.n*(L/w.im.d);
+  const one=(c,sy)=>{const a=Math.abs(c);return(c<0?'-':'')+(L===1?(a===1?'':a)+sy:'\\frac{'+(a===1?'':a)+sy+'}{'+L+'}')};
+  if(q===0)return one(p,'\\pi');if(p===0)return one(q,'\\pi i');
+  return L===1?'('+giT(p,q)+')\\pi':'\\frac{('+giT(p,q)+')\\pi}{'+L+'}'}
+function zm(a){if(gzero(a))return'z';const t=cT(gneg(a));return'z'+(t[0]==='-'?t:'+'+t)}
+function zpow(a,m){if(gzero(a))return m===1?'z':'z^{'+m+'}';return m===1?'('+zm(a)+')':'('+zm(a)+')^{'+m+'}'}
+function zden(a,m){return m===1?zm(a):zpow(a,m)}
+function pz(t){return t==='z'?'z':'('+t+')'}
+function txt(z){return cT(z).replace(/-/g,'−')}
+function sqrtT(d2){const r=Math.round(Math.sqrt(d2));return r*r===d2?String(r):'\\sqrt{'+d2+'}\\approx '+fx(Math.sqrt(d2),2).replace(',','{,}')}
+function polyT(s,p,q,v){const parts=[];if(s)parts.push((s===1?'':s===-1?'-':s)+v+'^2');
+  if(p)parts.push((p<0?'-':(parts.length?'+':''))+(Math.abs(p)===1?'':Math.abs(p))+v);
+  if(q)parts.push((q<0?'-':(parts.length?'+':''))+Math.abs(q));return parts.length?parts.join(''):'0'}
+const clean=t=>t.replace(/\+-/g,'-');
+
+/* ---------- motor dos diapositivos ---------- */
+const slides=$$('.slide'), W={};
+const stage=$('#stage'), secLbl=$('#secLbl'), ttlLbl=$('#ttlLbl'), counter=$('#counter'), progBar=$('#progBar');
+let cur=-1, study=false;
+{const v=store('ala-study');study=v===null?window.innerWidth<760:v==='1'}
+function setStudy(v){study=v;document.body.classList.toggle('study',v);$('#bStudy').setAttribute('aria-pressed',String(v));store('ala-study',v?'1':'0')}
+const steps=s=>$$('.step',s);
+function restartDraw(s){$$('.draw',s).forEach(p=>{p.classList.remove('run');void p.getBoundingClientRect();p.classList.add('run')})}
+function go(n,mode){n=clamp(n,0,slides.length-1);if(n===cur)return;
+  const old=slides[cur];if(old){old.classList.remove('active');if(old._leave)old._leave()}
+  slides.forEach((s,i)=>s.classList.toggle('past',i<n));
+  const s=slides[n];cur=n;steps(s).forEach(e=>e.classList.toggle('on',mode==='end'));
+  s.classList.add('active');s.scrollTop=0;restartDraw(s);
+  secLbl.textContent=s.dataset.sec||'';ttlLbl.textContent=s.dataset.title||'';
+  counter.textContent=(n+1)+' / '+slides.length;progBar.style.width=(100*(n+1)/slides.length)+'%';
+  const id=s.dataset.id;if(location.hash.slice(1)!==id){try{history.replaceState(null,'','#'+id)}catch(e){try{location.hash=id}catch(_){}}}
+  if(s._enter)s._enter();
+  $$('#idxList li').forEach(li=>li.classList.toggle('cur',+li.dataset.i===n));
+}
+function next(){const s=slides[cur];if(!study){const h=steps(s).find(e=>!e.classList.contains('on'));if(h){h.classList.add('on');try{h.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}catch(e){}return}}go(cur+1,'start')}
+function prev(){const s=slides[cur];if(!study){const on=steps(s).filter(e=>e.classList.contains('on'));if(on.length){on[on.length-1].classList.remove('on');return}}go(cur-1,'end')}
+const idxOf=id=>slides.findIndex(s=>s.dataset.id===id);
+
+/* índice */
+const idx=$('#idx');
+function buildIdx(){let h='',sec=null;slides.forEach((s,i)=>{const sc=s.dataset.sec||'Início';if(sc!==sec){if(sec!==null)h+='</ol>';h+='<h4>'+sc+'</h4><ol>';sec=sc}h+='<li data-i="'+i+'"><button data-i="'+i+'"><span>'+(i+1)+'</span>'+s.dataset.title+'</button></li>'});$('#idxList').innerHTML=h+'</ol>'}
+function openIdx(){idx.hidden=false;const c=$('#idxList li.cur button');if(c)c.focus()}
+function closeIdx(){idx.hidden=true}
+$('#idxList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){go(+b.dataset.i,'start');closeIdx()}});
+idx.addEventListener('click',e=>{if(e.target===idx)closeIdx()});
+$('#idxClose').addEventListener('click',closeIdx);
+
+/* toast e ecrã inteiro */
+let toastT=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
+function fullscreen(){const d=document,el=d.documentElement;try{if(d.fullscreenElement){d.exitFullscreen().catch(()=>{})}else if(el.requestFullscreen){el.requestFullscreen().catch(()=>toast('O ecrã inteiro não está disponível aqui.'))}else toast('O ecrã inteiro não está disponível aqui.')}catch(e){toast('O ecrã inteiro não está disponível aqui.')}}
+
+/* botões e teclado */
+$('#bPrev').addEventListener('click',prev);$('#bNext').addEventListener('click',next);
+$('#bIdx').addEventListener('click',()=>idx.hidden?openIdx():closeIdx());
+$('#bStudy').addEventListener('click',()=>{setStudy(!study);toast(study?'Modo estudo: todos os passos visíveis.':'Modo aula: os passos aparecem um a um.')});
+$('#bFs').addEventListener('click',fullscreen);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail>0)b.blur();const g=e.target.closest('[data-go]');if(g){const i=idxOf(g.dataset.go);if(i>=0)go(i,'start')}});
+/* teclado e apontadores de apresentação (que costumam enviar PageDown/PageUp ou ↓/↑, por vezes F5/Esc e B/.) */
+const blank=$('#blank');const setBlank=v=>{if(blank)blank.hidden=!v};if(blank)blank.addEventListener('click',()=>setBlank(false));
+const NEXTK=['ArrowRight','ArrowDown','PageDown'],PREVK=['ArrowLeft','ArrowUp','PageUp'];
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  const k=e.key,tg=e.target;
+  if(blank&&!blank.hidden){if(k==='b'||k==='B'||k==='.'||k==='Escape'||NEXTK.includes(k)||PREVK.includes(k)){e.preventDefault();setBlank(false)}return}
+  if(tg.closest&&tg.closest('input,textarea,select')){if(k==='Escape'){tg.blur();return}
+    if(k==='PageDown'||k==='PageUp'||k==='ArrowDown'||k==='ArrowUp'){tg.blur()}else return}
+  if(!idx.hidden){if(k==='Escape'||k==='i'||k==='I'){closeIdx();e.preventDefault()}return}
+  const onBtn=tg.closest&&tg.closest('button');
+  if(NEXTK.includes(k)||(k===' '&&!e.shiftKey&&!onBtn)){e.preventDefault();next()}
+  else if(PREVK.includes(k)||(k===' '&&e.shiftKey&&!onBtn)){e.preventDefault();prev()}
+  else if(k==='Home'){e.preventDefault();go(0,'start')}else if(k==='End'){e.preventDefault();go(slides.length-1,'start')}
+  else if(k==='F5'){e.preventDefault();if(!document.fullscreenElement)fullscreen()}
+  else if(k==='b'||k==='B'||k==='.'){e.preventDefault();setBlank(true)}
+  else if(k==='f'||k==='F'){fullscreen()}else if(k==='e'||k==='E'){$('#bStudy').click()}else if(k==='i'||k==='I'){openIdx()}
+});
+/* gestos */
+let tx=null,ty=null;
+stage.addEventListener('touchstart',e=>{const t=e.target;if(e.touches.length!==1||t.closest('input,button,canvas,.nosw,.seg,.opts')){tx=null;return}const mj=t.closest('mjx-container');if(mj&&mj.scrollWidth>mj.clientWidth+2){tx=null;return}tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+stage.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>60&&Math.abs(dx)>1.6*Math.abs(dy)){dx<0?next():prev()}},{passive:true});
+window.addEventListener('hashchange',()=>{const i=idxOf(location.hash.slice(1));if(i>=0)go(i,'start')});
+
+/* segmentos que alternam pilhas (genérico) */
+function bindSegs(){$$('.seg[data-stack]').forEach(seg=>{const name=seg.dataset.stack,slide=seg.closest('.slide'),bs=$$('button',seg);
+  const set=i=>{bs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));$$('[data-stackof="'+name+'"]',slide).forEach(st=>Array.from(st.children).forEach((c,j)=>c.classList.toggle('on',i===j)));seg.dispatchEvent(new CustomEvent('segchange',{detail:i}))};
+  bs.forEach((b,i)=>b.addEventListener('click',()=>set(i)));set(0)})}
+
+/* passos dos exercícios aleatórios */
+function stepper(box,bN,bA){let k=0;
+  function upd(scroll){const xs=$$('.xstep',box);xs.forEach((x,i)=>{x.classList.toggle('on',i<k);x.classList.toggle('last',i===k-1&&!x.classList.contains('fin'))});const done=k>=xs.length;bN.disabled=done;bA.disabled=done;
+    if(scroll&&k>0){const l=xs[Math.min(k,xs.length)-1];try{l.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}catch(e){}}}
+  bN.addEventListener('click',()=>{k++;upd(true)});bA.addEventListener('click',()=>{k=999;upd(true)});
+  return{set(html){k=0;const p=setTeX(box,html);upd(false);return p.then(()=>upd(false))}}}
+const XS=(k,body,fin)=>'<div class="xstep'+(fin?' fin':'')+'"><span class="xs-k">'+k+'</span>'+body+'</div>';
+
+
+
+/* ======================================================================
+   ALA · utilitários de álgebra linear
+   ====================================================================== */
+const toQ=x=>typeof x==='object'?x:Q(x);
+const qn=a=>Q(-a.n,a.d), qz=a=>a.n===0, qeq=(a,b)=>a.n===b.n&&a.d===b.d, qv=a=>a.n/a.d;
+function qT(a){a=toQ(a);if(a.d===1)return String(a.n);return(a.n<0?'-':'')+'\\frac{'+Math.abs(a.n)+'}{'+a.d+'}'}
+const matT=M=>'\\begin{bmatrix}'+M.map(r=>r.map(qT).join('&')).join('\\\\')+'\\end{bmatrix}';
+const augT=M=>'\\left[\\begin{array}{'+'r'.repeat(M[0].length)+'|r}'+M.map(r=>r.map(qT).join('&')+'&0').join('\\\\')+'\\end{array}\\right]';
+const vecT=v=>'('+v.map(qT).join(',')+')';
+const colT=v=>'\\begin{bmatrix}'+v.map(qT).join('\\\\')+'\\end{bmatrix}';
+const VARS=['x','y','z'];
+/* matrizes inteiras */
+const imul=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,x,k)=>s+x*B[k][j],0)));
+const imv=(A,v)=>A.map(r=>r.reduce((s,x,k)=>s+x*v[k],0));
+function idet(A){const n=A.length;if(n===2)return A[0][0]*A[1][1]-A[0][1]*A[1][0];
+  return A[0][0]*(A[1][1]*A[2][2]-A[1][2]*A[2][1])-A[0][1]*(A[1][0]*A[2][2]-A[1][2]*A[2][0])+A[0][2]*(A[1][0]*A[2][1]-A[1][1]*A[2][0])}
+function iinvU(A){/* inversa de matriz inteira com det = ±1 */const n=A.length,d=idet(A);
+  if(n===2)return[[A[1][1]*d,-A[0][1]*d],[-A[1][0]*d,A[0][0]*d]];
+  const C=(i,j)=>{const r=[0,1,2].filter(x=>x!==i),c=[0,1,2].filter(x=>x!==j);return((i+j)%2?-1:1)*(A[r[0]][c[0]]*A[r[1]][c[1]]-A[r[0]][c[1]]*A[r[1]][c[0]])};
+  return[0,1,2].map(i=>[0,1,2].map(j=>C(j,i)*d))}
+function randUni(n,nops){let P=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>i===j?1:0));
+  for(let t=0;t<nops;t++){const i=rnd(n);let j=rnd(n-1);if(j>=i)j++;const k=pick([1,-1,1,-1,2,-2]);P=P.map((r,a)=>a===i?r.map((x,b)=>x+k*P[j][b]):r)}
+  if(Math.random()<.4){const i=rnd(n);let j=rnd(n-1);if(j>=i)j++;const t=P[i];P[i]=P[j];P[j]=t}
+  return P}
+const maxAbs=A=>Math.max(...A.flat().map(Math.abs));
+const isDiag=A=>A.every((r,i)=>r.every((x,j)=>i===j||x===0));
+/* polinómios (coeficientes inteiros, do maior grau para o menor) */
+function polyT(c,v){v=v||'\\lambda';const n=c.length-1;let s='';
+  c.forEach((a,i)=>{const e=n-i;if(a===0)return;const ab=Math.abs(a);let t=(e===0?String(ab):(ab===1?'':ab)+v+(e>1?'^'+e:''));
+    s+=(a<0?(s?'-':'-'):(s?'+':''))+t});return s||'0'}
+const lamT=r=>'\\lambda'+(r===0?'':(r>0?'-'+r:'+'+(-r)));
+function linT(c,diag){/* entrada de A-λI */if(!diag)return String(c);return c===0?'-\\lambda':c+'-\\lambda'}
+const parT=t=>/^-?\d+$/.test(t)&&!t.startsWith('-')?t:'('+t+')';
+/* eliminação de Gauss (racional) com registo das operações */
+function opT(i,s,f,r){/* s·L_i - f·L_r */const fn=qv(f);let t=(s===1?'':s)+'L_'+(i+1);const af=f.n<0?qn(f):f;
+  const co=qeq(af,Q(1))?'':(af.d===1?String(af.n):'\\tfrac{'+af.n+'}{'+af.d+'}');return t+(fn>0?'-':'+')+co+'L_'+(r+1)}
+function scT(k,pv){if(pv.d===1)return pv.n===-1?'-L_'+(k+1):'L_'+(k+1)+'/'+(pv.n<0?'('+pv.n+')':pv.n);const iv=qdiv(Q(1),pv);return qT(iv)+'L_'+(k+1)}
+function gauss(M0){let M=M0.map(r=>r.map(toQ));const n=M.length,m=M[0].length,cl=()=>M.map(r=>r.slice());const chain=[{M:cl(),ops:[]}],piv=[];let r=0;
+  for(let c=0;c<m&&r<n;c++){let p=-1;for(let i=r;i<n;i++)if(!qz(M[i][c])){if(p<0||(Math.abs(qv(M[i][c]))===1&&Math.abs(qv(M[p][c]))!==1))p=i}
+    if(p<0)continue;const ops=[];
+    if(p!==r){const t=M[p];M[p]=M[r];M[r]=t;ops.push('L_'+(r+1)+'\\leftrightarrow L_'+(p+1))}
+    const pv=M[r][c];
+    for(let i=r+1;i<n;i++){if(qz(M[i][c]))continue;const f=qdiv(M[i][c],pv);
+      if(f.d===1){M[i]=M[i].map((x,j)=>qsub(x,qmul(f,M[r][j])));ops.push(opT(i,1,f,r))}
+      else{M[i]=M[i].map((x,j)=>qsub(qmul(Q(f.d),x),qmul(Q(f.n),M[r][j])));ops.push(opT(i,f.d,Q(f.n),r))}}
+    if(ops.length)chain.push({M:cl(),ops:ops});piv.push(c);r++}
+  const ops2=[];for(let k=piv.length-1;k>=0;k--){const c=piv[k],pv=M[k][c];if(!qeq(pv,Q(1))){M[k]=M[k].map(x=>qdiv(x,pv));ops2.push(scT(k,pv))}
+    for(let i=0;i<k;i++){if(qz(M[i][c]))continue;const f=M[i][c];M[i]=M[i].map((x,j)=>qsub(x,qmul(f,M[k][j])));ops2.push(opT(i,1,f,k))}}
+  if(ops2.length)chain.push({M:cl(),ops:ops2});
+  return{chain:chain,R:M,piv:piv}}
+function chainT(ch){/* duas matrizes por linha */let parts=[],line='&'+augT(ch[0].M);let cnt=1;
+  for(let k=1;k<ch.length;k++){const arr='\\xrightarrow{'+(ch[k].ops.length>1?'\\substack{'+ch[k].ops.join('\\\\')+'}':ch[k].ops[0])+'}';
+    if(cnt>=2){parts.push(line);line='&';cnt=0}line+=arr+augT(ch[k].M);cnt++}
+  parts.push(line);return'\\begin{aligned}'+parts.join('\\\\[4pt]')+'\\end{aligned}'}
+function nullSol(R,piv,n){const vars=VARS.slice(0,n),free=[...Array(n).keys()].filter(j=>piv.indexOf(j)<0);
+  const eqs=piv.map((c,k)=>{let s='';free.forEach(f=>{const a=qn(R[k][f]);if(qz(a))return;const ab=a.n<0?qn(a):a;const co=qeq(ab,Q(1))?'':qT(ab);s+=(a.n<0?'-':(s?'+':''))+co+vars[f]});return vars[c]+'='+(s||'0')});
+  const basis=free.map(f=>{const b=[...Array(n)].map(()=>Q(0));b[f]=Q(1);piv.forEach((c,k)=>{b[c]=qn(R[k][f])});return b});
+  const ib=basis.map(b=>{const L=b.reduce((l,x)=>lcm(l,x.d),1);return b.map(x=>x.n*(L/x.d))});
+  const scaled=basis.map((b,i)=>b.some(x=>x.d!==1));
+  return{free:free,eqs:eqs,basis:basis,ib:ib,scaled:scaled,vars:vars}}
+function eigStep(A,lam,n,noMg){/* devolve HTML do passo E_λ */const B=A.map((r,i)=>r.map((x,j)=>i===j?x-lam:x));const g=gauss(B);const s=nullSol(g.R,g.piv,n);
+  let h='\\('+mI(lam)+'='+matT(B)+'\\). Resolver \\('+mIv(lam)+'=0\\):\\[\\small '+chainT(g.chain)+'\\]';
+  if(s.free.length===n)h+='Todas as variáveis são livres: \\(E_{'+lam+'}=\\R^'+n+'\\).';
+  else{h+='\\('+s.eqs.join(',\\ ')+'\\)'+(s.free.length?', com '+s.free.map(f=>'\\('+s.vars[f]+'\\)').join(' e ')+(s.free.length>1?' livres':' livre'):'')+'. ';
+    h+='\\(('+s.vars.join(',')+')='+s.free.map((f,i)=>s.vars[f]+vecT(s.basis[i])).join('+')+'\\)';
+    if(s.scaled.some(x=>x))h+=' (multiplicando para evitar frações: '+s.ib.map(b=>'\\('+vecT(b)+'\\)').join(', ')+')';h+='.'}
+  h+='<br>\\(E_{'+lam+'}=L(\\{'+s.ib.map(vecT).join(',')+'\\})\\)'+(noMg?'.':', \\(m_g('+lam+')='+s.ib.length+'\\).');
+  return{html:h,basis:s.ib,mg:s.ib.length}}
+const mIv=l=>l===0?'Av':'('+mI(l)+')v';
+const mI=l=>l===0?'A':l===1?'A-\\Id':l===-1?'A+\\Id':l<0?'A+'+(-l)+'\\Id':'A-'+l+'\\Id';
+/* valores próprios numéricos 2×2 */
+function eig2(m){const a=m[0],b=m[1],c=m[2],d=m[3],t=a+d,D=a*d-b*c,dis=t*t-4*D;
+  if(dis<-1e-9)return{none:true,t:t,D:D};const s=Math.sqrt(Math.max(0,dis)),l1=(t+s)/2,l2=(t-s)/2;
+  const vec=l=>{if(Math.abs(b)>1e-9)return[b,l-a];if(Math.abs(c)>1e-9)return[l-d,c];return null};
+  if(Math.abs(b)<1e-9&&Math.abs(c)<1e-9){if(Math.abs(a-d)<1e-9)return{all:true,l:[a],t:t,D:D};return{l:[a,d],v:[[1,0],[0,1]],t:t,D:D}}
+  if(s<1e-9)return{l:[l1],v:[vec(l1)],dbl:true,t:t,D:D};
+  return{l:[l1,l2],v:[vec(l1),vec(l2)],t:t,D:D}}
+
+/* ======================================================================
+   Plano cartesiano em SVG
+   ====================================================================== */
+let clipN=0;
+function Plane(svg,R){const U=200/R,X=x=>200+U*x,Y=y=>200-U*y,id='cl'+(clipN++);
+  S('defs',{},svg).innerHTML='<clipPath id="'+id+'"><rect x="0" y="0" width="400" height="400" rx="12"/></clipPath>';
+  const root=S('g',{'clip-path':'url(#'+id+')'},svg);const base=S('g',{},root),dyn=S('g',{},root),top=S('g',{},svg);
+  for(let k=-Math.ceil(R);k<=Math.ceil(R);k++){S('line',{x1:X(k),y1:0,x2:X(k),y2:400,class:'g0'},base);S('line',{x1:0,y1:Y(k),x2:400,y2:Y(k),class:'g0'},base)}
+  S('line',{x1:0,y1:200,x2:400,y2:200,class:'ax0'},base);S('line',{x1:200,y1:0,x2:200,y2:400,class:'ax0'},base);
+  const P={U:U,X:X,Y:Y,R:R,dyn:dyn,top:top,base:base,svg:svg,
+    clear(){dyn.innerHTML='';top.innerHTML=''},
+    seg(p,q,cls,st,par){return S('line',{x1:X(p[0]).toFixed(1),y1:Y(p[1]).toFixed(1),x2:X(q[0]).toFixed(1),y2:Y(q[1]).toFixed(1),class:cls||'',style:st||''},par||dyn)},
+    poly(pts,cls,st,par){return S('polygon',{points:pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' '),class:cls||'',style:st||''},par||dyn)},
+    path(pts,cls,st,par){return S('polyline',{points:pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' '),class:cls||'',style:st||'',fill:'none'},par||dyn)},
+    arrow(v,col,w,label,par,lcls){par=par||dyn;const L=Math.hypot(v[0],v[1])*U;if(L<1)return;const x=X(v[0]),y=Y(v[1]);const ang=Math.atan2(y-200,x-200)*180/Math.PI;
+      const sh=Math.max(0,L-9);const ex=200+(x-200)*sh/L,ey=200+(y-200)*sh/L;
+      S('line',{x1:200,y1:200,x2:ex.toFixed(1),y2:ey.toFixed(1),style:'stroke:'+col+';stroke-width:'+(w||3)+';stroke-linecap:round'},par);
+      const h=S('path',{d:AH,style:'fill:'+col},par);arrowAt(h,x,y,ang);
+      if(label){const ox=(x-200)/L,oy=(y-200)/L;T(par,x+ox*14-6,y+oy*14+5,label,'m',{style:'fill:'+col})}},
+    grid(M,cls,n,par,noAx){n=n||Math.ceil(R)+2;const m=(p)=>[M[0]*p[0]+M[1]*p[1],M[2]*p[0]+M[3]*p[1]];
+      for(let k=-n;k<=n;k++){const c=k===0&&!noAx?'gax':(cls||'g1');P.seg(m([k,-n]),m([k,n]),c,'',par);P.seg(m([-n,k]),m([n,k]),c,'',par)}},
+    eigLine(d,cls,label,par){const L=Math.hypot(d[0],d[1]);const u=[d[0]/L,d[1]/L];P.seg([-3*R*u[0],-3*R*u[1]],[3*R*u[0],3*R*u[1]],'eig '+cls,'',par);
+      if(label){let lx=u[0]*R*.86,ly=u[1]*R*.86;if(ly<-R*.8){lx=-lx;ly=-ly}T(par||dyn,X(lx)+6,Y(ly)-6,label,'m',{style:'fill:'+(cls==='eA'?'var(--green)':'var(--purple)')})}},
+    toWorld(e){const m=svg.getScreenCTM();if(!m)return[0,0];const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());return[(q.x-200)/U,(200-q.y)/U]}};
+  return P}
+const lerpM=(A,B,t)=>A.map((a,i)=>a+(B[i]-a)*t);
+const mulM=(A,B)=>[A[0]*B[0]+A[1]*B[2],A[0]*B[1]+A[1]*B[3],A[2]*B[0]+A[3]*B[2],A[2]*B[1]+A[3]*B[3]];
+const apM=(M,v)=>[M[0]*v[0]+M[1]*v[1],M[2]*v[0]+M[3]*v[1]];
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const f2=x=>fx(x,2);
+const vtxt=v=>'('+f2(v[0])+'; '+f2(v[1])+')';
+function animate(dur,step,done){let raf=0;const t0=performance.now();const D=RM?1:dur;const f=now=>{const u=Math.min(1,(now-t0)/D);step(u);if(u<1)raf=requestAnimationFrame(f);else{raf=0;done&&done()}};raf=requestAnimationFrame(f);return()=>cancelAnimationFrame(raf)}
+
+
+/* ======================================================================
+   ALA · comum às aulas 11 e 12 (produto interno, projeções, formas quadráticas)
+   ====================================================================== */
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1),x=a[i];a[i]=a[j];a[j]=x}return a};
+/* vetores racionais exatos */
+const qV=v=>v.map(toQ);
+const dotQ=(u,v)=>u.reduce((s,x,i)=>qadd(s,qmul(toQ(x),toQ(v[i]))),Q(0));
+const addV=(u,v)=>u.map((x,i)=>qadd(toQ(x),toQ(v[i])));
+const subV=(u,v)=>u.map((x,i)=>qsub(toQ(x),toQ(v[i])));
+const sclV=(k,v)=>v.map(x=>qmul(toQ(k),toQ(x)));
+const zeroV=v=>v.every(x=>toQ(x).n===0);
+const qabs=a=>a.n<0?qn(a):a;
+/* vetor inteiro primitivo com a mesma direção e sentido (multiplicar por um número positivo) */
+function primV(v){v=qV(v);const L=v.reduce((l,x)=>lcm(l,x.d),1);let w=v.map(x=>x.n*(L/x.d));const g=w.reduce((a,x)=>gcd(a,x),0)||1;return w.map(x=>x/g)}
+function primFac(v){/* fator positivo k com k·v = primV(v) */v=qV(v);const p=primV(v);const i=v.findIndex(x=>x.n!==0);return i<0?Q(1):qdiv(Q(p[i]),v[i])}
+/* raiz quadrada de um racional: TeX simplificado, a·√b/c */
+function sqrtParts(n){let a=1,b=n;for(let k=2;k*k<=b;k++)while(b%(k*k)===0){b/=k*k;a*=k}return[a,b]}
+function sqrtQ(q){q=toQ(q);if(q.n<0)return null;const[a1,b1]=sqrtParts(q.n*q.d);/* √(n/d)=√(nd)/d */const g=gcd(a1,q.d);return{a:a1/g,b:b1,c:q.d/g}}
+function sqrtQT(q){const r=sqrtQ(q);if(!r)return'?';const num=(r.b===1?String(r.a):(r.a===1?'':r.a)+'\\sqrt{'+r.b+'}');return r.c===1?num:'\\frac{'+num+'}{'+r.c+'}'}
+const sqrtQv=q=>Math.sqrt(qv(toQ(q)));
+const isSq=q=>{const r=sqrtQ(q);return r&&r.b===1};
+/* número decimal com vírgula (TeX) */
+const dT=(x,d)=>fx(x,d==null?3:d).replace(/−/g,'-').replace(',','{,}');
+/* ângulo entre vetores: exato quando possível */
+function angInfo(uv,n2u,n2v){/* uv=⟨u,v⟩, n2u=‖u‖², n2v=‖v‖² (racionais) */const c2=qdiv(qmul(uv,uv),qmul(n2u,n2v)),s=Math.sign(qv(uv));
+  const KN=[[Q(0),90,'\\frac{\\pi}{2}'],[Q(1,4),60,'\\frac{\\pi}{3}'],[Q(1,2),45,'\\frac{\\pi}{4}'],[Q(3,4),30,'\\frac{\\pi}{6}'],[Q(1),0,'0']];
+  for(const[k,d,r]of KN)if(qeq(c2,k)){if(s>=0||d===90)return{deg:d,rad:r,exact:true};const D=180-d,R={60:'\\frac{2\\pi}{3}',45:'\\frac{3\\pi}{4}',30:'\\frac{5\\pi}{6}',0:'\\pi'}[d];return{deg:D,rad:R,exact:true}}
+  const c=qv(uv)/Math.sqrt(qv(n2u)*qv(n2v));return{deg:Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI,exact:false}}
+/* fração ⟨u,v⟩/(‖u‖‖v‖) em TeX */
+function cosT(uv,n2u,n2v){const p=qmul(n2u,n2v);const r=sqrtQ(p);const num=qT(uv);if(!r)return'?';
+  const den=r.b===1?qT(qdiv(Q(r.a),Q(r.c))):sqrtQT(n2u)+'\\,'+sqrtQT(n2v);return'\\frac{'+num+'}{'+den+'}'}
+const degT=a=>a.exact?a.deg+'^\\circ':'\\approx '+dT(a.deg,1)+'^\\circ';
+/* coeficiente ⟨u,v⟩/‖v‖² e projeção */
+const projV=(u,v)=>sclV(qdiv(dotQ(u,v),dotQ(v,v)),v);
+/* Gram–Schmidt exato com registo (multiplica cada v' pelo fator positivo que o torna inteiro primitivo) */
+function gramSchmidt(vs,noScale){const out=[],log=[];vs.forEach((v,k)=>{let w=qV(v);const terms=[];
+  out.forEach(o=>{const c=qdiv(dotQ(v,o),dotQ(o,o));terms.push({o:o,c:c,dot:dotQ(v,o),n2:dotQ(o,o)});w=subV(w,sclV(c,o))});
+  const raw=w;let sc=Q(1),ws=w;if(!zeroV(w)&&!noScale){sc=primFac(w);ws=primV(w).map(x=>Q(x))}
+  log.push({v:qV(v),terms:terms,raw:raw,sc:sc,w:ws,zero:zeroV(w)});if(!zeroV(w))out.push(ws)});return{basis:out,log:log}}
+/* TeX: P_{w}(v) = (⟨v,w⟩/‖w‖²) w */
+const parQ=q=>{const t=qT(q);return t[0]==='-'?'\\left('+t+'\\right)':t};
+/* cartões de passos (os passos dos exercícios usam XS e stepper do motor) */
+
+/* ======================================================================
+   Vista 3D em SVG (projeção simples, arrastar para rodar)
+   ====================================================================== */
+function View3D(svg,U,opt){opt=opt||{};let az=opt.az!=null?opt.az:-2.3,el=opt.el!=null?opt.el:.38,spin=!RM&&opt.spin!==false,drag=null,raf=0;const g=S('g',{},svg);const V={g:g,U:U,draw:()=>{}};
+  V.pr=p=>{const ca=Math.cos(az),sa=Math.sin(az),x1=p[0]*ca-p[1]*sa,y1=p[0]*sa+p[1]*ca;return[200+U*x1,200-U*(y1*Math.sin(el)+p[2]*Math.cos(el))]};
+  V.depth=p=>{const ca=Math.cos(az),sa=Math.sin(az);return -(p[0]*sa+p[1]*ca)*Math.cos(el)+p[2]*Math.sin(el)};
+  V.clear=()=>{g.innerHTML=''};
+  V.ln=(p,q,st,par)=>{const a=V.pr(p),b=V.pr(q);return S('line',{x1:a[0].toFixed(1),y1:a[1].toFixed(1),x2:b[0].toFixed(1),y2:b[1].toFixed(1),style:st},par||g)};
+  V.poly=(ps,st,par)=>S('polygon',{points:ps.map(V.pr).map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '),style:st},par||g);
+  V.path=(ps,st,par)=>S('polyline',{points:ps.map(V.pr).map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '),style:st,fill:'none'},par||g);
+  V.txt=(p,t,col,dx,dy)=>{const q=V.pr(p);return T(g,q[0]+(dx||0),q[1]+(dy||0),t,'m',{style:'fill:'+col})};
+  V.arr=(p,col,w,lab,from,dash)=>{from=from||[0,0,0];const a=V.pr(from),b=V.pr(p),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);if(L<2)return;const ux=dx/L,uy=dy/L,h=Math.min(11,L*.6);
+    S('line',{x1:a[0].toFixed(1),y1:a[1].toFixed(1),x2:(b[0]-ux*h*.8).toFixed(1),y2:(b[1]-uy*h*.8).toFixed(1),style:'stroke:'+col+';stroke-width:'+w+';stroke-linecap:round'+(dash?';stroke-dasharray:6 5':'')},g);
+    S('polygon',{points:[[b[0],b[1]],[b[0]-ux*h-uy*h*.5,b[1]-uy*h+ux*h*.5],[b[0]-ux*h+uy*h*.5,b[1]-uy*h-ux*h*.5]].map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '),style:'fill:'+col},g);
+    if(lab)T(g,b[0]+ux*14-6,b[1]+uy*14+5,lab,'m',{style:'fill:'+col})};
+  V.axes=(r,lab)=>{[[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,l])=>{V.ln([-r*.75*a,-r*.75*b,-r*.75*c],[r*a,r*b,r*c],'stroke:var(--muted);stroke-width:1.2;opacity:.5');if(lab!==false){const q=V.pr([(r+.18)*a,(r+.18)*b,(r+.18)*c]);T(g,q[0]-4,q[1]+5,l,'m',{style:'fill:var(--muted)'})}})};
+  V.dot=(p,col,r)=>{const q=V.pr(p);return S('circle',{cx:q[0].toFixed(1),cy:q[1].toFixed(1),r:r||4,style:'fill:'+col},g)};
+  function loop(){if(spin&&!drag){az+=.0035;V.draw()}raf=requestAnimationFrame(loop)}
+  svg.style.cursor='grab';svg.style.touchAction='none';
+  svg.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.handle'))return;drag={x:e.clientX,y:e.clientY};svg.style.cursor='grabbing';try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+  svg.addEventListener('pointermove',e=>{if(!drag)return;const k=360/Math.max(200,svg.getBoundingClientRect().width);az+=(e.clientX-drag.x)*.01*k;el=clamp(el+(e.clientY-drag.y)*.01*k,-.3,1.45);drag={x:e.clientX,y:e.clientY};V.draw()});
+  ['pointerup','pointercancel'].forEach(k=>svg.addEventListener(k,()=>{drag=null;svg.style.cursor='grab'}));
+  V.setSpin=v=>{spin=v&&!RM;if(opt.btn)opt.btn.setAttribute('aria-pressed',String(spin))};
+  V.toggleSpin=()=>V.setSpin(!spin);
+  V.start=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)};V.stop=()=>cancelAnimationFrame(raf);
+  if(opt.btn){opt.btn.addEventListener('click',V.toggleSpin);V.setSpin(spin)}
+  return V}
+
+/* ======================================================================
+   Widgets genéricos: perguntas rápidas e flashcards
+   ====================================================================== */
+W.mcq={init(s){const nn=$('[data-out=n]',s),q=$('[data-out=q]',s),ops=$('[data-out=opts]',s),fb=$('[data-out=fb]',s),sc=$('[data-out=score]',s);
+  const MCQ=MCQS[s.dataset.set];let i=0;const st=MCQ.map(()=>null);
+  function show(){const it=MCQ[i];nn.textContent='Pergunta '+(i+1)+' de '+MCQ.length;ops.innerHTML='';
+    it[1].forEach((o,j)=>{const b=document.createElement('button');b.innerHTML='<b>'+'ABCD'[j]+')</b> '+o;b.addEventListener('click',()=>ans(j));ops.appendChild(b)});
+    setTeX(q,it[0]);typeset([ops]);paint()}
+  function paint(){const it=MCQ[i],a=st[i];$$('button',ops).forEach((b,j)=>{b.disabled=a!==null;b.className=a===null?'':(j===it[2]?'right':(j===a?'wrong':''))});
+    if(a===null){fb.innerHTML='<span class="muted small">Escolha uma opção.</span>'}else setTeX(fb,(a===it[2]?'<span class="good">Certo!</span> ':'<span class="bad">Não.</span> ')+it[3]);
+    const ok=st.filter((x,j)=>x===MCQ[j][2]).length,tot=st.filter(x=>x!==null).length;sc.textContent='acertos: '+ok+' / '+tot}
+  function ans(j){if(st[i]!==null)return;st[i]=j;paint()}
+  $('[data-act=next]',s).addEventListener('click',()=>{i=(i+1)%MCQ.length;show()});$('[data-act=prev]',s).addEventListener('click',()=>{i=(i-1+MCQ.length)%MCQ.length;show()});show()}};
+W.flash={init(s){const box=$('[data-out=cards]',s),cards=()=>$$('.flash',box);
+  box.addEventListener('click',e=>{const f=e.target.closest('.flash');if(f)f.classList.toggle('virado')});
+  box.addEventListener('keydown',e=>{const f=e.target.closest('.flash');if(f&&e.key==='Enter'){f.classList.toggle('virado');e.preventDefault()}});
+  $('[data-act=flipall]',s).addEventListener('click',()=>{const cs=cards(),any=cs.some(c=>!c.classList.contains('virado'));cs.forEach(c=>c.classList.toggle('virado',any))});
+  $('[data-act=shuffle]',s).addEventListener('click',()=>{const cs=shuf(cards());cs.forEach(c=>{c.classList.remove('virado');box.appendChild(c)})})}};
+/* barra de etapas genérica: <div class="stagebar" data-out="sb"> + texto [data-out=st] */
+function stageBar(sb,labels,onSet){const bs=labels.map((l,i)=>{const b=document.createElement('button');b.innerHTML=l;b.addEventListener('click',()=>set(i));sb.appendChild(b);return b});
+  function set(i){bs.forEach((b,j)=>b.classList.toggle('on',j===i));onSet(i)}typeset([sb]);return{set:set,n:labels.length}}
+
+/* ======================================================================
+   Plano em SVG com janela [x0,x1]×[y0,y1] (quadrada) e setas entre pontos
+   ====================================================================== */
+let clipB=0;
+function PlaneB(svg,box,opt){opt=opt||{};const[x0,x1,y0,y1]=box,U=400/(x1-x0),X=x=>(x-x0)*U,Y=y=>400-(y-y0)*U,id='cb'+(clipB++);
+  S('defs',{},svg).innerHTML='<clipPath id="'+id+'"><rect x="0" y="0" width="400" height="400" rx="12"/></clipPath>';
+  const root=S('g',{'clip-path':'url(#'+id+')'},svg),base=S('g',{},root),dyn=S('g',{},root),top=S('g',{},svg);
+  if(!opt.noGrid){for(let k=Math.ceil(x0);k<=x1;k++)S('line',{x1:X(k),y1:0,x2:X(k),y2:400,class:'g0'},base);for(let k=Math.ceil(y0);k<=y1;k++)S('line',{x1:0,y1:Y(k),x2:400,y2:Y(k),class:'g0'},base)}
+  if(!opt.noAx){S('line',{x1:0,y1:Y(0),x2:400,y2:Y(0),class:'ax0'},base);S('line',{x1:X(0),y1:0,x2:X(0),y2:400,class:'ax0'},base)}
+  const P={U:U,X:X,Y:Y,box:box,dyn:dyn,top:top,base:base,svg:svg,
+    clear(){dyn.innerHTML='';top.innerHTML=''},
+    seg(p,q,st,par){return S('line',{x1:X(p[0]).toFixed(1),y1:Y(p[1]).toFixed(1),x2:X(q[0]).toFixed(1),y2:Y(q[1]).toFixed(1),style:st||''},par||dyn)},
+    path(pts,st,par,closed){return S(closed?'polygon':'polyline',{points:pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' '),style:st||'',fill:closed?undefined:'none'},par||dyn)},
+    line(d,st,par,through){/* reta que passa por through (ou pela origem) com direção d */const L=Math.hypot(d[0],d[1]);if(L<1e-9)return;const u=[d[0]/L,d[1]/L],c=through||[0,0],R=3*(x1-x0);return P.seg([c[0]-R*u[0],c[1]-R*u[1]],[c[0]+R*u[0],c[1]+R*u[1]],st,par)},
+    arrow(p,q,col,w,label,par,lo){par=par||dyn;const ax=X(p[0]),ay=Y(p[1]),bx=X(q[0]),by=Y(q[1]),L=Math.hypot(bx-ax,by-ay);if(L<2)return;const ux=(bx-ax)/L,uy=(by-ay)/L,sh=Math.max(0,L-9);
+      S('line',{x1:ax.toFixed(1),y1:ay.toFixed(1),x2:(ax+ux*sh).toFixed(1),y2:(ay+uy*sh).toFixed(1),style:'stroke:'+col+';stroke-width:'+(w||3)+';stroke-linecap:round'},par);
+      const h=S('path',{d:AH,style:'fill:'+col},par);arrowAt(h,bx,by,Math.atan2(uy,ux)*180/Math.PI);
+      if(label){const o=lo||[0,0];T(par,bx+ux*15-7+o[0],by+uy*15+7+o[1],label,'m',{style:'fill:'+col+';font-size:22px'})}},
+    dot(p,col,r,par){return S('circle',{cx:X(p[0]).toFixed(1),cy:Y(p[1]).toFixed(1),r:r||4,style:'fill:'+col},par||dyn)},
+    txt(p,t,col,dx,dy,par,cls){cls=cls==null?'m':cls;return T(par||dyn,X(p[0])+(dx||0),Y(p[1])+(dy||0),t,cls,{style:'fill:'+(col||'var(--ink)')+';font-size:'+(cls==='m'?20:16)+'px'})},
+    arc(a1,a2,r,col,par){/* arco centrado na origem, de a1 a a2 (radianos, sentido positivo), raio em px */let d=a2-a1;while(d<0)d+=2*Math.PI;while(d>2*Math.PI)d-=2*Math.PI;
+      const cx=X(0),cy=Y(0),p1=[cx+r*Math.cos(a1),cy-r*Math.sin(a1)],p2=[cx+r*Math.cos(a1+d),cy-r*Math.sin(a1+d)];
+      return S('path',{d:'M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' A'+r+' '+r+' 0 '+(d>Math.PI?1:0)+' 0 '+p2[0].toFixed(1)+' '+p2[1].toFixed(1),style:'fill:none;stroke:'+col+';stroke-width:2'},par||dyn)},
+    right(p,d1,d2,col,par){/* marca de ângulo reto no ponto p entre as direções d1 e d2 */const s=12/U,n=v=>{const L=Math.hypot(v[0],v[1])||1;return[v[0]/L*s,v[1]/L*s]};const a=n(d1),b=n(d2);
+      return P.path([[p[0]+a[0],p[1]+a[1]],[p[0]+a[0]+b[0],p[1]+a[1]+b[1]],[p[0]+b[0],p[1]+b[1]]],'stroke:'+(col||'var(--muted)')+';stroke-width:1.5;fill:none',par)},
+    handle(p,cls){return S('circle',{cx:X(p[0]).toFixed(1),cy:Y(p[1]).toFixed(1),r:9,class:'handle'+(cls?' '+cls:'')},top)},
+    toWorld(e){const m=svg.getScreenCTM();if(!m)return[0,0];const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(m.inverse());return[q.x/U+x0,(400-q.y)/U+y0]}};
+  return P}
+/* arrastar pontos num PlaneB: pts = [{get(),set(p)}], devolve índice arrastado */
+function dragPts(P,pts,onMove,snap){let d=-1;const svg=P.svg;
+  svg.addEventListener('pointerdown',e=>{const p=P.toWorld(e);let best=-1,bd=1e9;pts.forEach((h,i)=>{if(h.off&&h.off())return;const q=h.get(),dd=Math.hypot(p[0]-q[0],p[1]-q[1])*P.U;if(dd<bd){bd=dd;best=i}});if(best<0||bd>30)return;d=best;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+  svg.addEventListener('pointermove',e=>{if(d<0)return;let p=P.toWorld(e);const[x0,x1,y0,y1]=P.box,m=.25;p=[clamp(p[0],x0+m,x1-m),clamp(p[1],y0+m,y1-m)];
+    if(snap!==false){const s=snap||.5,q=[Math.round(p[0]/s)*s,Math.round(p[1]/s)*s];if(Math.hypot(p[0]-q[0],p[1]-q[1])<.16)p=q}
+    pts[d].set([Math.round(p[0]*100)/100,Math.round(p[1]*100)/100]);onMove(d)});
+  ['pointerup','pointercancel'].forEach(k=>svg.addEventListener(k,()=>{d=-1}))}
+
+/* auxiliares partilhados pelas aulas 11 e 12 */
+const nf=x=>Math.abs(x-Math.round(x))<1e-9?String(Math.round(x)).replace('-','−'):f2(x);
+const vtx=v=>'('+v.map(nf).join('; ')+')';
+const dot2=(a,b)=>a[0]*b[0]+a[1]*b[1], nrm2=a=>Math.hypot(a[0],a[1]);
+const ppT=x=>{const t=qT(x);return t[0]==='-'?'('+t+')':t};
+const prodSumT=(u,v)=>u.map((x,i)=>ppT(x)+'\\cdot '+ppT(v[i])).join('+');
+const sqSumT=u=>u.map(x=>ppT(x)+'^2').join('+');
+function rootT(n2){/* √n2 com simplificação */const r=sqrtQT(n2),raw='\\sqrt{'+qT(n2)+'}';return isSq(n2)?raw+'='+r:(r===raw?raw:raw+'='+r)}
+function randV(n,m){return[...Array(n)].map(()=>rnd(2*m+1)-m)}
+const isPar=(u,v)=>{for(let i=0;i<u.length;i++)for(let j=0;j<u.length;j++)if(u[i]*v[j]!==u[j]*v[i])return false;return true};
+const iDot=(u,v)=>u.reduce((s,x,i)=>s+x*v[i],0);
+const vecTt=v=>'('+v.map(x=>qT(x).replace(/\\frac/g,'\\tfrac')).join(',')+')';
+const ortoNT=(w)=>{const n2=dotQ(w,w),r=sqrtQ(n2);const f=r.b===1?'\\tfrac{1}{'+r.a+'}':'\\tfrac{1}{\\sqrt{'+qT(n2)+'}}';return(r.b===1&&r.a===1?'':f)+vecT(w)};
+
+/* ======================================================================
+   PRODUTO INTERNO E ORTOGONALIDADE (Tema 7)
+   ====================================================================== */
+const SUBU={u:'ᵤ',v:'ᵥ'};
+
+/* capa: u, v, a projeção de v sobre u e v' = v − P_u(v) */
+W.capa={init(s){const svg=$('svg.cv',s),cap=$('[data-out=cap]',s),P=PlaneB(svg,[-1.5,4,-1.5,4]);const u=[1,2],v=[3,1],pr=[1.5,.5],w=[-.5,1.5];let raf=0,t0=0,ph=-1;
+  const CAP=['1. Dois vetores, u e v, que não são perpendiculares.','2. A projeção de u sobre v: a «sombra» de u na direção de v.','3. u − Pᵥ(u) é perpendicular a v.'];
+  function draw(ms){P.clear();const T=ms%11000;const phase=T<3000?0:T<6500?1:2;
+    P.line(v,'stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 6;opacity:'+(phase?'.8':'.25'));
+    P.arrow([0,0],u,'var(--blue)',3.4,'u');P.arrow([0,0],v,'var(--accent)',3.4,'v');
+    if(phase>=1){const q=phase===1?ease(clamp((T-3300)/2200,0,1)):1;const foot=[u[0]+(pr[0]-u[0])*q,u[1]+(pr[1]-u[1])*q];
+      P.seg(u,foot,'stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 4');
+      if(q>.02)P.arrow([0,0],[pr[0]*q,pr[1]*q],'var(--teal)',3.6,'');if(q>.9)subT(P.dyn,P.X(pr[0])+2,P.Y(pr[1])+26,'P','v','(u)','var(--teal)');if(q>.98)P.right(pr,[-v[0],-v[1]],[u[0]-pr[0],u[1]-pr[1]])}
+    if(phase===2){const q=ease(clamp((T-6800)/2000,0,1));const a=[pr[0]*(1-q),pr[1]*(1-q)],b=[a[0]+w[0],a[1]+w[1]];
+      P.arrow(a,b,'var(--green)',3.4,'');if(q>.95)subT(P.dyn,P.X(b[0])-34,P.Y(b[1])-14,'u − P','v','(u)','var(--green)');if(q>.98)P.right([0,0],v,w,'var(--green)')}
+    if(phase!==ph){ph=phase;cap.textContent=CAP[phase]}}
+  function loop(now){draw(now-t0);raf=requestAnimationFrame(loop)}
+  s._enter=()=>{cancelAnimationFrame(raf);if(RM){draw(10500);return}t0=performance.now();raf=requestAnimationFrame(loop)};
+  s._leave=()=>cancelAnimationFrame(raf);draw(0)}};
+/* dois vetores arrastáveis: comprimentos, distância, ângulo e projeção */
+W.vec2={init(s){const pn=$('.panel',s),cfg=JSON.parse(pn.dataset.cfg),svg=$('svg.pl',pn),P=PlaneB(svg,cfg.box),ro=$('[data-out=ro]',pn);
+  let u=cfg.u.slice(),v=cfg.v.slice();const show=Object.assign({},cfg.show);
+  const TG={len:'Comprimentos',dist:'Distância',ang:'Ângulo',proj:'Projeção de u sobre v'};const tg=$('[data-out=tog]',pn);
+  (cfg.tog||[]).forEach(k=>{const b=document.createElement('button');b.textContent=TG[k];b.setAttribute('aria-pressed',String(!!show[k]));b.addEventListener('click',()=>{show[k]=!show[k];b.setAttribute('aria-pressed',String(!!show[k]));draw()});tg.appendChild(b)});
+  function draw(){P.clear();const nu=nrm2(u),nv=nrm2(v),d=dot2(u,v);
+    if(show.proj&&nv>1e-6)P.line(v,'stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 6;opacity:.8');
+    if(show.ang&&nu>1e-6&&nv>1e-6){const a1=Math.atan2(u[1],u[0]),a2=Math.atan2(v[1],v[0]);let dd=a2-a1;while(dd>Math.PI)dd-=2*Math.PI;while(dd<-Math.PI)dd+=2*Math.PI;
+      const st=dd>=0?a1:a2,en=dd>=0?a2:a1;P.arc(st,en,34,'var(--purple)');const m=st+Math.abs(dd)/2;T(P.dyn,P.X(0)+50*Math.cos(m)-5,P.Y(0)-50*Math.sin(m)+5,'θ','m',{style:'fill:var(--purple)'})}
+    if(show.dist)P.arrow(u,v,'var(--green)',2.6,'');
+    const lo=w=>{const L=nrm2(w)||1;return[w[0]/L*12,-w[1]/L*12]};P.arrow([0,0],u,'var(--blue)',3.2,'u',null,lo(u));P.arrow([0,0],v,'var(--accent)',3.2,'v',null,lo(v));
+    if(show.dist){const m=[(u[0]+v[0])/2,(u[1]+v[1])/2];P.txt(m,'v − u','var(--green)',8,-6)}
+    if(show.len){[[u,'var(--blue)'],[v,'var(--accent)']].forEach(([w,c])=>{const L=nrm2(w);if(L<.3)return;const n=[-w[1]/L,w[0]/L];P.txt([w[0]/2,w[1]/2],nf(L),c,n[0]*16-10,-n[1]*16+4,null,'')})}
+    let pr=null;if(show.proj&&nv>1e-6){const c=d/(nv*nv);pr=[c*v[0],c*v[1]];P.seg(u,pr,'stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 4');P.arrow([0,0],pr,'var(--teal)',3.6,'');
+      if(nrm2(pr)>.2)subT(P.dyn,P.X(pr[0])+2,P.Y(pr[1])+26,'P','v','(u)','var(--teal)');
+      if(nrm2([u[0]-pr[0],u[1]-pr[1]])>.15&&nrm2(pr)>.15)P.right(pr,[-pr[0],-pr[1]],[u[0]-pr[0],u[1]-pr[1]])}
+    P.handle(u);P.handle(v);
+    let h='u = <b>'+vtx(u)+'</b> · v = <b>'+vtx(v)+'</b> · u·v = <b>'+nf(d)+'</b>';
+    if(show.len)h+='<br>‖u‖ = <b>'+nf(nu)+'</b> · ‖v‖ = <b>'+nf(nv)+'</b>';
+    if(show.dist)h+='<br>d(u, v) = ‖v − u‖ = <b>'+nf(nrm2([v[0]-u[0],v[1]-u[1]]))+'</b>';
+    if(show.ang){if(nu<1e-6||nv<1e-6)h+='<br>ângulo: não definido para o vetor nulo';else{const th=Math.acos(clamp(d/(nu*nv),-1,1))*180/Math.PI;const k=Math.abs(d)<1e-9?'<span class="good">reto: u ⊥ v</span>':d>0?'agudo':'obtuso';h+='<br>∠(u, v) = <b>'+fx(th,1)+'°</b> · '+k}}
+    if(pr)h+='<br>P<sub>v</sub>(u) = <b>'+vtx(pr)+'</b> · u − P<sub>v</sub>(u) = <b>'+vtx([u[0]-pr[0],u[1]-pr[1]])+'</b>';
+    ro.innerHTML=h}
+  dragPts(P,[{get:()=>u,set:p=>{u=p}},{get:()=>v,set:p=>{v=p}}],draw);draw()}};
+/* triângulo da lei dos cossenos */
+/* produto interno dado pelo integral, como limite de produtos internos usuais */
+/* Cauchy–Schwarz: |u·v| contra ‖u‖‖v‖ */
+W.cs={init(s){const svg=$('svg.pl',s),P=PlaneB(svg,[-4,4,-4,4]),bars=$('[data-out=bars]',s),ro=$('[data-out=ro]',s);let u=[3,1],v=[1,2],stop=null;
+  function draw(){P.clear();const nu=nrm2(u),nv=nrm2(v),d=dot2(u,v),m=nu*nv;P.line(u,'stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 6;opacity:.6');
+    P.arrow([0,0],u,'var(--blue)',3.2,'u');P.arrow([0,0],v,'var(--accent)',3.2,'v');P.handle(u);P.handle(v);
+    bars.innerHTML='';const sc=m>1e-9?250/m:0,eq=m>1e-9&&Math.abs(Math.abs(d)-m)<1e-6*Math.max(1,m);
+    [[Math.abs(d),'|u·v|','var(--teal)',8],[m,'‖u‖‖v‖','var(--accent)',42]].forEach(([x,l,col,y])=>{S('rect',{x:96,y:y,width:Math.max(1,x*sc).toFixed(1),height:22,rx:5,style:'fill:'+col+';fill-opacity:.8'},bars);T(bars,88,y+16,l,'',{'text-anchor':'end'});T(bars,100+x*sc+6,y+16,fx(x,2),'mono',{style:'font-size:12px'})});
+    ro.innerHTML='|u·v| = <b>'+fx(Math.abs(d),2)+'</b> ≤ ‖u‖‖v‖ = <b>'+fx(m,2)+'</b>'+(eq?' · <span class="good">igualdade: u e v são colineares</span>':'')}
+  const snap=()=>{const nu=nrm2(u),nv=nrm2(v);if(nu<.2||nv<.2)return;const a=Math.atan2(v[1],v[0])-Math.atan2(u[1],u[0]);const s2=Math.sin(a);if(Math.abs(s2)<.035){const k=dot2(u,v)/(nu*nu);v=[Math.round(k*u[0]*100)/100,Math.round(k*u[1]*100)/100]}};
+  dragPts(P,[{get:()=>u,set:p=>{u=p}},{get:()=>v,set:p=>{v=p;snap()}}],()=>{stop&&stop();draw()});
+  $('[data-act=play]',s).addEventListener('click',()=>{stop&&stop();const r=nrm2(v),a0=Math.atan2(v[1],v[0]);stop=animate(9000,q=>{const a=a0+2*Math.PI*q;v=[r*Math.cos(a),r*Math.sin(a)];draw()})});
+  draw();s._leave=()=>{stop&&stop()}}};
+
+/* ---------- exercícios aleatórios: produto interno, normas, distância, ângulo, projeção ---------- */
+function cosTeX(d,p){/* d/√p, simplificado e racionalizado */d=toQ(d);p=toQ(p);const r=sqrtQ(p);let h='\\frac{'+qT(d)+'}{\\sqrt{'+qT(p)+'}}';
+  if(r.b===1){const c=qdiv(d,qdiv(Q(r.a),Q(r.c)));const t=qT(c);return t===qT(d)&&r.a===1&&r.c===1?qT(d):h+'='+t}
+  if(r.c===1&&r.a>1)h+='=\\frac{'+qT(d)+'}{'+r.a+'\\sqrt{'+r.b+'}}';
+  const k=qdiv(d,Q(r.a*r.b,r.c));/* d/(a√b/c) = d·c·√b/(a·b) */const kn=Math.abs(k.n),sg=k.n<0?'-':'';
+  const rt=k.d===1?sg+(kn===1?'':kn)+'\\sqrt{'+r.b+'}':sg+'\\frac{'+(kn===1?'':kn)+'\\sqrt{'+r.b+'}}{'+k.d+'}';return h+'='+rt}
+function genPair(n,mode){for(let k=0;k<4000;k++){const u=randV(n,3),v=randV(n,3);if(u.every(x=>!x)||v.every(x=>!x)||isPar(u,v))continue;const a=iDot(u,u),b=iDot(v,v),d=iDot(u,v);if(a>30||b>30)continue;
+    if(mode==='ang'){const nice=Math.random()<.55;if(nice){const c2=Q(d*d,a*b);if(!(c2.n===0||qeq(c2,Q(1,4))||qeq(c2,Q(1,2))||qeq(c2,Q(3,4))))continue}else if(d===0)continue}
+    else{if(d===0)continue;const c=Q(d,b);if(c.d>9)continue}
+    return{u:u,v:v}}return{u:[3,1],v:[1,2]}}
+W.exn={init(s){const mode=s.dataset.mode||'ang',en=$('[data-out=enun]',s),st=$('[data-out=steps]',s);const sp=stepper(st,$('[data-act=next]',s),$('[data-act=all]',s));let n=2;
+  const seg=$('[data-out=nseg]',s);const nb=[2,3].map(k=>{const b=document.createElement('button');b.innerHTML='\\(\\R^'+k+'\\)';b.addEventListener('click',()=>{n=k;nb.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));nw()});seg.appendChild(b);return b});nb[0].setAttribute('aria-pressed','true');typeset([seg]);
+  function nw(){const g=genPair(n,mode),u=g.u,v=g.v,d=Q(iDot(u,v)),a=Q(iDot(u,u)),b=Q(iDot(v,v));let h='';
+    if(mode==='ang'){setTeX(en,'Considere \\(u='+vecT(u)+'\\) e \\(v='+vecT(v)+'\\) em \\(\\R^'+n+'\\), com o produto interno usual. Determine \\(u\\cdot v\\), \\(\\norm{u}\\), \\(\\norm{v}\\), \\(d(u,v)\\) e o ângulo entre \\(u\\) e \\(v\\).');
+      h+=XS('Produto interno','\\[u\\cdot v='+prodSumT(u,v)+'='+qT(d)+'\\]');
+      h+=XS('Normas',n<2?'\\[\\norm{u}=\\sqrt{'+sqSumT(u)+'}='+rootT(a)+',\\qquad\\norm{v}=\\sqrt{'+sqSumT(v)+'}='+rootT(b)+'\\]':'\\[\\begin{aligned}\\norm{u}&=\\sqrt{'+sqSumT(u)+'}='+rootT(a)+',\\\\\\norm{v}&=\\sqrt{'+sqSumT(v)+'}='+rootT(b)+'.\\end{aligned}\\]');
+      const w=v.map((x,i)=>x-u[i]),c=Q(iDot(w,w));
+      h+=XS('Distância','\\(v-u='+vecT(w)+'\\), logo\\[d(u,v)=\\norm{v-u}=\\sqrt{'+sqSumT(w)+'}='+rootT(c)+(isSq(c)?'':'\\approx '+dT(Math.sqrt(qv(c)),2))+'\\]');
+      const an=angInfo(d,a,b),p=qmul(a,b);
+      h+=XS('Ângulo','\\[\\cos\\theta=\\frac{u\\cdot v}{\\norm{u}\\,\\norm{v}}='+cosTeX(d,p)+(an.exact?'':'\\approx '+dT(qv(d)/Math.sqrt(qv(p)),3))+'\\]\\(\\theta='+(an.exact?'\\arccos\\Big('+cosTeX(d,p).split('=').pop()+'\\Big)='+an.deg+'^\\circ':'\\arccos('+dT(qv(d)/Math.sqrt(qv(p)),3)+')\\approx '+dT(an.deg,1)+'^\\circ')+'\\).');
+      const k=d.n===0?'\\(u\\cdot v=0\\): <b>\\(u\\) e \\(v\\) são ortogonais</b>, o ângulo é reto.':d.n>0?'\\(u\\cdot v\\gt0\\): o ângulo é <b>agudo</b>.':'\\(u\\cdot v\\lt0\\): o ângulo é <b>obtuso</b>.';
+      h+=XS('Conclusão',k+' \\(\\theta'+(an.exact?'='+an.deg:'\\approx '+dT(an.deg,1))+'^\\circ\\).',1)}
+    else{setTeX(en,'Considere \\(u='+vecT(u)+'\\) e \\(v='+vecT(v)+'\\) em \\(\\R^'+n+'\\), com o produto interno usual. Determine a projeção ortogonal de \\(u\\) sobre \\(v\\) e verifique que \\(u-P_v(u)\\) é ortogonal a \\(v\\).');
+      const c=qdiv(d,b),Pv=sclV(c,v),r=subV(u,Pv),r2=dotQ(r,r);
+      h+=XS('Produto interno e norma de \\(v\\)','\\(u\\cdot v='+prodSumT(u,v)+'='+qT(d)+'\\) e \\(\\norm{v}^2='+sqSumT(v)+'='+qT(b)+'\\).');
+      h+=XS('Projeção','\\[P_v(u)=\\frac{u\\cdot v}{\\norm{v}^2}\\,v=\\frac{'+qT(d)+'}{'+qT(b)+'}'+vecT(v)+'='+vecT(Pv)+'\\]');
+      h+=XS('A parte ortogonal a \\(v\\)','\\[u-P_v(u)='+vecT(u)+'-'+vecT(Pv)+'='+vecT(r)+'\\]Verificação: \\(\\big(u-P_v(u)\\big)\\cdot v='+prodSumT(r,v)+'=0\\) ✓');
+      h+=XS('Decomposição','\\[u=P_v(u)+\\big(u-P_v(u)\\big)='+vecT(Pv)+'+'+vecT(r)+'\\]',1)}
+    sp.set(h)}
+  $('[data-act=new]',s).addEventListener('click',nw);nw()}};
+
+/* treino: agudo, reto ou obtuso? */
+W.ortq={init(s){const q=$('[data-out=q]',s),ops=$('[data-out=opts]',s),fb=$('[data-out=fb]',s),sc=$('[data-out=score]',s);let n=3,it=null,ok=0,tot=0,done=false;
+  const seg=$('[data-out=nseg]',s);const nb=[2,3].map(k=>{const b=document.createElement('button');b.innerHTML='\\(\\R^'+k+'\\)';b.addEventListener('click',()=>{n=k;nb.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));nq()});seg.appendChild(b);return b});nb[1].setAttribute('aria-pressed','true');typeset([seg]);
+  const OP=[['ag','ângulo agudo'],['or','ortogonais'],['ob','ângulo obtuso']];
+  function nq(){const want=pick([-1,0,1]);let u,v;for(let k=0;k<3000;k++){u=randV(n,3);v=randV(n,3);if(u.every(x=>!x)||v.every(x=>!x)||isPar(u,v))continue;if(Math.sign(iDot(u,v))===want)break}
+    it={u:u,v:v,d:iDot(u,v)};done=false;ops.innerHTML='';OP.forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.k=k;b.addEventListener('click',()=>ans(k,b));ops.appendChild(b)});
+    setTeX(q,'\\[u='+vecT(u)+',\\qquad v='+vecT(v)+'\\]');fb.innerHTML='<span class="muted small">Calcule \\(u\\cdot v\\) e escolha.</span>';typeset([fb])}
+  function ans(k,b){if(done)return;done=true;tot++;const right=it.d>0?'ag':it.d<0?'ob':'or';if(k===right)ok++;
+    $$('button',ops).forEach(x=>{x.disabled=true;if(x.dataset.k===right)x.classList.add('right')});if(k!==right)b.classList.add('wrong');
+    setTeX(fb,(k===right?'<span class="good">Certo!</span> ':'<span class="bad">Não.</span> ')+'\\(u\\cdot v='+prodSumT(it.u,it.v)+'='+it.d+(it.d>0?'\\gt0\\)<span>: ângulo agudo.</span>':it.d<0?'\\lt0\\)<span>: ângulo obtuso.</span>':'\\)<span>: </span>\\(u\\perp v\\).'));sc.textContent='acertos: '+ok+' / '+tot}
+  $('[data-act=new]',s).addEventListener('click',nq);nq();sc.textContent='acertos: 0 / 0'}};
+
+/* coordenadas numa base ortogonal */
+W.coord={init(s){const svg=$('svg.pl',s),P=PlaneB(svg,[-4,4,-4,4]),ro=$('[data-out=ro]',s),seg=$('[data-out=bseg]',s);let v=[3,1];
+  const BS=[['\\(\\{(1,1),(1,-1)\\}\\)',[1,1],[1,-1]],['\\(\\{(2,1),(-1,2)\\}\\)',[2,1],[-1,2]]];let B=BS[0];
+  const bs=BS.map(b0=>{const b=document.createElement('button');b.innerHTML=b0[0];b.addEventListener('click',()=>{B=b0;bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()});seg.appendChild(b);return b});bs[0].setAttribute('aria-pressed','true');typeset([seg]);
+  function draw(){P.clear();const b1=B[1],b2=B[2],n1=dot2(b1,b1),n2=dot2(b2,b2),c1=dot2(v,b1)/n1,c2=dot2(v,b2)/n2,p1=[c1*b1[0],c1*b1[1]],p2=[c2*b2[0],c2*b2[1]];
+    P.line(b1,'stroke:var(--purple);stroke-width:1;stroke-dasharray:5 6;opacity:.6');P.line(b2,'stroke:var(--green);stroke-width:1;stroke-dasharray:5 6;opacity:.6');
+    P.seg(p1,v,'stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4');P.seg(p2,v,'stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4');
+    P.arrow([0,0],p1,'var(--purple)',3.6,'c₁v₁',null,[2,12]);P.arrow([0,0],p2,'var(--green)',3.6,'c₂v₂',null,[2,12]);
+    P.arrow([0,0],b1,'var(--purple)',1.6,'');P.arrow([0,0],b2,'var(--green)',1.6,'');P.arrow([0,0],v,'var(--blue)',3.2,'v');P.handle(v);
+    ro.innerHTML='v = <b>'+vtx(v)+'</b><br>c₁ = ⟨v, v₁⟩/‖v₁‖² = '+nf(dot2(v,b1))+'/'+n1+' = <b>'+nf(c1)+'</b><br>c₂ = ⟨v, v₂⟩/‖v₂‖² = '+nf(dot2(v,b2))+'/'+n2+' = <b>'+nf(c2)+'</b>'}
+  dragPts(P,[{get:()=>v,set:p=>{v=p}}],draw);draw()}};
+
+/* Gram–Schmidt no plano, em três etapas */
+W.gs2={init(s){const svg=$('svg.pl',s),P=PlaneB(svg,[-1.5,4,-1.5,4]),stx=$('[data-out=st]',s);let v1=[3,1],v2=[1,2],k=0;
+  const VC='var(--blue)',WC='var(--purple)',cv=t=>'<span style="color:'+VC+'">'+t+'</span>',cw=t=>'<span style="color:'+WC+'">'+t+'</span>';
+  const lab=(p,b,sb,r,col,dx,dy)=>{const t=subT(P.dyn,P.X(p[0])+dx,P.Y(p[1])+dy,b,sb,r||'',col);t.style.fontSize='24px';return t};
+  function draw(){P.clear();const n2=dot2(v1,v1),d=dot2(v1,v2),c=n2>1e-9?d/n2:0,pr=[c*v1[0],c*v1[1]],w2=[v2[0]-pr[0],v2[1]-pr[1]];
+    if(k>=1)P.line(v1,'stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 6;opacity:.8');
+    P.arrow([0,0],v2,VC,k===2?2:3.2,'');lab(v2,'v','2','',VC,8,-4);
+    if(k>=1){P.seg(v2,pr,'stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 4');P.arrow([0,0],pr,'var(--teal)',3.4,'');if(nrm2(pr)>.3)lab(pr,'P','w₁','(v₂)','var(--teal)',0,28)}
+    P.arrow([0,0],v1,k>=1?WC:VC,3.2,'');if(k>=1)lab(v1,'w','1','',WC,8,16);else lab(v1,'v','1','',VC,8,16);
+    if(k===2){P.arrow(pr,v2,WC,1.6,'');P.arrow([0,0],w2,WC,3.6,'');lab(w2,'w','2','',WC,-30,-6);if(nrm2(w2)>.2&&nrm2(v1)>.2)P.right([0,0],v1,w2,WC)}
+    P.handle(v1);P.handle(v2);
+    const T0=['<b>1.</b> '+cv('v₁')+' = '+vtx(v1)+' e '+cv('v₂')+' = '+vtx(v2)+': v₁·v₂ = '+nf(d)+(Math.abs(d)<1e-9?', já são ortogonais.':', não são ortogonais.'),
+      '<b>2.</b> '+cw('w₁')+' = v₁ e P<sub>w₁</sub>(v₂) = (v₂·w₁ / ‖w₁‖²) w₁ = ('+nf(d)+'/'+nf(n2)+')·'+vtx(v1)+' = '+vtx(pr),
+      nrm2(w2)<.05?'<b>3.</b> '+cw('w₂')+' = v₂ − P<sub>w₁</sub>(v₂) = '+vtx(w2)+': v₁ e v₂ são colineares, e {v₁, v₂} não é uma base.':'<b>3.</b> '+cw('w₂')+' = v₂ − P<sub>w₁</sub>(v₂) = '+vtx(w2)+' e w₁·w₂ = '+nf(dot2(v1,w2))+': {w₁, w₂} é ortogonal.'];
+    stx.innerHTML=T0[k]}
+  const sb=stageBar($('[data-out=sb]',s),['1. \\(\\vv{1}\\) e \\(\\vv{2}\\)','2. \\(P_{\\ww{1}}(\\vv{2})\\)','3. \\(\\ww{2}=\\vv{2}-P_{\\ww{1}}(\\vv{2})\\)'],i=>{k=i;draw()});
+  dragPts(P,[{get:()=>v1,set:p=>{v1=p}},{get:()=>v2,set:p=>{v2=p}}],draw);sb.set(0)}};
+/* Gram–Schmidt num plano de R^3 */
+W.gs3={init(s){const svg=$('svg.pl',s),stx=$('[data-out=st]',s),ds=svg.dataset,V=View3D(svg,200/(+ds.zoom||1.9),{btn:$('[data-act=spin]',s),az:+(ds.az||2),el:+(ds.el||.5),spin:false});
+  const v1=[1,1,0],v2=[1,0,1],w1=v1,w2=[.5,-.5,1],p2=[.5,.5,0];let k=0;const e1=nz3(w1),e2=nz3(w2);const VC='var(--blue)',WC='var(--purple)';
+  const rightM=(p,a,b,col)=>{const s2=.16,A=nz3(a),B=nz3(b);V.path([add3(p,mul3(s2,A)),add3(add3(p,mul3(s2,A)),mul3(s2,B)),add3(p,mul3(s2,B))],'stroke:'+col+';stroke-width:1.5;fill:none')};
+  const lab=(p,b,sb,r,col,dx,dy)=>{const q=V.pr(p);subT(V.g,q[0]+(dx==null?8:dx),q[1]+(dy==null?-6:dy),b,sb,r||'',col).style.fontSize='22px'};
+  const TX=['\\(\\vv{1}=(1,1,0)\\) e \\(\\vv{2}=(1,0,1)\\) geram o plano \\(W\\), mas \\(\\vv{1}\\cdot\\vv{2}=1\\neq0\\).','\\(\\ww{1}=\\vv{1}=(1,1,0)\\).',
+    'A projeção de \\(\\vv{2}\\) sobre \\(\\ww{1}\\): \\(P_{\\ww{1}}(\\vv{2})=\\frac12\\ww{1}=\\big(\\frac12,\\frac12,0\\big)\\).',
+    '\\(\\ww{2}=\\vv{2}-P_{\\ww{1}}(\\vv{2})=\\big(\\frac12,-\\frac12,1\\big)\\): ortogonal a \\(\\ww{1}\\), e continua no plano \\(W\\).',
+    'Normalizando, \\(\\frac{1}{\\sqrt2}(1,1,0)\\) e \\(\\frac{1}{\\sqrt6}(1,-1,2)\\) formam uma base ortonormada de \\(W\\).'];
+  V.draw=()=>{V.clear();V.axes(1.55);const r=1.25,c=[[-r,-r],[r,-r],[r,r],[-r,r]].map(([x,y])=>add3(mul3(x,e1),mul3(y,e2)));
+    V.poly(c,'fill:var(--purple);fill-opacity:.07;stroke:var(--purple);stroke-opacity:.35;stroke-width:1');V.txt(add3(mul3(1.1,e1),mul3(-1.15,e2)),'W','var(--purple)');
+    if(k===4){V.arr(e1,WC,3.4,'');V.arr(e2,WC,3.4,'');rightM([0,0,0],e1,e2,'var(--muted)');return}
+    if(k===0){V.arr(v1,VC,3.2,'');V.arr(v2,VC,3.2,'');lab(v1,'v','1','',VC);lab(v2,'v','2','',VC);return}
+    V.arr(w1,WC,3.4,'');lab(w1,'w','1','',WC,8,16);
+    if(k===1){V.arr(v2,VC,2.6,'');lab(v2,'v','2','',VC);return}
+    if(k===2){V.arr(v2,VC,2.6,'');lab(v2,'v','2','',VC);V.arr(p2,'var(--teal)',2.8,'');V.ln(p2,v2,'stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4');lab(p2,'P','w₁','(v₂)','var(--teal)',6,20);return}
+    V.arr(v2,VC,1.6,'');V.ln(p2,v2,'stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4');V.arr(w2,WC,3.4,'');lab(w2,'w','2','',WC);rightM([0,0,0],w1,w2,WC)};
+  const sb=stageBar($('[data-out=sb]',s),['\\(\\vv{1}\\) e \\(\\vv{2}\\)','\\(\\ww{1}\\)','Projeção','\\(\\ww{2}\\)','Normalizar'],i=>{k=i;setTeX(stx,TX[i]);V.draw()});
+  s._enter=()=>V.start();s._leave=()=>V.stop();sb.set(0)}};
+/* Gram–Schmidt aleatório */
+function genGS(m,n){const lim=n===3?8:9;for(let k=0;k<6000;k++){const vs=[...Array(m)].map(()=>randV(n,2));if(vs.some(v=>v.every(x=>!x)))continue;
+    let orto=true;for(let i=0;i<m;i++)for(let j=i+1;j<m;j++)if(iDot(vs[i],vs[j])!==0)orto=false;if(orto)continue;
+    const g=gramSchmidt(vs);if(g.basis.length<m)continue;if(g.log.some(l=>l.terms.some(t=>t.c.d>12)))continue;
+    if(g.basis.some(b=>b.some(x=>Math.abs(qv(x))>lim)))continue;if(g.basis.some(b=>iDot(b.map(qv),b.map(qv))>60))continue;
+    if(m===3&&g.log[2].terms.every(t=>t.c.n===0))continue;if(vs[0].reduce((a,x)=>gcd(a,x),0)!==1)continue;if(g.log[1].terms[0].c.n===0)continue;if(g.log.some(l=>l.raw.some(x=>x.d>9)))continue;return{vs:vs,g:g}}return null}
+W.exgs={init(s){const en=$('[data-out=enun]',s),st=$('[data-out=steps]',s);const sp=stepper(st,$('[data-act=next]',s),$('[data-act=all]',s));let tp=[2,3];
+  const TP=[[[2,3],'2 vetores em \\(\\R^3\\)'],[[2,4],'2 vetores em \\(\\R^4\\)'],[[3,4],'3 vetores em \\(\\R^4\\)']];
+  const seg=$('[data-out=tseg]',s);const bs=TP.map(([k,l])=>{const b=document.createElement('button');b.innerHTML=l;b.addEventListener('click',()=>{tp=k;bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));nw()});seg.appendChild(b);return b});bs[0].setAttribute('aria-pressed','true');typeset([seg]);
+  const vn=i=>'\\vv{'+(i+1)+'}',wn=i=>'\\ww{'+(i+1)+'}';
+  function nw(){const m=tp[0],n=tp[1];const G=genGS(m,n);if(!G)return;const vs=G.vs,g=G.g;st.classList.toggle('dense',m===3);st.classList.toggle('dense2',m===3&&n===4);
+    setTeX(en,'Use o método de Gram–Schmidt para obter uma base ortogonal e uma base ortonormada de \\(W=L(\\{'+vs.map((_,i)=>vn(i)).join(',')+'\\})\\), com '+vs.map((v,i)=>'\\('+vn(i)+'='+vecT(v)+'\\)').join(', ')+'.');
+    let h='';g.log.forEach((l,i)=>{let b='';
+      if(i===0)b='\\('+wn(0)+'='+vn(0)+'='+vecT(l.w)+'\\), \\(\\norm{'+wn(0)+'}^2='+qT(dotQ(l.w,l.w))+'\\).';
+      else{b=l.terms.map((t,j)=>'\\('+vn(i)+'\\cdot '+wn(j)+'='+qT(t.dot)+'\\)').join(', ')+(i>1?', \\(\\norm{'+wn(i-1)+'}^2='+qT(l.terms[i-1].n2)+'\\)':'')+':';
+        let f=wn(i)+'='+vecT(l.v);l.terms.forEach(t=>{if(t.c.n===0)return;const c=t.c,ab=c.n<0?qn(c):c;f+=(c.n<0?'+':'-')+(qeq(ab,Q(1))?'':(ab.d===1?qT(ab):'\\tfrac{'+ab.n+'}{'+ab.d+'}'))+vecT(t.o)});
+        const z0=l.terms.every(t=>t.c.n===0);if(z0)f=wn(i)+'='+vn(i)+'='+vecT(l.v);else if(i>=2&&n===4)f='\\begin{aligned}'+f.replace(wn(i)+'=',wn(i)+'&=')+'\\\\&='+vecTt(l.raw)+'\\end{aligned}';else f+='='+vecTt(l.raw);b+='\\['+f+'\\]';if(z0)b+='Já é ortogonal aos anteriores. ';
+        if(!qeq(l.sc,Q(1)))b+='Multiplicando por \\('+(l.sc.d===1?qT(l.sc):'\\frac{'+l.sc.n+'}{'+l.sc.d+'}')+'\\): \\('+wn(i)+'='+vecT(l.w)+'\\), ';
+        b+='\\(\\norm{'+wn(i)+'}^2='+qT(dotQ(l.w,l.w))+'\\).'}
+      h+=XS((i+1)+'.º vetor',b)});
+    const B=g.basis;const pairs=[];for(let i=0;i<m;i++)for(let j=i+1;j<m;j++)pairs.push('\\('+wn(i)+'\\cdot '+wn(j)+'='+prodSumT(B[i],B[j])+'=0\\)');
+    h+=XS('Verificação',pairs.join('<br>')+' ✓');
+    h+=XS('Bases','Base ortogonal: \\(\\{'+B.map(vecT).join(',\\ ')+'\\}\\).<br>Base ortonormada: \\(\\Big\\{'+B.map(ortoNT).join(',\\ ')+'\\Big\\}\\).',1);
+    sp.set(h)}
+  $('[data-act=new]',s).addEventListener('click',nw);nw()}};
+
+/* ---------- explorar em casa ---------- */
+/* outro produto interno em R^2: <(a,b),(c,d)> = ac + k bd */
+W.ipk={init(s){const svg=$('svg.pl',s),P=PlaneB(svg,[-2.5,2.5,-2.5,2.5]),rk=$('[data-in=k]',s),ok=$('[data-out=k]',s),ro=$('[data-out=ro]',s);let u=[1,1];
+  function draw(){P.clear();const k=Math.pow(2,rk.value/100);ok.textContent='k = '+fx(k,2);
+    const c0=[],c1=[];for(let j=0;j<=120;j++){const a=2*Math.PI*j/120;c0.push([Math.cos(a),Math.sin(a)]);c1.push([Math.cos(a),Math.sin(a)/Math.sqrt(k)])}
+    P.path(c0,'fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4;opacity:.7');P.path(c1,'fill:color-mix(in srgb,var(--blue) 8%,transparent);stroke:var(--blue);stroke-width:2',null,true);
+    const o=[-k*u[1],u[0]],o0=[-u[1],u[0]];P.line(o0,'stroke:var(--muted);stroke-width:1.2;stroke-dasharray:6 5;opacity:.7');P.line(o,'stroke:var(--green);stroke-width:2.4');
+    P.arrow([0,0],u,'var(--accent)',3.2,'u');P.handle(u);const nu=Math.sqrt(u[0]*u[0]+k*u[1]*u[1]);
+    ro.innerHTML='‖u‖ₖ = √(u₁² + k u₂²) = <b>'+fx(nu,3)+'</b> (no produto usual: '+fx(nrm2(u),3)+')<br><span style="color:var(--green)">●</span> vetores ortogonais a u: direção (−k u₂, u₁) = '+vtx(o)+' · <span class="muted">tracejado: a perpendicular "usual"</span>'}
+  rk.addEventListener('input',draw);dragPts(P,[{get:()=>u,set:p=>{u=p}}],draw);draw()}};
+
+/* Cauchy–Schwarz: a parábola p(t) = ‖u + t v‖² */
+W.csp={init(s){const svg=$('svg.pl',s),P=PlaneB(svg,[-3,3,-3,3]),par=$('[data-out=par]',s),ro=$('[data-out=ro]',s);let u=[2,1],v=[1,-1.5];
+  function draw(){P.clear();P.arrow([0,0],u,'var(--blue)',3,'u');P.arrow([0,0],v,'var(--accent)',3,'v');P.handle(u);P.handle(v);
+    const a=dot2(v,v),b=2*dot2(u,v),c=dot2(u,u),D=b*b-4*a*c;par.innerHTML='';const tx=t=>30+(t+3)/6*360,TOP=Math.max(1,c,a*9+Math.abs(b)*3+c)*.55;const ty=y=>150-Math.min(y,TOP)/TOP*135;
+    S('line',{x1:30,y1:ty(0),x2:390,y2:ty(0),class:'ax'},par);S('line',{x1:tx(0),y1:8,x2:tx(0),y2:160,class:'ax',style:'opacity:.4'},par);T(par,386,ty(0)-6,'t','m',{style:'fill:var(--muted)','text-anchor':'end'});
+    const pts=[];for(let j=0;j<=200;j++){const t=-3+6*j/200,y=a*t*t+b*t+c;if(y<=TOP*1.02)pts.push(tx(t).toFixed(1)+','+ty(y).toFixed(1))}S('polyline',{points:pts.join(' '),class:'cur'},par);
+    if(a>1e-9){const ts=-b/(2*a),ym=c-b*b/(4*a);if(Math.abs(ts)<=3)S('circle',{cx:tx(ts).toFixed(1),cy:ty(Math.max(0,ym)).toFixed(1),r:4.5,style:'fill:'+(Math.abs(ym)<1e-3?'var(--green)':'var(--accent)')},par)}
+    T(par,36,18,'p(t) = ‖u + t v‖²','',{style:'fill:var(--teal);font-size:13px'});
+    const eq=Math.abs(D)<1e-6*Math.max(1,b*b);
+    ro.innerHTML='Δ = 4⟨u,v⟩² − 4‖u‖²‖v‖² = <b>'+fx(D,2)+'</b> '+(eq?'= 0 · <span class="good">u e v colineares: igualdade</span>':'&lt; 0')+'<br>mínimo de p: ‖u‖² − ⟨u,v⟩²/‖v‖² = <b>'+fx(a>1e-9?c-b*b/(4*a):c,3)+'</b> (é ‖u − Pᵥ(u)‖²)'}
+  const snap=()=>{const nu=nrm2(u),nv=nrm2(v);if(nu<.2||nv<.2)return;const sn=(u[0]*v[1]-u[1]*v[0])/(nu*nv);if(Math.abs(sn)<.035){const k=dot2(u,v)/(nu*nu);v=[Math.round(k*u[0]*100)/100,Math.round(k*u[1]*100)/100]}};
+  dragPts(P,[{get:()=>u,set:p=>{u=p}},{get:()=>v,set:p=>{v=p;snap()}}],draw);draw()}};
+
+/* Gram–Schmidt com polinómios */
+W.leg={init(s){const svg=$('svg.fig',s),res=$('[data-out=res]',s),lgd=$('[data-out=lgd]',s),seg=$('[data-out=iseg]',s);
+  const IS=[{l:'\\([-1,1]\\)',a:-1,b:1,tex:['1','x','x^2-\\tfrac13','x^3-\\tfrac35x'],f:[t=>1,t=>t,t=>(3*t*t-1)/2,t=>(5*t*t*t-3*t)/2],sc:['1','1','\\tfrac32','\\tfrac52']},
+    {l:'\\([0,1]\\)',a:0,b:1,tex:['1','x-\\tfrac12','x^2-x+\\tfrac16','x^3-\\tfrac32x^2+\\tfrac35x-\\tfrac1{20}'],f:[t=>1,t=>2*t-1,t=>6*t*t-6*t+1,t=>20*t*t*t-30*t*t+12*t-1],sc:['1','2','6','20']}];
+  const COL=['var(--muted)','var(--blue)','var(--accent)','var(--green)'];let c=IS[0];
+  const bs=IS.map(I=>{const b=document.createElement('button');b.innerHTML=I.l;b.addEventListener('click',()=>{c=I;bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()});seg.appendChild(b);return b});bs[0].setAttribute('aria-pressed','true');typeset([seg]);
+  function draw(){svg.innerHTML='';const XL=30,XR=390,xm=t=>XL+(t-c.a)/(c.b-c.a)*(XR-XL),ym=y=>150-y*120;
+    [-1,0,1].forEach(k=>S('line',{x1:XL,y1:ym(k),x2:XR,y2:ym(k),class:k?'gl':'ax'},svg));T(svg,XL-4,ym(1)+4,'1','lbl',{'text-anchor':'end'});T(svg,XL-4,ym(-1)+4,'−1','lbl',{'text-anchor':'end'});
+    T(svg,XL,290,String(c.a).replace('-','−'),'lbl',{'text-anchor':'middle'});T(svg,XR,290,String(c.b),'lbl',{'text-anchor':'middle'});
+    c.f.forEach((f,i)=>{const pts=[];for(let j=0;j<=200;j++){const t=c.a+(c.b-c.a)*j/200;pts.push(xm(t).toFixed(1)+','+ym(f(t)).toFixed(1))}S('polyline',{points:pts.join(' '),style:'fill:none;stroke:'+COL[i]+';stroke-width:2.4'},svg)});
+    setTeX(res,'<span class="k">Resultado em '+c.l+'</span>'+c.tex.map((t,i)=>'\\(p_'+i+'='+t+'\\)').join('<br>'));
+    lgd.innerHTML=c.tex.map((t,i)=>'<span><i style="background:'+COL[i]+'"></i>\\('+(c.sc[i]==='1'?'':c.sc[i])+(c.sc[i]==='1'||i===0?'p_'+i:'\\,p_'+i)+'\\)</span>').join('')+'<span>(multiplicados para valerem \\(1\\) em \\(x='+c.b+'\\))</span>';typeset([lgd])}
+  draw()}};
+
+/* ---------- perguntas rápidas ---------- */
+const MCQS={
+ pi:[
+ ['Qual é o produto interno usual de \\((1,-2,3)\\) e \\((2,1,0)\\)?',['\\(0\\)','\\(4\\)','\\(-1\\)','\\(1\\)'],0,'\\(1\\cdot2+(-2)\\cdot1+3\\cdot0=0\\): os vetores são ortogonais.'],
+ ['Qual destas operações é um produto interno em \\(\\R^2\\)?',['\\(\\ip{(a,b)}{(c,d)}=ac-bd\\)','\\(\\ip{(a,b)}{(c,d)}=ad+bc\\)','\\(\\ip{(a,b)}{(c,d)}=3ac+bd\\)','\\(\\ip{(a,b)}{(c,d)}=ac+bd+1\\)'],2,'\\(3ac+bd\\) é simétrica, linear e distributiva, e \\(\\ip{(a,b)}{(a,b)}=3a^2+b^2\\gt0\\) se \\((a,b)\\neq0\\). As outras falham: \\(ac-bd\\) e \\(ad+bc\\) dão valores negativos em \\((0,1)\\) e em \\((1,-1)\\); \\(ac+bd+1\\) não é linear.'],
+ ['Com o produto interno \\(\\ip{(a,b)}{(c,d)}=ac+2bd\\), quanto vale \\(\\norm{(1,1)}\\)?',['\\(\\sqrt2\\)','\\(3\\)','\\(2\\)','\\(\\sqrt3\\)'],3,'\\(\\ip{(1,1)}{(1,1)}=1+2=3\\), logo \\(\\norm{(1,1)}=\\sqrt3\\). Com o produto interno usual seria \\(\\sqrt2\\).'],
+ ['Se \\(\\norm{u}=3\\), \\(\\norm{v}=2\\) e \\(\\ip{u}{v}=1\\), quanto vale \\(\\norm{u+v}^2\\)?',['\\(13\\)','\\(15\\)','\\(14\\)','\\(25\\)'],1,'\\(\\norm{u+v}^2=\\norm{u}^2+2\\ip{u}{v}+\\norm{v}^2=9+2+4=15\\).'],
+ ['Podem existir \\(u\\) e \\(v\\) com \\(\\norm{u}=1\\), \\(\\norm{v}=2\\) e \\(\\ip{u}{v}=3\\)?',['Sim','Não, por Cauchy–Schwarz','Só se \\(u\\perp v\\)','Só em \\(\\R^3\\)'],1,'Cauchy–Schwarz obriga a \\(|\\ip{u}{v}|\\le\\norm{u}\\norm{v}=2\\), e \\(3\\gt2\\).'],
+ ['Qual é o ângulo entre \\((1,0)\\) e \\((-1,1)\\)?',['\\(45^\\circ\\)','\\(90^\\circ\\)','\\(180^\\circ\\)','\\(135^\\circ\\)'],3,'\\(\\cos\\theta=\\frac{-1}{1\\cdot\\sqrt2}=-\\frac{\\sqrt2}{2}\\), logo \\(\\theta=135^\\circ\\).'],
+ ['Qual é a distância entre \\((1,2,3)\\) e \\((3,2,1)\\)?',['\\(2\\sqrt2\\)','\\(2\\)','\\(4\\)','\\(8\\)'],0,'\\((3,2,1)-(1,2,3)=(2,0,-2)\\) e \\(\\norm{(2,0,-2)}=\\sqrt8=2\\sqrt2\\).']],
+ orto:[
+ ['Para que valor de \\(k\\) são \\((1,k,2)\\) e \\((3,-1,k)\\) ortogonais?',['\\(k=3\\)','\\(k=-3\\)','\\(k=1\\)','nenhum'],1,'\\((1,k,2)\\cdot(3,-1,k)=3-k+2k=3+k=0\\iff k=-3\\).'],
+ ['Qual é a projeção de \\(u=(1,1,1)\\) sobre \\(v=(1,2,2)\\)?',['\\(\\frac53(1,2,2)\\)','\\(\\frac19(1,2,2)\\)','\\(\\frac59(1,2,2)\\)','\\(\\frac53(1,1,1)\\)'],2,'\\(u\\cdot v=5\\) e \\(\\norm{v}^2=9\\), logo \\(P_v(u)=\\frac59(1,2,2)\\). A projeção sobre \\(v\\) é sempre um múltiplo de \\(v\\).'],
+ ['Na base ortogonal \\(\\{(1,2),(-2,1)\\}\\), quais são as coordenadas de \\((4,3)\\)?',['\\((10,-5)\\)','\\((4,3)\\)','\\((1,2)\\)','\\((2,-1)\\)'],3,'\\(c_1=\\frac{4+6}{5}=2\\), \\(c_2=\\frac{-8+3}{5}=-1\\). Confirmação: \\(2(1,2)-(-2,1)=(4,3)\\).'],
+ ['Gram–Schmidt aplicado à base \\(\\{(1,0,1),(1,1,1)\\}\\) de um plano de \\(\\R^3\\): qual é \\(w_2\\)?',['\\((1,1,1)\\)','\\((0,1,0)\\)','\\((1,-1,1)\\)','\\((0,1,-1)\\)'],1,'\\(w_1=(1,0,1)\\) e \\(w_2=(1,1,1)-\\frac{2}{2}(1,0,1)=(0,1,0)\\).'],
+ ['\\(\\{v_1,v_2\\}\\) é uma base de \\(W\\), e \\(w_1\\), \\(w_2\\) obtêm-se por Gram–Schmidt. O que é verdade?',['\\(w_2=v_2\\)','\\(\\{w_1,w_2\\}\\) é sempre ortonormada','\\(\\{w_1,w_2\\}\\) é uma base ortogonal de \\(W\\)','\\(w_1\\perp v_1\\)'],2,'Gram–Schmidt dá uma base ortogonal do mesmo subespaço. Só fica ortonormada depois de normalizar, e \\(w_1=v_1\\).'],
+ ['Qual destes conjuntos é ortonormado?',['\\(\\{\\frac{1}{\\sqrt2}(1,1),\\frac{1}{\\sqrt2}(1,-1)\\}\\)','\\(\\{(1,0),(1,1)\\}\\)','\\(\\{(1,1),(1,-1)\\}\\)','\\(\\{(1,0),(0,2)\\}\\)'],0,'Os dois vetores são ortogonais e têm norma \\(1\\). \\(\\{(1,1),(1,-1)\\}\\) é ortogonal mas não ortonormado; \\((1,0)\\) e \\((1,1)\\) não são ortogonais.']]};
+
+/* ======================================================================
+   projeções num subespaço e distância
+   ====================================================================== */
+const S5=Math.sqrt(5),P1=[2/S5,1/S5],P2=[-1/S5,2/S5];
+const f3=x=>fx(x,3);
+const add3=(a,b)=>a.map((x,i)=>x+b[i]),mul3=(c,a)=>a.map(x=>c*x),dot3=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),nz3=a=>{const L=Math.hypot(...a);return a.map(x=>x/L)};
+/* elipse 6x²+4xy+3y²=14: semieixos √2 (direção p₁) e √7 (direção p₂) */
+const ellPts=(rot,N)=>{const pts=[];N=N||120;const c=Math.cos(rot),s=Math.sin(rot);for(let k=0;k<=N;k++){const t=2*Math.PI*k/N,X=Math.SQRT2*Math.cos(t),Y=Math.sqrt(7)*Math.sin(t);const x=X*P1[0]+Y*P2[0],y=X*P1[1]+Y*P2[1];pts.push([c*x-s*y,s*x+c*y])}return pts};
+const TH=Math.atan2(1,2);/* ângulo de p₁ com o eixo dos x */
+const rotP=(p,a)=>[Math.cos(a)*p[0]-Math.sin(a)*p[1],Math.sin(a)*p[0]+Math.cos(a)*p[1]];
+
+/* TeX: c·v com sinal, para somas */
+function cvT(c,v,first){c=toQ(c);if(c.n===0)return'';const neg=c.n<0,ab=neg?qn(c):c;const co=qeq(ab,Q(1))?'':(ab.d===1?qT(ab):'\\tfrac{'+ab.n+'}{'+ab.d+'}');return(neg?'-':(first?'':'+'))+co+vecT(v)}
+function combT(cs,vs){let s='',first=true;cs.forEach((c,i)=>{const t=cvT(c,vs[i],first);if(t){s+=t;first=false}});return s||'0'}
+/* vetor racional como fator × vetor inteiro primitivo */
+function facV(v){v=qV(v);const L=v.reduce((l,x)=>lcm(l,x.d),1);const w=v.map(x=>x.n*(L/x.d));const g=w.reduce((a,x)=>gcd(a,x),0)||1;return{f:Q(g,L),w:w.map(x=>x/g)}}
+function facVT(v){const r=facV(v);if(qeq(r.f,Q(1)))return vecT(r.w);return(r.f.d===1?qT(r.f):'\\tfrac{'+r.f.n+'}{'+r.f.d+'}')+vecT(r.w)}
+/* entrada x/√n simplificada */
+function entT(x,n){if(x===0)return'0';const[a,b]=sqrtParts(n);if(b===1)return qT(Q(x,a));const g=gcd(Math.abs(x),a),xn=x/g,an=a/g;const den=(an===1?'':an)+'\\sqrt{'+b+'}';return(xn<0?'-':'')+'\\frac{'+Math.abs(xn)+'}{'+den+'}'}
+/* matriz cujas colunas são os vetores vs normalizados */
+function PmatT(vs){const ns=vs.map(v=>iDot(v,v));if(ns.every(n=>n===ns[0])){const[a,b]=sqrtParts(ns[0]);const fac=b===1?(a===1?'':'\\frac{1}{'+a+'}'):'\\frac{1}{'+(a===1?'':a)+'\\sqrt{'+b+'}}';return fac+'\\begin{bmatrix}'+vs[0].map((_,i)=>vs.map(v=>v[i]).join('&')).join('\\\\')+'\\end{bmatrix}'}
+  return'\\begin{bmatrix}'+vs[0].map((_,i)=>vs.map((v,j)=>entT(v[i],ns[j])).join('&')).join('\\\\[2pt]')+'\\end{bmatrix}'}
+const unitT=v=>{const n=iDot(v,v),[a,b]=sqrtParts(n);if(b===1&&a===1)return vecT(v);return'\\tfrac{1}{'+(b===1?a:(a===1?'':a)+'\\sqrt{'+b+'}')+'}'+vecT(v)};
+const diagT=ls=>'\\begin{bmatrix}'+ls.map((l,i)=>ls.map((_,j)=>i===j?String(l):'0').join('&')).join('\\\\')+'\\end{bmatrix}';
+/* rótulo SVG com índice: base, índice, resto */
+function subT(par,x,y,base,sub,rest,col,cls){const t=S('text',{x:x.toFixed(1),y:y.toFixed(1),class:cls==null?'m':cls,style:'fill:'+col},par);const a=S('tspan',{},t);a.textContent=base;const b=S('tspan',{'baseline-shift':'sub',style:'font-size:.72em'},t);b.textContent=sub;if(rest){const c=S('tspan',{},t);c.textContent=rest}return t}
+const lamF=l=>l===0?'\\lambda':'(\\lambda'+(l>0?'-'+l:'+'+(-l))+')';
+
+/* ---------- projeção de u=(1,2,3) sobre W=L({(1,1,0),(1,−1,2)}) ---------- */
+W.proj3={init(s){const svg=$('svg.pl',s),stx=$('[data-out=st]',s),V=View3D(svg,200/4.3,{btn:$('[data-act=spin]',s),az:-2.5,el:.36});
+  const u=[1,2,3],w1=[1,1,0],w2=[1,-1,2],p1=[1.5,1.5,0],p2=[5/6,-5/6,5/3],pw=[7/3,2/3,5/3];let k=0;const e1=nz3(w1),e2=nz3(w2);
+  const rightM=(p,a,b,col)=>{const s2=.25,A=nz3(a),B=nz3(b);V.path([add3(p,mul3(s2,A)),add3(add3(p,mul3(s2,A)),mul3(s2,B)),add3(p,mul3(s2,B))],'stroke:'+col+';stroke-width:1.5;fill:none')};
+  const TX=['O vetor \\(u=(1,2,3)\\) e o plano \\(W=L(\\{(1,1,0),(1,0,1)\\})\\).','Uma base ortogonal de \\(W\\): \\(w_1=(1,1,0)\\) e \\(w_2=(1,-1,2)\\).',
+    'As projeções de \\(u\\) sobre cada vetor: \\(P_{w_1}(u)=\\frac32w_1\\) e \\(P_{w_2}(u)=\\frac56w_2\\).','A soma é a projeção sobre o plano: \\(P_W(u)=\\big(\\frac73,\\frac23,\\frac53\\big)\\).',
+    '\\(u-P_W(u)=\\big(-\\frac43,\\frac43,\\frac43\\big)\\) é perpendicular ao plano \\(W\\).'];
+  V.draw=()=>{V.clear();V.axes(3.1);const r=3.2,c=[[-r,-r],[r,-r],[r,r],[-r,r]].map(([x,y])=>add3(mul3(x,e1),mul3(y,e2)));
+    V.poly(c,'fill:var(--purple);fill-opacity:.09;stroke:var(--purple);stroke-opacity:.4;stroke-width:1');
+    const above=V.depth(u)>V.depth(pw);
+    if(k>=1){V.arr(w1,'var(--purple)',2.6,'w₁');V.arr(w2,'var(--purple)',2.6,'w₂')}
+    const lab=(p,b,sb,r,col,dx,dy)=>{const q=V.pr(p);subT(V.g,q[0]+(dx||6),q[1]+(dy||-6),b,sb,r,col)};
+    if(k===2||k===3){V.arr(p1,'var(--teal)',3.2,'');V.arr(p2,'var(--teal)',3.2,'');if(k===2){lab(p1,'P','w₁','(u)','var(--teal)',8,14);lab(p2,'P','w₂','(u)','var(--teal)',8,14)}V.ln(u,p1,'stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 4');V.ln(u,p2,'stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 4')}
+    if(k===3){V.ln(p1,pw,'stroke:var(--teal);stroke-width:1.4;stroke-dasharray:5 4');V.ln(p2,pw,'stroke:var(--teal);stroke-width:1.4;stroke-dasharray:5 4')}
+    if(k>=3){V.arr(pw,'var(--green)',3.6,'');lab(pw,'P','W','(u)','var(--green)',8,16)}
+    if(k===4){V.ln(pw,u,'stroke:var(--accent);stroke-width:2.6;stroke-dasharray:6 4');rightM(pw,[u[0]-pw[0],u[1]-pw[1],u[2]-pw[2]],[-pw[0],-pw[1],-pw[2]],'var(--accent)')}
+    V.arr(u,'var(--accent)',3.4,'u');V.dot(u,'var(--accent)',3)};
+  const sb=stageBar($('[data-out=sb]',s),['\\(u\\) e \\(W\\)','Base ortogonal','Projeções','Soma','\\(u-P_W(u)\\)'],i=>{k=i;setTeX(stx,TX[i]);V.draw()});
+  s._enter=()=>V.start();s._leave=()=>V.stop();sb.set(0)}};
+
+/* ---------- melhor aproximação em R³: Pitágoras ---------- */
+W.best={init(s){const svg=$('svg.pl',s),ro=$('[data-out=ro]',s),btn=$('[data-act=spin]',s),ds=svg.dataset;
+  const V=View3D(svg,200/(+ds.zoom||3.4),{btn:btn,az:+(ds.az||2.356),el:+(ds.el||-.3),spin:false});
+  const u=[1,2,3],pw=[7/3,2/3,5/3],e1=nz3([1,1,0]),e2=nz3([1,-1,2]),pa=dot3(pw,e1),pb=dot3(pw,e2),R=2,rot=+(ds.rot||.5);
+  let a=pa-1.8,b=pb+.4,drag=false,wasSpin=false,tx=0,ty=0;
+  const sub3=(x,y)=>x.map((t,i)=>t-y[i]),P3=(x,y)=>add3(mul3(x,e1),mul3(y,e2));
+  const rightM=(p,A,B,col)=>{const s2=.28,a1=nz3(A),b1=nz3(B);V.path([add3(p,mul3(s2,a1)),add3(add3(p,mul3(s2,a1)),mul3(s2,b1)),add3(p,mul3(s2,b1))],'stroke:'+col+';stroke-width:1.5;fill:none')};
+  /* o plano desenha-se como um quadrado à volta de P_W(u), rodado de rot dentro do plano */
+  const cr=Math.cos(rot),sr=Math.sin(rot),corner=(x,y)=>P3(pa+x*cr-y*sr,pb+x*sr+y*cr);
+  V.draw=()=>{V.clear();const m=V.pr(add3(pw,mul3(.15,sub3(u,pw))));tx=200-m[0];ty=200-m[1];V.g.setAttribute('transform','translate('+tx.toFixed(1)+' '+ty.toFixed(1)+')');
+    V.axes(1.8);const c=[[-R,-R],[R,-R],[R,R],[-R,R]].map(([x,y])=>corner(x,y));
+    V.poly(c,'fill:var(--purple);fill-opacity:.1;stroke:var(--purple);stroke-opacity:.45;stroke-width:1.2');const qW=V.pr(corner(R*.82,-R*.82));T(V.g,qW[0]-6,qW[1]+6,'W','m',{style:'fill:var(--purple);font-size:24px'});
+    const w=P3(a,b),at=Math.hypot(a-pa,b-pb)<1e-6;
+    if(!at){V.ln(pw,w,'stroke:var(--teal);stroke-width:4;opacity:.8');rightM(pw,sub3(u,pw),sub3(w,pw),'var(--muted)')}
+    if(!at)V.ln(u,w,'stroke:var(--accent);stroke-width:2.8');V.ln(u,pw,'stroke:var(--green);stroke-width:'+(at?3.6:2.8));
+    V.dot(pw,'var(--green)',5);const q=V.pr(pw),t=subT(V.g,q[0]+10,q[1]+24,'P','W','(u)','var(--green)');t.style.fontSize='22px';
+    V.dot(u,'var(--blue)',5.5);const qu=V.pr(u);T(V.g,qu[0]+10,qu[1]-8,'u','m',{style:'fill:var(--blue);font-size:24px'});
+    const qw=V.pr(w);S('circle',{cx:qw[0].toFixed(1),cy:qw[1].toFixed(1),r:10,class:'handle hot'},V.g);T(V.g,qw[0]-10,qw[1]+30,'w','m',{style:'fill:var(--accent);font-size:24px'});
+    const A2=dot3(sub3(u,w),sub3(u,w)),B2=dot3(sub3(u,pw),sub3(u,pw)),E2=dot3(sub3(w,pw),sub3(w,pw));
+    ro.innerHTML='w = '+vtx(w)+' ∈ W<br>‖u − w‖² = <b>'+f2(A2)+'</b> = '+f2(B2)+' + '+f2(E2)+' <span class="muted">(Pitágoras)</span><br>‖u − w‖ = <b>'+f2(Math.sqrt(A2))+'</b> ≥ d(u, W) = <b>'+f2(Math.sqrt(B2))+'</b>'+(at?' <span class="good">· mínimo!</span>':'')};
+  const toAB=e=>{const m=svg.getScreenCTM();if(!m)return null;const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(m.inverse());
+    const o=V.pr([0,0,0]),p1=V.pr(e1),p2=V.pr(e2),A=p1[0]-o[0],B=p2[0]-o[0],C=p1[1]-o[1],D=p2[1]-o[1],det=A*D-B*C;if(Math.abs(det)<40)return null;
+    const X=p.x-tx-o[0],Y=p.y-ty-o[1];return[(X*D-B*Y)/det,(A*Y-C*X)/det]};
+  svg.addEventListener('pointerdown',e=>{if(!(e.target.closest&&e.target.closest('.handle')))return;drag=true;wasSpin=btn.getAttribute('aria-pressed')==='true';V.setSpin(false);try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+  svg.addEventListener('pointermove',e=>{if(!drag)return;const r=toAB(e);if(!r)return;
+    /* manter w dentro do quadrado desenhado */let x=(r[0]-pa)*cr+(r[1]-pb)*sr,y=-(r[0]-pa)*sr+(r[1]-pb)*cr;x=clamp(x,-R,R);y=clamp(y,-R,R);a=pa+x*cr-y*sr;b=pb+x*sr+y*cr;
+    if(Math.hypot(a-pa,b-pb)<.18){a=pa;b=pb}V.draw()});
+  ['pointerup','pointercancel'].forEach(k=>svg.addEventListener(k,()=>{if(drag){drag=false;if(wasSpin)V.setSpin(true)}}));
+  s._enter=()=>V.start();s._leave=()=>V.stop();V.draw()}};
+
+/* ---------- exercício aleatório: projeção num subespaço ---------- */
+function genProj(mode){const n=mode==='r4'?4:3;
+  for(let it=0;it<8000;it++){let v1,v2,w1,w2,gs=null;
+    if(mode==='gs3'){v1=randV(3,2);v2=randV(3,2);if(v1.every(x=>!x)||v2.every(x=>!x)||isPar(v1,v2)||iDot(v1,v2)===0)continue;if(v1.reduce((a,x)=>gcd(a,x),0)!==1)continue;
+      const n1=iDot(v1,v1);if(n1>9)continue;const c=Q(iDot(v2,v1),n1),raw=subV(v2,sclV(c,v1));w1=v1;w2=primV(raw);gs={c:c,raw:raw}}
+    else{w1=randV(n,2);w2=randV(n,2);if(w1.every(x=>!x)||w2.every(x=>!x)||isPar(w1,w2)||iDot(w1,w2)!==0)continue;if(w1.reduce((a,x)=>gcd(a,x),0)!==1||w2.reduce((a,x)=>gcd(a,x),0)!==1)continue}
+    if(iDot(w1,w1)>12||iDot(w2,w2)>14)continue;
+    const u=randV(n,3);if(u.every(x=>!x))continue;const c1=Q(iDot(u,w1),iDot(w1,w1)),c2=Q(iDot(u,w2),iDot(w2,w2));if(c1.n===0&&c2.n===0)continue;
+    const p=addV(sclV(c1,w1),sclV(c2,w2)),r=subV(u,p);if(zeroV(r))continue;if(p.some(x=>x.d>15)||r.some(x=>x.d>15))continue;if(c1.n===0||c2.n===0)continue;
+    return{n:n,v1:v1,v2:v2,w1:w1,w2:w2,u:u,c1:c1,c2:c2,p:p,r:r,gs:gs}}return null}
+W.exproj={init(s){const en=$('[data-out=enun]',s),st=$('[data-out=steps]',s);const sp=stepper(st,$('[data-act=next]',s),$('[data-act=all]',s));let md='orto3';
+  const TP=[['orto3','\\(\\R^3\\), base ortogonal'],['gs3','\\(\\R^3\\), base qualquer'],['r4','\\(\\R^4\\)']];
+  const seg=$('[data-out=tseg]',s);const bs=TP.map(([k,l])=>{const b=document.createElement('button');b.innerHTML=l;b.addEventListener('click',()=>{md=k;bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));nw()});seg.appendChild(b);return b});bs[0].setAttribute('aria-pressed','true');typeset([seg]);
+  function nw(){const G=genProj(md);if(!G)return;const{u,w1,w2,c1,c2,p,r}=G;let h='';
+    const base=md==='gs3'?'\\(v_1='+vecT(G.v1)+'\\) e \\(v_2='+vecT(G.v2)+'\\)':'\\(w_1='+vecT(w1)+'\\) e \\(w_2='+vecT(w2)+'\\)';
+    setTeX(en,'Seja \\(W\\) o subespaço de \\(\\R^'+G.n+'\\) gerado por '+base+'. Determine a projeção ortogonal de \\(u='+vecT(u)+'\\) sobre \\(W\\) e a distância de \\(u\\) a \\(W\\).');
+    if(md==='gs3'){const n1=iDot(G.v1,G.v1),sc=primFac(G.gs.raw);let b='\\(v_1\\cdot v_2='+iDot(G.v1,G.v2)+'\\neq0\\): a base não é ortogonal. Gram–Schmidt: \\(w_1=v_1\\), \\(\\norm{w_1}^2='+n1+'\\),\\[w_2='+vecT(G.v2)+cvT(qn(G.gs.c),G.v1)+'='+vecTt(G.gs.raw)+'.\\]';
+      if(!qeq(sc,Q(1)))b+='Multiplicando por \\('+(sc.d===1?qT(sc):'\\frac{'+sc.n+'}{'+sc.d+'}')+'\\): \\(w_2='+vecT(w2)+'\\).';h+=XS('Base ortogonal de \\(W\\)',b)}
+    else h+=XS('Base ortogonal','\\(w_1\\cdot w_2='+prodSumT(w1,w2)+'=0\\): a base dada já é ortogonal.');
+    h+=XS('Coeficientes','\\(u\\cdot w_1='+iDot(u,w1)+'\\), \\(\\norm{w_1}^2='+iDot(w1,w1)+'\\), \\(u\\cdot w_2='+iDot(u,w2)+'\\), \\(\\norm{w_2}^2='+iDot(w2,w2)+'\\).');
+    h+=XS('Projeção',p.length>3?'\\[\\begin{aligned}P_W(u)&='+combT([c1,c2],[w1,w2])+'\\\\&='+vecTt(p)+'.\\end{aligned}\\]':'\\[P_W(u)='+combT([c1,c2],[w1,w2])+'='+vecTt(p)+'.\\]');
+    const fr=facV(r);h+=XS('Parte ortogonal','\\(u-P_W(u)='+vecTt(r)+(qeq(fr.f,Q(1))?'':'='+facVT(r))+'\\). Confirmação: \\('+vecT(fr.w)+'\\cdot w_1='+iDot(fr.w,w1)+'\\) e \\('+vecT(fr.w)+'\\cdot w_2='+iDot(fr.w,w2)+'\\). ✓');
+    const n2=dotQ(r,r);h+=XS('Distância','\\[d(u,W)=\\norm{u-P_W(u)}=\\sqrt{'+qT(n2)+'}'+(sqrtQT(n2)==='\\sqrt{'+qT(n2)+'}'?'':'='+sqrtQT(n2))+'\\approx'+fx(sqrtQv(n2),3).replace('.',',')+'.\\]',1);
+    sp.set(h)}
+  $('[data-act=new]',s).addEventListener('click',nw);nw()}};
+
+/* ---------- aproximar funções por polinómios em C⁰([0,1]) ---------- */
+W.apx={init(s){const svg=$('svg.fig',s),ro=$('[data-out=ro]',s),seg=$('[data-out=fseg]',s),inN=$('[data-in=n]',s),outN=$('[data-out=n]',s);
+  const A0=-5,B0=5,NM=5,NI=1000,FS=[['\\(x^2\\)',t=>t*t],['\\(\\sin x\\)',Math.sin],['\\(e^{x/2}\\)',t=>Math.exp(t/2)],['\\(|x|\\)',Math.abs]];let fi=0;
+  /* base ortogonal de P_5 em [−5,5] (Gram–Schmidt aplicado a 1, x, …, x⁵), com os coeficientes nos monómios */
+  const B=[[1],[0,1],[-25/3,0,1],[0,-15,0,1],[375/7,0,-150/7,0,1],[0,3125/21,0,-250/9,0,1]],ev=(c,t)=>c.reduce((s,a,i)=>s+a*Math.pow(t,i),0);
+  const NN=B.map(b=>rint(t=>ev(b,t)**2,A0,B0,NI)),tj=j=>A0+(B0-A0)*j/200;
+  /* para cada função: as melhores aproximações de grau 0 a 5 e uma janela fixa (a mesma para todos os n) */
+  const DATA=FS.map(([,f])=>{const polys=[],errs=[],poly=new Array(NM+1).fill(0);
+    for(let k=0;k<=NM;k++){const c=rint(t=>f(t)*ev(B[k],t),A0,B0,NI)/NN[k];B[k].forEach((a,i)=>{poly[i]+=c*a});polys.push(poly.slice());
+      errs.push(Math.sqrt(Math.max(0,rint(t=>(f(t)-ev(poly,t))**2,A0,B0,NI))))}
+    let y0=0,y1=0;for(let j=0;j<=200;j++){const t=tj(j);[f(t),...polys.map(p=>ev(p,t))].forEach(y=>{y0=Math.min(y0,y);y1=Math.max(y1,y)})}
+    const pad=(y1-y0)*.06;return{polys:polys,errs:errs,y0:y0-pad,y1:y1+pad}});
+  const bs=FS.map(([l],i)=>{const b=document.createElement('button');b.innerHTML=l;b.addEventListener('click',()=>{fi=i;bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()});seg.appendChild(b);return b});bs[0].setAttribute('aria-pressed','true');typeset([seg]);
+  const XL=44,XR=392,YT=10,YB=232,xm=t=>XL+(t-A0)/(B0-A0)*(XR-XL),SUP=['','x','x²','x³','x⁴','x⁵'];
+  const cf=b=>b>=10?fx(b,2):b>=1?fx(b,3):fx(b,Math.min(6,2-Math.floor(Math.log10(b))));
+  function draw(){svg.innerHTML='';const n=+inN.value,f=FS[fi][1],D=DATA[fi],poly=D.polys[n],P=t=>ev(poly,t);outN.textContent='n = '+n;
+    const ym=y=>YB-(y-D.y0)/(D.y1-D.y0)*(YB-YT);
+    /* eixos fixos: marcas em y com passo 1, 2 ou 5 × 10^m */
+    const raw=(D.y1-D.y0)/5,mg=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,5,10].map(m=>m*mg).find(v=>v>=raw*.999),dec=Math.max(0,-Math.floor(Math.log10(st)+1e-9));
+    for(let q=Math.ceil(D.y0/st);q*st<=D.y1;q++){const y=q*st;S('line',{x1:XL,y1:ym(y).toFixed(1),x2:XR,y2:ym(y).toFixed(1),class:'gl'},svg);T(svg,XL-5,ym(y)+4,fx(y,dec),'lbl',{'text-anchor':'end'})}
+    for(let q=A0;q<=B0;q++){S('line',{x1:xm(q),y1:YT,x2:xm(q),y2:YB,class:'gl'},svg);T(svg,xm(q),250,fx(q,0),'lbl',{'text-anchor':'middle'})}
+    S('line',{x1:XL,y1:ym(0),x2:XR,y2:ym(0),class:'ax'},svg);S('line',{x1:xm(0),y1:YT,x2:xm(0),y2:YB,class:'ax'},svg);
+    const fill=[];for(let j=0;j<=200;j++){const t=tj(j);fill.push(xm(t).toFixed(1)+','+ym(f(t)).toFixed(1))}for(let j=200;j>=0;j--){const t=tj(j);fill.push(xm(t).toFixed(1)+','+ym(P(t)).toFixed(1))}
+    S('polygon',{points:fill.join(' '),style:'fill:var(--accent);opacity:.14'},svg);
+    [[f,'var(--accent)',3],[P,'var(--blue)',2.6]].forEach(([g,col,w])=>{const pts=[];for(let j=0;j<=200;j++){const t=tj(j);pts.push(xm(t).toFixed(1)+','+ym(g(t)).toFixed(1))}S('polyline',{points:pts.join(' '),style:'fill:none;stroke:'+col+';stroke-width:'+w},svg)});
+    const pt=poly.map((a,i)=>[a,i]).filter(([a])=>Math.abs(a)>5e-6);let ps='';pt.forEach(([a,i],j)=>{ps+=(a<0?' − ':(j?' + ':''))+cf(Math.abs(a))+SUP[i]});
+    ro.innerHTML='<span style="color:var(--accent)">■</span> f · <span style="color:var(--blue)">■</span> melhor aproximação de grau ≤ '+n+': <b>'+(ps||'0')+'</b><br>distância ‖f − p‖ = <b>'+fx(D.errs[n],4)+'</b>'}
+  inN.addEventListener('input',draw);draw()}};
+
+MCQS.proj=[
+ ['\\(W=L(\\{(1,0,0),(0,1,0)\\})\\) é o plano \\(xOy\\). Qual é \\(P_W(3,-2,5)\\)?',['\\((0,0,5)\\)','\\((3,-2,0)\\)','\\((3,-2,5)\\)','\\((3,0,0)\\)'],1,'A base é ortonormada: \\(P_W(u)=3(1,0,0)-2(0,1,0)=(3,-2,0)\\). E \\(u-P_W(u)=(0,0,5)\\) é perpendicular ao plano.'],
+ ['\\(\\{w_1,w_2\\}\\) é uma base ortogonal de \\(W\\), \\(u\\cdot w_1=4\\), \\(\\norm{w_1}^2=2\\), \\(u\\cdot w_2=-3\\) e \\(\\norm{w_2}^2=3\\). Então \\(P_W(u)=\\)',['\\(4w_1-3w_2\\)','\\(\\frac12w_1-\\frac13w_2\\)','\\(2w_1-w_2\\)','\\(8w_1-9w_2\\)'],2,'\\(P_W(u)=\\frac42w_1+\\frac{-3}{3}w_2=2w_1-w_2\\).'],
+ ['Sabe-se que \\(P_W(u)=u\\). O que se conclui?',['\\(u\\in W\\)','\\(u\\) é ortogonal a \\(W\\)','\\(u=0\\)','\\(W=\\R^n\\)'],0,'\\(u\\) é o vetor de \\(W\\) mais próximo de si próprio: \\(d(u,W)=0\\) e \\(u\\in W\\).'],
+ ['Se \\(u\\) é ortogonal a todos os vetores de \\(W\\), quanto vale \\(P_W(u)\\)?',['\\(u\\)','\\(-u\\)','não está definida','\\(0\\)'],3,'Todos os coeficientes \\(\\frac{\\ip{u}{w_i}}{\\norm{w_i}^2}\\) são \\(0\\).'],
+ ['Qual é a distância de \\(u=(1,2,2)\\) ao plano \\(xOy\\)?',['\\(2\\)','\\(3\\)','\\(\\sqrt5\\)','\\(1\\)'],0,'\\(P_W(u)=(1,2,0)\\) e \\(\\norm{u-P_W(u)}=\\norm{(0,0,2)}=2\\).']];
+
+/* ---------- exercício de exame: u₁=(k−1,2,k) e u₂=(k,−1,2) em R³, com um cursor para k ---------- */
+W.ortk={init(s){const svg=$('svg.pl',s),ro=$('[data-out=ro]',s),inK=$('[data-in=k]',s),outK=$('[data-out=k]',s);
+  const V=View3D(svg,200/5,{btn:$('[data-act=spin]',s),az:-2.3,el:.38,spin:false});let k=+inK.value;
+  const C1='var(--blue)',C2='var(--accent)',G='var(--green)',sub3=(x,y)=>x.map((t,i)=>t-y[i]),SN=[-2,0,1,2];
+  V.draw=()=>{V.clear();V.axes(3.6);const u1=[k-1,2,k],u2=[k,-1,2],d=dot3(u1,u2),n1=Math.hypot(...u1),n2=Math.hypot(...u2),ort=Math.abs(d)<1e-9,eq=Math.abs(n1-n2)<1e-9;
+    /* circunferência de raio ‖u₂‖ no plano de u₁ e u₂: a ponta de u₁ está nela quando as normas são iguais */
+    const a=nz3(u2),b=nz3(sub3(u1,mul3(dot3(u1,a),a))),cp=[];for(let q=0;q<=120;q++){const t=2*Math.PI*q/120;cp.push(add3(mul3(n2*Math.cos(t),a),mul3(n2*Math.sin(t),b)))}
+    V.path(cp,eq?'stroke:'+G+';stroke-width:2.6':'stroke:var(--muted);stroke-width:1.3;stroke-dasharray:4 5;opacity:.8');
+    /* ângulo entre u₁ e u₂ */
+    const e1=nz3(u1),e2=nz3(sub3(u2,mul3(dot3(u2,e1),e1))),th=Math.acos(clamp(d/(n1*n2),-1,1));
+    if(ort){const q=.6;V.path([mul3(q,e1),add3(mul3(q,e1),mul3(q,e2)),mul3(q,e2)],'stroke:'+G+';stroke-width:2.6;fill:none')}
+    else{const ap=[];for(let q=0;q<=40;q++){const t=th*q/40;ap.push(add3(mul3(.95*Math.cos(t),e1),mul3(.95*Math.sin(t),e2)))}V.path(ap,'stroke:var(--purple);stroke-width:2;fill:none')}
+    V.arr(u2,C2,3.4,'');V.arr(u1,C1,3.4,'');
+    const lab=(p,sb,col)=>{const q=V.pr(p),L=Math.hypot(q[0]-200,q[1]-200)||1;subT(V.g,q[0]+(q[0]-200)/L*18-8,q[1]+(q[1]-200)/L*18+8,'u',sb,'',col).style.fontSize='24px'};
+    lab(u1,'1',C1);lab(u2,'2',C2);
+    ro.innerHTML='u₁ = <b>'+vtx(u1)+'</b> · u₂ = <b>'+vtx(u2)+'</b><br>u₁·u₂ = <b>'+nf(d)+'</b> · '+(ort?'<span class="good">ortogonais: ângulo de 90°</span>':'ângulo de '+fx(th*180/Math.PI,1)+'°')+'<br>‖u₁‖ = <b>'+nf(n1)+'</b> · ‖u₂‖ = <b>'+nf(n2)+'</b>'+(eq?' · <span class="good">mesma norma</span>':'')};
+  const setK=()=>{let x=Math.round(+inK.value*20)/20;for(const t of SN)if(Math.abs(x-t)<.08)x=t;k=x;inK.value=String(k);outK.textContent='k = '+nf(k);V.draw()};
+  inK.addEventListener('input',setK);setK();
+  s._enter=()=>V.start();s._leave=()=>V.stop()}};
+
+/* ---------- arranque ---------- */
+buildIdx();bindSegs();
+slides.forEach(s=>{const k=s.dataset.w;if(k&&W[k]){try{W[k].init(s)}catch(e){console.error('widget '+k,e)}}});
+setStudy(study);
+const i0=idxOf(location.hash.slice(1));go(i0>=0?i0:0,'start');
+setTimeout(()=>{const l=$('#loading');if(l)l.classList.add('off')},9000);
+mjReady().then(()=>fixWide(document));
+let rzT=0;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>fixWide(document),200)});
+})();
+</script>
+</body>
+</html>

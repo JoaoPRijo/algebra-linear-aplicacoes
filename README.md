@@ -6,8 +6,10 @@ compilação: basta servir esta pasta.
 ```
 index.html                         página inicial (lista de materiais)
 slides/
-└── valores-vetores-proprios/      núcleo, invertibilidade e determinante (revisão), valores e vetores
+├── valores-vetores-proprios/      núcleo, invertibilidade e determinante (revisão), valores e vetores
                                    próprios, polinómio característico, espaços próprios, diagonalização
+└── produto-interno-ortogonalidade/ produto interno, norma, distância, ângulo, ortogonalidade, projeções,
+                                   Gram–Schmidt, projeção num subespaço e distância a um subespaço
 ```
 
 Cada conjunto de slides é um único ficheiro `index.html`, sem dependências locais. Para juntar outro,
