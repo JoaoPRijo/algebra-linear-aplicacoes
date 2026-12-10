@@ -8,8 +8,10 @@ index.html                         página inicial (lista de materiais)
 slides/
 ├── valores-vetores-proprios/      núcleo, invertibilidade e determinante (revisão), valores e vetores
                                    próprios, polinómio característico, espaços próprios, diagonalização
-└── produto-interno-ortogonalidade/ produto interno, norma, distância, ângulo, ortogonalidade, projeções,
-                                   Gram–Schmidt, projeção num subespaço e distância a um subespaço
+├── produto-interno-ortogonalidade/ produto interno, norma, distância, ângulo, ortogonalidade, projeções,
+│                                  Gram–Schmidt, projeção num subespaço e distância a um subespaço
+└── matrizes-simetricas-formas-quadraticas/ traço e determinante, matrizes simétricas e ortogonais,
+                                   teorema espetral, formas quadráticas e classificação
 ```
 
 Cada conjunto de slides é um único ficheiro `index.html`, sem dependências locais. Para juntar outro,
