@@ -1,21 +1,42 @@
-# Álgebra Linear e Aplicações: materiais interativos
+# Álgebra Linear e Aplicações: slides interativos
 
 Site estático para o GitHub Pages (Licenciatura em MATD, Iscte Sintra, 2026/2027). Não há passo de
 compilação: basta servir esta pasta.
 
 ```
-index.html                         página inicial (lista de materiais)
+index.html                                    página inicial: os temas numerados, pela ordem da matéria
+assets/
+├── css/slides.css                            aspeto comum a todos os slides
+└── js/slides.js                              motor comum: navegação, passos, índice, fórmulas, gráficos,
+                                              perguntas rápidas, flashcards e exercícios aleatórios
 slides/
-├── valores-vetores-proprios/      núcleo, invertibilidade e determinante (revisão), valores e vetores
-                                   próprios, polinómio característico, espaços próprios, diagonalização
-├── produto-interno-ortogonalidade/ produto interno, norma, distância, ângulo, ortogonalidade, projeções,
-│                                  Gram–Schmidt, projeção num subespaço e distância a um subespaço
-└── matrizes-simetricas-formas-quadraticas/ traço e determinante, matrizes simétricas e ortogonais,
-                                   teorema espetral, formas quadráticas e classificação
+├── sistemas-equacoes-lineares/               1. Sistemas de equações lineares
+├── matrizes/                                 2. Matrizes
+├── determinantes/                            3. Determinantes
+├── espacos-lineares/                         4. Espaços lineares
+├── transformacoes-lineares/                  5. Transformações lineares
+├── valores-vetores-proprios/                 6. Valores e vetores próprios
+├── produto-interno-ortogonalidade/           7. Produto interno e ortogonalidade
+└── matrizes-simetricas-formas-quadraticas/   8. Matrizes simétricas e formas quadráticas
 ```
 
-Cada conjunto de slides é um único ficheiro `index.html`, sem dependências locais. Para juntar outro,
-cria-se `slides/<nome>/index.html` e acrescenta-se um cartão em `index.html`.
+## Formato dos slides
+
+Cada tema é um `slides/<nome>/index.html` com o conteúdo e, no fim, os elementos interativos que só ele usa.
+Uma alteração em `assets/` aplica-se a todos os temas.
+
+- **Numeração.** O número do tema está em `<body data-tema="6">`. As secções (6.1, 6.2, …) são numeradas
+  automaticamente, tal como a lista de diapositivos na abertura de cada secção.
+- **Ordem.** Capa, Plano (com «Antes de começar», que liga aos temas necessários), secções da matéria,
+  «Resumo e treino» (`#flashcards`, `#resumo`, `#para-casa`) e «Explorar em casa» (`#explorar`).
+- **Títulos.** «Exercício de exame: …», «Exercício de avaliação: …», «Exercício aleatório: …», «Treino: …» e
+  «Perguntas rápidas: …» recebem uma etiqueta no índice.
+- **Diapositivo.** `<section class="slide" data-id="…" data-title="…" data-sec="…">`. O que tem a classe `step`
+  aparece passo a passo.
+- **Ligações.** Dentro do tema, `<a data-go="id" href="#id">`. Para outro tema, `../matrizes/index.html#produto-def`.
+
+Para juntar um tema, cria-se `slides/<nome>/index.html` a partir de um dos existentes, acrescenta-se o tema à
+lista `TEMAS` em `assets/js/slides.js` (é ela que liga cada tema ao seguinte) e um cartão em `index.html`.
 
 ## Publicar
 
@@ -28,7 +49,8 @@ Settings → Pages → *Deploy from a branch* → `main` / `(root)`. O site fica
 python3 -m http.server 8000
 ```
 
-e abrir <http://localhost:8000>. Abrir o ficheiro com duplo clique também funciona.
+e abrir <http://localhost:8000>. Abrir o ficheiro com duplo clique também funciona, desde que a pasta esteja
+completa.
 
 As fórmulas usam MathJax 3.2.2, carregado do jsDelivr, e os tipos de letra vêm do Google Fonts, por isso é
 preciso ligação à internet.
