@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Álgebra Linear e Aplicações, Iscte Sintra: sistemas de equações lineares, eliminação de Gauss e de Gauss–Jordan, característica, classificação de sistemas e sistemas com parâmetros. Slides interativos com exercícios resolvidos e treinos.">
+<title>1. Sistemas de equações lineares · ALA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-tema="1">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 1 · Licenciatura em MATD</p>
+      <h1>Sistemas de equações lineares</h1>
+      <p class="lead">Como encontrar todas as soluções de várias equações ao mesmo tempo, sem adivinhar?</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span><span><kbd>B</kbd> ecrã preto</span></p>
+    </div>
+    <figure>
+      <svg class="pl cv" viewBox="0 0 400 400" aria-label="Duas retas que rodam em torno do ponto de interseção durante a eliminação de Gauss"></svg>
+      <figcaption><span data-out="cap" style="display:block;min-height:4.2em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-sistemas"><span><b>Equações e sistemas lineares</b><span class="small muted">Definições, três casos possíveis e o que se vê no plano e no espaço.</span></span></li>
+      <li data-go="sec-gauss"><span><b>Eliminação de Gauss</b><span class="small muted">A ideia, a matriz do sistema, as operações elementares e um laboratório para praticar.</span></span></li>
+      <li data-go="sec-escada"><span><b>Escada de linhas e característica</b><span class="small muted">Reconhecer as formas em escada, contar pivots e perceber o que não depende das contas.</span></span></li>
+      <li data-go="sec-resolver"><span><b>Resolver e classificar sistemas</b><span class="small muted">Os três casos lidos na matriz, variáveis livres e dependentes, e exercícios de avaliação.</span></span></li>
+      <li data-go="sec-parametros"><span><b>Sistemas com parâmetros</b><span class="small muted">Discutir um sistema em função de um parâmetro, com exercícios de teste e de exame.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Interpolação, um problema de trânsito e a demonstração que ficou por fazer.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> basta saber resolver equações do 1.º grau e representar uma reta no plano. Tudo o resto constrói-se aqui e volta a ser usado em todos os temas seguintes.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.1: EQUAÇÕES E SISTEMAS LINEARES -->
+<section class="slide secao" data-id="sec-sistemas" data-title="Equações e sistemas lineares" data-sec="Equações e sistemas lineares">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.1</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 1 de 7</p>
+      <h1>Equações e sistemas lineares</h1>
+      <p class="lead">O que é uma equação linear, o que é um sistema, e porque é que só há três casos possíveis: uma solução, nenhuma ou infinitas.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="papelaria" data-title="Um problema para começar" data-sec="Equações e sistemas lineares">
+<div class="wrap">
+  <h2>Um problema para começar</h2>
+<div class="cols">
+<div>
+<div class="box nota"><span class="k">O problema</span>Numa papelaria, <b>1 caderno e 3 canetas</b> custam 10 €. <b>2 cadernos e 5 canetas</b> custam 18 €. Quanto custa cada caderno e cada caneta?</div>
+<div class="box def step"><span class="k">Escolher as incógnitas</span>\(x\): preço do caderno, \(y\): preço da caneta.
+\[\begin{cases}x+3y=10\\2x+5y=18\end{cases}\] </div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Resolver por substituição</span>
+<p class="step">Da 1.ª equação, \(x=10-3y\).</p>
+<p class="step">Na 2.ª: \(2(10-3y)+5y=18\ \Leftrightarrow\ 20-y=18\ \Leftrightarrow\ y=2\).</p>
+<p class="step">Voltando à 1.ª: \(x=10-3\cdot2=4\).</p>
+</div>
+<div class="box ideia step"><span class="k">Resposta</span>O caderno custa 4 € e a caneta 2 €. O par \((x,y)=(4,2)\) verifica as <b>duas</b> equações ao mesmo tempo:
+\[4+3\cdot2=10\quad\text{e}\quad 2\cdot4+5\cdot2=18.\] </div>
+<div class="box nota step"><span class="k">E com mais incógnitas?</span>Com 7 equações e 6 incógnitas a substituição torna-se confusa. Vamos procurar um método que funcione sempre: a <b>eliminação de Gauss</b>.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="equacao-linear" data-title="O que é uma equação linear?" data-sec="Equações e sistemas lineares">
+<div class="wrap">
+  <h2>O que é uma equação linear?</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>Uma <b>equação linear</b> nas variáveis \(x_1,x_2,\dots,x_{\mm}\) é uma equação da forma
+\[a_1x_1+a_2x_2+\dots+a_{\mm}x_{\mm}=b,\]
+em que \(a_1,\dots,a_{\mm}\) (os <b>coeficientes</b>) e \(b\) (o <b>termo independente</b>) são números reais.<br>Se \(b=0\), a equação diz-se <b>homogénea</b>.</div>
+<div class="box ideia step"><span class="k">Como reconhecer</span>Cada variável aparece <b>só multiplicada por um número</b>. Não há variáveis ao quadrado, nem produtos de variáveis, nem variáveis dentro de raízes, senos ou denominadores.</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">São lineares</span>
+<ul><li>\(x+3y=10\)</li><li>\(2x-y+\sqrt2\,z=0\) (homogénea; o coeficiente pode ser qualquer número real)</li><li>\(x=3y-1\), porque se pode escrever \(x-3y=-1\)</li></ul></div>
+<div class="box erro step"><span class="k">Não são lineares</span>
+<ul><li>\(x^2+y=1\) (quadrado)</li><li>\(xy=4\) (produto de variáveis)</li><li>\(\sin x+y=0\) e \(\dfrac1x+y=2\)</li></ul></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-linear" data-title="Treino: é uma equação linear?" data-sec="Equações e sistemas lineares" data-w="banco" data-set="lin">
+<div class="wrap">
+  <h2>Treino: é uma equação linear?</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="qf" data-out="q" style="min-height:5.5em"></div>
+      <div class="opts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Como decidir</span><ol><li>Passar tudo o que tem variáveis para o 1.º membro.</li><li>Ver se cada variável está apenas multiplicada por um número.</li><li>Se sim, olhar para o 2.º membro: se for \(0\), é homogénea.</li></ol></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="sistema" data-title="Sistema de equações lineares" data-sec="Equações e sistemas lineares">
+<div class="wrap">
+  <h2>Sistema de equações lineares</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>Um <b>sistema de \(\nn\) equações lineares</b> em \(\mm\) variáveis é da forma
+\[\begin{cases}a_{11}x_1+a_{12}x_2+\cdots+a_{1\mm}x_{\mm}=b_1\\a_{21}x_1+a_{22}x_2+\cdots+a_{2\mm}x_{\mm}=b_2\\\qquad\vdots\\a_{\nn1}x_1+a_{\nn2}x_2+\cdots+a_{\nn\mm}x_{\mm}=b_{\nn}\end{cases}\]
+O sistema é <b>homogéneo</b> se \(b_1=\dots=b_{\nn}=0\).</div>
+<div class="box def step"><span class="k">Solução e conjunto solução</span>Uma <b>solução</b> é uma lista de valores para as variáveis que verifica <b>todas</b> as equações. O conjunto de todas as soluções é o <b>conjunto solução</b>, \(\CS\)</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">É solução?</span>No sistema da papelaria, \(\begin{cases}x+3y=10\\2x+5y=18\end{cases}\):
+<ul><li>\((4,2)\): \(\ 4+6=10\) ✓ e \(\ 8+10=18\) ✓. <span class="good">É solução.</span></li><li>\((1,3)\): \(\ 1+9=10\) ✓, mas \(\ 2+15=17\neq18\). <span class="bad">Não é solução.</span></li></ul></div>
+<div class="box nota step"><span class="k">Os índices</span>\(a_{ij}\) é o coeficiente da <b>equação \(i\)</b> e da <b>variável \(j\)</b>. Em \(a_{23}\), o \(2\) diz a equação e o \(3\) diz a variável. Vai ser a mesma convenção nas <a href="../matrizes/index.html">matrizes</a>: primeiro a linha, depois a coluna.</div>
+<div class="box erro step"><span class="k">Exercício</span>Verifique se \((10,13,20)\) é solução de \(\begin{cases}x+y+z=43\\-x+y=3\\-2x+z=0\end{cases}\) <span class="step muted">Resposta: sim, \(10+13+20=43\), \(-10+13=3\) e \(-20+20=0\).</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="classificacao" data-title="Classificação de sistemas" data-sec="Equações e sistemas lineares">
+<div class="wrap">
+  <h2>Só há três casos</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--green)"><h3>Possível determinado</h3><p class="small"><b>Uma única</b> solução.</p>\[\begin{cases}x+3y=10\\2x+5y=18\end{cases}\]<p class="small">\(y=2\) e \(x=4\).</p><p class="feel">\(\CS=\{(4,2)\}\)</p></div>
+<div class="card step" style="--c:var(--accent)"><h3>Impossível</h3><p class="small"><b>Nenhuma</b> solução.</p>\[\begin{cases}x+3y=4\\2x+6y=5\end{cases}\]<p class="small">\(x=4-3y\) e \(2(4-3y)+6y=5\Leftrightarrow 8=5\), que é falso para qualquer \(y\).</p><p class="feel">\(\CS=\emptyset\)</p></div>
+<div class="card step" style="--c:var(--blue)"><h3>Possível indeterminado</h3><p class="small"><b>Infinitas</b> soluções.</p>\[\begin{cases}x+3y=2\\3x+9y=6\end{cases}\]<p class="small">\(x=2-3y\) e \(3(2-3y)+9y=6\Leftrightarrow 6=6\), que é sempre verdade: \(y\) fica livre.</p><p class="feel">\(\CS=\{(2-3y,\,y)\colon y\in\R\}\)</p></div>
+</div>
+<div class="cols">
+<div class="box teo step"><span class="k">Teorema</span>Um sistema de equações lineares tem <b>uma</b> solução, <b>nenhuma</b> ou <b>infinitas</b>. Nunca tem, por exemplo, exatamente duas.</div>
+<div class="box nota step"><span class="k">Sistemas homogéneos</span>Um sistema homogéneo tem sempre a <b>solução nula</b>, \(x_1=\dots=x_{\mm}=0\). Por isso nunca é impossível: é possível determinado (só a nula) ou indeterminado.</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="retas" data-title="O que se vê no plano: duas retas" data-sec="Equações e sistemas lineares" data-w="retas">
+<div class="wrap">
+  <h2>Duas equações com duas incógnitas: duas retas</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box ideia"><span class="k">Interpretação geométrica</span>Cada equação \(ax+by=c\) (com \(a\) ou \(b\) não nulo) é uma <b>reta</b>. Resolver o sistema é encontrar os pontos <b>comuns às duas retas</b>.</div>
+<ul><li class="step"><b>Concorrentes</b>: um ponto comum, sistema possível determinado.</li><li class="step"><b>Paralelas</b>: nenhum ponto comum, sistema impossível.</li><li class="step"><b>Coincidentes</b>: todos os pontos da reta, sistema possível indeterminado.</li></ul>
+<div class="box ex step"><span class="k">Experimente</span>Escolha um dos exemplos e depois mexa nos coeficientes da 2.ª equação. O que tem de acontecer a \(a\) e a \(b\) para as retas ficarem paralelas?</div>
+</div>
+<div class="panel nosw">
+<div class="seg" data-out="pre"></div>
+<svg class="pl" style="--plw:43vh" viewBox="0 0 400 400" aria-label="As duas retas do sistema"></svg>
+<div class="ctrl"><label>\(a\) <input type="range" min="-4" max="4" step="1" data-in="a" aria-label="Coeficiente a"></label><label>\(b\) <input type="range" min="-4" max="4" step="1" data-in="b" aria-label="Coeficiente b"></label><label>\(c\) <input type="range" min="-6" max="14" step="1" data-in="c" aria-label="Termo independente c"></label></div>
+<div class="readout" data-out="ro"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="planos" data-title="O que se vê no espaço: três planos" data-sec="Equações e sistemas lineares" data-w="planos">
+<div class="wrap">
+  <h2>Três equações com três incógnitas: três planos</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box ideia"><span class="k">Interpretação geométrica</span>Cada equação \(ax+by+cz=d\) é um <b>plano</b> em \(\R^3\). As soluções do sistema são os pontos <b>comuns aos três planos</b>.</div>
+<div data-out="txt" style="min-height:11.5em"></div>
+<div class="box nota step"><span class="k">Em geral</span>Com \(\nn\) equações e \(\mm\) incógnitas procura-se a interseção de \(\nn\) <b>hiperplanos</b> em \(\R^{\mm}\). Já não se consegue desenhar, mas os três casos continuam a ser os mesmos.</div>
+</div>
+<div class="panel nosw">
+<div class="seg" data-out="pre"></div>
+<svg class="pl" style="--plw:50vh" viewBox="0 0 400 400" aria-label="Três planos no espaço e a sua interseção"></svg>
+<div class="ctrl"><button class="btn" data-act="spin" aria-pressed="true">⟳ Rodar a vista</button><span class="tiny muted">Arraste para rodar.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-sist" data-title="Perguntas rápidas: sistemas" data-sec="Equações e sistemas lineares" data-w="mcq" data-set="sis">
+<div class="wrap">
+  <h2>Perguntas rápidas: sistemas</h2>
+  <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.2: ELIMINAÇÃO DE GAUSS -->
+<section class="slide secao" data-id="sec-gauss" data-title="Eliminação de Gauss" data-sec="Eliminação de Gauss">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.2</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 2 de 7</p>
+      <h1>Eliminação de Gauss</h1>
+      <p class="lead">Trocar um sistema por outro mais simples com as mesmas soluções: primeiro com equações, depois só com os números, numa matriz.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="gauss-ideia" data-title="A ideia da eliminação" data-sec="Eliminação de Gauss" data-w="elim2">
+<div class="wrap">
+  <h2>A ideia da eliminação</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box ideia"><span class="k">Ideia</span>Somar a uma equação um múltiplo de outra <b>não altera as soluções</b> do sistema, mas pode fazer desaparecer uma incógnita.</div>
+<div class="stagebar" data-out="sb"></div>
+<div data-out="st" style="min-height:10.5em"></div>
+<div class="box nota step"><span class="k">O que se vê</span>Somar um múltiplo da outra equação faz a reta <b>rodar em torno do ponto \((4,2)\)</b>. As retas mudam, a interseção não. No fim ficam uma vertical e uma horizontal: a solução lê-se logo.</div>
+<p class="tiny muted step">A solução é a mesma da papelaria. Usa-se outro sistema porque as duas retas desse problema são quase paralelas e mal se distinguiam no desenho.</p>
+</div>
+<div class="panel nosw">
+<svg class="pl" style="--plw:52vh" viewBox="0 0 400 400" aria-label="As retas do sistema em cada passo da eliminação"></svg>
+<div class="lgd"><span><i style="background:var(--blue)"></i>1.ª equação</span><span><i style="background:var(--accent)"></i>2.ª equação</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="gauss-3x3" data-title="Exemplo com três incógnitas" data-sec="Eliminação de Gauss">
+<div class="wrap">
+  <h2>Exemplo com três incógnitas</h2>
+<div class="cols">
+<div class="box ex"><span class="k">1. De cima para baixo: eliminar</span>
+<p>\(\begin{cases}x+y+2z=9\\2x+4y-3z=1\\3x+6y-5z=0\end{cases}\)</p>
+<p class="step">\(\xrightarrow{\substack{L_2-2L_1\\L_3-3L_1}}\begin{cases}x+y+2z=9\\\phantom{x+{}}2y-7z=-17\\\phantom{x+{}}3y-11z=-27\end{cases}\)</p>
+<p class="step">\(\xrightarrow{2L_3-3L_2}\begin{cases}x+y+2z=9\\\phantom{x+{}}2y-7z=-17\\\phantom{x+2y}-z=-3\end{cases}\)</p>
+</div>
+<div>
+<div class="box ex step"><span class="k">2. De baixo para cima: substituir</span>
+<p class="step">\(-z=-3\ \Leftrightarrow\ z=3\)</p>
+<p class="step">\(2y-7\cdot3=-17\ \Leftrightarrow\ 2y=4\ \Leftrightarrow\ y=2\)</p>
+<p class="step">\(x+2+2\cdot3=9\ \Leftrightarrow\ x=1\)</p>
+<p class="step"><b>Solução:</b> \((x,y,z)=(1,2,3)\), sistema possível determinado.</p>
+</div>
+<div class="box nota step"><span class="k">Verificar nas equações iniciais</span>\(1+2+6=9\) ✓ \(\quad 2+8-9=1\) ✓ \(\quad 3+12-15=0\) ✓</div>
+<div class="box ideia step"><span class="k">Como ler \(L_2-2L_1\)</span>À linha 2 subtrai-se o dobro da linha 1, <b>e o resultado fica na linha 2</b>. A linha 1 não muda.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="matriz-aumentada" data-title="Do sistema para a matriz" data-sec="Eliminação de Gauss">
+<div class="wrap">
+  <h2>Do sistema para a matriz</h2>
+<div class="cols">
+<div>
+<div class="box ideia"><span class="k">Só os números interessam</span>Nas contas anteriores as letras nunca mudaram de sítio. Podemos guardar só os coeficientes e os termos independentes numa tabela: uma <b>matriz</b>.</div>
+<div class="box ex step"><span class="k">Exemplo</span>\[\begin{cases}x-y-z=-4\\-x+y-2z=-2\\2x+2y+3z=6\end{cases}\]</div>
+<div class="box def step"><span class="k">Matrizes do sistema</span>\[\underbrace{\begin{bmatrix}1&-1&-1\\-1&1&-2\\2&2&3\end{bmatrix}}_{\text{matriz dos coeficientes}}\qquad\underbrace{\left[\begin{array}{rrr|r}1&-1&-1&-4\\-1&1&-2&-2\\2&2&3&6\end{array}\right]}_{\text{matriz aumentada}}\]</div>
+</div>
+<div>
+<div class="box nota step"><span class="k">Tamanho</span>Um sistema de \(\nn\) equações com \(\mm\) incógnitas tem matriz dos coeficientes \(\nn\times\mm\): uma <b class="cn">linha</b> por equação e uma <b class="cm">coluna</b> por incógnita. A matriz aumentada tem mais uma coluna.</div>
+<div class="box erro step"><span class="k">Atenção às incógnitas que faltam</span>Uma incógnita que não aparece tem coeficiente \(0\):
+\[\begin{cases}x-3y-z+3w=5\\-x+3y-4w=-2\end{cases}\ \longrightarrow\ \left[\begin{array}{rrrr|r}1&-3&-1&3&5\\-1&3&0&-4&-2\end{array}\right]\]</div>
+<div class="box nota step"><span class="k">A barra</span>A barra é só uma separação visual entre os coeficientes e os termos independentes. As operações fazem-se na linha toda.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="operacoes" data-title="Operações elementares sobre as linhas" data-sec="Eliminação de Gauss">
+<div class="wrap">
+  <h2>Operações elementares sobre as linhas</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">As três operações elementares</span>
+<table class="vals"><tr><th>Operação</th><th>Notação</th></tr>
+<tr><td>Trocar duas linhas</td><td>\(L_i\leftrightarrow L_j\)</td></tr>
+<tr><td>Multiplicar uma linha por \(\alpha\neq0\)</td><td>\(\alpha L_i\)</td></tr>
+<tr><td>Somar a uma linha um múltiplo de outra</td><td>\(L_i+\beta L_j\)</td></tr></table></div>
+<div class="box teo step"><span class="k">Porque é que se podem usar</span>Cada uma pode ser desfeita por outra do mesmo tipo. Por isso o sistema novo tem <b>exatamente as mesmas soluções</b> que o anterior: dizem-se <b>equivalentes</b>.</div>
+<div class="box nota step"><span class="k">Duas numa só</span>\(\alpha L_i+\beta L_j\), com \(\alpha\neq0\), multiplica a linha \(i\) por \(\alpha\) e soma-lhe \(\beta\) vezes a linha \(j\). Serve para evitar frações, como em \(2L_3-3L_2\).</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Exemplos</span>
+\[\begin{bmatrix}1&3&10\\2&5&18\end{bmatrix}\xrightarrow{L_2-2L_1}\begin{bmatrix}1&3&10\\0&-1&-2\end{bmatrix}\]
+\[\begin{bmatrix}0&2&4\\1&5&3\end{bmatrix}\xrightarrow{L_1\leftrightarrow L_2}\begin{bmatrix}1&5&3\\0&2&4\end{bmatrix}\]
+\[\begin{bmatrix}1&5&3\\0&2&4\end{bmatrix}\xrightarrow{\frac12L_2}\begin{bmatrix}1&5&3\\0&1&2\end{bmatrix}\]</div>
+<div class="box erro step"><span class="k">Erros frequentes</span>
+<ul><li>Multiplicar uma linha por \(0\): perde-se uma equação.</li><li>Em \(\alpha L_i+\beta L_j\), pôr o resultado na linha \(j\). O resultado fica sempre na <b>linha \(i\)</b>, a primeira que se escreve.</li><li>Usar ao mesmo tempo \(L_1+L_2\) e \(L_2+L_1\): a segunda operação já tem de usar a linha 1 nova.</li></ul></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="gauss-matriz" data-title="Exemplo: eliminação na matriz" data-sec="Eliminação de Gauss">
+<div class="wrap">
+  <h2>Exemplo: a eliminação feita na matriz</h2>
+<p class="small muted" style="margin-top:-.4em">O sistema \(x-y-z=-4,\ \ -x+y-2z=-2,\ \ 2x+2y+3z=6\)</p>
+<div class="cols">
+<div class="box ex"><span class="k">De cima para baixo (Gauss)</span>
+<p>\(\left[\begin{array}{rrr|r}1&-1&-1&-4\\-1&1&-2&-2\\2&2&3&6\end{array}\right]\) \(\xrightarrow{\substack{L_2+L_1\\L_3-2L_1}}\left[\begin{array}{rrr|r}1&-1&-1&-4\\0&0&-3&-6\\0&4&5&14\end{array}\right]\)</p>
+<p class="step">Na 2.ª linha apareceu um zero no sítio do pivot: <b>troca-se</b> com a 3.ª.</p>
+<p class="step">\(\xrightarrow{L_2\leftrightarrow L_3}\left[\begin{array}{rrr|r}1&-1&-1&-4\\0&4&5&14\\0&0&-3&-6\end{array}\right]\)</p>
+<p class="step">A partir daqui já se podia substituir de baixo para cima: \(-3z=-6\) dá \(z=2\), e assim por diante.</p>
+</div>
+<div class="box ex step"><span class="k">De baixo para cima (Gauss–Jordan)</span>
+<p class="step">\(\xrightarrow{-\frac13L_3}\left[\begin{array}{rrr|r}1&-1&-1&-4\\0&4&5&14\\0&0&1&2\end{array}\right]\) \(\xrightarrow{\substack{L_1+L_3\\L_2-5L_3}}\left[\begin{array}{rrr|r}1&-1&0&-2\\0&4&0&4\\0&0&1&2\end{array}\right]\)</p>
+<p class="step">\(\xrightarrow{\frac14L_2}\left[\begin{array}{rrr|r}1&-1&0&-2\\0&1&0&1\\0&0&1&2\end{array}\right]\) \(\xrightarrow{L_1+L_2}\left[\begin{array}{rrr|r}1&0&0&-1\\0&1&0&1\\0&0&1&2\end{array}\right]\)</p>
+<p class="step"><b>Solução:</b> \((x,y,z)=(-1,1,2)\), que se lê diretamente na última coluna.</p>
+<p class="step"><span class="small">Verificação: \(-1-1-2=-4\) ✓, \(\ 1+1-4=-2\) ✓, \(\ -2+2+6=6\) ✓</span></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="laboratorio" data-title="Laboratório: faça a sua eliminação" data-sec="Eliminação de Gauss" data-w="lab">
+<div class="wrap">
+  <h2>Laboratório: faça a sua eliminação</h2>
+<div class="cols c46">
+<div>
+<div class="seg" data-out="pre"></div>
+<div class="small" data-out="sis" style="min-height:5.2em"></div>
+<div class="box nota"><span class="k">Objetivo</span>Escolha as operações e transforme a matriz até à última coluna dar a solução. Pode sempre desfazer, e a <b>dica</b> sugere a operação seguinte.</div>
+<div class="small" data-out="est" style="min-height:4.6em"></div>
+</div>
+<div class="panel">
+<div style="min-height:7.6em;display:flex;align-items:center;justify-content:center"><div data-out="mat" style="font-size:1.25em"></div></div>
+<div class="ctrl"><label>Trocar \(L_i\leftrightarrow L_j\): <select data-in="t1" aria-label="linha"></select><select data-in="t2" aria-label="com a linha"></select></label><button class="btn" data-act="troca">Aplicar</button></div>
+<div class="ctrl"><label>Multiplicar: <input class="num" data-in="m1" value="1/2" aria-label="fator"> \(\times\) <select data-in="m2" aria-label="linha"></select></label><button class="btn" data-act="mult">Aplicar</button></div>
+<div class="ctrl"><label>Combinar: <input class="num" data-in="c1" value="1" aria-label="fator da linha i"> <select data-in="c2" aria-label="linha i"></select> \(+\) <input class="num" data-in="c3" value="-2" aria-label="fator da linha j"> <select data-in="c4" aria-label="linha j"></select></label><button class="btn primary" data-act="comb">Aplicar</button></div>
+<div class="ctrl"><button class="btn" data-act="undo">↶ Desfazer</button><button class="btn" data-act="hint">Dica</button><button class="btn" data-act="reset">Recomeçar</button></div>
+<div class="warn" data-out="msg"></div>
+<div class="readout" data-out="hist"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.3: ESCADA DE LINHAS E CARACTERÍSTICA -->
+<section class="slide secao" data-id="sec-escada" data-title="Escada de linhas e característica" data-sec="Escada de linhas e característica">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.3</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 3 de 7</p>
+      <h1>Escada de linhas e característica</h1>
+      <p class="lead">Quando é que a eliminação acabou? As duas formas em que uma matriz pode ficar, os pivots e a característica.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="escada" data-title="Matriz em escada de linhas" data-sec="Escada de linhas e característica">
+<div class="wrap">
+  <h2>Matriz em escada de linhas</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>O <b>pivot</b> de uma linha é a sua primeira entrada não nula. Uma matriz está em <b>escada de linhas</b> se:
+<ol><li>as linhas nulas, se existirem, estão todas <b>no fim</b>;</li><li>o pivot de cada linha está <b>estritamente à direita</b> do pivot da linha anterior.</li></ol></div>
+<div class="box ideia step"><span class="k">Consequência</span>Por baixo de cada pivot só há zeros. É a forma em que se para a eliminação de cima para baixo (<b>eliminação de Gauss</b>).</div>
+<div class="box ex step"><span class="k">Está em escada</span>
+\[\begin{bmatrix}\boxed{2}&1&0&3\\0&0&\boxed{-5}&1\\0&0&0&\boxed{4}\\0&0&0&0\end{bmatrix}\] <p class="small">Um degrau pode avançar várias colunas, mas nunca desce duas linhas de uma vez.</p></div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Não estão em escada</span>
+\[\underbrace{\begin{bmatrix}1&0&2\\0&1&3\\0&0&0\\0&0&5\end{bmatrix}}_{\text{linha nula acima}}\qquad\underbrace{\begin{bmatrix}1&2&0\\0&1&0\\0&2&0\end{bmatrix}}_{\text{pivots na mesma coluna}}\] \[\underbrace{\begin{bmatrix}0&1&2&3\\4&0&0&5\end{bmatrix}}_{\text{pivot da 2.ª linha à esquerda}}\]</div>
+<div class="box nota step"><span class="k">Como corrigir</span>Nos dois casos da esquerda e de baixo basta uma <b>troca de linhas</b>. No da direita falta <b>eliminar</b>: \(L_3-2L_2\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="escada-reduzida" data-title="Escada de linhas reduzida" data-sec="Escada de linhas e característica">
+<div class="wrap">
+  <h2>Escada de linhas reduzida</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>Uma matriz em escada de linhas está na forma <b>reduzida</b> se, além disso:
+<ol start="3"><li>todos os pivots são iguais a <b>1</b>;</li><li>cada pivot é a <b>única entrada não nula da sua coluna</b> (também há zeros por cima).</li></ol></div>
+<div class="box ideia step"><span class="k">Gauss–Jordan</span>Chega-se à forma reduzida continuando a eliminação, agora de <b>baixo para cima</b>. É a <b>eliminação de Gauss–Jordan</b>.</div>
+<div class="box ex step"><span class="k">Está na forma reduzida</span>
+\[\begin{bmatrix}\boxed{1}&0&2&0&-1\\0&\boxed{1}&3&0&4\\0&0&0&\boxed{1}&5\\0&0&0&0&0\end{bmatrix}\]<p class="small">As colunas 3 e 5 não têm pivot: aí pode haver quaisquer números.</p></div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Da escada para a reduzida</span>
+<p class="step">\(\begin{bmatrix}2&1&5\\0&3&3\end{bmatrix}\) \(\xrightarrow{\frac13L_2}\begin{bmatrix}2&1&5\\0&1&1\end{bmatrix}\)</p>
+<p class="step">\(\xrightarrow{L_1-L_2}\begin{bmatrix}2&0&4\\0&1&1\end{bmatrix}\) \(\xrightarrow{\frac12L_1}\begin{bmatrix}1&0&2\\0&1&1\end{bmatrix}\)</p>
+</div>
+<div class="box erro step"><span class="k">Exercício de avaliação 1, 2026/27, ex. 1</span>Escada, reduzida ou nenhuma?
+\[\underbrace{\begin{bmatrix}2&4&0&1&3\\0&1&5&-1&2\\0&0&0&3&6\\0&0&0&0&2\end{bmatrix}}_{(a)}\quad\underbrace{\begin{bmatrix}1&0&2&0&0\\0&1&-1&0&0\\0&0&0&1&0\\0&0&0&0&1\\0&0&0&0&0\end{bmatrix}}_{(b)}\]
+<p class="step"><b>(a)</b> escada, mas não reduzida: o 1.º pivot é \(2\) e há entradas não nulas por cima dos pivots.</p>
+<p class="step"><b>(b)</b> escada reduzida: pivots iguais a \(1\) e sozinhos nas suas colunas.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-escada" data-title="Treino: escada, reduzida ou nenhuma?" data-sec="Escada de linhas e característica" data-w="banco" data-set="esc">
+<div class="wrap">
+  <h2>Treino: escada, reduzida ou nenhuma?</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="qf" data-out="q" style="min-height:5.5em"></div>
+      <div class="opts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Como decidir</span><ol><li>Marcar o <b>pivot</b> de cada linha (a primeira entrada não nula).</li><li>As linhas nulas estão no fim? Os pivots andam sempre para a direita? Se falhar, <b>nenhuma</b>.</li><li>Os pivots são todos \(1\) e estão sozinhos na coluna? Se sim, é <b>reduzida</b>.</li></ol></div>
+<div class="box erro"><span class="k">Saiu em exame</span>Uma pergunta deste tipo apareceu no 2.º Exame de ALG 2024/25: «Qual das matrizes está na forma de escada de linhas reduzida?»</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="unicidade" data-title="O que não depende das contas" data-sec="Escada de linhas e característica">
+<div class="wrap">
+  <h2>O João e a Ana fazem contas diferentes</h2>
+<div class="cols">
+<div>
+<div class="box ex"><span class="k">A mesma matriz, dois caminhos</span>
+<p>\[\begin{bmatrix}1&2&1\\2&5&3\\3&7&4\end{bmatrix}\]</p>
+<div class="cols" style="gap:.6em"><div class="step"><p><b>João</b> usa \(L_2-2L_1\), \(L_3-3L_1\) e \(L_3-L_2\):</p>\[\begin{bmatrix}\boxed{1}&2&1\\0&\boxed{1}&1\\0&0&0\end{bmatrix}\]</div><div class="step"><p><b>Ana</b> continua com \(2L_2\) e \(L_1+\frac12L_2\):</p>\[\begin{bmatrix}\boxed{1}&3&2\\0&\boxed{2}&2\\0&0&0\end{bmatrix}\]</div></div>
+<p class="step">Na eliminação de Gauss–Jordan chegam os dois a \(\begin{bmatrix}\boxed{1}&0&-1\\0&\boxed{1}&1\\0&0&0\end{bmatrix}\).</p>
+</div>
+</div>
+<div>
+<div class="box teo step"><span class="k">O que é único</span>
+<ul><li>A escada de linhas <b>não é única</b>, mas as <b>posições dos pivots são sempre as mesmas</b>.</li><li>A escada de linhas <b>reduzida é única</b>: não depende das operações escolhidas.</li></ul></div>
+<div class="box ideia step"><span class="k">Para que serve</span>Se as suas contas não ficaram iguais às da resolução, compare as formas <b>reduzidas</b>. Se forem iguais, está tudo certo.</div>
+<div class="box nota step"><span class="k">Conselho</span>Não há uma única ordem correta. Procure pivots iguais a \(1\) ou \(-1\) e linhas com zeros: as contas ficam mais simples.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="caracteristica" data-title="Característica de uma matriz" data-sec="Escada de linhas e característica">
+<div class="wrap">
+  <h2>Característica de uma matriz</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>A <b>característica</b> de uma matriz \(A\), \(\car(A)\), é o <b>número de pivots</b> de uma matriz em escada de linhas obtida de \(A\) por eliminação de Gauss.<br><span class="small muted">Também se chama posto ou <i>rank</i>.</span></div>
+<div class="box nota step"><span class="k">Está bem definida</span>As posições dos pivots são sempre as mesmas, por isso o seu número não depende das contas.</div>
+<div class="box prop step"><span class="k">Limites</span>Cada linha e cada coluna têm no máximo um pivot. Se \(A\) é \(\nn\times\mm\), então
+\[\car(A)\le\nn\qquad\text{e}\qquad\car(A)\le\mm.\]</div>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+\[A=\begin{bmatrix}4&-2&5&-6\\-2&1&2&-4\\2&-1&1&5\\4&-2&2&3\end{bmatrix}\]
+<p class="step">\(\xrightarrow{\substack{2L_2+L_1\\2L_3-L_1\\L_4-L_1}}\begin{bmatrix}4&-2&5&-6\\0&0&9&-14\\0&0&-3&16\\0&0&-3&9\end{bmatrix}\)</p>
+<p class="step">\(\xrightarrow{\substack{3L_3+L_2\\3L_4+L_2}}\begin{bmatrix}4&-2&5&-6\\0&0&9&-14\\0&0&0&34\\0&0&0&13\end{bmatrix}\)</p>
+<p class="step">\(\xrightarrow{\substack{\frac1{34}L_3\\L_4-13L_3}}\begin{bmatrix}\boxed{4}&-2&5&-6\\0&0&\boxed{9}&-14\\0&0&0&\boxed{1}\\0&0&0&0\end{bmatrix}\)</p>
+<p class="step">Três pivots: \(\ \boxed{\car(A)=3}\).</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-car" data-title="Exercício aleatório: característica de uma matriz" data-sec="Escada de linhas e característica" data-w="excar">
+<div class="wrap">
+  <h2>Exercício aleatório: característica de uma matriz</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="tiny muted">Basta chegar à forma de escada de linhas e contar os pivots. Não é preciso reduzir.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.4: RESOLVER E CLASSIFICAR SISTEMAS -->
+<section class="slide secao" data-id="sec-resolver" data-title="Resolver e classificar sistemas" data-sec="Resolver e classificar sistemas">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.4</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 4 de 7</p>
+      <h1>Resolver e classificar sistemas</h1>
+      <p class="lead">Da matriz em escada para a solução: como se lê se o sistema é impossível, possível determinado ou possível indeterminado.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="ler-solucao" data-title="Ler a solução na matriz" data-sec="Resolver e classificar sistemas">
+<div class="wrap">
+  <h2>Ler a solução na matriz</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--accent)"><h3>Impossível</h3>\[\left[\begin{array}{rrr|r}1&1&1&4\\0&2&1&3\\0&0&0&\boxed{1}\end{array}\right]\]<p class="small">Há um pivot na <b>última coluna</b>: a última linha diz \(0x+0y+0z=1\), que é falso.</p><p class="feel">Não é preciso continuar. \(\CS=\emptyset\)</p></div>
+<div class="card step" style="--c:var(--green)"><h3>Possível determinado</h3>\[\left[\begin{array}{rrr|r}\boxed{1}&0&0&-2\\0&\boxed{1}&0&5\\0&0&\boxed{1}&1\end{array}\right]\]<p class="small">Um pivot em <b>cada coluna de incógnita</b>.</p><p class="feel">\(x=-2\), \(y=5\), \(z=1\)</p></div>
+<div class="card step" style="--c:var(--blue)"><h3>Possível indeterminado</h3>\[\left[\begin{array}{rrr|r}\boxed{1}&0&-4&3\\0&\boxed{1}&2&6\\0&0&0&0\end{array}\right]\]<p class="small">A coluna de \(z\) <b>não tem pivot</b>: \(z\) pode ser qualquer número.</p><p class="feel">\(x=3+4z\), \(y=6-2z\), \(z\in\R\)</p></div>
+</div>
+<div class="cols">
+<div class="box def step"><span class="k">Variáveis dependentes e livres</span>As incógnitas das colunas <b>com pivot</b> são <b>dependentes</b>. As das colunas <b>sem pivot</b> são <b>livres</b>: podem tomar qualquer valor e as outras escrevem-se em função delas.</div>
+<div class="box ideia step"><span class="k">Uma linha de zeros não diz nada</span>\([\,0\ \ 0\ \ 0\mid0\,]\) é a equação \(0=0\), sempre verdadeira. O sistema pode ser determinado ou indeterminado: o que conta é haver ou não colunas sem pivot.</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-spi" data-title="Exemplo completo: sistema indeterminado" data-sec="Resolver e classificar sistemas">
+<div class="wrap">
+  <h2>Exemplo completo: um sistema possível indeterminado</h2>
+<div class="cols">
+<div class="box ex"><span class="k">1. Eliminação de Gauss</span>
+<p>\(\begin{cases}2y+4z-w=7\\x+y-2z=9\\2x-8z-2w=-4\\-x+y+6z=3\end{cases}\)</p>
+<p class="step">\(\left[\begin{array}{rrrr|r}0&2&4&-1&7\\1&1&-2&0&9\\2&0&-8&-2&-4\\-1&1&6&0&3\end{array}\right]\)</p>
+<p class="step">\(\xrightarrow{\text{Gauss}}\left[\begin{array}{rrrr|r}\boxed{1}&1&-2&0&9\\0&\boxed{2}&4&-1&7\\0&0&0&\boxed{1}&5\\0&0&0&0&0\end{array}\right]\)</p>
+<p class="step">Três pivots para quatro incógnitas e nenhum na última coluna: <b>possível indeterminado</b>. A variável livre é \(z\) (coluna sem pivot).</p>
+</div>
+<div>
+<div class="box ex step"><span class="k">2. Gauss–Jordan</span>
+\[\left[\begin{array}{rrrr|r}\boxed{1}&0&-4&0&3\\0&\boxed{1}&2&0&6\\0&0&0&\boxed{1}&5\\0&0&0&0&0\end{array}\right]\quad\longrightarrow\quad\begin{cases}x=3+4z\\y=6-2z\\w=5\end{cases}\]</div>
+<div class="box ex step"><span class="k">3. Conjunto solução</span>
+\[\begin{aligned}\CS&=\{(3+4z,\ 6-2z,\ z,\ 5)\colon z\in\R\}\\&=\{(3,6,0,5)+z\,(4,-2,1,0)\colon z\in\R\}\end{aligned}\]</div>
+<div class="box nota step"><span class="k">Cada \(z\) dá uma solução</span>\(z=0\): \((3,6,0,5)\). \(\ z=1\): \((7,4,1,5)\). \(\ z=\frac12\): \((5,5,\frac12,5)\). Experimente substituir uma delas nas quatro equações.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="rouche" data-title="Teorema de Rouché" data-sec="Resolver e classificar sistemas">
+<div class="wrap">
+  <h2>Classificar um sistema: teorema de Rouché</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Teorema de Rouché</span>Seja \([A\mid b]\) a matriz aumentada de um sistema com \(\mm\) incógnitas.
+<ul><li>Se \(\car(A)\lt \car[A\mid b]\), o sistema é <b>impossível</b>.</li><li>Se \(\car(A)=\car[A\mid b]=\mm\), é <b>possível determinado</b>.</li><li>Se \(\car(A)=\car[A\mid b]\lt \mm\), é <b>possível indeterminado</b>, com \(\mm-\car(A)\) variáveis livres.</li></ul></div>
+<div class="box ideia step"><span class="k">Em linguagem de pivots</span>\(\car(A)\lt \car[A\mid b]\) quer dizer que apareceu um pivot na coluna dos termos independentes, isto é, uma linha \([\,0\ \cdots\ 0\mid k\,]\) com \(k\neq0\).</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">O caminho a seguir</span>
+<ol><li>Escrever a matriz aumentada e fazer a <b>eliminação de Gauss</b>.</li><li>Há uma linha \([\,0\cdots0\mid k\,]\), \(k\neq0\)? <b>Impossível</b>, acabou.</li><li>Senão, contar os pivots. Tantos como as incógnitas? <b>Determinado</b>. Menos? <b>Indeterminado</b>.</li><li>Fazer <b>Gauss–Jordan</b> e escrever a solução. No caso indeterminado, as dependentes em função das livres.</li></ol></div>
+<div class="box nota step"><span class="k">Consequências úteis</span>
+<ul><li>Um sistema <b>homogéneo</b> com mais incógnitas do que equações (\(\mm\gt \nn\)) é sempre indeterminado, porque \(\car(A)\le\nn\lt \mm\).</li><li>Mais equações do que incógnitas não quer dizer impossível, e menos equações não quer dizer possível.</li></ul></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="avaliacao-gj" data-title="Exercício de avaliação: Gauss–Jordan" data-sec="Resolver e classificar sistemas">
+<div class="wrap">
+  <h2>Exercício de avaliação: Gauss–Jordan</h2>
+<p class="small muted" style="margin-top:-.4em">Exercício de avaliação 1, 2026/27, ex. 2: representação matricial, Gauss–Jordan e classificação.</p>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Alínea a)</span>\(\begin{cases}-x-3y-2z=0\\x+4y+3z=-1\\2x+3y+2z=2\end{cases}\)</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\left[\begin{array}{rrr|r}-1&-3&-2&0\\1&4&3&-1\\2&3&2&2\end{array}\right]\) \(\xrightarrow{\substack{L_2+L_1\\L_3+2L_1}}\left[\begin{array}{rrr|r}-1&-3&-2&0\\0&1&1&-1\\0&-3&-2&2\end{array}\right]\)</p>
+<p class="step">\(\xrightarrow{L_3+3L_2}\left[\begin{array}{rrr|r}-1&-3&-2&0\\0&1&1&-1\\0&0&1&-1\end{array}\right]\)</p>
+<p class="step">\(\xrightarrow{\substack{L_1+2L_3\\L_2-L_3}}\left[\begin{array}{rrr|r}-1&-3&0&-2\\0&1&0&0\\0&0&1&-1\end{array}\right]\) \(\xrightarrow{\substack{L_1+3L_2\\-L_1}}\left[\begin{array}{rrr|r}1&0&0&2\\0&1&0&0\\0&0&1&-1\end{array}\right]\)</p>
+<p class="step"><b>Possível determinado</b>, \((x,y,z)=(2,0,-1)\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">Alínea b)</span>\(\begin{cases}x+y+z=3\\2x+y-z=2\\3x+2y=5\end{cases}\)</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\left[\begin{array}{rrr|r}1&1&1&3\\2&1&-1&2\\3&2&0&5\end{array}\right]\) \(\xrightarrow{\substack{L_2-2L_1\\L_3-3L_1}}\left[\begin{array}{rrr|r}1&1&1&3\\0&-1&-3&-4\\0&-1&-3&-4\end{array}\right]\)</p>
+<p class="step">\(\xrightarrow{L_3-L_2}\left[\begin{array}{rrr|r}1&1&1&3\\0&-1&-3&-4\\0&0&0&0\end{array}\right]\) \(\xrightarrow{\substack{L_1+L_2\\-L_2}}\left[\begin{array}{rrr|r}1&0&-2&-1\\0&1&3&4\\0&0&0&0\end{array}\right]\)</p>
+<p class="step">Dois pivots, três incógnitas: <b>possível indeterminado</b>, com \(z\) livre.</p>
+<p class="step">\(\CS=\{(-1+2z,\ 4-3z,\ z)\colon z\in\R\}\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exame-gj" data-title="Exercício de exame: resolver e classificar" data-sec="Resolver e classificar sistemas">
+<div class="wrap">
+  <h2>Exercício de exame: resolver e classificar</h2>
+<div class="box erro"><span class="k">1.º Exame 2025/26, ex. 1.a)</span>Escreva a matriz aumentada do sistema, aplique a eliminação de Gauss–Jordan até à forma reduzida, resolva o sistema e caracterize-o quanto ao número de soluções: \(\ \begin{cases}x+y-z=3\\-x-2z=1\\2x+y+z=2\end{cases}\)</div>
+<div class="cols c64">
+<div class="box ex"><span class="k">Resolução</span>
+<p class="step">\(\left[\begin{array}{rrr|r}1&1&-1&3\\-1&0&-2&1\\2&1&1&2\end{array}\right]\) \(\xrightarrow{\substack{L_2+L_1\\L_3-2L_1}}\left[\begin{array}{rrr|r}1&1&-1&3\\0&1&-3&4\\0&-1&3&-4\end{array}\right]\)</p>
+<p class="step">\(\xrightarrow{L_3+L_2}\left[\begin{array}{rrr|r}1&1&-1&3\\0&1&-3&4\\0&0&0&0\end{array}\right]\) \(\xrightarrow{L_1-L_2}\left[\begin{array}{rrr|r}1&0&2&-1\\0&1&-3&4\\0&0&0&0\end{array}\right]\)</p>
+<p class="step">Não há pivot na última coluna e há dois pivots para três incógnitas: <b>possível indeterminado</b>. Dependentes: \(x,y\). Livre: \(z\).</p>
+<p class="step">\(\CS=\{(-1-2z,\ 4+3z,\ z)\colon z\in\R\}\)</p>
+</div>
+<div>
+<div class="box nota step"><span class="k">Verificar em 20 segundos</span>Com \(z=0\): \((-1,4,0)\). \(\ -1+4-0=3\) ✓ \(\ \ 1-0=1\) ✓ \(\ \ -2+4+0=2\) ✓<br>Com \(z=1\): \((-3,7,1)\). \(\ -3+7-1=3\) ✓ \(\ \ 3-2=1\) ✓ \(\ \ -6+7+1=2\) ✓</div>
+<div class="box ideia step"><span class="k">O que se pede sempre</span>Matriz aumentada, <b>todas as operações escritas</b>, forma reduzida, classificação justificada com os pivots e o conjunto solução.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-sistema" data-title="Exercício aleatório: resolver e classificar um sistema" data-sec="Resolver e classificar sistemas" data-w="exsis">
+<div class="wrap">
+  <h2>Exercício aleatório: resolver e classificar um sistema</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="tiny muted">Resolva primeiro no papel. Depois compare passo a passo: as suas operações podem ser outras, mas a forma reduzida tem de ser a mesma.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-classif" data-title="Perguntas rápidas: classificar sistemas" data-sec="Resolver e classificar sistemas" data-w="mcq" data-set="cla">
+<div class="wrap">
+  <h2>Perguntas rápidas: classificar sistemas</h2>
+  <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.5: SISTEMAS COM PARÂMETROS -->
+<section class="slide secao" data-id="sec-parametros" data-title="Sistemas com parâmetros" data-sec="Sistemas com parâmetros">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.5</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 5 de 7</p>
+      <h1>Sistemas com parâmetros</h1>
+      <p class="lead">Quando um dos números é uma letra: para que valores é que o sistema é determinado, indeterminado ou impossível? É uma pergunta habitual nos testes.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="parametros" data-title="Discutir um sistema com um parâmetro" data-sec="Sistemas com parâmetros" data-w="retak">
+<div class="wrap">
+  <h2>Discutir um sistema com um parâmetro</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box ex"><span class="k">Exemplo</span>\(\begin{cases}x+2y=4\\2x+ky=c\end{cases}\) \(\quad\left[\begin{array}{rr|r}1&2&4\\2&k&c\end{array}\right]\) \(\xrightarrow{L_2-2L_1}\left[\begin{array}{rr|r}1&2&4\\0&k-4&c-8\end{array}\right]\)</div>
+<div class="box ideia step"><span class="k">Onde é que o pivot pode desaparecer?</span>O 2.º pivot é \(k-4\). Tudo depende de ele ser ou não zero:
+<ul><li>\(k\neq4\): dois pivots, <b>possível determinado</b>, seja qual for \(c\);</li><li>\(k=4\) e \(c=8\): linha nula, <b>possível indeterminado</b>;</li><li>\(k=4\) e \(c\neq8\): \(0=c-8\neq0\), <b>impossível</b>.</li></ul></div>
+<div class="box erro step"><span class="k">O cuidado a ter</span>Nunca dividir por uma expressão com o parâmetro sem pensar no caso em que ela é <b>zero</b>, nem usar \(\alpha L_i\) com \(\alpha=k-4\): se \(k=4\) é multiplicar por \(0\).</div>
+</div>
+<div class="panel nosw">
+<svg class="pl" style="--plw:44vh" viewBox="0 0 400 400" aria-label="As duas retas em função dos parâmetros k e c"></svg>
+<div class="ctrl"><label>\(k\) <input type="range" min="-2" max="8" step="0.5" value="1" data-in="k" aria-label="Parâmetro k"></label><label>\(c\) <input type="range" min="0" max="16" step="1" value="12" data-in="c" aria-label="Parâmetro c"></label></div>
+<div class="ctrl"><button class="btn" data-act="k48">\(k=4,\ c=8\)</button><button class="btn" data-act="k412">\(k=4,\ c=12\)</button></div>
+<div class="readout" data-out="ro"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="teste-parametro" data-title="Exercício de avaliação: sistema com parâmetro" data-sec="Sistemas com parâmetros">
+<div class="wrap">
+  <h2>Exercício de avaliação: sistema com parâmetro</h2>
+<div class="box erro"><span class="k">1.º Teste 2025/26, ex. 4</span>Seja \(a\in\R\). a) Para que valores de \(a\) é possível determinado, possível indeterminado e impossível este sistema? b) Determine a sua solução geral para \(a=1\). \(\qquad\begin{cases}x-2y+a^2z=0\\y+3z=1\\-x+3y+2z=a\end{cases}\)</div>
+<div class="cols">
+<div class="box ex"><span class="k">a) Discussão</span>
+<p class="step">\(\left[\begin{array}{rrr|r}1&-2&a^2&0\\0&1&3&1\\-1&3&2&a\end{array}\right]\) \(\xrightarrow{L_3+L_1}\left[\begin{array}{rrr|r}1&-2&a^2&0\\0&1&3&1\\0&1&a^2+2&a\end{array}\right]\)</p>
+<p class="step">\(\xrightarrow{L_3-L_2}\left[\begin{array}{rrr|r}1&-2&a^2&0\\0&1&3&1\\0&0&a^2-1&a-1\end{array}\right]\)</p>
+<p class="step">\(a^2-1=(a-1)(a+1)\) anula-se em \(a=1\) e \(a=-1\).</p>
+<ul><li class="step">\(a\neq1\) e \(a\neq-1\): três pivots, <b>possível determinado</b>.</li><li class="step">\(a=1\): última linha \([\,0\ 0\ 0\mid0\,]\), <b>possível indeterminado</b>.</li><li class="step">\(a=-1\): última linha \([\,0\ 0\ 0\mid-2\,]\), <b>impossível</b>.</li></ul>
+</div>
+<div>
+<div class="box ex step"><span class="k">b) Solução para \(a=1\)</span>
+\[\left[\begin{array}{rrr|r}1&-2&1&0\\0&1&3&1\\0&0&0&0\end{array}\right]\xrightarrow{L_1+2L_2}\left[\begin{array}{rrr|r}1&0&7&2\\0&1&3&1\\0&0&0&0\end{array}\right]\]
+\(\CS=\{(2-7z,\ 1-3z,\ z)\colon z\in\R\}\), com \(x,y\) dependentes e \(z\) livre.</div>
+<div class="box nota step"><span class="k">Aproveitar o trabalho</span>Na alínea b) parte-se da matriz em escada da alínea a), só com \(a=1\). Não é preciso recomeçar.</div>
+<div class="box ideia step"><span class="k">Verificação</span>Com \(z=0\): \((2,1,0)\). \(\ 2-2=0\) ✓, \(\ 1=1\) ✓, \(\ -2+3=1\) ✓</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exame-parametro" data-title="Exercício de exame: sistema com parâmetro" data-sec="Sistemas com parâmetros">
+<div class="wrap">
+  <h2>Exercício de exame: sistema com parâmetro</h2>
+<div class="box erro"><span class="k">2.º Exame 2025/26, ex. 1</span>Seja \(a\in\R\). a) Discuta o sistema em função de \(a\). b) Resolva-o por Gauss–Jordan para \(a=3\). \(\qquad\begin{cases}x+y+z=1\\2x+y+az=2\\x+2y+3z=a\end{cases}\)</div>
+<div class="cols">
+<div class="box ex"><span class="k">a) Discussão</span>
+<p class="step">\(\left[\begin{array}{rrr|r}1&1&1&1\\2&1&a&2\\1&2&3&a\end{array}\right]\) \(\xrightarrow{\substack{L_2-2L_1\\L_3-L_1}}\left[\begin{array}{rrr|r}1&1&1&1\\0&-1&a-2&0\\0&1&2&a-1\end{array}\right]\)</p>
+<p class="step">\(\xrightarrow{L_3+L_2}\left[\begin{array}{rrr|r}1&1&1&1\\0&-1&a-2&0\\0&0&a&a-1\end{array}\right]\)</p>
+<ul><li class="step">\(a\neq0\): três pivots, <b>possível determinado</b>.</li><li class="step">\(a=0\): última linha \([\,0\ 0\ 0\mid-1\,]\), <b>impossível</b>.</li></ul>
+<p class="step"><b>Nunca</b> é possível indeterminado: para \(a=0\) o 2.º membro é \(-1\), e não \(0\).</p>
+</div>
+<div>
+<div class="box ex step"><span class="k">b) \(a=3\)</span>
+\[\begin{aligned}&\left[\begin{array}{rrr|r}1&1&1&1\\0&-1&1&0\\0&0&3&2\end{array}\right]\xrightarrow{\frac13L_3}\left[\begin{array}{rrr|r}1&1&1&1\\0&-1&1&0\\0&0&1&\tfrac23\end{array}\right]\\&\xrightarrow{\substack{L_1-L_3\\L_2-L_3}}\left[\begin{array}{rrr|r}1&1&0&\tfrac13\\0&-1&0&-\tfrac23\\0&0&1&\tfrac23\end{array}\right]\xrightarrow{\substack{L_1+L_2\\-L_2}}\left[\begin{array}{rrr|r}1&0&0&-\tfrac13\\0&1&0&\tfrac23\\0&0&1&\tfrac23\end{array}\right]\end{aligned}\]
+\((x,y,z)=\left(-\frac13,\frac23,\frac23\right)\)</div>
+<div class="box nota step"><span class="k">Dois parâmetros</span>No Teste Modelo 2, 2026/27, havia \(a\) e \(b\) e a última linha era \([\,0\ \ 0\ \ a-2\mid1-b\,]\). Discute-se da mesma maneira: \(a\neq2\); \(a=2\) e \(b=1\); \(a=2\) e \(b\neq1\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-parametro" data-title="Exercício aleatório: sistema com parâmetro" data-sec="Sistemas com parâmetros" data-w="expar">
+<div class="wrap">
+  <h2>Exercício aleatório: sistema com parâmetro</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="tiny muted">Tipo de exercício dos testes: (a) discutir o sistema em função de \(a\); (b) resolver no caso indeterminado, se existir.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.6: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.6</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 6 de 7</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é uma equação linear?</div></div><div class="fc-b"><div>Uma equação \(a_1x_1+\dots+a_mx_m=b\): cada variável só aparece multiplicada por um número.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quantas soluções pode ter um sistema linear?</div></div><div class="fc-b"><div>Uma, nenhuma ou infinitas.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Porque é que um sistema homogéneo nunca é impossível?</div></div><div class="fc-b"><div>Porque tem sempre a solução nula.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quais são as três operações elementares?</div></div><div class="fc-b"><div>Trocar linhas, multiplicar uma linha por \(\alpha\neq0\) e somar a uma linha um múltiplo de outra.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Em \(2L_3-3L_2\), que linha muda?</div></div><div class="fc-b"><div>A linha 3. A linha 2 fica como estava.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que uma matriz está em escada de linhas?</div></div><div class="fc-b"><div>Linhas nulas no fim e cada pivot estritamente à direita do pivot da linha anterior.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que falta a uma escada para ser reduzida?</div></div><div class="fc-b"><div>Pivots todos iguais a \(1\) e zeros também por cima de cada pivot.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é \(\car(A)\)?</div></div><div class="fc-b"><div>O número de pivots de uma matriz em escada obtida de \(A\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se vê que um sistema é impossível?</div></div><div class="fc-b"><div>Aparece uma linha \([\,0\cdots0\mid k\,]\) com \(k\neq0\): \(\car(A)\lt \car[A\mid b]\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é uma variável livre?</div></div><div class="fc-b"><div>Uma incógnita cuja coluna não tem pivot. Pode tomar qualquer valor.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quantas variáveis livres tem um sistema possível?</div></div><div class="fc-b"><div>\(m-\car(A)\), em que \(m\) é o número de incógnitas.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que cuidado se tem com um parâmetro?</div></div><div class="fc-b"><div>Separar os casos em que o pivot com o parâmetro se anula. Nunca dividir por ele sem pensar nisso.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Sistema e matriz</h3><p class="small">Uma linha por equação, uma coluna por incógnita e mais uma coluna para os termos independentes: \([A\mid b]\).</p></div>
+<div class="card" style="--c:var(--blue)"><h3>Operações elementares</h3><p class="small">\(L_i\leftrightarrow L_j\), \(\ \alpha L_i\) (\(\alpha\neq0\)), \(\ L_i+\beta L_j\). Não mudam as soluções.</p></div>
+<div class="card" style="--c:var(--green)"><h3>Escada e reduzida</h3><p class="small">Gauss (para baixo) dá a escada. Gauss–Jordan (para cima) dá a reduzida, que é única.</p></div>
+<div class="card" style="--c:var(--accent)"><h3>Classificar</h3><p class="small">\(\car(A)\lt \car[A\mid b]\): impossível. Iguais a \(m\): determinado. Iguais e menores do que \(m\): indeterminado.</p></div>
+<div class="card" style="--c:var(--accent)"><h3>Solução geral</h3><p class="small">Colunas sem pivot: variáveis livres. Escrever as dependentes em função das livres e indicar o conjunto solução.</p></div>
+<div class="card" style="--c:var(--purple)"><h3>Parâmetros</h3><p class="small">Gauss até à última linha e discutir quando é que o último pivot se anula.</p></div>
+</div>
+<div class="box nota step"><span class="k">Onde é que isto volta a aparecer</span>Na <a href="../matrizes/index.html#gauss-jordan-inversa">matriz inversa</a>, nos <a href="../determinantes/index.html#det-gauss">determinantes</a>, na <a href="../espacos-lineares/index.html#independencia">independência linear</a>, nas <a href="../espacos-lineares/index.html#sec-associados">bases do núcleo</a>, na <a href="../transformacoes-lineares/index.html#nucleo">imagem e núcleo</a> e nos <a href="../valores-vetores-proprios/index.html">espaços próprios</a>: quase tudo se reduz a uma eliminação de Gauss.</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1.º Teste 2025/26, ex. 1.b)</span>Resolva por Gauss–Jordan e classifique: \(\begin{cases}x-2y-4z=-1\\2x+7z=-5\\-2x+2y+z=3\end{cases}\)</div>
+<div class="box erro"><span class="k">Teste Modelo 1, 2026/27, ex. 2</span>Seja \(a\in\R\). a) Discuta o sistema. b) Resolva-o no caso possível indeterminado. \(\begin{cases}x+y-z=1\\2x+3y+az=3\\x+ay+3z=2\end{cases}\)</div>
+<div class="box erro"><span class="k">1.º Exame ALG 2024/25</span>Para que valores de \(a\) é possível indeterminado o sistema \(\begin{cases}x-y+az=-1\\-2x+3y=0\\x-2y-z=a^2\end{cases}\)?</div>
+</div>
+<div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span><ol><li>Possível determinado, \((x,y,z)=(1,3,-1)\).</li><li>A última linha é \([\,0\ \ 0\ \ {-(a-2)(a+3)}\mid2-a\,]\). Determinado se \(a\neq2\) e \(a\neq-3\); indeterminado se \(a=2\), com \(\CS=\{(5z,\,1-4z,\,z)\colon z\in\R\}\); impossível se \(a=-3\).</li><li>Só \(a=1\): a última linha é \([\,0\ \ 0\ \ a-1\mid a^2-1\,]\).</li></ol></div>
+<div class="box ideia"><span class="k">Treinar</span>Os exercícios aleatórios geram sempre exemplos novos, com a resolução passo a passo: <a data-go="aleatorio-car" href="#aleatorio-car">característica</a>, <a data-go="aleatorio-sistema" href="#aleatorio-sistema">resolver e classificar</a> e <a data-go="aleatorio-parametro" href="#aleatorio-parametro">sistema com parâmetro</a>. No <a data-go="laboratorio" href="#laboratorio">laboratório</a> pode praticar só as operações.</div>
+<div class="box ex"><span class="k">Mais exercícios</span>Apontamentos de L. Cruz-Filipe e P. Engrácia, secção 1.1 (Resolução de sistemas de equações lineares).</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.7: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.7</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 7 de 7</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: uma parábola por três pontos, o trânsito de um bairro e a razão pela qual a eliminação funciona.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="interpolacao" data-title="Uma parábola por três pontos" data-sec="Explorar em casa" data-w="interp">
+<div class="wrap">
+  <h2>Uma parábola por três pontos</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box nota"><span class="k">O problema</span>Procuramos a curva \(y=a+bx+cx^2\) que passa por três pontos dados. Cada ponto dá uma equação <b>linear nas incógnitas \(a,b,c\)</b> (o \(x\) e o \(y\) são números conhecidos).</div>
+<div data-out="sis" style="min-height:10.5em"></div>
+<div class="box ideia step"><span class="k">Experimente</span>Arraste os pontos. O que acontece se dois pontos ficarem na mesma vertical? E se os três ficarem alinhados?</div>
+</div>
+<div class="panel nosw">
+<svg class="pl" style="--plw:52vh" viewBox="0 0 400 400" aria-label="Três pontos que se arrastam e a parábola que passa por eles"></svg>
+<div class="readout" data-out="ro"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="transito" data-title="O trânsito de um bairro" data-sec="Explorar em casa" data-w="transito">
+<div class="wrap">
+  <h2>O trânsito de um bairro</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box nota"><span class="k">O problema</span>Quatro ruas de sentido único ligam os cruzamentos \(A,B,C,D\). Entram 300 carros por hora em \(A\) e 100 em \(B\). Saem 250 em \(C\) e 150 em \(D\). Em cada cruzamento, <b>o que entra é igual ao que sai</b>.</div>
+<div class="box ex step"><span class="k">O sistema</span>\(\begin{cases}x+y=300&(A)\\x+100=z&(B)\\z+w=250&(C)\\y=w+150&(D)\end{cases}\ \Leftrightarrow\ \begin{cases}x=150-w\\y=150+w\\z=250-w\end{cases}\)</div>
+<div class="box ideia step"><span class="k">Interpretar a variável livre</span>O sistema é <b>possível indeterminado</b>: medir o trânsito numa só rua, \(w\), basta para saber o das outras. Como não há carros negativos, \(0\le w\le150\).</div>
+</div>
+<div class="panel nosw">
+<svg class="fig" viewBox="0 0 440 330" aria-label="Mapa do bairro com o trânsito em cada rua"></svg>
+<div class="ctrl"><label>\(w\) <input type="range" min="-50" max="200" step="10" value="50" data-in="w" aria-label="Trânsito na rua w"></label></div>
+<div class="readout" data-out="ro"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="porque-gauss" data-title="Porque é que a eliminação funciona?" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Porque é que a eliminação funciona?</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Teorema</span>As operações elementares não alteram o conjunto solução de um sistema.</div>
+<div class="box ideia step"><span class="k">Demonstração para \(L_2+\beta L_1\)</span>Sejam \(E_1\colon\ p(x)=b_1\) e \(E_2\colon\ q(x)=b_2\) as duas equações.
+<p class="step">Se \(x\) verifica as duas, então \(q(x)+\beta p(x)=b_2+\beta b_1\), logo verifica também a equação nova. <b>Nenhuma solução se perde.</b></p>
+<p class="step">Se \(x\) verifica \(E_1\) e a equação nova, então \(q(x)=(b_2+\beta b_1)-\beta b_1=b_2\), logo verifica \(E_2\). <b>Nenhuma solução aparece.</b></p>
+</div>
+</div>
+<div>
+<div class="box nota step"><span class="k">O essencial é poder voltar atrás</span>
+<table class="vals"><tr><th>Operação</th><th>Desfaz-se com</th></tr><tr><td>\(L_i\leftrightarrow L_j\)</td><td>\(L_i\leftrightarrow L_j\)</td></tr><tr><td>\(\alpha L_i\)</td><td>\(\frac1\alpha L_i\), que só existe se \(\alpha\neq0\)</td></tr><tr><td>\(L_i+\beta L_j\)</td><td>\(L_i-\beta L_j\)</td></tr></table></div>
+<div class="box ex step"><span class="k">Porque não há exatamente duas soluções</span>Se \(u\) e \(v\) são soluções diferentes de \(Ax=b\), então \(u+t(v-u)\) também é, para qualquer \(t\in\R\): \(A(u+t(v-u))=b+t(b-b)=b\). São infinitas.<br><span class="small muted">(O produto \(Ax\) é definido no <a href="../matrizes/index.html">Tema 2</a>.)</span></div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* perguntas rápidas: [enunciado, opções, índice da certa, explicação] */
+Object.assign(MCQS,{
+ sis:[
+  ["Um sistema de equações lineares pode ter exatamente duas soluções?", ["Sim, se tiver duas incógnitas", "Sim, se tiver duas equações", "Não, nunca", "Só se for homogéneo"], 2, "Se há duas soluções diferentes, há infinitas: duas retas que se cruzam em dois pontos são a mesma reta. Os casos possíveis são uma, nenhuma ou infinitas."],
+  ["Um sistema <b>homogéneo</b>…", ["pode ser impossível", "tem sempre pelo menos uma solução", "tem sempre infinitas soluções", "tem sempre uma única solução"], 1, "A solução nula verifica sempre todas as equações. Pode ser a única ou haver infinitas."],
+  ["Qual dos pares é solução de \\(\\begin{cases}2x-y=3\\\\x+y=0\\end{cases}\\)?", ["\\((0,0)\\)", "\\((2,1)\\)", "\\((1,-1)\\)", "\\((-1,1)\\)"], 2, "\\(2\\cdot1-(-1)=3\\) ✓ e \\(1+(-1)=0\\) ✓. O par \\((2,1)\\) só verifica a 1.ª equação e \\((-1,1)\\) só verifica a 2.ª."],
+  ["As retas \\(x-2y=1\\) e \\(-2x+4y=3\\)…", ["cruzam-se num ponto", "são paralelas e distintas", "são a mesma reta", "são perpendiculares"], 1, "Multiplicando a 1.ª equação por \\(-2\\) fica \\(-2x+4y=-2\\). Os primeiros membros são iguais, mas \\(-2\\neq3\\): o sistema é impossível."],
+  ["Três planos em \\(\\R^3\\) têm uma reta em comum. O sistema correspondente é…", ["possível determinado", "impossível", "possível indeterminado", "homogéneo"], 2, "Uma reta tem infinitos pontos, e cada um deles é uma solução."],
+  ["O sistema formado só pela equação \\(x+y+z=1\\) é…", ["impossível, porque tem mais incógnitas do que equações", "possível determinado", "possível indeterminado", "possível só se \\(z=0\\)"], 2, "É um plano inteiro de soluções: \\(x=1-y-z\\) com \\(y\\) e \\(z\\) livres."]],
+ cla:[
+  ["A eliminação de Gauss deu \\(\\left[\\begin{array}{rrr|r}1&2&0&3\\\\0&1&1&2\\\\0&0&0&0\\end{array}\\right]\\). O sistema é…", ["impossível, porque tem uma linha de zeros", "possível determinado", "possível indeterminado", "não se pode saber sem continuar"], 2, "Não há pivot na última coluna e há dois pivots para três incógnitas: \\(z\\) é livre."],
+  ["A eliminação de Gauss deu \\(\\left[\\begin{array}{rr|r}2&1&3\\\\0&1&1\\\\0&0&0\\end{array}\\right]\\). O sistema é…", ["possível determinado", "possível indeterminado", "impossível", "homogéneo"], 0, "Há duas incógnitas e dois pivots. A linha de zeros não tira nem acrescenta nada: \\(y=1\\) e \\(x=1\\)."],
+  ["A eliminação de Gauss deu \\(\\left[\\begin{array}{rrr|r}1&-1&2&0\\\\0&3&1&5\\\\0&0&0&4\\end{array}\\right]\\). Então…", ["\\(z=4\\)", "\\(z\\) é livre", "não há soluções", "há exatamente uma solução"], 2, "A última linha é \\(0=4\\). Há um pivot na coluna dos termos independentes, logo \\(\\car(A)=2\\lt 3=\\car[A\\mid b]\\)."],
+  ["Um sistema com 3 equações e 5 incógnitas, se for possível, tem…", ["no máximo uma variável livre", "pelo menos duas variáveis livres", "exatamente três variáveis livres", "uma única solução"], 1, "\\(\\car(A)\\le3\\), logo há \\(5-\\car(A)\\ge2\\) variáveis livres."],
+  ["Um sistema homogéneo de 2 equações com 3 incógnitas é…", ["impossível", "possível determinado", "possível indeterminado", "depende dos coeficientes"], 2, "É homogéneo, logo possível. Há no máximo 2 pivots para 3 incógnitas, logo há sempre uma variável livre."],
+  ["Se \\(\\car(A)=3\\) e \\(\\car[A\\mid b]=3\\) num sistema com 3 incógnitas, o sistema é…", ["possível determinado", "possível indeterminado", "impossível", "impossível ou indeterminado"], 0, "As características são iguais (é possível) e iguais ao número de incógnitas (não há variáveis livres)."],
+  ["Qual destas matrizes está na forma de escada de linhas <b>reduzida</b>? <span class=\"src\">(2.º Exame ALG 2024/25)</span>", ["\\(\\begin{bmatrix}1&0&1\\\\0&-1&2\\\\0&0&0\\end{bmatrix}\\)", "\\(\\begin{bmatrix}1&0&3&0\\\\0&1&-2&0\\\\0&0&0&1\\end{bmatrix}\\)", "\\(\\begin{bmatrix}1&0&0\\\\0&0&0\\\\0&0&1\\end{bmatrix}\\)", "\\(\\begin{bmatrix}1&0&1\\\\0&1&2\\\\0&0&1\\\\0&0&0\\end{bmatrix}\\)"], 1, "Na 1.ª há um pivot \\(-1\\). Na 3.ª a linha nula não está no fim. Na 4.ª há entradas não nulas por cima do 3.º pivot. A 2.ª cumpre tudo: a coluna sem pivot pode ter quaisquer números."]]});
+
+/* treinos de classificação */
+Object.assign(BANCOS,{
+ lin:{ops:["linear e homogénea", "linear, mas não homogénea", "não é linear"],it:[
+  ["\\(3x-2y+z=0\\)", 0, "Cada variável só está multiplicada por um número e o termo independente é \\(0\\)."],
+  ["\\(x-4y=7\\)", 1, "É da forma \\(a_1x+a_2y=b\\), com \\(b=7\\neq0\\)."],
+  ["\\(x+yz=2\\)", 2, "O termo \\(yz\\) é um produto de duas variáveis."],
+  ["\\(2x=5y\\)", 0, "Escreve-se \\(2x-5y=0\\): é linear e o termo independente é \\(0\\)."],
+  ["\\(\\sqrt3\\,x+y=1\\)", 1, "\\(\\sqrt3\\) é apenas um coeficiente. O que não pode haver é a raiz de uma variável."],
+  ["\\(\\sqrt{x}+y=1\\)", 2, "A variável \\(x\\) está dentro de uma raiz."],
+  ["\\(x_1+2x_2-x_3+x_4=0\\)", 0, "Linear em quatro variáveis, com termo independente \\(0\\)."],
+  ["\\(x^2-y^2=0\\)", 2, "As variáveis estão ao quadrado. (Termo independente \\(0\\) não chega: primeiro tem de ser linear.)"],
+  ["\\(\\dfrac{x}{2}-\\dfrac{y}{3}=1\\)", 1, "Os coeficientes são \\(\\frac12\\) e \\(-\\frac13\\). Dividir uma variável por um número é multiplicá-la pelo inverso."],
+  ["\\(\\dfrac{2}{x}+y=0\\)", 2, "A variável \\(x\\) está em denominador."],
+  ["\\(x+y=x-3\\)", 1, "Passando tudo para o 1.º membro, fica \\(y=-3\\), que é linear (com coeficiente \\(0\\) em \\(x\\)) e não homogénea."],
+  ["\\(\\cos(\\pi)\\,x+y=0\\)", 0, "\\(\\cos(\\pi)=-1\\) é um número: a equação é \\(-x+y=0\\)."]]}});
+
+/* reta ax+by=c num PlaneB */
+const retaC=(P,a,b,c,st)=>{const n=a*a+b*b;if(n<1e-9)return null;return P.line([-b,a],st,null,[a*c/n,b*c/n])};
+const AZUL='stroke:var(--blue);stroke-width:3',LARJ='stroke:var(--accent);stroke-width:3';
+
+/* capa: as retas rodam em torno da solução enquanto se faz a eliminação */
+W.capa={init(s){const svg=$('svg',s),P=PlaneB(svg,[-1,9,-3,7]),cap=$('[data-out=cap]',s);
+  const F=[[[1,1,6],[2,-1,6]],[[1,1,6],[0,-3,-6]],[[1,0,4],[0,-3,-6]]];
+  const L=['As soluções de \\(x+y=6\\) são os pontos da reta azul. As de \\(2x-y=6\\) são os da reta laranja. Só o ponto \\((4,2)\\) está nas duas.',
+    'Trocar a 2.ª equação por «2.ª − 2 × 1.ª» roda a reta laranja, que fica \\(y=2\\). O ponto comum não se mexe.',
+    'Eliminando \\(y\\) da 1.ª equação, a reta azul fica \\(x=4\\). A solução lê-se logo: \\((4,2)\\).'];
+  function dr(A,B){P.clear();retaC(P,...A,AZUL);retaC(P,...B,LARJ);P.dot([4,2],'var(--green)',7);P.txt([4,2],'(4, 2)','var(--green)',10,-12)}
+  const mix=(u,v,t)=>u.map((x,i)=>x+(v[i]-x)*t);let k=0,stop=null,tm=0;
+  function passo(){const n=(k+1)%3,a=F[k],b=F[n];setTeX(cap,L[n]);stop=animate(1500,u=>{const e=ease(u);dr(mix(a[0],b[0],e),mix(a[1],b[1],e))},()=>{k=n;tm=setTimeout(passo,4200)})}
+  dr(...F[0]);setTeX(cap,L[0]);
+  s._enter=()=>{clearTimeout(tm);if(!RM)tm=setTimeout(passo,3500)};s._leave=()=>{clearTimeout(tm);stop&&stop();k=0;dr(...F[0]);setTeX(cap,L[0])}}};
+
+/* duas retas: a 1.ª é x+y=6, a 2.ª tem coeficientes à escolha */
+W.retas={init(s){const P=PlaneB($('svg',s),[-2,8,-2,8]),I={},ro=$('[data-out=ro]',s);['a','b','c'].forEach(k=>I[k]=$('[data-in='+k+']',s));
+  const PR=[['c','Concorrentes',[2,-1,6]],['p','Paralelas',[2,2,6]],['i','Coincidentes',[2,2,12]]];
+  function dr(){const a=+I.a.value,b=+I.b.value,c=+I.c.value;P.clear();retaC(P,1,1,6,'stroke:var(--blue);stroke-width:'+(a===b&&c===6*a?7:3)+';opacity:'+(a===b&&c===6*a?.45:1));retaC(P,a,b,c,LARJ);
+    const d=b-a;let t;
+    if(!a&&!b)t=c?'<b>0 = '+nf(c)+'</b>: a 2.ª equação é falsa. Sistema <b>impossível</b>.':'<b>0 = 0</b>: a 2.ª equação é sempre verdadeira. Ficam todas as soluções da 1.ª: <b>indeterminado</b>.';
+    else if(d!==0){const y=(c-6*a)/d,x=6-y;P.dot([x,y],'var(--green)',7);t='Retas concorrentes em <b>('+nf(x)+'; '+nf(y)+')</b>. Sistema <b>possível determinado</b>.'}
+    else if(c===6*a)t='A mesma reta: a 2.ª equação é a 1.ª multiplicada por '+nf(a)+'. Sistema <b>possível indeterminado</b>.';
+    else t='Retas paralelas distintas: nenhum ponto comum. Sistema <b>impossível</b>.';
+    setTeX(ro,'\\(\\begin{cases}x+y=6\\\\'+eqT([Q(a),Q(b),Q(c)],['x','y'])+'\\end{cases}\\)<br>'+t)}
+  const set=segBtns($('[data-out=pre]',s),PR.map(p=>[p[0],p[1]]),k=>{const v=PR.find(p=>p[0]===k)[2];I.a.value=v[0];I.b.value=v[1];I.c.value=v[2];dr()});
+  ['a','b','c'].forEach(k=>I[k].addEventListener('input',()=>{$$('[data-out=pre] button',s).forEach(b=>b.setAttribute('aria-pressed','false'));dr()}));set('c')}};
+
+/* três planos no espaço */
+W.planos={init(s){const V=View3D($('svg',s),62,{btn:$('[data-act=spin]',s),az:-2.2,el:.3}),tx=$('[data-out=txt]',s),R=2,C=['var(--blue)','var(--accent)','var(--teal)'];
+  const E=[['pt','Um ponto',[[1,1,1,3],[1,-1,0,0],[0,0,1,1]],'Os três planos cortam-se num único ponto, \\((1,1,1)\\).'],
+    ['rt','Uma reta',[[1,1,1,1],[1,-1,0,0],[2,0,1,1]],'Os três planos têm uma reta em comum. A 3.ª equação é a soma das outras duas: não traz nada de novo.'],
+    ['pr','Prisma',[[1,1,1,1],[1,-1,0,0],[2,0,1,-1]],'Dois a dois os planos cortam-se, mas em três retas paralelas. Nenhum ponto está nos três.'],
+    ['pa','Paralelos',[[1,1,1,1],[1,1,1,-1],[1,-1,0,0]],'Os dois primeiros planos são paralelos: nenhum ponto pode estar nos dois.']];
+  let cu=E[0];const cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  function inter(p,q){const n=p.slice(0,3),m=q.slice(0,3),d=cr(n,m),dd=dot3(d,d);if(dd<1e-9)return null;/* ponto da reta comum */const p0=mul3(1/dd,add3(mul3(p[3],cr(m,d)),mul3(q[3],cr(d,n))));
+    let t0=-1e9,t1=1e9;for(let i=0;i<3;i++){if(Math.abs(d[i])<1e-9){if(Math.abs(p0[i])>R+1e-9)return null;continue}const a=(-R-p0[i])/d[i],b=(R-p0[i])/d[i];t0=Math.max(t0,Math.min(a,b));t1=Math.min(t1,Math.max(a,b))}
+    return t0<t1?[add3(p0,mul3(t0,d)),add3(p0,mul3(t1,d))]:null}
+  V.draw=()=>{V.clear();V.axes(2.35);const M=cu[2];M.forEach((p,i)=>plano3(V,p,R,C[i],.15));const k=cu[0];
+    [[0,1],[0,2],[1,2]].forEach(([i,j])=>{const l=inter(M[i],M[j]);if(l)V.ln(l[0],l[1],k==='rt'?'stroke:var(--green);stroke-width:4;stroke-linecap:round':'stroke:var(--ink);stroke-width:1.6;opacity:.65;stroke-dasharray:5 4')});
+    if(k==='pt')V.dot([1,1,1],'var(--green)',7)};
+  segBtns($('[data-out=pre]',s),E.map(e=>[e[0],e[1]]),k=>{cu=E.find(e=>e[0]===k);txt();V.draw()});
+  function txt(){const e=elim(cu[2],{cols:3}),r=e.piv.length,imp=e.R.some((l,i)=>i>=r&&!qz(l[3]));
+    setTeX(tx,'<p class="small">\\('+sisT(cu[2],['x','y','z'])+'\\)</p><p class="small">'+cu[3]+'</p><p class="feel">Sistema <b>'+(imp?'impossível':r===3?'possível determinado':'possível indeterminado')+'</b>.</p>')}
+  txt();V.draw();s._enter=()=>V.start();s._leave=()=>V.stop()}};
+
+/* eliminação num sistema 2×2: as retas rodam em torno da solução */
+W.elim2={init(s){const P=PlaneB($('svg',s),[-1,9,-3,7]),tx=$('[data-out=st]',s);
+  const F=[[[1,1,6],[2,-1,6]],[[1,1,6],[0,-3,-6]],[[1,1,6],[0,1,2]],[[1,0,4],[0,1,2]]];
+  const L=[['O sistema inicial. As duas equações têm \\(x\\) e \\(y\\).'],['Subtrai-se à 2.ª equação o dobro da 1.ª. O \\(x\\) desaparece: \\((2x-y)-2(x+y)=6-2\\cdot6\\).'],['Multiplicar uma equação por um número diferente de zero não muda a reta. Já temos \\(y=2\\).'],['Subtrai-se à 1.ª equação a 2.ª, e desaparece o \\(y\\). Fica \\(x=4\\).']];
+  let k=0,at=F[0],stop=null;
+  function dr(A){P.clear();retaC(P,...A[0],AZUL);retaC(P,...A[1],LARJ);P.dot([4,2],'var(--green)',7);P.txt([4,2],'(4, 2)','var(--green)',10,-12)}
+  function ir(i){stop&&stop();const a=at,b=F[i].map((l,j)=>l[0]*a[j][0]+l[1]*a[j][1]<0?l.map(x=>-x):l);
+    stop=animate(i===k?1:1100,u=>{const e=ease(u);at=a.map((l,j)=>l.map((x,m)=>x+(b[j][m]-x)*e));dr(at)},()=>{at=F[i]});k=i;
+    setTeX(tx,'<p>\\[\\begin{cases}'+F[i].map(l=>eqT(l.map(toQ),['x','y'])).join('\\\\')+'\\end{cases}\\]</p><p class="small">'+L[i][0]+'</p>')}
+  const sb=stageBar($('[data-out=sb]',s),['Início','\\(L_2-2L_1\\)','\\(-\\frac13L_2\\)','\\(L_1-L_2\\)'],ir);sb.set(0)}};
+
+/* escada? reduzida? devolve {esc, red, piv} */
+function forma(M,mc){const n=M.length,piv=[];let last=-1,zero=false,esc=true;
+  for(let i=0;i<n;i++){const c=M[i].findIndex(x=>!qz(toQ(x)));if(c<0){zero=true;continue}if(zero||c<=last)esc=false;last=c;piv.push([i,c])}
+  const red=esc&&piv.every(([i,c])=>qeq(toQ(M[i][c]),Q(1))&&M.every((r,k)=>k===i||qz(toQ(r[c]))));return{esc:esc,red:red,piv:piv}}
+
+/* laboratório de operações elementares */
+W.lab={init(s){const G=k=>$('[data-in='+k+']',s),mat=$('[data-out=mat]',s),msg=$('[data-out=msg]',s),hi=$('[data-out=hist]',s),est=$('[data-out=est]',s),sis=$('[data-out=sis]',s);let M,M0,H=[];
+  const ler=t=>{t=t.trim().replace('−','-').replace(',','.');let m=t.match(/^([+-]?\d+)(?:\/([1-9]\d*))?$/);if(m)return Q(+m[1],m[2]?+m[2]:1);m=t.match(/^([+-]?\d*)\.(\d{1,3})$/);if(m){const d=Math.pow(10,m[2].length);return Q(Math.round(parseFloat(t)*d),d)}return null};
+  function sel(n){['t1','t2','m2','c2','c4'].forEach(k=>{G(k).innerHTML=[...Array(n)].map((_,i)=>'<option value="'+i+'">L'+'₁₂₃₄'[i]+'</option>').join('')});G('t2').value=1;G('c2').value=1;G('c4').value=0}
+  function ver(){const n=M.length,mc=M[0].length-1,f=forma(M);setTeX(mat,'\\('+barT(M,1)+'\\)');
+    let t='Escada de linhas: <b class="'+(f.esc?'good':'')+'">'+(f.esc?'sim':'ainda não')+'</b> · Forma reduzida: <b class="'+(f.red?'good':'')+'">'+(f.red?'sim':'ainda não')+'</b>';
+    if(f.esc){const p=f.piv.map(x=>x[1]),imp=p.includes(mc);t+='<br>'+(imp?'Há um pivot na última coluna: sistema <b>impossível</b>. Não é preciso continuar.':p.length===mc?'Um pivot por incógnita: <b>possível determinado</b>.':'Há '+(mc-p.length===1?'uma coluna':mc-p.length+' colunas')+' sem pivot: <b>possível indeterminado</b>.');
+      if(f.red&&!imp){const g=solGer(M,p,mc);t+='<br>Solução: \\('+(g.free.length?g.eqs.join(',\\ ')+',\\ '+g.free.map(j=>g.vars[j]+'\\in\\mathbb R').join(',\\ '):'('+varsN(mc).join(',')+')='+vecT(g.part))+'\\)'}}
+    setTeX(est,t);setTeX(hi,H.length?'<b>'+H.length+(H.length===1?' operação':' operações')+':</b> '+H.map(h=>'\\('+h[1]+'\\)').join(', '):'Ainda não fez nenhuma operação.')}
+  function ap(op,N){H.push([M,op]);M=N;msg.textContent='';ver()}
+  function nova(A){M0=A;M=A.map(r=>r.map(toQ));H=[];sel(M.length);msg.textContent='';setTeX(sis,'\\('+sisT(M,varsN(M[0].length-1))+'\\)');ver()}
+  $('[data-act=troca]',s).addEventListener('click',()=>{const i=+G('t1').value,j=+G('t2').value;if(i===j){msg.textContent='Escolha duas linhas diferentes.';return}const N=M.slice();N[i]=M[j];N[j]=M[i];ap('L_'+(Math.min(i,j)+1)+'\\leftrightarrow L_'+(Math.max(i,j)+1),N)});
+  const co=(q,pr)=>qeq(q,Q(1))?'':qeq(q,Q(-1))?'-':qT(q);
+  $('[data-act=mult]',s).addEventListener('click',()=>{const q=ler(G('m1').value),i=+G('m2').value;if(!q){msg.textContent='Escreva um número, por exemplo 3, -2 ou 1/2.';return}if(qz(q)){msg.textContent='Não se pode multiplicar uma linha por 0: perdia-se uma equação.';return}ap(co(q)+'L_'+(i+1),M.map((r,k)=>k===i?r.map(x=>qmul(q,x)):r))});
+  $('[data-act=comb]',s).addEventListener('click',()=>{const a=ler(G('c1').value),b=ler(G('c3').value),i=+G('c2').value,j=+G('c4').value;if(!a||!b){msg.textContent='Escreva dois números, por exemplo 1 e -2, ou 1/2.';return}if(i===j){msg.textContent='As duas linhas têm de ser diferentes.';return}if(qz(a)){msg.textContent='O fator da linha que muda não pode ser 0.';return}if(qz(b)){msg.textContent='Com fator 0 a outra linha não entra na conta.';return}
+    ap(co(a)+'L_'+(i+1)+(b.n<0?'':'+')+co(b)+'L_'+(j+1),M.map((r,k)=>k===i?r.map((x,c)=>qadd(qmul(a,x),qmul(b,M[j][c]))):r))});
+  $('[data-act=undo]',s).addEventListener('click',()=>{if(H.length){M=H.pop()[0];msg.textContent='';ver()}});
+  $('[data-act=reset]',s).addEventListener('click',()=>nova(M0));
+  $('[data-act=hint]',s).addEventListener('click',()=>{const f=forma(M);if(f.red||(f.esc&&f.piv.some(p=>p[1]===M[0].length-1))){msg.textContent='Já terminou: a conclusão está à esquerda.';return}const e=elim(M,{cols:M[0].length-1,jordan:true});const o=e.ch[1];setTeX(msg,o?'Sugestão: \\('+o.ops[0]+'\\)':'Já terminou.')});
+  [G('m1'),G('c1'),G('c3')].forEach(i=>i.addEventListener('keydown',e=>e.stopPropagation()));
+  const PR={a:[[1,3,10],[2,5,18]],b:[[1,1,2,9],[2,4,-3,1],[3,6,-5,0]],c:[[1,-1,-1,-4],[-1,1,-2,-2],[2,2,3,6]]};
+  const seg=$('[data-out=pre]',s);segBtns(seg,[['a','Papelaria'],['b','3 × 3'],['c','Com troca']],k=>nova(PR[k]));
+  const b=document.createElement('button');b.type='button';b.textContent='↻ Aleatório';b.addEventListener('click',()=>{$$('button',seg).forEach(x=>x.setAttribute('aria-pressed','false'));nova(gerSis(pick(['d','d','i','n'])).A)});seg.appendChild(b);nova(PR.a)}};
+
+/* ---------- geradores ---------- */
+const nz=m=>{let x=0;while(!x)x=rnd(2*m+1)-m;return x};
+/* mistura as linhas de uma matriz em escada com operações elementares inteiras */
+function mistura(R,lim){for(let t=0;t<200;t++){let M=R.map(r=>r.slice());const n=M.length;for(let i=1;i<n;i++)for(let j=0;j<i;j++){const f=rnd(5)-2;M[i]=M[i].map((x,k)=>x+f*R[j][k])}
+    const f=rnd(3)-1;if(n>2&&f)M[0]=M[0].map((x,k)=>x+f*R[1][k]);if(Math.random()<.5)M=shuf(M);
+    if(maxAbs(M)<=lim&&M.every(r=>r.some(x=>x))&&M.every((r,i)=>M.every((q,j)=>j<=i||(r.some((x,k)=>x!==q[k])&&r.some((x,k)=>x!==-q[k])))))return M}return null}
+const simples=(e,lim)=>e.ch.every(c=>c.M.every(r=>r.every(x=>{x=toQ(x);return Math.abs(x.n)<=lim&&x.d<=3})));
+/* sistema aleatório: d determinado, i indeterminado, n impossível */
+function gerSis(tp){for(let t=0;t<4000;t++){const mc=tp!=='d'&&Math.random()<.25?4:3,n=3,sol=[...Array(mc)].map(()=>rnd(7)-3);let R=[];
+    const r=tp==='d'?3:(tp==='i'&&mc===4&&Math.random()<.4?3:2),P=tp==='d'?[0,1,2]:(r===3?pick([[0,1,2],[0,1,3],[0,2,3]]):pick(mc===3?[[0,1],[0,1],[0,2]]:[[0,1],[0,2],[0,1]]));
+    for(let i=0;i<n;i++){const l=Array(mc+1).fill(0);if(i<r){l[P[i]]=i===0?pick([1,1,-1,2]):pick([1,-1,1,2,-1,3]);for(let j=P[i]+1;j<mc;j++)l[j]=rnd(7)-3;l[mc]=l.slice(0,mc).reduce((s,x,j)=>s+x*sol[j],0)}else if(tp==='n')l[mc]=nz(3);R.push(l)}
+    const A=mistura(R,9);if(!A)continue;const e=elim(A,{cols:mc,jordan:true});if(!simples(e,30))continue;if(A.some(l=>l.slice(0,mc).every(x=>!x)))continue;
+    if([...Array(mc).keys()].some(j=>A.every(l=>!l[j])))continue;return{A:A,mc:mc,e:e,tp:tp}}return null}
+
+/* característica */
+W.excar={init(s){exAleat(s,[['33','3 × 3'],['34','3 × 4'],['44','4 × 4']],tp=>{const n=+tp[0],m=+tp[1];for(let t=0;t<3000;t++){const r=pick(n===3?[1,2,2,2,3]:[2,2,3,3,4]);let P=shuf([...Array(m).keys()]).slice(0,r).sort((a,b)=>a-b);if(P[0]!==0&&Math.random()<.8)continue;
+    const R=[...Array(n)].map((_,i)=>{const l=Array(m).fill(0);if(i<r){l[P[i]]=pick([1,-1,2,1,3]);for(let j=P[i]+1;j<m;j++)l[j]=rnd(7)-3}return l});const A=mistura(R,9);if(!A)continue;const e=elim(A);if(!simples(e,40)||e.ch.length<2)continue;
+    const k=e.piv.length;let h=XS('1. Eliminação de Gauss',cadH(e.ch,0,e.piv));
+    h+=XS('2. Contar os pivots','Há <b>'+k+(k===1?' pivot':' pivots')+'</b>, na'+(k===1?' coluna ':'s colunas ')+listaT(e.piv.map(c=>String(c+1)))+'.');
+    h+=XS('Conclusão','\\[\\car(A)='+k+'\\]'+(k===Math.min(n,m)?'<span class="small">É o valor máximo possível para uma matriz \\('+n+'\\times'+m+'\\).</span>':'<span class="small">'+(n-k===1?'Ficou uma linha nula: essa linha não trazia informação nova.':'Ficaram '+(n-k)+' linhas nulas.')+'</span>'),true);
+    return{en:'<p>Determine a característica de</p>\\[A='+matT(A)+'\\]',h:h}}return null})}};
+
+/* resolver e classificar */
+W.exsis={init(s){exAleat(s,[['q','Qualquer caso'],['d','Determinado'],['i','Indeterminado'],['n','Impossível']],tp=>{const S0=gerSis(tp==='q'?pick(['d','i','i','n']):tp);if(!S0)return null;const{A,mc,e}=S0,v=varsN(mc),G=e.ch.slice(0,e.esc+1),J=e.ch.slice(e.esc),r=e.piv.length;
+    const imp=S0.tp==='n';let h=XS('1. Matriz aumentada e eliminação de Gauss',cadH(G,1,imp?null:e.piv));
+    if(imp){const k=qT(e.ch[e.esc].M[r][mc]);h+=XS('2. Classificar','A linha \\('+(r+1)+'\\) diz \\(0='+k+'\\), que é falso: há um pivot na coluna dos termos independentes, \\(\\car(A)='+r+'\\lt'+(r+1)+'=\\car[A\\mid b]\\).');h+=XS('Conclusão','O sistema é <b>impossível</b>: \\(\\CS=\\emptyset\\).',true);return{en:enun(),h:h}}
+    const g=solGer(e.R,e.piv,mc,v),fr=g.free.map(j=>v[j]);
+    h+=XS('2. Classificar',r===mc?'Há '+r+' pivots para '+mc+' incógnitas e nenhum na última coluna: <b>possível determinado</b>.':'Há '+r+' pivots para '+mc+' incógnitas e nenhum na última coluna: <b>possível indeterminado</b>. '+(fr.length===1?'Variável livre: \\('+fr[0]+'\\).':'Variáveis livres: \\('+fr.join('\\) e \\(')+'\\).'));
+    if(J.length>1)h+=XS('3. Gauss–Jordan (de baixo para cima)',cadH(J,1));
+    const ver=x=>A.map(l=>l.slice(0,mc).map((c,j)=>[c,x[j]]).filter(p=>p[0]).map(([c,y])=>c+'\\cdot'+ppT(y)).join('+').replace(/\+-/g,'-').replace(/(^|[+-])1\\cdot/g,'$1')+'='+l[mc]+'\\ ✓').join('\\\\');
+    if(!fr.length)h+=XS('Solução','\\[('+v.join(',')+')='+vecT(g.part)+'\\]<span class="small">Verificação: \\(\\begin{aligned}&'+ver(g.part).replace(/\\\\/g,'\\\\&')+'\\end{aligned}\\)</span>',true);
+    else h+=XS('Solução geral','\\[\\CS=\\{('+g.comp.join(',\\ ')+')\\colon '+fr.join(',')+'\\in\\R\\}\\]<span class="small">Verificação com '+fr.map(x=>'\\('+x+'=0\\)').join(' e ')+', em que a solução é \\('+vecT(g.part)+'\\): \\(\\begin{aligned}&'+ver(g.part).replace(/\\\\/g,'\\\\&')+'\\end{aligned}\\)</span>',true);
+    return{en:enun(),h:h};
+    function enun(){return'<p>Resolva o sistema pelo método de Gauss–Jordan e classifique-o.</p>\\['+sisT(A,v)+'\\]'}})}};
+
+/* polinómio em a: [c0,c1,c2] → TeX */
+const pA=c=>{let t='';for(let k=c.length-1;k>=0;k--){const x=c[k]||0;if(!x)continue;t+=(x<0?'-':t?'+':'')+(Math.abs(x)===1&&k?'':Math.abs(x))+(k===2?'a^2':k===1?'a':'')}return t||'0'};
+const pAd=(p,q,f)=>[0,1,2].map(i=>(p[i]||0)+(f===undefined?1:f)*(q[i]||0)),pEv=(p,a)=>(p[0]||0)+(p[1]||0)*a+(p[2]||0)*a*a;
+const augA=M=>'\\left[\\begin{array}{rrr|r}'+M.map(r=>r.map(pA).join('&')).join('\\\\')+'\\end{array}\\right]';
+/* a linha 3 da escada é [0 0 f(a) | g(a)] */
+function gerPar(tp){for(let t=0;t<3000;t++){const p=rnd(5)-2,q=rnd(5)-2,r=rnd(5)-2,s=nz(3),w=rnd(5)-2,al=nz(2),be=nz(3),ga=nz(2),u=tp==='2'?1+rnd(3):nz(3),k=pick([1,1,-1,2]);let f,g,fT,z;
+    if(tp==='2'){if(Math.random()<.6){f=[-u*u,0,1];fT='(a-'+u+')(a+'+u+')';z=[u,-u]}else{f=[0,-u,1];fT='a(a-'+u+')';z=[0,u]}g=pick([[-k*z[0],k,0],[-k*z[1],k,0],[k,0,0],[-k*z[0],k,0]])}
+    else{f=[-u,1,0];fT='';z=[u];g=pick([[-k*u,k,0],[k,0,0],[-u*u,0,1],[-k*u,k,0]])}
+    const c=x=>[x,0,0],R=[[c(1),c(p),c(q),c(r)],[c(0),c(1),c(s),c(w)],[c(0),c(0),f,g]];
+    const E2=R[1].map((x,j)=>pAd(x,R[0][j],al)),M1=R[2].map((x,j)=>pAd(x,R[1][j],ga)),E3=M1.map((x,j)=>pAd(x,R[0][j],be));const A=[R[0],E2,E3];
+    if(A.flat().some(x=>x.some(y=>Math.abs(y)>9))||M1.some(x=>x.some(y=>Math.abs(y)>12)))continue;if(!p&&!q)continue;
+    return{A:A,B:[R[0],R[1],M1],C:R,f:f,g:g,fT:fT,z:z,al:al,be:be,ga:ga}}return null}
+const opA=(i,f,j)=>'L_'+i+(f>0?'-':'+')+(Math.abs(f)===1?'':Math.abs(f))+'L_'+j;
+W.expar={init(s){exAleat(s,[['1','Um valor especial'],['2','Dois valores especiais']],tp=>{const P=gerPar(tp);if(!P)return null;const ev=(M,a)=>M.map(r=>r.map(x=>pEv(x,a))),v=['x','y','z'];
+    const lin=r=>{let t='';r.slice(0,3).forEach((c,j)=>{const cs=pA(c);if(cs==='0')return;const nt=c.filter(x=>x).length;const e=nt>1?'('+cs+')':(cs==='1'?'':cs==='-1'?'-':cs);t+=(t&&e[0]!=='-'?'+':'')+e+v[j]});return t+'='+pA(r[3])};
+    const cond=P.z.map(z=>'a\\neq'+z).join('\\ \\text{e}\\ '),spi=P.z.filter(z=>pEv(P.g,z)===0),si=P.z.filter(z=>pEv(P.g,z)!==0);
+    let h=XS('1. Matriz aumentada e eliminação de Gauss','<div class="cad"><span>\\('+augA(P.A)+'\\)</span><span>\\('+setaT([opA(2,P.al,1),opA(3,P.be,1)])+augA(P.B)+'\\)</span><span>\\('+setaT([opA(3,P.ga,2)])+augA(P.C)+'\\)</span></div>');
+    h+=XS('2. Quando é que o último pivot se anula?','\\['+pA(P.f)+(P.fT?'='+P.fT:'')+'=0\\ \\Leftrightarrow\\ '+P.z.map(z=>'a='+z).join('\\ \\text{ou}\\ ')+'\\]');
+    h+=XS('3. Discussão','<ul><li>\\('+cond+'\\): três pivots, <b>possível determinado</b>.</li>'+P.z.map(z=>{const g=pEv(P.g,z);return'<li>\\(a='+z+'\\): a última linha é \\([\\,0\\ \\ 0\\ \\ 0\\mid'+g+'\\,]\\), '+(g===0?'<b>possível indeterminado</b>.':'<b>impossível</b>.')+'</li>'}).join('')+'</ul>');
+    let a0,tit;if(spi.length){a0=spi[0];tit='4. Resolver no caso indeterminado, \\(a='+a0+'\\)'}else{const c=[0,1,-1,2,-2,3,-3,4,-4].filter(a=>pEv(P.f,a)!==0&&pEv(P.g,a)%pEv(P.f,a)===0);if(!c.length)return null;a0=c[0];tit='4. Nunca é indeterminado. Resolver, por exemplo, para \\(a='+a0+'\\)'}
+    const e=elim(ev(P.C,a0),{cols:3,jordan:true}),g=solGer(e.R,e.piv,3,v);if(!simples(e,40))return null;
+    h+=XS(tit,cadH(e.ch,1));
+    h+=XS('Solução',g.free.length?'\\[\\CS=\\{('+g.comp.join(',\\ ')+')\\colon z\\in\\R\\}\\]':'\\[(x,y,z)='+vecT(g.part)+'\\]',true);
+    return{en:'<p>Seja \\(a\\in\\R\\). a) Discuta o sistema em função de \\(a\\). b) '+(spi.length?'Resolva-o no caso possível indeterminado.':'Resolva-o para \\(a='+a0+'\\).')+'</p>\\[\\begin{cases}'+P.A.map(lin).join('\\\\')+'\\end{cases}\\]',h:h}})}};
+
+/* treino: escada, reduzida ou nenhuma */
+BANCOS.esc={ops:['escada, mas não reduzida','escada reduzida','nenhuma das duas'],gen(){const n=pick([3,3,4]),m=n===4?4:pick([4,4,5]);for(let t=0;t<500;t++){const r=n===4?pick([2,3,3]):pick([2,2,3]),P=shuf([...Array(m).keys()]).slice(0,r).sort((a,b)=>a-b);if(P[0]>1)continue;
+    const tp=rnd(3);let M=[...Array(n)].map((_,i)=>{const l=Array(m).fill(0);if(i<r){l[P[i]]=1;for(let j=P[i]+1;j<m;j++)if(!P.includes(j))l[j]=rnd(7)-3}return l}),ex;
+    if(tp===1)ex='Os pivots são todos \\(1\\), andam para a direita e estão sozinhos nas suas colunas'+(r<n?', e as linhas nulas estão no fim':'')+'. As colunas sem pivot podem ter quaisquer números.';
+    else if(tp===0){const md=rnd(2);if(md===0){const i=rnd(r),f=pick([2,3,-1,-2]);M[i]=M[i].map(x=>x*f);ex='Está em escada, mas o pivot da linha '+(i+1)+' é \\('+f+'\\) e não \\(1\\).'}else{const i=1+rnd(r-1),k=rnd(i),f=nz(3);M[k][P[i]]=f;ex='Está em escada, mas por cima do pivot da linha '+(i+1)+' há um \\('+f+'\\): falta continuar de baixo para cima.'}}
+    else{const md=rnd(3);if(md===0){const i=rnd(r-1);const x=M[i];M[i]=M[i+1];M[i+1]=x;ex='O pivot da linha '+(i+2)+' está à esquerda do pivot da linha '+(i+1)+'. Bastava trocar as duas linhas.'}
+      else if(md===1){if(r>=n)continue;const i=rnd(r);const z=M.pop();M.splice(i,0,z);ex='A linha '+(i+1)+' é nula e não está no fim.'}
+      else{const i=rnd(r-1),f=nz(3);M[i+1][P[i]]=f;if(P[i]===P[i+1])continue;ex='Os pivots das linhas '+(i+1)+' e '+(i+2)+' estão na mesma coluna: falta eliminar o \\('+f+'\\).'}}
+    const F=forma(M),id=F.red?1:F.esc?0:2;if(id!==tp)continue;return['\\['+matT(M)+'\\]',id,ex]}return null}};
+
+/* duas retas com parâmetros k e c */
+W.retak={init(s){const P=PlaneB($('svg',s),[-3,9,-5,7]),k=$('[data-in=k]',s),c=$('[data-in=c]',s),ro=$('[data-out=ro]',s);
+  function dr(){const K=+k.value,C=+c.value;P.clear();const ig=K===4&&C===8;retaC(P,1,2,4,'stroke:var(--blue);stroke-width:'+(ig?7:3)+';opacity:'+(ig?.45:1));retaC(P,2,K,C,LARJ);let t;
+    if(K!==4){const y=(C-8)/(K-4),x=4-2*y;P.dot([x,y],'var(--green)',7);t='<b>k ≠ 4</b>: possível determinado, x = '+nf(x)+' e y = (c − 8)/(k − 4) = '+nf(y)+(Math.abs(x)>9||Math.abs(y)>7?'. O ponto está fora do desenho.':'.')}
+    else t=ig?'<b>k = 4 e c = 8</b>: a mesma reta, possível indeterminado.':'<b>k = 4 e c ≠ 8</b>: retas paralelas, impossível.';
+    ro.innerHTML='k = '+nf(K)+', c = '+nf(C)+'<br>'+t}
+  [k,c].forEach(i=>i.addEventListener('input',dr));[['k48',4,8],['k412',4,12]].forEach(([a,x,y])=>$('[data-act='+a+']',s).addEventListener('click',()=>{k.value=x;c.value=y;dr()}));dr()}};
+
+/* parábola por três pontos */
+W.interp={init(s){const P=PlaneB($('svg',s),[-5,5,-4,6]),tx=$('[data-out=sis]',s),ro=$('[data-out=ro]',s),p=[[-1,4],[1,0],[3,4]];
+  function dr(){P.clear();const A=p.map(q=>[1,q[0],q[0]*q[0],q[1]]),e=elim(A,{cols:3,jordan:true}),r=e.piv.length,imp=e.R.some((l,i)=>i>=r&&!qz(l[3]));let t;
+    if(r===3){const c=e.R.map(l=>qv(l[3])),pt=[];for(let x=-5;x<=5.001;x+=.05)pt.push([x,c[0]+c[1]*x+c[2]*x*x]);P.path(pt,'stroke:var(--teal);stroke-width:3;fill:none');const q=e.R.map(l=>l[3]);
+      t='Possível determinado: \\(y='+lcT(q,['','x','x^2'])+'\\)'+(qz(q[2])?'. Os pontos estão alinhados: \\(c=0\\) e a parábola é uma reta.':'.')}
+    else t=imp?'Impossível: há dois pontos na mesma vertical, e uma função não pode ter dois valores para o mesmo \\(x\\).':'Possível indeterminado: há dois pontos iguais, e por dois pontos passam infinitas parábolas.';
+    p.forEach((q,i)=>{P.handle(q);P.txt(q,'P'+'₁₂₃'[i],'var(--blue)',12,-10,P.top)});
+    setTeX(tx,'\\[\\begin{cases}'+A.map((l,i)=>lcT(l.slice(0,3),['a','b','c'])+'='+l[3]).join('\\\\')+'\\end{cases}\\]');setTeX(ro,'<span style="font-family:inherit">'+t+'</span>')}
+  dragPts(P,p.map((_,i)=>({get:()=>p[i],set:q=>{p[i]=[Math.round(q[0]),Math.round(q[1])]}})),dr,1);dr()}};
+
+/* rede de ruas */
+W.transito={init(s){const svg=$('svg',s),w=$('[data-in=w]',s),ro=$('[data-out=ro]',s),N={A:[120,80],B:[320,80],D:[120,240],C:[320,240]};const g=S('g',{},svg);
+  function seta(p,q,cor,lar,t,dx,dy,fim){const L=Math.hypot(q[0]-p[0],q[1]-p[1]),u=[(q[0]-p[0])/L,(q[1]-p[1])/L],a=[p[0]+u[0]*(fim===2?0:20),p[1]+u[1]*(fim===2?0:20)],b=[q[0]-u[0]*(fim===1?0:22),q[1]-u[1]*(fim===1?0:22)];
+    S('line',{x1:a[0],y1:a[1],x2:b[0]-u[0]*9,y2:b[1]-u[1]*9,style:'stroke:'+cor+';stroke-width:'+lar},g);const h=S('path',{d:AH,style:'fill:'+cor},g);arrowAt(h,b[0],b[1],Math.atan2(u[1],u[0])*180/Math.PI);
+    T(g,(a[0]+b[0])/2+dx,(a[1]+b[1])/2+dy,t,'',{'text-anchor':'middle',style:'fill:'+cor+';font-weight:600'})}
+  function dr(){g.innerHTML='';const W0=+w.value,f={x:150-W0,y:150+W0,z:250-W0,w:W0},cor=v=>v<0?'var(--red)':'var(--teal)',l=v=>2+Math.min(9,Math.abs(v)/40);
+    seta([40,80],N.A,'var(--muted)',3,'300',-6,-10,2);seta([400,80],N.B,'var(--muted)',3,'100',6,-10,2);seta(N.C,[400,240],'var(--muted)',3,'250',-4,-10,1);seta(N.D,[40,240],'var(--muted)',3,'150',4,-10,1);
+    seta(N.A,N.B,cor(f.x),l(f.x),'x = '+nf(f.x),0,-14);seta(N.A,N.D,cor(f.y),l(f.y),'y = '+nf(f.y),-44,4);seta(N.B,N.C,cor(f.z),l(f.z),'z = '+nf(f.z),44,4);seta(N.D,N.C,cor(f.w),l(f.w),'w = '+nf(f.w),0,26);
+    for(const k in N){S('circle',{cx:N[k][0],cy:N[k][1],r:18,style:'fill:var(--surface);stroke:var(--ink);stroke-width:1.6'},g);T(g,N[k][0],N[k][1]+5,k,'',{'text-anchor':'middle',style:'font-weight:600'})}
+    const mal=Object.keys(f).filter(k=>f[k]<0);ro.innerHTML='(x, y, z, w) = ('+[f.x,f.y,f.z,f.w].map(nf).join('; ')+')<br>'+(mal.length?'<b>'+mal.join(' e ')+' negativo</b>: é solução do sistema, mas não faz sentido no problema.':'Solução do sistema e do problema.')}
+  w.addEventListener('input',dr);dr()}};
+
+start();
+</script>
+</body>
+</html>
