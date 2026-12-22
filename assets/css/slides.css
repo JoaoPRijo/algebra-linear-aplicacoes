@@ -267,7 +267,7 @@ svg.pl .tr{fill:none;stroke:var(--accent);stroke-width:1.6;opacity:.55}
 svg.pl .hot{filter:drop-shadow(0 0 6px var(--green))}
 .mtx{display:inline-grid;grid-template-columns:repeat(2,3.6em);gap:.25em;padding:.2em .45em;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:6px;vertical-align:middle}
 .mtx input{width:3.6em;font:inherit;font-size:.85em;font-family:"IBM Plex Mono",monospace;text-align:center;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);padding:.15em 0}
-.readout{font-family:"IBM Plex Mono",monospace;font-size:.8em;color:var(--muted);min-height:2.6em;line-height:1.5}
+.readout{font-variant-numeric:tabular-nums;font-size:.84em;color:var(--muted);min-height:2.6em;line-height:1.5}
 .readout b{color:var(--ink);font-weight:500}
 .readout .good{font-family:"IBM Plex Sans",sans-serif}
 .tog{display:flex;flex-wrap:wrap;gap:.3em;margin:.3em 0}
@@ -396,6 +396,10 @@ mjx-container g.cm,mjx-container g.cm *{fill:var(--blue);stroke:var(--blue)}
 .cn{color:var(--green)}.cm{color:var(--blue)}
 mjx-container g.pp,mjx-container g.pp *{fill:var(--accent);stroke:var(--accent)}
 /* matrizes lado a lado num painel */
+.doisp{display:grid;grid-template-columns:1fr 1fr;gap:.5em .8em}
+.doisp figure{margin:0;text-align:center}
+.doisp figcaption{font-size:.78em;color:var(--muted);margin-bottom:.2em}
+@media(max-width:620px){.doisp{grid-template-columns:1fr}.doisp svg.pl{--plw:62vw!important}}
 .painel-m{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5em .8em;font-size:1.05em;margin:.3em 0}
 .painel-m .par-m{display:inline-flex;align-items:center;gap:.5em}
 .painel-m .ig{font-size:1.15em;color:var(--ink)}

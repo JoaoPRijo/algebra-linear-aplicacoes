@@ -6,7 +6,7 @@
 'use strict';
 window.MathJax={
   tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],packages:{'[+]':['html']},
-    macros:{R:'\\mathbb{R}',N:'\\mathbb{N}',Id:'\\mathrm{I}',tr:'\\operatorname{tr}',nul:'\\operatorname{nul}',car:'\\operatorname{car}',
+    macros:{' ':'\\;',R:'\\mathbb{R}',N:'\\mathbb{N}',Id:'\\mathrm{I}',tr:'\\operatorname{tr}',nul:'\\operatorname{nul}',car:'\\operatorname{car}',
       nn:'\\class{cn}{n}',mm:'\\class{cm}{m}',lin:'\\operatorname{lin}',col:'\\operatorname{col}',adj:'\\operatorname{adj}',CS:'\\mathrm{C.S.}',im:'\\operatorname{Im}',
       norm:['\\lVert #1\\rVert',1],ip:['\\langle #1,#2\\rangle',2],vv:['\\class{kv}{v_{#1}}',1],ww:['\\class{kw}{w_{#1}}',1],
       vd:['\\class{cn}{#1}',1],az:['\\class{cm}{#1}',1],rx:['\\class{kw}{#1}',1]}},
