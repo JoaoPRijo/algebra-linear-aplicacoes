@@ -166,6 +166,23 @@ figcaption{font-size:.9em;color:var(--muted);text-align:center;margin-top:.3em}
 .plan li::before{content:counter(p,decimal-leading-zero);font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:500}
 .plan li b{display:block;font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;font-weight:600}
 .plan li .tag{font-size:.7em;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-weight:600;margin-left:.4em}
+/* secções */
+.secao .wrap{max-width:56em}
+.sec-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 1.5em;align-items:start}
+.sec-num{font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;font-weight:700;font-size:5.4em;line-height:.9;margin:0!important;color:var(--accent);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.sec-hero h1{margin:.12em 0 .25em}
+.sec-hero .lead{margin:0}
+.sec-list{list-style:none;padding:.55em 0 0!important;margin:1em 0 0!important;border-top:1px solid var(--line);columns:2 16em;column-gap:1.2em}
+.sec-list li{break-inside:avoid;display:flex;gap:.55em;align-items:baseline;padding:.24em .5em;margin:0!important;border-radius:10px;cursor:pointer;font-size:.9em;line-height:1.3}
+.sec-list li:hover{background:var(--soft)}
+.sec-list li>span{font-family:"IBM Plex Mono",ui-monospace,monospace;color:var(--muted);font-size:.85em;min-width:1.8em;flex:none}
+.sec-list li .tg{font-style:normal;font-size:.66em;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-weight:600;border:1px solid color-mix(in srgb,var(--teal) 45%,transparent);border-radius:999px;padding:.05em .55em;margin-left:auto;flex:none;white-space:nowrap}
+.sec-list li .tg.exame{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.sec-track{display:flex;flex-wrap:wrap;align-items:center;gap:.35em;margin-top:1.2em}
+.sec-track button{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72em;padding:.18em .62em;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.sec-track button:hover{background:var(--soft)}
+.sec-track button[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
+@media (max-width:620px){.sec-hero{grid-template-columns:minmax(0,1fr)}.sec-num{font-size:3.4em}}
 .chain{display:flex;flex-wrap:wrap;gap:.3em;align-items:center;font-size:.8em;margin-top:.6em}
 .chain span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.2em .7em}
 .chain i{font-style:normal;color:var(--muted)}
@@ -377,13 +394,31 @@ window.MathJax={
   <h2>Plano</h2>
   <div style="max-width:46em">
     <ol class="plan">
-      <li data-go="pi-usual"><span><b>Produto interno usual</b><span class="small muted">Produto interno, norma e distância em \(\R^2\) e <span class="nw">\(\R^3\),</span> e as propriedades do produto interno.</span></span></li>
-      <li data-go="pi-def"><span><b>Produto interno num espaço linear</b><span class="small muted">A definição geral, dois exemplos em \(\R^2\) e o produto interno dado pelo integral.</span></span></li>
-      <li data-go="norma"><span><b>Norma, distância e ângulo</b><span class="small muted">A desigualdade de Cauchy–Schwarz e o ângulo entre dois vetores.</span></span></li>
-      <li data-go="ortogonais"><span><b>Ortogonalidade e projeções</b><span class="small muted">Vetores ortogonais e projeção ortogonal de um vetor sobre outro.</span></span></li>
-      <li data-go="bases-orto"><span><b>Bases ortogonais e Gram–Schmidt</b><span class="small muted">Coordenadas sem resolver sistemas e como obter uma base ortogonal a partir de uma base qualquer.</span></span></li>
-      <li data-go="proj-sub"><span><b>Projeção num subespaço</b><span class="small muted">A projeção é a melhor aproximação: distância a um subespaço.</span></span></li>
+      <li data-go="sec-usual"><span><b>Produto interno usual</b><span class="small muted">Produto interno, norma e distância em \(\R^2\) e <span class="nw">\(\R^3\),</span> e as propriedades do produto interno.</span></span></li>
+      <li data-go="sec-espaco"><span><b>Produto interno num espaço linear</b><span class="small muted">A definição geral, dois exemplos em \(\R^2\) e o produto interno dado pelo integral.</span></span></li>
+      <li data-go="sec-norma"><span><b>Norma, distância e ângulo</b><span class="small muted">A desigualdade de Cauchy–Schwarz e o ângulo entre dois vetores.</span></span></li>
+      <li data-go="sec-orto"><span><b>Ortogonalidade e projeções</b><span class="small muted">Vetores ortogonais e projeção ortogonal de um vetor sobre outro.</span></span></li>
+      <li data-go="sec-gs"><span><b>Bases ortogonais e Gram–Schmidt</b><span class="small muted">Coordenadas sem resolver sistemas e como obter uma base ortogonal a partir de uma base qualquer.</span></span></li>
+      <li data-go="sec-proj"><span><b>Projeção num subespaço</b><span class="small muted">A projeção é a melhor aproximação: distância a um subespaço.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Outro produto interno, Cauchy–Schwarz num gráfico, Gram–Schmidt com polinómios e aproximação de funções.</span></span></li>
     </ol>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1: PRODUTO INTERNO USUAL -->
+<section class="slide secao" data-id="sec-usual" data-title="Produto interno usual" data-sec="Produto interno usual">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">01</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 1 de 8</p>
+      <h1>Produto interno usual</h1>
+      <p class="lead">Produto interno, norma e distância em \(\R^2\) e \(\R^3\), e as propriedades do produto interno.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
   </div>
 </div>
 </section>
@@ -439,7 +474,23 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="pi-def" data-title="Produto interno num espaço linear" data-sec="Produto interno">
+<!-- SECÇÃO 2: PRODUTO INTERNO NUM ESPAÇO LINEAR -->
+<section class="slide secao" data-id="sec-espaco" data-title="Produto interno num espaço linear" data-sec="Produto interno num espaço linear">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">02</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 2 de 8</p>
+      <h1>Produto interno num espaço linear</h1>
+      <p class="lead">A definição geral, dois exemplos em \(\R^2\) (um é produto interno, o outro não) e o produto interno dado pelo integral.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="pi-def" data-title="Produto interno num espaço linear" data-sec="Produto interno num espaço linear">
 <div class="wrap">
   <h2>Produto interno num espaço linear qualquer</h2>
   <div class="cols">
@@ -466,7 +517,7 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="pi-exemplos" data-title="Dois exemplos em ℝ²" data-sec="Produto interno">
+<section class="slide" data-id="pi-exemplos" data-title="Dois exemplos em ℝ²" data-sec="Produto interno num espaço linear">
 <div class="wrap">
   <h2>Dois exemplos em \(\R^2\)</h2>
   <p style="margin-top:0">Sejam <span class="nw">\(u=(a,b)\),</span> \(v=(c,d)\) e \(w=(e,f)\) vetores quaisquer de <span class="nw">\(\R^2\),</span> e <span class="nw">\(\alpha\in\R\).</span></p>
@@ -488,7 +539,7 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="pi-integral" data-title="Produto interno dado pelo integral" data-sec="Produto interno">
+<section class="slide" data-id="pi-integral" data-title="Produto interno dado pelo integral" data-sec="Produto interno num espaço linear">
 <div class="wrap">
   <h2>Produto interno no espaço das funções contínuas</h2>
   <div class="cols">
@@ -505,6 +556,22 @@ window.MathJax={
         \[\int_a^bf(t)^2\,dt\ge\int_c^df(t)^2\,dt\ge(d-c)\,\tfrac12f(t_0)^2\gt0.\]
         Logo \(\ip{f}{f}=0\) só para a função nula.</div>
       <div class="box nota step"><span class="k">Onde entra a continuidade</span>A função que vale \(1\) em \(t=0\) e \(0\) no resto de \([-1,1]\) não é nula, mas <span class="nw">\(\int_{-1}^1f(t)^2\,dt=0\).</span> Sem continuidade, a positividade falhava.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3: NORMA, DISTÂNCIA E ÂNGULO -->
+<section class="slide secao" data-id="sec-norma" data-title="Norma, distância e ângulo" data-sec="Norma, distância e ângulo">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">03</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 3 de 8</p>
+      <h1>Norma, distância e ângulo</h1>
+      <p class="lead">Norma e distância em qualquer espaço euclidiano, a desigualdade de Cauchy–Schwarz e o ângulo entre dois vetores.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
     </div>
   </div>
 </div>
@@ -614,6 +681,22 @@ window.MathJax={
 </div>
 </section>
 
+<!-- SECÇÃO 4: ORTOGONALIDADE E PROJEÇÕES -->
+<section class="slide secao" data-id="sec-orto" data-title="Ortogonalidade e projeções" data-sec="Ortogonalidade e projeções">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">04</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 4 de 8</p>
+      <h1>Ortogonalidade e projeções</h1>
+      <p class="lead">Vetores ortogonais, o teorema de Pitágoras e a projeção ortogonal de um vetor sobre outro.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
 <section class="slide" data-id="ortogonais" data-title="Vetores ortogonais" data-sec="Ortogonalidade e projeções">
 <div class="wrap">
   <h2>Vetores ortogonais</h2>
@@ -717,7 +800,23 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="bases-orto" data-title="Conjuntos ortogonais e ortonormados" data-sec="Bases ortogonais">
+<!-- SECÇÃO 5: BASES ORTOGONAIS E GRAM–SCHMIDT -->
+<section class="slide secao" data-id="sec-gs" data-title="Bases ortogonais e Gram–Schmidt" data-sec="Bases ortogonais e Gram–Schmidt">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">05</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 5 de 8</p>
+      <h1>Bases ortogonais e Gram–Schmidt</h1>
+      <p class="lead">Coordenadas numa base ortogonal sem resolver sistemas, e como obter uma base ortogonal a partir de uma base qualquer.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="bases-orto" data-title="Conjuntos ortogonais e ortonormados" data-sec="Bases ortogonais e Gram–Schmidt">
 <div class="wrap">
   <h2>Conjuntos ortogonais e ortonormados</h2>
   <div class="cols">
@@ -739,7 +838,7 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="coordenadas" data-title="Coordenadas numa base ortogonal" data-sec="Bases ortogonais" data-w="coord">
+<section class="slide" data-id="coordenadas" data-title="Coordenadas numa base ortogonal" data-sec="Bases ortogonais e Gram–Schmidt" data-w="coord">
 <div class="wrap">
   <h2>Coordenadas numa base ortogonal</h2>
   <div class="cols c64 mid">
@@ -760,7 +859,7 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="gs-ideia" data-title="Gram–Schmidt: a ideia" data-sec="Gram–Schmidt" data-w="gs2">
+<section class="slide" data-id="gs-ideia" data-title="Gram–Schmidt: a ideia" data-sec="Bases ortogonais e Gram–Schmidt" data-w="gs2">
 <div class="wrap">
   <h2>Como obter uma base ortogonal? A ideia</h2>
   <div class="cols c46 mid">
@@ -779,7 +878,7 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="gs-metodo" data-title="Método de Gram–Schmidt" data-sec="Gram–Schmidt">
+<section class="slide" data-id="gs-metodo" data-title="Método de Gram–Schmidt" data-sec="Bases ortogonais e Gram–Schmidt">
 <div class="wrap">
   <h2>Método de ortogonalização de Gram–Schmidt</h2>
   <div class="cols c64">
@@ -802,7 +901,7 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="gs-exemplo" data-title="Exemplo: Gram–Schmidt num plano de ℝ³" data-sec="Gram–Schmidt" data-w="gs3">
+<section class="slide" data-id="gs-exemplo" data-title="Exemplo: Gram–Schmidt num plano de ℝ³" data-sec="Bases ortogonais e Gram–Schmidt" data-w="gs3">
 <div class="wrap">
   <h2>Exemplo: Gram–Schmidt num plano de \(\R^3\)</h2>
   <div class="cols c64 mid">
@@ -824,7 +923,7 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="gs-verificar" data-title="Verificar e normalizar" data-sec="Gram–Schmidt">
+<section class="slide" data-id="gs-verificar" data-title="Verificar e normalizar" data-sec="Bases ortogonais e Gram–Schmidt">
 <div class="wrap">
   <h2>Verificar e normalizar</h2>
   <div class="cols">
@@ -842,7 +941,7 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="exame-gs" data-title="Exercício de exame: Gram–Schmidt" data-sec="Gram–Schmidt">
+<section class="slide" data-id="exame-gs" data-title="Exercício de exame: Gram–Schmidt" data-sec="Bases ortogonais e Gram–Schmidt">
 <div class="wrap">
   <h2>Exercício de exame: Gram–Schmidt</h2>
   <div class="box erro"><span class="k">2.º Teste 2025/26, ex. 4c)</span>Com \(u_1=(k-1,2,k)\) e \(u_2=(k,-1,2)\) e considerando <span class="nw">\(k=0\),</span> use o método de Gram–Schmidt para obter uma base <b>ortogonal</b> do subespaço gerado por \(u_1\) e <span class="nw">\(u_2\).</span></div>
@@ -862,7 +961,7 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="aleatorio-gs" data-title="Exercício aleatório: Gram–Schmidt" data-sec="Gram–Schmidt" data-w="exgs">
+<section class="slide" data-id="aleatorio-gs" data-title="Exercício aleatório: Gram–Schmidt" data-sec="Bases ortogonais e Gram–Schmidt" data-w="exgs">
 <div class="wrap">
   <h2>Exercício aleatório: Gram–Schmidt</h2>
   <div class="cols c46">
@@ -879,7 +978,7 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="perguntas-orto" data-title="Perguntas rápidas: ortogonalidade" data-sec="Gram–Schmidt" data-w="mcq" data-set="orto">
+<section class="slide" data-id="perguntas-orto" data-title="Perguntas rápidas: ortogonalidade" data-sec="Bases ortogonais e Gram–Schmidt" data-w="mcq" data-set="orto">
 <div class="wrap">
   <h2>Perguntas rápidas: ortogonalidade e Gram–Schmidt</h2>
   <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
@@ -888,6 +987,22 @@ window.MathJax={
     <div class="qopts" data-out="opts"></div>
     <div class="fb" data-out="fb"></div>
     <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 6: PROJEÇÃO NUM SUBESPAÇO -->
+<section class="slide secao" data-id="sec-proj" data-title="Projeção num subespaço" data-sec="Projeção num subespaço">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">06</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 6 de 8</p>
+      <h1>Projeção num subespaço</h1>
+      <p class="lead">A projeção ortogonal sobre um subespaço é a melhor aproximação, e dá a distância de um vetor a um subespaço.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
   </div>
 </div>
 </section>
@@ -1019,7 +1134,23 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo" data-w="flash">
+<!-- SECÇÃO 7: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">07</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 7 de 8</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">Flashcards com as ideias principais, o resumo do tema e exercícios para praticar, com soluções.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
 <div class="wrap">
   <h2>Flashcards</h2>
   <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
@@ -1040,7 +1171,7 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo">
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
 <div class="wrap">
   <h2>Resumo</h2>
   <div class="cols3">
@@ -1054,7 +1185,7 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo">
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
 <div class="wrap">
   <h2>Para casa</h2>
   <div class="cols">
@@ -1071,15 +1202,18 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="explorar" data-title="Para explorar em casa" data-sec="Explorar em casa">
+<!-- SECÇÃO 8: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
 <div class="wrap">
-  <h2>Para explorar em casa</h2>
-  <p class="lead">Quatro diapositivos interativos para experimentar com calma.</p>
-  <div class="cols">
-    <div class="card linkcard" data-go="outro-pi" style="--c:var(--teal)"><h3>Outro produto interno</h3><p class="small">Com <span class="nw">\(\ip{(a,b)}{(c,d)}=ac+k\,bd\),</span> a "circunferência" de raio \(1\) e a noção de perpendicular mudam.</p></div>
-    <div class="card linkcard" data-go="cs-prova" style="--c:var(--blue)"><h3>Ver Cauchy–Schwarz</h3><p class="small">A parábola \(t\mapsto\norm{u+tv}^2\) nunca fica abaixo do eixo: daí vem a desigualdade.</p></div>
-    <div class="card linkcard" data-go="gs-funcoes" style="--c:var(--purple)"><h3>Gram–Schmidt com polinómios</h3><p class="small">Aplique Gram–Schmidt a \(1,x,x^2,x^3\) com o produto interno dado pelo integral.</p></div>
-    <div class="card linkcard" data-go="aprox-funcoes" style="--c:var(--accent)"><h3>Aproximar funções</h3><p class="small">Projetar \(e^x\) ou \(\sin(\pi x)\) no espaço dos polinómios de grau <span class="nw">\(\le n\),</span> com o produto interno dado pelo integral.</p></div>
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">08</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 8 de 8</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Quatro diapositivos interativos para experimentar com calma: outro produto interno em \(\R^2\), a demonstração de Cauchy–Schwarz num gráfico, Gram–Schmidt com polinómios e a aproximação de funções.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
   </div>
 </div>
 </section>
@@ -1283,6 +1417,15 @@ function go(n,mode){n=clamp(n,0,slides.length-1);if(n===cur)return;
 function next(){const s=slides[cur];if(!study){const h=steps(s).find(e=>!e.classList.contains('on'));if(h){h.classList.add('on');try{h.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}catch(e){}return}}go(cur+1,'start')}
 function prev(){const s=slides[cur];if(!study){const on=steps(s).filter(e=>e.classList.contains('on'));if(on.length){on[on.length-1].classList.remove('on');return}}go(cur-1,'end')}
 const idxOf=id=>slides.findIndex(s=>s.dataset.id===id);
+
+/* diapositivos de secção: lista dos diapositivos de cada secção e trilho das secções */
+function buildSecs(){const secs=slides.filter(s=>s.classList.contains('secao'));
+  secs.forEach((s,k)=>{const i0=slides.indexOf(s);let h='';
+    for(let i=i0+1;i<slides.length&&!slides[i].classList.contains('secao');i++){const t=slides[i],tt=t.dataset.title||'';
+      const mx=/^Exercício de (exame|avaliação)/.exec(tt),tg=mx?'<i class="tg exame">'+mx[1]+'</i>':/^(Exercício aleatório|Treino|Perguntas rápidas|Escolha múltipla)/.test(tt)?'<i class="tg">treino</i>':'';
+      h+='<li data-go="'+t.dataset.id+'"><span>'+(i+1)+'</span><b>'+tt+'</b>'+tg+'</li>'}
+    const l=$('[data-out=seclist]',s);if(l)l.innerHTML=h;
+    const tr=$('[data-out=sectrack]',s);if(tr)tr.innerHTML='<span class="tiny muted" style="margin-right:.3em">Secções</span>'+secs.map((x,j)=>'<button data-go="'+x.dataset.id+'" title="'+x.dataset.title+'"'+(j===k?' aria-current="true"':'')+'>'+String(j+1).padStart(2,'0')+'</button>').join('')})}
 
 /* índice */
 const idx=$('#idx');
@@ -1928,7 +2071,7 @@ W.exproj={init(s){const en=$('[data-out=enun]',s),st=$('[data-out=steps]',s);con
     h+=XS('Coeficientes','\\(u\\cdot w_1='+iDot(u,w1)+'\\), \\(\\norm{w_1}^2='+iDot(w1,w1)+'\\), \\(u\\cdot w_2='+iDot(u,w2)+'\\), \\(\\norm{w_2}^2='+iDot(w2,w2)+'\\).');
     h+=XS('Projeção',p.length>3?'\\[\\begin{aligned}P_W(u)&='+combT([c1,c2],[w1,w2])+'\\\\&='+vecTt(p)+'.\\end{aligned}\\]':'\\[P_W(u)='+combT([c1,c2],[w1,w2])+'='+vecTt(p)+'.\\]');
     const fr=facV(r);h+=XS('Parte ortogonal','\\(u-P_W(u)='+vecTt(r)+(qeq(fr.f,Q(1))?'':'='+facVT(r))+'\\). Confirmação: \\('+vecT(fr.w)+'\\cdot w_1='+iDot(fr.w,w1)+'\\) e \\('+vecT(fr.w)+'\\cdot w_2='+iDot(fr.w,w2)+'\\). ✓');
-    const n2=dotQ(r,r);h+=XS('Distância','\\[d(u,W)=\\norm{u-P_W(u)}=\\sqrt{'+qT(n2)+'}'+(sqrtQT(n2)==='\\sqrt{'+qT(n2)+'}'?'':'='+sqrtQT(n2))+'\\approx'+fx(sqrtQv(n2),3).replace('.',',')+'.\\]',1);
+    const n2=dotQ(r,r);h+=XS('Distância','\\[d(u,W)=\\norm{u-P_W(u)}=\\sqrt{'+qT(n2)+'}'+(sqrtQT(n2)==='\\sqrt{'+qT(n2)+'}'?'':'='+sqrtQT(n2))+'\\approx '+dT(sqrtQv(n2),3)+'.\\]',1);
     sp.set(h)}
   $('[data-act=new]',s).addEventListener('click',nw);nw()}};
 
@@ -1989,7 +2132,7 @@ W.ortk={init(s){const svg=$('svg.pl',s),ro=$('[data-out=ro]',s),inK=$('[data-in=
   s._enter=()=>V.start();s._leave=()=>V.stop()}};
 
 /* ---------- arranque ---------- */
-buildIdx();bindSegs();
+buildIdx();buildSecs();bindSegs();
 slides.forEach(s=>{const k=s.dataset.w;if(k&&W[k]){try{W[k].init(s)}catch(e){console.error('widget '+k,e)}}});
 setStudy(study);
 const i0=idxOf(location.hash.slice(1));go(i0>=0?i0:0,'start');

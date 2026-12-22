@@ -166,6 +166,23 @@ figcaption{font-size:.9em;color:var(--muted);text-align:center;margin-top:.3em}
 .plan li::before{content:counter(p,decimal-leading-zero);font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:500}
 .plan li b{display:block;font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;font-weight:600}
 .plan li .tag{font-size:.7em;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-weight:600;margin-left:.4em}
+/* secções */
+.secao .wrap{max-width:56em}
+.sec-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 1.5em;align-items:start}
+.sec-num{font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;font-weight:700;font-size:5.4em;line-height:.9;margin:0!important;color:var(--accent);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.sec-hero h1{margin:.12em 0 .25em}
+.sec-hero .lead{margin:0}
+.sec-list{list-style:none;padding:.55em 0 0!important;margin:1em 0 0!important;border-top:1px solid var(--line);columns:2 16em;column-gap:1.2em}
+.sec-list li{break-inside:avoid;display:flex;gap:.55em;align-items:baseline;padding:.24em .5em;margin:0!important;border-radius:10px;cursor:pointer;font-size:.9em;line-height:1.3}
+.sec-list li:hover{background:var(--soft)}
+.sec-list li>span{font-family:"IBM Plex Mono",ui-monospace,monospace;color:var(--muted);font-size:.85em;min-width:1.8em;flex:none}
+.sec-list li .tg{font-style:normal;font-size:.66em;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-weight:600;border:1px solid color-mix(in srgb,var(--teal) 45%,transparent);border-radius:999px;padding:.05em .55em;margin-left:auto;flex:none;white-space:nowrap}
+.sec-list li .tg.exame{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.sec-track{display:flex;flex-wrap:wrap;align-items:center;gap:.35em;margin-top:1.2em}
+.sec-track button{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72em;padding:.18em .62em;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.sec-track button:hover{background:var(--soft)}
+.sec-track button[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
+@media (max-width:620px){.sec-hero{grid-template-columns:minmax(0,1fr)}.sec-num{font-size:3.4em}}
 .chain{display:flex;flex-wrap:wrap;gap:.3em;align-items:center;font-size:.8em;margin-top:.6em}
 .chain span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.2em .7em}
 .chain i{font-style:normal;color:var(--muted)}
@@ -377,11 +394,29 @@ window.MathJax={
   <h2>Plano</h2>
   <div style="max-width:46em">
     <ol class="plan">
-      <li data-go="revisao"><span><b>O que vamos usar</b><span class="small muted">Diagonalização, Gram–Schmidt, e o traço e o determinante a partir dos valores próprios.</span></span></li>
-      <li data-go="simetricas"><span><b>Matrizes simétricas e ortogonais</b><span class="small muted">Espaços próprios perpendiculares e matrizes com <span class="nw">\(P^{-1}=P^T\).</span></span></span></li>
-      <li data-go="espetral"><span><b>Diagonalização ortogonal</b><span class="small muted">O teorema espetral: <span class="nw">\(A=PDP^T\).</span></span></span></li>
-      <li data-go="fq-def"><span><b>Formas quadráticas</b><span class="small muted">Para que servem, como eliminar os termos cruzados e como se classificam.</span></span></li>
+      <li data-go="sec-revisao"><span><b>Revisão <span class="tag">temas 6 e 7</span></b><span class="small muted">Diagonalização, Gram–Schmidt, e o traço e o determinante a partir dos valores próprios.</span></span></li>
+      <li data-go="sec-sim"><span><b>Matrizes simétricas e ortogonais</b><span class="small muted">Espaços próprios perpendiculares e matrizes com <span class="nw">\(P^{-1}=P^T\).</span></span></span></li>
+      <li data-go="sec-od"><span><b>Diagonalização ortogonal</b><span class="small muted">O teorema espetral: <span class="nw">\(A=PDP^T\).</span></span></span></li>
+      <li data-go="sec-fq"><span><b>Formas quadráticas</b><span class="small muted">Para que servem, como eliminar os termos cruzados e como se classificam.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">As demonstrações, curvas de nível, três variáveis, e rotações e reflexões.</span></span></li>
     </ol>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1: REVISÃO -->
+<section class="slide secao" data-id="sec-revisao" data-title="Revisão" data-sec="Revisão">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">01</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 1 de 6</p>
+      <h1>Revisão</h1>
+      <p class="lead">O que vamos usar: diagonalização, bases ortonormadas e Gram–Schmidt, e o traço e o determinante a partir dos valores próprios.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
   </div>
 </div>
 </section>
@@ -426,7 +461,23 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="simetricas" data-title="Matrizes simétricas" data-sec="Matrizes simétricas" data-w="sym2">
+<!-- SECÇÃO 2: MATRIZES SIMÉTRICAS E ORTOGONAIS -->
+<section class="slide secao" data-id="sec-sim" data-title="Matrizes simétricas e ortogonais" data-sec="Matrizes simétricas e ortogonais">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">02</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 2 de 6</p>
+      <h1>Matrizes simétricas e ortogonais</h1>
+      <p class="lead">Nas matrizes simétricas, os espaços próprios são perpendiculares. Nas matrizes ortogonais, \(P^{-1}=P^T\).</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="simetricas" data-title="Matrizes simétricas" data-sec="Matrizes simétricas e ortogonais" data-w="sym2">
 <div class="wrap">
   <h2>Matrizes simétricas: o que têm de especial?</h2>
   <div class="cols c46 mid">
@@ -448,7 +499,7 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="ortogonais-mat" data-title="Matrizes ortogonais" data-sec="Matrizes simétricas">
+<section class="slide" data-id="ortogonais-mat" data-title="Matrizes ortogonais" data-sec="Matrizes simétricas e ortogonais">
 <div class="wrap">
   <h2>Matrizes ortogonais</h2>
   <div class="cols">
@@ -461,6 +512,22 @@ window.MathJax={
       <div class="box ex step"><span class="k">Exemplo</span>Normalizando \((2,1)\) e <span class="nw">\((-1,2)\),</span> os vetores próprios de <span class="nw">\(\begin{bmatrix}6&2\\2&3\end{bmatrix}\):</span>
         \[P=\frac{1}{\sqrt5}\begin{bmatrix}2&-1\\1&2\end{bmatrix},\qquad P^TP=\frac15\begin{bmatrix}5&0\\0&5\end{bmatrix}=\Id.\]</div>
       <div class="box erro step"><span class="k">Atenção</span>Colunas apenas ortogonais não chegam: \(\begin{bmatrix}2&-1\\1&2\end{bmatrix}\) tem <span class="nw">\(P^TP=5\,\Id\neq\Id\).</span> É preciso normalizar.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3: DIAGONALIZAÇÃO ORTOGONAL -->
+<section class="slide secao" data-id="sec-od" data-title="Diagonalização ortogonal" data-sec="Diagonalização ortogonal">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">03</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 3 de 6</p>
+      <h1>Diagonalização ortogonal</h1>
+      <p class="lead">O teorema espetral, \(A=PDP^T\), e como diagonalizar ortogonalmente: exemplos \(2\times2\) e \(3\times3\).</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
     </div>
   </div>
 </div>
@@ -541,6 +608,22 @@ window.MathJax={
     <div>
       <div class="xsteps" data-out="steps"></div>
       <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4: FORMAS QUADRÁTICAS -->
+<section class="slide secao" data-id="sec-fq" data-title="Formas quadráticas" data-sec="Formas quadráticas">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">04</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 4 de 6</p>
+      <h1>Formas quadráticas</h1>
+      <p class="lead">O que são, para que serve classificá-las, como eliminar os termos cruzados e como se classificam pelos valores próprios.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
     </div>
   </div>
 </div>
@@ -667,6 +750,32 @@ window.MathJax={
 </div>
 </section>
 
+<!-- EXERCÍCIO DE AVALIAÇÃO: FORMA QUADRÁTICA -->
+<section class="slide" data-id="exame-fq" data-title="Exercício de avaliação: forma quadrática" data-sec="Formas quadráticas">
+<div class="wrap">
+  <h2>Exercício de avaliação: forma quadrática</h2>
+  <div class="box erro"><span class="k">Exercício de avaliação 10, 2026/27, ex. 2</span>Considere a forma quadrática \(Q\colon\R^2\to\R\) definida por <span class="nw">\(Q(x,y)=2x^2+4xy-y^2\).</span>
+    <ol type="a" style="margin:.2em 0 0"><li>Determine a matriz simétrica \(A\) tal que <span class="nw">\(Q(x,y)=\begin{bmatrix}x&y\end{bmatrix}A\begin{bmatrix}x\\y\end{bmatrix}\).</span></li><li>Calcule os valores próprios de \(A\) e classifique a forma quadrática <span class="nw">\(Q\).</span></li><li>Diagonalize \(A\) ortogonalmente, isto é, determine uma matriz ortogonal \(P\) e uma matriz diagonal \(D\) tais que <span class="nw">\(A=PDP^T\).</span></li></ol></div>
+  <div class="cols">
+    <div>
+      <div class="box ex step"><span class="k">a) A matriz</span>Na diagonal, \(2\) e <span class="nw">\(-1\);</span> fora dela, metade de <span class="nw">\(4\).</span>
+        \[A=\begin{bmatrix}2&2\\2&-1\end{bmatrix}.\]</div>
+      <div class="box ex step"><span class="k">b) Valores próprios e classificação</span>\[\begin{aligned}\det(A-\lambda\Id)&=(2-\lambda)(-1-\lambda)-4\\&=\lambda^2-\lambda-6=(\lambda-3)(\lambda+2).\end{aligned}\]
+        \(\lambda=3\) e <span class="nw">\(\lambda=-2\)</span> (confirmação: \(\tr A=1=3+(-2)\) e <span class="nw">\(\det A=-6=3\cdot(-2)\)).</span>
+        <p style="margin:.4em 0 0">Sinais contrários: \(Q\) é <b>indefinida</b>. Por exemplo, \(Q(1,0)=2\gt0\) e <span class="nw">\(Q(0,1)=-1\lt0\).</span></p></div>
+    </div>
+    <div>
+      <div class="box ex step"><span class="k">c) Espaços próprios</span>\(A-3\Id=\begin{bmatrix}-1&2\\2&-4\end{bmatrix}\) dá <span class="nw">\(x=2y\):</span> <span class="nw">\(E_3=L(\{(2,1)\})\).</span>
+        <p style="margin:.4em 0 0">\(A+2\Id=\begin{bmatrix}4&2\\2&1\end{bmatrix}\) dá <span class="nw">\(y=-2x\):</span> <span class="nw">\(E_{-2}=L(\{(-1,2)\})\).</span></p>
+        <p style="margin:.3em 0 0">São ortogonais: <span class="nw">\((2,1)\cdot(-1,2)=0\).</span></p></div>
+      <div class="box def step"><span class="k">c) \(P\) e \(D\)</span>As duas normas são <span class="nw">\(\sqrt5\):</span>
+        \[P=\frac{1}{\sqrt5}\begin{bmatrix}2&-1\\1&2\end{bmatrix},\qquad D=\begin{bmatrix}3&0\\0&-2\end{bmatrix}.\]
+        <p style="margin:.3em 0 0">Com <span class="nw">\((x,y)=P(X,Y)\):</span> <span class="nw">\(Q=3X^2-2Y^2\).</span></p></div>
+    </div>
+  </div>
+</div>
+</section>
+
 <section class="slide" data-id="aleatorio-fq" data-title="Exercício aleatório: classificar uma forma quadrática" data-sec="Formas quadráticas" data-w="exfq">
 <div class="wrap">
   <h2>Exercício aleatório: classificar uma forma quadrática</h2>
@@ -697,7 +806,23 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo" data-w="flash">
+<!-- SECÇÃO 5: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">05</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 5 de 6</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">Flashcards com as ideias principais, o resumo do tema e exercícios para praticar, com soluções.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
 <div class="wrap">
   <h2>Flashcards</h2>
   <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
@@ -714,7 +839,7 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo">
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
 <div class="wrap">
   <h2>Resumo</h2>
   <div class="cols">
@@ -726,7 +851,7 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo">
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
 <div class="wrap">
   <h2>Para casa</h2>
   <div class="cols">
@@ -743,16 +868,18 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="explorar" data-title="Para explorar em casa" data-sec="Explorar em casa">
+<!-- SECÇÃO 6: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
 <div class="wrap">
-  <h2>Para explorar em casa</h2>
-  <p class="lead">As justificações que ficaram de fora e alguns diapositivos para experimentar com calma.</p>
-  <div class="cols3">
-    <div class="card linkcard" data-go="demos" style="--c:var(--accent)"><h3>Porquê?</h3><p class="small">As demonstrações: vetores próprios ortogonais, o teorema espetral, o traço e o determinante.</p></div>
-    <div class="card linkcard" data-go="espetral-3x3-contas" style="--c:var(--green)"><h3>Exemplo <span class="nw">\(3\times3\):</span> as contas</h3><p class="small">Os valores próprios pela regra de Sarrus e os espaços próprios.</p></div>
-    <div class="card linkcard" data-go="fq-curvas" style="--c:var(--blue)"><h3>Curvas de nível</h3><p class="small">Elipses, hipérboles e retas: a classificação vista no plano.</p></div>
-    <div class="card linkcard" data-go="fq-exemplo3" style="--c:var(--purple)"><h3>Três variáveis</h3><p class="small">Dois exemplos de classificação em <span class="nw">\(\R^3\).</span></p></div>
-    <div class="card linkcard" data-go="rot-refl" style="--c:var(--purple)"><h3>Rotações e reflexões</h3><p class="small">As matrizes ortogonais \(2\times2\) e o que fazem a uma figura.</p></div>
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">06</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 6 de 6</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">As justificações que ficaram de fora e alguns diapositivos para experimentar com calma: as contas do exemplo \(3\times3\), curvas de nível, formas quadráticas em três variáveis, e rotações e reflexões.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
   </div>
 </div>
 </section>
@@ -981,6 +1108,15 @@ function go(n,mode){n=clamp(n,0,slides.length-1);if(n===cur)return;
 function next(){const s=slides[cur];if(!study){const h=steps(s).find(e=>!e.classList.contains('on'));if(h){h.classList.add('on');try{h.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}catch(e){}return}}go(cur+1,'start')}
 function prev(){const s=slides[cur];if(!study){const on=steps(s).filter(e=>e.classList.contains('on'));if(on.length){on[on.length-1].classList.remove('on');return}}go(cur-1,'end')}
 const idxOf=id=>slides.findIndex(s=>s.dataset.id===id);
+
+/* diapositivos de secção: lista dos diapositivos de cada secção e trilho das secções */
+function buildSecs(){const secs=slides.filter(s=>s.classList.contains('secao'));
+  secs.forEach((s,k)=>{const i0=slides.indexOf(s);let h='';
+    for(let i=i0+1;i<slides.length&&!slides[i].classList.contains('secao');i++){const t=slides[i],tt=t.dataset.title||'';
+      const mx=/^Exercício de (exame|avaliação)/.exec(tt),tg=mx?'<i class="tg exame">'+mx[1]+'</i>':/^(Exercício aleatório|Treino|Perguntas rápidas|Escolha múltipla)/.test(tt)?'<i class="tg">treino</i>':'';
+      h+='<li data-go="'+t.dataset.id+'"><span>'+(i+1)+'</span><b>'+tt+'</b>'+tg+'</li>'}
+    const l=$('[data-out=seclist]',s);if(l)l.innerHTML=h;
+    const tr=$('[data-out=sectrack]',s);if(tr)tr.innerHTML='<span class="tiny muted" style="margin-right:.3em">Secções</span>'+secs.map((x,j)=>'<button data-go="'+x.dataset.id+'" title="'+x.dataset.title+'"'+(j===k?' aria-current="true"':'')+'>'+String(j+1).padStart(2,'0')+'</button>').join('')})}
 
 /* índice */
 const idx=$('#idx');
@@ -1393,7 +1529,7 @@ W.exod={init(s){const en=$('[data-out=enun]',s),st=$('[data-out=steps]',s);const
   function nw(){let h='';
     if(md===2){const G=genOD2();if(!G)return;const A=G.A,[l1,l2]=G.l,t=A[0][0]+A[1][1],D=A[0][0]*A[1][1]-A[0][1]*A[1][0];
       setTeX(en,'Diagonalize ortogonalmente a matriz simétrica \\[A='+matT(A)+'.\\]');
-      h+=XS('Valores próprios','\\(\\tr A='+t+'\\), \\(\\det A='+D+'\\): \\[\\begin{aligned}\\det(A-\\lambda\\Id)&=('+A[0][0]+'-\\lambda)('+A[1][1]+'-\\lambda)-'+ppT(A[0][1])+'^2\\\\&=\\lambda^2'+(t?(t>0?'-':'+')+Math.abs(t)+'\\lambda':'')+(D?(D>0?'+':'-')+Math.abs(D):'')+'='+lamF(l1)+lamF(l2)+'.\\end{aligned}\\]Valores próprios: \\('+l1+'\\) e \\('+l2+'\\).');
+      h+=XS('Valores próprios','\\(\\tr A='+t+'\\), \\(\\det A='+D+'\\): \\[\\begin{aligned}\\det(A-\\lambda\\Id)&=('+A[0][0]+'-\\lambda)('+A[1][1]+'-\\lambda)-'+ppT(A[0][1])+'^2\\\\&=\\lambda^2'+(t?(t>0?'-':'+')+(Math.abs(t)===1?'':Math.abs(t))+'\\lambda':'')+(D?(D>0?'+':'-')+Math.abs(D):'')+'='+lamF(l1)+lamF(l2)+'.\\end{aligned}\\]Valores próprios: \\('+l1+'\\) e \\('+l2+'\\).');
       const E1=eigStep(A,l1,2,true),E2=eigStep(A,l2,2,true),v1=E1.basis[0],v2=E2.basis[0];
       h+=XS('Espaço próprio \\(E_{'+l1+'}\\)',E1.html);h+=XS('Espaço próprio \\(E_{'+l2+'}\\)',E2.html);
       h+=XS('Normalizar','\\('+vecT(v1)+'\\cdot'+vecT(v2)+'=0\\) ✓ (matriz simétrica). Normalizando: \\('+unitT(v1)+'\\) e \\('+unitT(v2)+'\\).');
@@ -1474,14 +1610,14 @@ W.exfq={init(s){const en=$('[data-out=enun]',s),st=$('[data-out=steps]',s);const
   function nw(){let h='';const G=genFQ2();if(!G)return;const{a,b,c}=G;let ls=G.l.slice();
     if(md===2){const t=a+c,D=a*c-b*b;setTeX(en,'Classifique a forma quadrática \\[Q(x,y)='+qfT([a,c,0,2*b,0,0],2)+'\\] e escreva-a sem termo cruzado.');
       h+=XS('Matriz','\\(A='+matT([[a,b],[b,c]])+'\\) (o coeficiente de \\(xy\\) divide-se por \\(2\\)).');
-      h+=XS('Valores próprios','\\(\\det(A-\\lambda\\Id)=\\lambda^2'+(t?(t>0?'-':'+')+Math.abs(t)+'\\lambda':'')+(D?(D>0?'+':'-')+Math.abs(D):'')+'='+lamF(ls[0])+lamF(ls[1])+'\\): \\(\\lambda='+ls[0]+'\\) e \\(\\lambda='+ls[1]+'\\).<br><span class="small muted">Atalho: \\(\\det A='+D+'\\), \\(\\tr A='+t+'\\).</span>');
+      h+=XS('Valores próprios','\\(\\det(A-\\lambda\\Id)=\\lambda^2'+(t?(t>0?'-':'+')+(Math.abs(t)===1?'':Math.abs(t))+'\\lambda':'')+(D?(D>0?'+':'-')+Math.abs(D):'')+'='+lamF(ls[0])+lamF(ls[1])+'\\): \\(\\lambda='+ls[0]+'\\) e \\(\\lambda='+ls[1]+'\\).<br><span class="small muted">Atalho: \\(\\det A='+D+'\\), \\(\\tr A='+t+'\\).</span>');
       h+=XS('Classificação','Valores próprios '+clsWhy(ls)+': \\(Q\\) é <b>'+clsT(ls)+'</b>.');
       h+=XS('Sem termo cruzado','Com \\((x,y)=P(X,Y)\\), \\(P\\) ortogonal formada por vetores próprios: \\[Q='+canT(ls,['X','Y'])+'.\\]',1)}
     else{const d=pick([-4,-3,-2,2,3,4,5]);const iz=rnd(3),others=[0,1,2].filter(i=>i!==iz),M=[[0,0,0],[0,0,0],[0,0,0]];M[iz][iz]=d;M[others[0]][others[0]]=a;M[others[1]][others[1]]=c;M[others[0]][others[1]]=M[others[1]][others[0]]=b;
       const co=[M[0][0],M[1][1],M[2][2],2*M[0][1],2*M[0][2],2*M[1][2]],vz=QV[iz],t=a+c,D=a*c-b*b;ls=[ls[0],ls[1],d].sort((x,y)=>y-x);
       setTeX(en,'Classifique a forma quadrática \\[Q(x,y,z)='+qfT(co,3)+'\\] e escreva-a sem termos cruzados.');
       h+=XS('Matriz','\\(A='+matT(M)+'\\).');
-      h+=XS('Valores próprios','\\('+vz+'\\) não aparece em termos cruzados: desenvolvendo pela '+(['1.ª','2.ª','3.ª'][iz])+' linha,\\[\\det(A-\\lambda\\Id)=('+d+'-\\lambda)\\big(\\lambda^2'+(t?(t>0?'-':'+')+Math.abs(t)+'\\lambda':'')+(D?(D>0?'+':'-')+Math.abs(D):'')+'\\big).\\]Valores próprios: \\('+d+'\\), \\('+G.l[0]+'\\) e \\('+G.l[1]+'\\). Confirmação: \\(\\tr A='+(t+d)+'\\).');
+      h+=XS('Valores próprios','\\('+vz+'\\) não aparece em termos cruzados: desenvolvendo pela '+(['1.ª','2.ª','3.ª'][iz])+' linha,\\[\\det(A-\\lambda\\Id)=('+d+'-\\lambda)\\big(\\lambda^2'+(t?(t>0?'-':'+')+(Math.abs(t)===1?'':Math.abs(t))+'\\lambda':'')+(D?(D>0?'+':'-')+Math.abs(D):'')+'\\big).\\]Valores próprios: \\('+d+'\\), \\('+G.l[0]+'\\) e \\('+G.l[1]+'\\). Confirmação: \\(\\tr A='+(t+d)+'\\).');
       h+=XS('Classificação','Valores próprios '+clsWhy(ls)+': \\(Q\\) é <b>'+clsT(ls)+'</b>.');
       h+=XS('Sem termos cruzados','Com \\(x=Py\\), \\(P\\) ortogonal formada por vetores próprios: \\[Q='+canT(ls,['y_1','y_2','y_3'])+'.\\]',1)}
     sp.set(h)}
@@ -1553,10 +1689,10 @@ const MCQS0={
  ['Se \\(A=PDP^T\\) com \\(D=\\begin{bmatrix}4&0\\\\0&1\\end{bmatrix}\\) e \\(x=Py\\), então \\(Q(x)=x^TAx=\\)',['\\(16y_1^2+y_2^2\\)','\\(4y_1^2+y_2^2\\)','\\(4y_1^2+2y_1y_2+y_2^2\\)','\\(2y_1^2+y_2^2\\)'],1,'\\(Q=y^TDy=\\lambda_1y_1^2+\\lambda_2y_2^2=4y_1^2+y_2^2\\).'],
  ['\\(Q(x,y,z)=x^2+y^2+z^2+4xy\\) tem valores próprios \\(3\\), \\(1\\) e \\(-1\\). Então \\(Q\\) é…',['definida positiva','semidefinida positiva','indefinida','definida negativa'],2,'Há valores próprios positivos e negativos. Por exemplo, \\(Q(1,-1,0)=1+1-4=-2\\lt0\\) e \\(Q(1,1,0)=6\\gt0\\).']]};
 MCQS0.td=[['Uma matriz \\(2\\times2\\) tem \\(\\tr A=5\\) e \\(\\det A=6\\). Quais são os valores próprios?',['\\(1\\) e \\(6\\)','\\(-2\\) e \\(-3\\)','\\(2\\) e \\(3\\)','\\(5\\) e \\(6\\)'],2,'Soma \\(5\\) e produto \\(6\\): \\(\\lambda^2-5\\lambda+6=(\\lambda-2)(\\lambda-3)\\).']];
-const MCQS={all:[MCQS0.td[0],MCQS0.sim[0],MCQS0.sim[1],MCQS0.sim[2],MCQS0.sim[4],MCQS0.fq[0],MCQS0.fq[2],MCQS0.fq[3],MCQS0.fq[4]]};
+const MCQS={all:[MCQS0.td[0]].concat(MCQS0.sim,MCQS0.fq)};
 
 /* ---------- arranque ---------- */
-buildIdx();bindSegs();
+buildIdx();buildSecs();bindSegs();
 slides.forEach(s=>{const k=s.dataset.w;if(k&&W[k]){try{W[k].init(s)}catch(e){console.error('widget '+k,e)}}});
 setStudy(study);
 const i0=idxOf(location.hash.slice(1));go(i0>=0?i0:0,'start');

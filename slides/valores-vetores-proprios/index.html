@@ -166,6 +166,23 @@ figcaption{font-size:.9em;color:var(--muted);text-align:center;margin-top:.3em}
 .plan li::before{content:counter(p,decimal-leading-zero);font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:500}
 .plan li b{display:block;font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;font-weight:600}
 .plan li .tag{font-size:.7em;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-weight:600;margin-left:.4em}
+/* secções */
+.secao .wrap{max-width:56em}
+.sec-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 1.5em;align-items:start}
+.sec-num{font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;font-weight:700;font-size:5.4em;line-height:.9;margin:0!important;color:var(--accent);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.sec-hero h1{margin:.12em 0 .25em}
+.sec-hero .lead{margin:0}
+.sec-list{list-style:none;padding:.55em 0 0!important;margin:1em 0 0!important;border-top:1px solid var(--line);columns:2 16em;column-gap:1.2em}
+.sec-list li{break-inside:avoid;display:flex;gap:.55em;align-items:baseline;padding:.24em .5em;margin:0!important;border-radius:10px;cursor:pointer;font-size:.9em;line-height:1.3}
+.sec-list li:hover{background:var(--soft)}
+.sec-list li>span{font-family:"IBM Plex Mono",ui-monospace,monospace;color:var(--muted);font-size:.85em;min-width:1.8em;flex:none}
+.sec-list li .tg{font-style:normal;font-size:.66em;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-weight:600;border:1px solid color-mix(in srgb,var(--teal) 45%,transparent);border-radius:999px;padding:.05em .55em;margin-left:auto;flex:none;white-space:nowrap}
+.sec-list li .tg.exame{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.sec-track{display:flex;flex-wrap:wrap;align-items:center;gap:.35em;margin-top:1.2em}
+.sec-track button{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72em;padding:.18em .62em;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.sec-track button:hover{background:var(--soft)}
+.sec-track button[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
+@media (max-width:620px){.sec-hero{grid-template-columns:minmax(0,1fr)}.sec-num{font-size:3.4em}}
 .chain{display:flex;flex-wrap:wrap;gap:.3em;align-items:center;font-size:.8em;margin-top:.6em}
 .chain span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.2em .7em}
 .chain i{font-style:normal;color:var(--muted)}
@@ -319,6 +336,7 @@ table.vals tr.fill{visibility:hidden}
 table.vals tr.fill td{border-bottom-color:transparent}
 table.fibt{table-layout:fixed}
 table.fibt th{text-align:right}
+.nw{white-space:nowrap}
 </style>
 <script>
 window.MathJax={
@@ -349,7 +367,7 @@ window.MathJax={
       <p class="kicker">Tema 6 · Licenciatura em MATD</p>
       <h1>Valores e vetores próprios</h1>
       <p class="lead">Que direções ficam inalteradas numa transformação linear?</p>
-      <p class="date">27 de novembro de 2026 · João Rijo · Iscte Sintra</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
       <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span><span><kbd>B</kbd> ecrã preto</span></p>
     </div>
     <figure>
@@ -361,18 +379,35 @@ window.MathJax={
 </section>
 
 <!-- PLANO -->
-<section class="slide" data-id="plano" data-title="Plano da aula" data-sec="Plano">
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
 <div class="wrap">
-  <h2>Plano da aula</h2>
+  <h2>Plano</h2>
   <div style="max-width:44em">
     <ol class="plan">
-      <li data-go="nucleo"><span><b>Revisão <span class="tag">tema 5</span></b><span class="small muted">Núcleo de uma transformação linear, invertibilidade e determinante.</span></span></li>
-      <li data-go="motivacao"><span><b>Motivação</b><span class="small muted">O que faz uma matriz ao plano? Há vetores que não mudam de direção?</span></span></li>
-      <li data-go="definicao"><span><b>Valores e vetores próprios</b><span class="small muted">Definição, exemplos e espaços próprios.</span></span></li>
-      <li data-go="calcular"><span><b>Polinómio característico</b><span class="small muted">Como os encontrar: um método em dois passos.</span></span></li>
-      <li data-go="ideia-diag"><span><b>Diagonalização</b><span class="small muted">Escrever uma matriz como produto de três matrizes simples.</span></span></li>
-      <li data-go="potencias"><span><b>Aplicações</b><span class="small muted">Potências de matrizes, um sistema que evolui no tempo e a sucessão de Fibonacci.</span></span></li>
+      <li data-go="sec-revisao"><span><b>Revisão <span class="tag">tema 5</span></b><span class="small muted">Núcleo de uma transformação linear, invertibilidade e determinante.</span></span></li>
+      <li data-go="sec-vp"><span><b>Valores e vetores próprios</b><span class="small muted">Motivação, definição, exemplos e espaços próprios.</span></span></li>
+      <li data-go="sec-pc"><span><b>Polinómio característico</b><span class="small muted">Como os encontrar: um método em dois passos.</span></span></li>
+      <li data-go="sec-diag"><span><b>Diagonalização</b><span class="small muted">Escrever uma matriz como produto de três matrizes simples.</span></span></li>
+      <li data-go="sec-aplic"><span><b>Aplicações</b><span class="small muted">Potências de matrizes, um sistema que evolui no tempo e a sucessão de Fibonacci.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">As direções que não mudam, a equação característica no plano e uma galeria de transformações.</span></span></li>
     </ol>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1: REVISÃO -->
+<section class="slide secao" data-id="sec-revisao" data-title="Revisão" data-sec="Revisão">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">01</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 1 de 7</p>
+      <h1>Revisão</h1>
+      <p class="lead">O que é preciso do Tema 5: o núcleo de uma transformação linear e a ligação entre invertibilidade e determinante.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
   </div>
 </div>
 </section>
@@ -407,7 +442,7 @@ window.MathJax={
     <div>
       <div class="box teo"><span class="k">Teorema</span>Seja \(A\) uma matriz \(n\times n\). São equivalentes:
         <ol><li>\(A\) é invertível;</li><li>\(\mathcal N(A)=\{0\}\), isto é, \(Ax=0\) só tem a solução nula;</li><li>\(\car(A)=n\);</li><li>\(\det A\neq0\).</li></ol></div>
-      <div class="box ideia step"><span class="k">Ao contrário (é isto que vamos usar hoje)</span>
+      <div class="box ideia step"><span class="k">Ao contrário (é isto que vamos usar)</span>
         \[\begin{aligned}\exists\,v\neq0:\ Av=0\ &\Leftrightarrow\ \mathcal N(A)\neq\{0\}\\&\Leftrightarrow\ A\text{ não é invertível}\ \Leftrightarrow\ \boxed{\det A=0}\end{aligned}\]</div>
     </div>
     <div>
@@ -435,8 +470,24 @@ window.MathJax={
 </div>
 </section>
 
+<!-- SECÇÃO 2: VALORES E VETORES PRÓPRIOS -->
+<section class="slide secao" data-id="sec-vp" data-title="Valores e vetores próprios" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">02</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 2 de 7</p>
+      <h1>Valores e vetores próprios</h1>
+      <p class="lead">O que faz uma matriz ao plano? Há vetores que não mudam de direção? A definição, os primeiros exemplos e os espaços próprios.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
 <!-- MOTIVAÇÃO -->
-<section class="slide" data-id="motivacao" data-title="O que faz uma matriz ao plano?" data-sec="Motivação" data-w="plano">
+<section class="slide" data-id="motivacao" data-title="O que faz uma matriz ao plano?" data-sec="Valores e vetores próprios" data-w="plano">
 <div class="wrap">
   <h2>O que faz uma matriz ao plano?</h2>
   <div class="cols c46 mid">
@@ -508,7 +559,7 @@ window.MathJax={
 <!-- TREINO-VP -->
 <section class="slide" data-id="treino-vp" data-title="Treino: é vetor próprio?" data-sec="Valores e vetores próprios" data-w="ehvp">
 <div class="wrap">
-  <h2>Treino: será vetor próprio?</h2>
+  <h2>Treino: é vetor próprio?</h2>
   <div class="cols c64">
     <div class="panel">
       <div class="seg" data-out="nseg"></div>
@@ -537,7 +588,7 @@ window.MathJax={
     <div class="box ex step"><span class="k">\(v=(1,1,0)\)</span>\[Av=\begin{bmatrix}1-1+0\\4+0+0\\1+1+0\end{bmatrix}=\begin{bmatrix}0\\4\\2\end{bmatrix}\]<span class="bad">Não é múltiplo de \(v\)</span> (a 1.ª componente daria \(\lambda=0\), a 2.ª daria \(\lambda=4\)).</div>
     <div class="box ex step"><span class="k">\(w=(1,0,-1)\)</span>\[Aw=\begin{bmatrix}1+0-2\\4+0-4\\1+0+0\end{bmatrix}=\begin{bmatrix}-1\\0\\1\end{bmatrix}=-1\,w\]<span class="good">Vetor próprio, \(\lambda=-1\).</span></div>
   </div>
-  <div class="box nota step"><span class="k">No 1.º Exame de 2024/25 (escolha múltipla)</span>Com a mesma matriz, perguntava-se qual de \((0,2,1)\), \((-1,1,1)\), \((1,0,-1)\), \((1,1,0)\) <b>não</b> é vetor próprio. Note que \(A(-1,1,1)=(0,0,0)=0\cdot(-1,1,1)\): é vetor próprio com \(\lambda=0\). Resposta: \((1,1,0)\).</div>
+  <div class="box nota step"><span class="k">No 1.º Exame de ALG 2024/25 (escolha múltipla)</span>Com a mesma matriz, perguntava-se qual de \((0,2,1)\), \((-1,1,1)\), \((1,0,-1)\), \((1,1,0)\) <b>não</b> é vetor próprio. Note que \(A(-1,1,1)=(0,0,0)=0\cdot(-1,1,1)\): é vetor próprio com \(\lambda=0\). Resposta: \((1,1,0)\).</div>
 </div>
 </section>
 <!-- EXAME-PARAMETROS -->
@@ -554,6 +605,22 @@ window.MathJax={
     </div>
     <div class="box ideia step"><span class="k">A estratégia</span>A componente de \(Av\) que <b>não depende dos parâmetros</b> dá logo \(\lambda\). As outras componentes dão equações lineares nos parâmetros.
       <p class="small" style="margin-top:.5em"><b>Variante para treinar:</b> com a mesma \(A\), para que valores de \(a,b\) é \((1,0,1)\) vetor próprio? <span class="muted">(Resposta: \(A(1,0,1)=(2,3,1+b)\), e a 2.ª componente \(3\neq0\) mostra que nunca é.)</span></p></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3: POLINÓMIO CARACTERÍSTICO -->
+<section class="slide secao" data-id="sec-pc" data-title="Polinómio característico" data-sec="Polinómio característico">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">03</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 3 de 7</p>
+      <h1>Polinómio característico</h1>
+      <p class="lead">Como encontrar os valores próprios e os espaços próprios de uma matriz: um método em dois passos, com exemplos de exame.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
   </div>
 </div>
 </section>
@@ -669,7 +736,7 @@ window.MathJax={
 </section>
 
 <!-- EXERCÍCIO ALEATÓRIO 2x2 -->
-<section class="slide" data-id="aleatorio2" data-title="Exercício aleatório 2×2" data-sec="Polinómio característico" data-w="ex2">
+<section class="slide" data-id="aleatorio2" data-title="Exercício aleatório: valores e espaços próprios 2×2" data-sec="Polinómio característico" data-w="ex2">
 <div class="wrap">
   <h2>Exercício aleatório: valores e espaços próprios \(2\times2\)</h2>
   <div class="cols c46">
@@ -721,6 +788,22 @@ window.MathJax={
     <div class="qopts" data-out="opts"></div>
     <div class="fb" data-out="fb"></div>
     <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4: DIAGONALIZAÇÃO -->
+<section class="slide secao" data-id="sec-diag" data-title="Diagonalização" data-sec="Diagonalização">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">04</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 4 de 7</p>
+      <h1>Diagonalização</h1>
+      <p class="lead">Escrever uma matriz como \(A=PDP^{-1}\): matrizes semelhantes, multiplicidades algébrica e geométrica, e quando é que \(A\) é diagonalizável.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
   </div>
 </div>
 </section>
@@ -809,7 +892,7 @@ window.MathJax={
 <section class="slide" data-id="exemplo3" data-title="Exemplo 3×3: valores próprios" data-sec="Diagonalização">
 <div class="wrap">
   <h2>Exemplo \(3\times3\) · 1.º passo: valores próprios</h2>
-  <div class="box erro"><span class="k">2.º Teste 2025/26, ex. 4 (e 2.º Exame de ALG 2024/25)</span>\(T\colon\R^3\to\R^3\), \(T(x,y,z)=(-x-2z,\ x+y+z,\ z)\). Determine os valores próprios e a sua multiplicidade algébrica, os espaços próprios, e diga se \(A\) é diagonalizável.</div>
+  <div class="box erro"><span class="k">2.º Teste 2025/26, ex. 2 (e 2.º Exame de ALG 2024/25)</span>\(T\colon\R^3\to\R^3\), \(T(x,y,z)=(-x-2z,\ x+y+z,\ z)\). Determine os valores próprios e a sua multiplicidade algébrica, os espaços próprios, e diga se \(A\) é diagonalizável.</div>
   <div class="cols">
     <div class="box ex"><span class="k">Matriz e polinómio característico</span>
       <p class="step">\[A=\begin{bmatrix}-1&0&-2\\1&1&1\\0&0&1\end{bmatrix},\qquad\det(A-\lambda\Id)=\begin{vmatrix}-1-\lambda&0&-2\\1&1-\lambda&1\\0&0&1-\lambda\end{vmatrix}\]</p>
@@ -867,7 +950,7 @@ window.MathJax={
 </section>
 
 <!-- ALEATORIO3 -->
-<section class="slide" data-id="aleatorio3" data-title="Exercício aleatório 3×3" data-sec="Diagonalização" data-w="ex3">
+<section class="slide" data-id="aleatorio3" data-title="Exercício aleatório: diagonalizar uma matriz 3×3" data-sec="Diagonalização" data-w="ex3">
 <div class="wrap">
   <h2>Exercício aleatório: diagonalizar uma matriz \(3\times3\)</h2>
   <div class="cols c46">
@@ -894,6 +977,22 @@ window.MathJax={
     <div class="qopts" data-out="opts"></div>
     <div class="fb" data-out="fb"></div>
     <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5: APLICAÇÕES -->
+<section class="slide secao" data-id="sec-aplic" data-title="Aplicações" data-sec="Aplicações">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">05</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 5 de 7</p>
+      <h1>Aplicações</h1>
+      <p class="lead">Potências de matrizes, um sistema que evolui no tempo e a sucessão de Fibonacci.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
   </div>
 </div>
 </section>
@@ -1009,8 +1108,24 @@ window.MathJax={
 </div>
 </section>
 
+<!-- SECÇÃO 6: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">06</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 6 de 7</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">Flashcards com as ideias principais, o resumo do tema e exercícios para praticar, com soluções.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
 <!-- FLASHCARDS -->
-<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo" data-w="flash">
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
 <div class="wrap">
   <h2>Flashcards</h2>
   <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
@@ -1032,7 +1147,7 @@ window.MathJax={
 </section>
 
 <!-- RESUMO -->
-<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo">
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
 <div class="wrap">
   <h2>Resumo</h2>
   <div class="cols3">
@@ -1046,7 +1161,7 @@ window.MathJax={
 </div>
 </section>
 <!-- PARA-CASA -->
-<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo">
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
 <div class="wrap">
   <h2>Para casa</h2>
   <div class="cols">
@@ -1063,15 +1178,18 @@ window.MathJax={
 </div>
 </section>
 
-<!-- EXPLORAR EM CASA -->
-<section class="slide" data-id="explorar" data-title="Para explorar em casa" data-sec="Explorar em casa">
+<!-- SECÇÃO 7: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
 <div class="wrap">
-  <h2>Para explorar em casa</h2>
-  <p class="lead">Três diapositivos interativos para experimentar com calma, depois da aula.</p>
-  <div class="cols3">
-    <div class="card linkcard" data-go="caca" style="--c:var(--teal)"><h3>À procura das direções</h3><p class="small">Rode um vetor e descubra as direções que não mudam, com o gráfico do ângulo entre \(v\) e \(Av\).</p></div>
-    <div class="card linkcard" data-go="det-lambda" style="--c:var(--blue)"><h3>Ver \(\det(A-\lambda\Id)=0\)</h3><p class="small">Mova \(\lambda\) e veja o quadrado unitário a achatar quando \(\lambda\) é valor próprio.</p></div>
-    <div class="card linkcard" data-go="galeria" style="--c:var(--purple)"><h3>Galeria de transformações</h3><p class="small">Rotação, reflexão, cisalhamento, homotetia e projeção: preveja as retas próprias antes de animar.</p></div>
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">07</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 7 de 7</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Três diapositivos interativos para experimentar com calma: as direções que não mudam, a equação característica vista no plano e uma galeria de transformações.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
   </div>
 </div>
 </section>
@@ -1183,7 +1301,7 @@ function tanDeg(th,dir){return Math.atan2(-Math.cos(th),-Math.sin(th))*180/Math.
 /* ---------- MathJax ---------- */
 let mjQ=Promise.resolve();
 function mjReady(){return new Promise(res=>{let n=0;(function poll(){const M=window.MathJax;if(M&&M.startup&&M.startup.promise&&M.typesetPromise){M.startup.promise.then(res,res)}else if(n++<500)setTimeout(poll,50);else res()})()})}
-function fixWide(root){$$('mjx-container:not([display="true"])',root).forEach(m=>{const sv=m.firstElementChild,p=m.parentElement;if(!sv||!p)return;const w=sv.getBoundingClientRect().width,pw=p.clientWidth;if(pw>0)m.classList.toggle('wide',w>pw+1)})}
+function fixWide(root){$$('mjx-container:not([display="true"])',root).forEach(m=>{const sv=m.firstElementChild,p=m.parentElement&&m.parentElement.classList.contains('nw')?m.parentElement.parentElement:m.parentElement;if(!sv||!p)return;const w=sv.getBoundingClientRect().width,pw=p.clientWidth;if(pw>0)m.classList.toggle('wide',w>pw+1)})}
 function typeset(els){mjQ=mjQ.then(mjReady).then(()=>{if(window.MathJax&&MathJax.typesetPromise)return MathJax.typesetPromise(els)}).then(()=>{(els||[document]).forEach(e=>fixWide(e))}).catch(e=>console.warn('MathJax',e));return mjQ}
 function setTeX(el,html){try{if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear([el])}catch(e){}el.innerHTML=html;return typeset([el])}
 
@@ -1246,8 +1364,8 @@ const clean=t=>t.replace(/\+-/g,'-');
 const slides=$$('.slide'), W={};
 const stage=$('#stage'), secLbl=$('#secLbl'), ttlLbl=$('#ttlLbl'), counter=$('#counter'), progBar=$('#progBar');
 let cur=-1, study=false;
-{const v=store('ala-vp-study');study=v===null?window.innerWidth<760:v==='1'}
-function setStudy(v){study=v;document.body.classList.toggle('study',v);$('#bStudy').setAttribute('aria-pressed',String(v));store('ala-vp-study',v?'1':'0')}
+{const v=store('ala-study');study=v===null?window.innerWidth<760:v==='1'}
+function setStudy(v){study=v;document.body.classList.toggle('study',v);$('#bStudy').setAttribute('aria-pressed',String(v));store('ala-study',v?'1':'0')}
 const steps=s=>$$('.step',s);
 function restartDraw(s){$$('.draw',s).forEach(p=>{p.classList.remove('run');void p.getBoundingClientRect();p.classList.add('run')})}
 function go(n,mode){n=clamp(n,0,slides.length-1);if(n===cur)return;
@@ -1264,6 +1382,15 @@ function go(n,mode){n=clamp(n,0,slides.length-1);if(n===cur)return;
 function next(){const s=slides[cur];if(!study){const h=steps(s).find(e=>!e.classList.contains('on'));if(h){h.classList.add('on');try{h.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}catch(e){}return}}go(cur+1,'start')}
 function prev(){const s=slides[cur];if(!study){const on=steps(s).filter(e=>e.classList.contains('on'));if(on.length){on[on.length-1].classList.remove('on');return}}go(cur-1,'end')}
 const idxOf=id=>slides.findIndex(s=>s.dataset.id===id);
+
+/* diapositivos de secção: lista dos diapositivos de cada secção e trilho das secções */
+function buildSecs(){const secs=slides.filter(s=>s.classList.contains('secao'));
+  secs.forEach((s,k)=>{const i0=slides.indexOf(s);let h='';
+    for(let i=i0+1;i<slides.length&&!slides[i].classList.contains('secao');i++){const t=slides[i],tt=t.dataset.title||'';
+      const mx=/^Exercício de (exame|avaliação)/.exec(tt),tg=mx?'<i class="tg exame">'+mx[1]+'</i>':/^(Exercício aleatório|Treino|Perguntas rápidas|Escolha múltipla)/.test(tt)?'<i class="tg">treino</i>':'';
+      h+='<li data-go="'+t.dataset.id+'"><span>'+(i+1)+'</span><b>'+tt+'</b>'+tg+'</li>'}
+    const l=$('[data-out=seclist]',s);if(l)l.innerHTML=h;
+    const tr=$('[data-out=sectrack]',s);if(tr)tr.innerHTML='<span class="tiny muted" style="margin-right:.3em">Secções</span>'+secs.map((x,j)=>'<button data-go="'+x.dataset.id+'" title="'+x.dataset.title+'"'+(j===k?' aria-current="true"':'')+'>'+String(j+1).padStart(2,'0')+'</button>').join('')})}
 
 /* índice */
 const idx=$('#idx');
@@ -1455,7 +1582,7 @@ W.capa={init(s){const svg=$('svg.cv',s),P=Plane(svg,4.4),A=[1,1,-2,4],cap=$('[da
 /* plano: transformação genérica com grelha, vetor, círculo e (opcionalmente) retas próprias */
 const PRESETS={
   mot:[['Exemplo',[1,1,-2,4]],['Rotação 90°',[0,-1,1,0]],['Reflexão em y = x',[0,1,1,0]],['Cisalhamento',[1,1,0,1]],['Homotetia (×2)',[2,0,0,2]],['Projeção no eixo x',[1,0,0,0]]],
-  gal:[['Rotação 90°',[0,-1,1,0]],['Reflexão em y = x',[0,1,1,0]],['Cisalhamento',[1,1,0,1]],['Homotetia 2I',[2,0,0,2]],['Projeção no eixo x',[1,0,0,0]],['Exemplo da aula',[1,1,-2,4]],['T(x,y) = (3x+6y, x+2y)',[3,6,1,2]]]};
+  gal:[['Rotação 90°',[0,-1,1,0]],['Reflexão em y = x',[0,1,1,0]],['Cisalhamento',[1,1,0,1]],['Homotetia 2I',[2,0,0,2]],['Projeção no eixo x',[1,0,0,0]],['Exemplo principal',[1,1,-2,4]],['T(x,y) = (3x+6y, x+2y)',[3,6,1,2]]]};
 const SUBD={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','-':'₋'};
 const eLab=l=>Math.abs(l-Math.round(l))<1e-9?'E'+String(Math.round(l)).replace(/./g,c=>SUBD[c]||c):'E';
 /* valores próprios por ordem crescente (o menor fica a verde) */
@@ -1756,7 +1883,7 @@ W.ex3={init(s){const en=$('[data-out=enun]',s),st=$('[data-out=steps]',s);const 
     const q=[pc[0]];for(let i=1;i<3;i++)q.push(pc[i]+q[i-1]*r0);
     const qd=q[1]*q[1]-4*q[0]*q[2],qs=Math.round(Math.sqrt(qd));const qr=[(-q[1]+qs)/(2*q[0]),(-q[1]-qs)/(2*q[0])];
     let rt=(D===0?'\\(p(0)=\\det A=0\\), logo \\(\\lambda=0\\) é raiz.':'Procuramos raízes inteiras entre os divisores de \\(\\det A='+D+'\\): \\(p('+r0+')=0\\).')+' Pela regra de Ruffini:\\[p(\\lambda)=('+lamT(r0)+')('+polyT(q)+')\\]';
-    rt+='e \\('+polyT(q)+'=0\\Leftrightarrow\\lambda=\\frac{'+(-q[1])+'\\pm\\sqrt{'+qd+'}}{'+(2*q[0])+'}\\Leftrightarrow\\lambda='+qr[0]+'\\vee\\lambda='+qr[1]+'\\)'+(qd===0?' (raiz dupla)':'')+'.';
+    const qm=q.map(x=>-x);rt+='e \\('+polyT(q)+'=0\\Leftrightarrow '+polyT(qm)+'=0\\Leftrightarrow\\lambda=\\frac{'+(-qm[1])+'\\pm\\sqrt{'+qd+'}}{2}\\Leftrightarrow\\lambda='+(qd===0?qr[0]+'\\)'+' (raiz dupla)':Math.max(qr[0],qr[1])+'\\vee\\lambda='+Math.min(qr[0],qr[1])+'\\)')+'.';
     h+=XS('Raízes',rt);
     const fac=uniq.map((l,i)=>{const m=g.ma[g.ls.indexOf(l)];return'('+lamT(l)+')'+(m>1?'^'+m:'')}).join('');
     h+=XS('Valores próprios','\\[p(\\lambda)=-'+fac+'\\]'+uniq.map(l=>'\\(\\lambda='+l+'\\), \\(m_a('+l+')='+g.ma[g.ls.indexOf(l)]+'\\)').join('; ')+'.');
@@ -1856,7 +1983,7 @@ W.flash={init(s){const box=$('[data-out=cards]',s),cards=()=>$$('.flash',box);
   $('[data-act=shuffle]',s).addEventListener('click',()=>{const cs=shuf(cards());cs.forEach(c=>{c.classList.remove('virado');box.appendChild(c)})})}};
 
 /* ---------- arranque ---------- */
-buildIdx();bindSegs();
+buildIdx();buildSecs();bindSegs();
 slides.forEach(s=>{const k=s.dataset.w;if(k&&W[k]){try{W[k].init(s)}catch(e){console.error('widget '+k,e)}}});
 setStudy(study);
 const i0=idxOf(location.hash.slice(1));go(i0>=0?i0:0,'start');
