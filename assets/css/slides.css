@@ -290,7 +290,7 @@ svg.pl .hot{filter:drop-shadow(0 0 6px var(--green))}
 .xstep mjx-container[display="true"]{margin:.25em 0!important}
 .xsteps{font-size:.9em}
 @media (min-width:881px){.sticky{position:sticky;top:.4em}}
-.box p>mjx-container>svg{margin:.12em 0}
+.box mjx-container:not([display="true"])>svg,.nw>mjx-container>svg{margin:.1em 0}
 .chainx{overflow-x:auto}
 .qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4em;margin:.5em 0}
 .qopts button{font-size:.88em;padding:.5em .8em;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-align:left;color:var(--ink)}
@@ -394,3 +394,10 @@ mjx-container g.cn,mjx-container g.cn *{fill:var(--green);stroke:var(--green)}
 mjx-container g.cm,mjx-container g.cm *{fill:var(--blue);stroke:var(--blue)}
 .cn{color:var(--green)}.cm{color:var(--blue)}
 mjx-container g.pp,mjx-container g.pp *{fill:var(--accent);stroke:var(--accent)}
+/* matrizes lado a lado num painel */
+.painel-m{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5em .8em;font-size:1.05em;margin:.3em 0}
+.painel-m .ig{font-size:1.15em;color:var(--ink)}
+.painel-m.gr{font-size:1.2em}
+.painel-m.sm{font-size:.88em}
+.cover .painel-m{font-size:1.25em;min-height:11em}
+@media (max-width:620px){.painel-m,.painel-m.gr,.cover .painel-m{font-size:.9em;gap:.4em}.painel-m .hm>*{min-width:1.7em;padding:.14em .2em}}
