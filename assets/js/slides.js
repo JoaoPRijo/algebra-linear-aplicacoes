@@ -240,11 +240,11 @@ function nullSol(R,piv,n){const vars=VARS.slice(0,n),free=[...Array(n).keys()].f
   const scaled=basis.map((b,i)=>b.some(x=>x.d!==1));
   return{free:free,eqs:eqs,basis:basis,ib:ib,scaled:scaled,vars:vars}}
 function eigStep(A,lam,n,noMg){/* devolve HTML do passo E_λ */const B=A.map((r,i)=>r.map((x,j)=>i===j?x-lam:x));const g=gauss(B);const s=nullSol(g.R,g.piv,n);
-  let h='\\('+mI(lam)+'='+matT(B)+'\\). Resolver \\('+mIv(lam)+'=0\\):\\[\\small '+chainT(g.chain)+'\\]';
+  let h='\\('+mI(lam)+'='+matT(B)+'\\). Resolver \\('+mIv(lam)+'=\\mathbf 0\\):\\[\\small '+chainT(g.chain)+'\\]';
   if(s.free.length===n)h+='Todas as variáveis são livres: \\(E_{'+lam+'}=\\R^'+n+'\\).';
   else{h+='\\('+s.eqs.join(',\\ ')+'\\)'+(s.free.length?', com '+s.free.map(f=>'\\('+s.vars[f]+'\\)').join(' e ')+(s.free.length>1?' livres':' livre'):'')+'. ';
     h+='\\(('+s.vars.join(',')+')='+s.free.map((f,i)=>s.vars[f]+vecT(s.basis[i])).join('+')+'\\)';
-    if(s.scaled.some(x=>x))h+=' (multiplicando para evitar frações: '+s.ib.map(b=>'\\('+vecT(b)+'\\)').join(', ')+')';h+='.'}
+    if(s.scaled.some(x=>x))h+=' (multiplicando para evitar frações: '+s.ib.map((b,i)=>i<s.ib.length-1?'\\('+vecT(b)+'\\)':'<span class="nw">\\('+vecT(b)+'\\)).</span>').join(', ');else h+='.'}
   h+='<br>\\(E_{'+lam+'}=L(\\{'+s.ib.map(vecT).join(',')+'\\})\\)'+(noMg?'.':', \\(m_g('+lam+')='+s.ib.length+'\\).');
   return{html:h,basis:s.ib,mg:s.ib.length}}
 const mIv=l=>l===0?'Av':'('+mI(l)+')v';

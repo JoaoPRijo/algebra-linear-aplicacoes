@@ -39,80 +39,24 @@
   <h2>Plano</h2>
   <div style="max-width:46em">
     <ol class="plan">
-      <li data-go="sec-revisao"><span><b>Revisão <span class="tag">temas 6 e 7</span></b><span class="small muted">Diagonalização, Gram–Schmidt, e o traço e o determinante a partir dos valores próprios.</span></span></li>
       <li data-go="sec-sim"><span><b>Matrizes simétricas e ortogonais</b><span class="small muted">Espaços próprios perpendiculares e matrizes com <span class="nw">\(P^{-1}=P^T\).</span></span></span></li>
       <li data-go="sec-od"><span><b>Diagonalização ortogonal</b><span class="small muted">O teorema espetral: <span class="nw">\(A=PDP^T\).</span></span></span></li>
       <li data-go="sec-fq"><span><b>Formas quadráticas</b><span class="small muted">Para que servem, como eliminar os termos cruzados e como se classificam.</span></span></li>
       <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
       <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">As demonstrações, curvas de nível, três variáveis, e rotações e reflexões.</span></span></li>
     </ol>
+    <p class="antes"><b>Antes de começar:</b> convém dominar a <a href="../valores-vetores-proprios/index.html#sec-diag">diagonalização</a> e a relação entre <a href="../valores-vetores-proprios/index.html#traco-det">valores próprios, traço e determinante</a> (Tema 6), e saber obter uma <a href="../produto-interno-ortogonalidade/index.html#bases-orto">base ortonormada</a> com o <a href="../produto-interno-ortogonalidade/index.html#gs-metodo">método de Gram–Schmidt</a> (Tema 7).</p>
   </div>
 </div>
 </section>
 
-<!-- SECÇÃO 1: REVISÃO -->
-<section class="slide secao" data-id="sec-revisao" data-title="Revisão" data-sec="Revisão">
-<div class="wrap">
-  <div class="sec-hero">
-    <p class="sec-num" aria-hidden="true">01</p>
-    <div>
-      <p class="kicker">Tema 8 · Secção 1 de 6</p>
-      <h1>Revisão</h1>
-      <p class="lead">O que vamos usar: diagonalização, bases ortonormadas e Gram–Schmidt, e o traço e o determinante a partir dos valores próprios.</p>
-      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
-      <div class="sec-track" data-out="sectrack"></div>
-    </div>
-  </div>
-</div>
-</section>
-
-<section class="slide" data-id="revisao" data-title="O que vamos usar" data-sec="Revisão">
-<div class="wrap">
-  <h2>O que vamos usar</h2>
-  <div class="cols">
-    <div>
-      <div class="box def"><span class="k">Diagonalização</span>Uma matriz \(A\) \(n\times n\) é diagonalizável se <span class="nw">\(A=PDP^{-1}\),</span> com \(D\) diagonal. Na diagonal de \(D\) ficam os valores próprios e nas colunas de \(P\) vetores próprios linearmente independentes, pela mesma ordem.</div>
-      <div class="box ex step"><span class="k">Por exemplo</span>\(\begin{bmatrix}1&1\\-2&4\end{bmatrix}\) tem \(E_2=L(\{(1,1)\})\) e <span class="nw">\(E_3=L(\{(1,2)\})\):</span> \(P=\begin{bmatrix}1&1\\1&2\end{bmatrix}\) e <span class="nw">\(D=\begin{bmatrix}2&0\\0&3\end{bmatrix}\).</span></div>
-    </div>
-    <div>
-      <div class="box prop step"><span class="k">Bases ortonormadas</span>Com o produto interno usual, <span class="nw">\(u\cdot v=u^Tv\).</span> Uma base é ortonormada se os vetores são ortogonais dois a dois e têm norma <span class="nw">\(1\).</span> Para normalizar, divide-se cada vetor pela sua norma.</div>
-      <div class="box ideia step"><span class="k">Gram–Schmidt</span>A partir de uma base <span class="nw">\(\{\vv1,\vv2\}\):</span> \(\ww1=\vv1\) e <span class="nw">\(\ww2=\vv2-\frac{\vv2\cdot\ww1}{\norm{\ww1}^2}\,\ww1\).</span> Por exemplo, \((1,1,0)\) e \((1,0,1)\) dão \(\ww1=(1,1,0)\) e <span class="nw">\(\ww2=\big(\frac12,-\frac12,1\big)\),</span> ou \((1,-1,2)\) multiplicando por <span class="nw">\(2\).</span></div>
-    </div>
-  </div>
-</div>
-</section>
-
-<section class="slide" data-id="traco-det" data-title="Traço, determinante e valores próprios" data-sec="Revisão" data-w="trdet">
-<div class="wrap">
-  <h2>Traço, determinante e valores próprios</h2>
-  <div class="cols">
-    <div>
-      <div class="box teo"><span class="k">Resultado</span>Se \(\lambda_1,\dots,\lambda_n\) são os valores próprios de \(A\) (<span class="nw">\(n\times n\)),</span> repetidos de acordo com a multiplicidade,
-        \[\begin{aligned}\tr A&=\lambda_1+\lambda_2+\dots+\lambda_n,\\ \det A&=\lambda_1\,\lambda_2\cdots\lambda_n,\end{aligned}\]onde \(\tr A=a_{11}+\dots+a_{nn}\) é o <b>traço</b> de <span class="nw">\(A\),</span> a soma da diagonal.</div>
-      <div class="box ideia step"><span class="k">Porquê, no caso \(2\times2\)</span>Com <span class="nw">\(A=\left[\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right]\),</span> \((a-\lambda)(d-\lambda)-bc\) dá
-        \[\begin{aligned}\det(A-\lambda\Id)&=\lambda^2-(\tr A)\lambda+\det A\\&=(\lambda-\lambda_1)(\lambda-\lambda_2)\\&=\lambda^2-(\lambda_1+\lambda_2)\lambda+\lambda_1\lambda_2.\end{aligned}\]
-        Basta comparar os coeficientes.</div>
-    </div>
-    <div>
-    <div class="box ex step"><span class="k">Para que serve</span>Numa <span class="nw">\(2\times2\),</span> a equação é logo <span class="nw">\(\lambda^2-(\tr A)\lambda+\det A=0\):</span> procuram-se dois números com essa soma e esse produto. Por exemplo, \(\begin{bmatrix}1&1\\-2&4\end{bmatrix}\) tem \(\tr A=5\) e <span class="nw">\(\det A=6\):</span> \(\lambda=2\) e <span class="nw">\(\lambda=3\).</span> Em <span class="nw">\(3\times3\),</span> serve para confirmar as contas.</div>
-    <div class="panel">
-      <div class="small muted" style="margin-bottom:.3em">Treino: valores próprios pelo traço e pelo determinante</div>
-      <div class="enun" data-out="enun" style="min-height:4.6em"></div>
-      <div class="xsteps" data-out="steps"></div>
-      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Nova matriz</button></div>
-    </div>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- SECÇÃO 2: MATRIZES SIMÉTRICAS E ORTOGONAIS -->
+<!-- SECÇÃO 1: MATRIZES SIMÉTRICAS E ORTOGONAIS -->
 <section class="slide secao" data-id="sec-sim" data-title="Matrizes simétricas e ortogonais" data-sec="Matrizes simétricas e ortogonais">
 <div class="wrap">
   <div class="sec-hero">
-    <p class="sec-num" aria-hidden="true">02</p>
+    <p class="sec-num" aria-hidden="true">8.1</p>
     <div>
-      <p class="kicker">Tema 8 · Secção 2 de 6</p>
+      <p class="kicker">Tema 8 · Secção 1 de 5</p>
       <h1>Matrizes simétricas e ortogonais</h1>
       <p class="lead">Nas matrizes simétricas, os espaços próprios são perpendiculares. Nas matrizes ortogonais, \(P^{-1}=P^T\).</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
@@ -127,13 +71,13 @@
   <h2>Matrizes simétricas: o que têm de especial?</h2>
   <div class="cols c46 mid">
     <div>
-      <div class="box def"><span class="k">Definição</span>Uma matriz quadrada \(A\) é <b>simétrica</b> se <span class="nw">\(A^T=A\),</span> isto é, <span class="nw">\(a_{ij}=a_{ji}\).</span> Por exemplo, <span class="nw">\(A=\begin{bmatrix}6&2\\2&3\end{bmatrix}\).</span></div>
+      <div class="box def"><span class="k">Definição</span>Uma matriz quadrada \(A\) é <a href="../matrizes/index.html#simetricas"><b>simétrica</b></a> se <span class="nw">\(A^T=A\),</span> isto é, <span class="nw">\(a_{ij}=a_{ji}\).</span> Por exemplo, <span class="nw">\(A=\begin{bmatrix}6&2\\2&3\end{bmatrix}\).</span></div>
       <div class="box teo step"><span class="k">Teorema</span>Se \(A\) é uma matriz real simétrica:
         <ol>
           <li>os valores próprios de \(A\) são todos reais;</li>
           <li>vetores próprios associados a valores próprios <b>diferentes</b> são ortogonais.</li>
         </ol></div>
-      <div class="box ex step"><span class="k">No exemplo</span>\(\tr A=9\) e <span class="nw">\(\det A=14\):</span> \(\lambda=7\) e <span class="nw">\(\lambda=2\),</span> com \(E_7=L(\{(2,1)\})\) e <span class="nw">\(E_2=L(\{(-1,2)\})\).</span> E <span class="nw">\((2,1)\cdot(-1,2)=0\).</span> Na matriz <span class="nw">\(\begin{bmatrix}1&1\\-2&4\end{bmatrix}\),</span> que não é simétrica, os espaços próprios fazem <span class="nw">\(18{,}4^\circ\).</span></div>
+      <div class="box ex step"><span class="k">No exemplo</span>Pelo <a href="../valores-vetores-proprios/index.html#traco-det">traço e pelo determinante</a>, \(\tr(A)=9\) e <span class="nw">\(\det(A)=14\):</span> \(\lambda=7\) e <span class="nw">\(\lambda=2\),</span> com \(E_7=L(\{(2,1)\})\) e <span class="nw">\(E_2=L(\{(-1,2)\})\).</span> E <span class="nw">\((2,1)\cdot(-1,2)=0\).</span> Na matriz <span class="nw">\(\begin{bmatrix}1&1\\-2&4\end{bmatrix}\),</span> que não é simétrica, os espaços próprios fazem <span class="nw">\(18{,}4^\circ\).</span></div>
     </div>
     <div class="panel nosw">
       <div class="seg" data-out="pseg"></div>
@@ -151,7 +95,7 @@
     <div>
       <div class="box def"><span class="k">Definição</span>Uma matriz quadrada \(P\) é <b>ortogonal</b> se <span class="nw">\(P^TP=\Id\),</span> isto é, <span class="nw">\(P^{-1}=P^T\).</span></div>
       <div class="box prop step"><span class="k">Como reconhecer</span>A entrada \((i,j)\) de \(P^TP\) é o produto interno da coluna \(i\) pela coluna \(j\) de <span class="nw">\(P\).</span> Assim,
-        <p style="margin:.3em 0 0">\(P\) é ortogonal \(\iff\) as colunas de \(P\) formam uma <b>base ortonormada</b> de <span class="nw">\(\R^n\).</span></p></div>
+        <p style="margin:.3em 0 0">\(P\) é ortogonal \(\iff\) as colunas de \(P\) formam uma <a href="../produto-interno-ortogonalidade/index.html#bases-orto"><b>base ortonormada</b></a> de <span class="nw">\(\R^n\).</span></p></div>
     </div>
     <div>
       <div class="box ex step"><span class="k">Exemplo</span>Normalizando \((2,1)\) e <span class="nw">\((-1,2)\),</span> os vetores próprios de <span class="nw">\(\begin{bmatrix}6&2\\2&3\end{bmatrix}\):</span>
@@ -162,13 +106,13 @@
 </div>
 </section>
 
-<!-- SECÇÃO 3: DIAGONALIZAÇÃO ORTOGONAL -->
+<!-- SECÇÃO 2: DIAGONALIZAÇÃO ORTOGONAL -->
 <section class="slide secao" data-id="sec-od" data-title="Diagonalização ortogonal" data-sec="Diagonalização ortogonal">
 <div class="wrap">
   <div class="sec-hero">
-    <p class="sec-num" aria-hidden="true">03</p>
+    <p class="sec-num" aria-hidden="true">8.2</p>
     <div>
-      <p class="kicker">Tema 8 · Secção 3 de 6</p>
+      <p class="kicker">Tema 8 · Secção 2 de 5</p>
       <h1>Diagonalização ortogonal</h1>
       <p class="lead">O teorema espetral, \(A=PDP^T\), e como diagonalizar ortogonalmente: exemplos \(2\times2\) e \(3\times3\).</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
@@ -185,14 +129,14 @@
     <div>
       <div class="box teo"><span class="k">Teorema espetral</span>Uma matriz real \(A\) é simétrica se e só se é <b>ortogonalmente diagonalizável</b>: existem \(P\) ortogonal e \(D\) diagonal tais que
         \[A=PDP^T\qquad(\text{ou seja, }P^TAP=D).\]</div>
-      <div class="box ideia step"><span class="k">Comparação com a diagonalização</span>Diagonalizar era <span class="nw">\(A=PDP^{-1}\).</span> Agora <span class="nw">\(P^{-1}=P^T\):</span> não é preciso inverter <span class="nw">\(P\).</span> E uma matriz simétrica é <b>sempre</b> diagonalizável.</div>
+      <div class="box ideia step"><span class="k">Comparação com a diagonalização</span><a href="../valores-vetores-proprios/index.html#semelhantes">Diagonalizar</a> era <span class="nw">\(A=PDP^{-1}\).</span> Agora <span class="nw">\(P^{-1}=P^T\):</span> não é preciso inverter <span class="nw">\(P\).</span> E uma matriz simétrica é <b>sempre</b> diagonalizável.</div>
     </div>
     <div>
       <div class="box def step"><span class="k">Método</span>
         <ol>
           <li>Calcular os valores próprios de <span class="nw">\(A\).</span></li>
           <li>Calcular uma base de cada espaço próprio <span class="nw">\(E_\lambda\).</span></li>
-          <li>Obter uma base <b>ortonormada</b> de cada <span class="nw">\(E_\lambda\):</span> Gram–Schmidt se <span class="nw">\(\dim E_\lambda\ge2\),</span> e depois normalizar. Vetores de espaços próprios diferentes já são ortogonais.</li>
+          <li>Obter uma base <b>ortonormada</b> de cada <span class="nw">\(E_\lambda\):</span> <a href="../produto-interno-ortogonalidade/index.html#gs-metodo">Gram–Schmidt</a> se <span class="nw">\(\dim(E_\lambda)\ge2\),</span> e depois normalizar. Vetores de espaços próprios diferentes já são ortogonais.</li>
           <li>\(P\) tem esses vetores nas colunas; \(D\) tem os valores próprios, pela mesma ordem.</li>
         </ol></div>
     </div>
@@ -221,15 +165,15 @@
 </div>
 </section>
 
-<section class="slide" data-id="espetral-3x3" data-title="Exemplo 3×3" data-sec="Diagonalização ortogonal" data-w="esp3s">
+<section class="slide" data-id="espetral-3x3" data-title="Exemplo 3×3 com um valor próprio duplo" data-sec="Diagonalização ortogonal" data-w="esp3s">
 <div class="wrap">
   <h2>Exemplo \(3\times3\) com um valor próprio duplo</h2>
   <div class="cols c64 mid">
     <div>
-      <div class="box erro"><span class="k">Exemplo</span>\(A=\begin{bmatrix}3&1&1\\1&3&1\\1&1&3\end{bmatrix}\) tem valores próprios \(5\) e \(2\) (duplo). Confirmação: \(\tr A=9=5+2+2\) e <span class="nw">\(\det A=20=5\cdot2\cdot2\).</span></div>
+      <div class="box erro"><span class="k">Exemplo</span>\(A=\begin{bmatrix}3&1&1\\1&3&1\\1&1&3\end{bmatrix}\) tem valores próprios \(5\) e \(2\) (duplo). Confirmação: \(\tr(A)=9=5+2+2\) e <span class="nw">\(\det(A)=20=5\cdot2\cdot2\).</span> <span class="small muted">(<a data-go="espetral-3x3-contas" href="#espetral-3x3-contas">As contas todas</a>.)</span></div>
       <div class="box ex step"><span class="k">2. Espaços próprios</span><span class="nw">\(E_5=L(\{(1,1,1)\})\).</span> Em <span class="nw">\(E_2\):</span> <span class="nw">\(x+y+z=0\),</span> <span class="nw">\(E_2=L(\{(-1,1,0),(-1,0,1)\})\),</span> mas <span class="nw">\((-1,1,0)\cdot(-1,0,1)=1\neq0\).</span></div>
       <div class="box ex step"><span class="k">3. Gram–Schmidt dentro de \(E_2\)</span><span class="nw">\(w_1=(-1,1,0)\),</span> <span class="nw">\(w_2=(-1,0,1)-\tfrac12(-1,1,0)=\big(-\tfrac12,-\tfrac12,1\big)\to(-1,-1,2)\).</span></div>
-      <div class="box def step"><span class="k">4. Normalizar: \(P\) e \(D\)</span>As colunas de \(P\) são <span class="nw">\(\tfrac{1}{\sqrt3}(1,1,1)\),</span> \(\tfrac{1}{\sqrt2}(-1,1,0)\) e <span class="nw">\(\tfrac{1}{\sqrt6}(-1,-1,2)\),</span> e <span class="nw">\(D=\left[\begin{smallmatrix}5&0&0\\0&2&0\\0&0&2\end{smallmatrix}\right]\).</span></div>
+      <div class="box def step"><span class="k">4. Normalizar: \(P\) e \(D\)</span>As colunas de \(P\) são <span class="nw">\(\tfrac{1}{\sqrt3}(1,1,1)\),</span> \(\tfrac{1}{\sqrt2}(-1,1,0)\) e <span class="nw">\(\tfrac{1}{\sqrt6}(-1,-1,2)\).</span> A diagonal de \(D\) é <span class="nw">\(5,2,2\).</span></div>
     </div>
     <div class="panel nosw">
       <div class="stagebar" data-out="sb"></div>
@@ -258,13 +202,26 @@
 </div>
 </section>
 
-<!-- SECÇÃO 4: FORMAS QUADRÁTICAS -->
+<section class="slide" data-id="perguntas-od" data-title="Perguntas rápidas: matrizes simétricas e ortogonais" data-sec="Diagonalização ortogonal" data-w="mcq" data-set="sim">
+<div class="wrap">
+  <h2>Perguntas rápidas: matrizes simétricas e ortogonais</h2>
+  <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3: FORMAS QUADRÁTICAS -->
 <section class="slide secao" data-id="sec-fq" data-title="Formas quadráticas" data-sec="Formas quadráticas">
 <div class="wrap">
   <div class="sec-hero">
-    <p class="sec-num" aria-hidden="true">04</p>
+    <p class="sec-num" aria-hidden="true">8.3</p>
     <div>
-      <p class="kicker">Tema 8 · Secção 4 de 6</p>
+      <p class="kicker">Tema 8 · Secção 3 de 5</p>
       <h1>Formas quadráticas</h1>
       <p class="lead">O que são, para que serve classificá-las, como eliminar os termos cruzados e como se classificam pelos valores próprios.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
@@ -297,7 +254,7 @@
 
 <section class="slide" data-id="fq-treino" data-title="Treino: a matriz de uma forma quadrática" data-sec="Formas quadráticas" data-w="fqm">
 <div class="wrap">
-  <h2>Treino: qual é a matriz?</h2>
+  <h2>Treino: a matriz de uma forma quadrática</h2>
   <div class="cols c64">
     <div class="panel">
       <div class="seg" data-out="nseg"></div>
@@ -330,11 +287,11 @@
           <li><b>sela</b>: \(Q\) toma valores positivos e negativos;</li>
           <li><b>calha</b>: \(Q\ge0\) (ou <span class="nw">\(\le0\)),</span> com \(Q=0\) ao longo de uma reta.</li>
         </ul></div>
-      <div class="box ex step"><span class="k">Onde se usa</span>Perto de um ponto crítico, uma função de duas variáveis comporta-se como uma forma quadrática: taça, cúpula ou sela dizem se o ponto é um <b>mínimo</b>, um <b>máximo</b> ou um <b>ponto de sela</b>. E as curvas \(Q=1\) são elipses ou hipérboles.</div>
+      <div class="box ex step"><span class="k">Onde se usa</span>Perto de um ponto crítico, uma função parece uma forma quadrática: a forma diz se o ponto é um <b>mínimo</b>, um <b>máximo</b> ou um <b>ponto de sela</b>. E as curvas \(Q=1\) são elipses ou hipérboles.</div>
     </div>
     <div class="panel nosw">
       <div class="ctrl" style="margin:0 0 .4em"><div class="seg" data-out="pseg"></div><button class="btn" data-act="spin" aria-pressed="true">⟳ Rodar</button></div>
-      <svg class="pl" style="--plw:min(44vh,calc(100vh - 420px))" viewBox="0 0 400 400" aria-label="O gráfico de z = ax² + 2bxy + cy²"></svg>
+      <svg class="pl" style="--plw:min(44vh,calc(100vh - 440px))" viewBox="0 0 400 400" aria-label="O gráfico de z = ax² + 2bxy + cy²"></svg>
       <div class="ctrl"><label>\(a\) <input type="range" min="-6" max="6" step="1" value="6" data-in="a" aria-label="a"></label><label>\(b\) <input type="range" min="-4" max="4" step="1" value="2" data-in="b" aria-label="b"></label><label>\(c\) <input type="range" min="-6" max="6" step="1" value="3" data-in="c" aria-label="c"></label></div>
       <div class="readout" data-out="ro" style="min-height:3em"></div>
     </div>
@@ -370,25 +327,25 @@
     <div>
       <div class="box def"><span class="k">Classificação</span>Uma forma quadrática \(Q\) (e a sua matriz <span class="nw">\(A\))</span> é:
         <ul>
-          <li><b>definida positiva</b> se \(Q(x)\gt0\) para todo o \(x\neq0\) (taça);</li>
-          <li><b>definida negativa</b> se \(Q(x)\lt0\) para todo o \(x\neq0\) (cúpula);</li>
+          <li><b>definida positiva</b> se \(Q(x)\gt0\) para todo o \(x\neq\mathbf 0\) (taça);</li>
+          <li><b>definida negativa</b> se \(Q(x)\lt0\) para todo o \(x\neq\mathbf 0\) (cúpula);</li>
           <li><b>semidefinida positiva / negativa</b> se \(Q(x)\ge0\) / \(Q(x)\le0\) para todo o \(x\) (calha);</li>
           <li><b>indefinida</b> se toma valores positivos e negativos (sela).</li>
         </ul></div>
       <div class="box teo step"><span class="k">Teorema</span>Classifica-se pelos <b>sinais dos valores próprios</b> de <span class="nw">\(A\):</span> todos <span class="nw">\(\gt0\),</span> definida positiva; todos <span class="nw">\(\lt0\),</span> definida negativa; todos \(\ge0\) ou todos <span class="nw">\(\le0\),</span> semidefinida; de sinais contrários, indefinida.</div>
     </div>
     <div>
-      <div class="box ex step"><span class="k">Atalho para \(2\times2\)</span>Como \(\det A=\lambda_1\lambda_2\) e <span class="nw">\(\tr A=\lambda_1+\lambda_2\):</span>
+      <div class="box ex step"><span class="k">Atalho para \(2\times2\)</span>Como \(\det(A)=\lambda_1\lambda_2\) e <span class="nw">\(\tr(A)=\lambda_1+\lambda_2\):</span>
         <ul>
-          <li><span class="nw">\(\det A\lt0\):</span> sinais contrários, <b>indefinida</b>;</li>
-          <li><span class="nw">\(\det A\gt0\):</span> mesmo sinal, <b>definida</b>, positiva se \(\tr A\gt0\) e negativa se <span class="nw">\(\tr A\lt0\);</span></li>
-          <li><span class="nw">\(\det A=0\):</span> um valor próprio nulo, <b>semidefinida</b>.</li>
+          <li><span class="nw">\(\det(A)\lt0\):</span> sinais contrários, <b>indefinida</b>;</li>
+          <li><span class="nw">\(\det(A)\gt0\):</span> mesmo sinal, <b>definida</b>, positiva se \(\tr(A)\gt0\) e negativa se <span class="nw">\(\tr(A)\lt0\);</span></li>
+          <li><span class="nw">\(\det(A)=0\):</span> um valor próprio nulo, <b>semidefinida</b>.</li>
         </ul></div>
       <div class="box ex step"><span class="k">Exemplos</span>
         <ul>
-          <li><span class="nw">\(6x^2+4xy+3y^2\):</span> <span class="nw">\(\det A=14\),</span> <span class="nw">\(\tr A=9\),</span> <b>definida positiva</b>.</li>
-          <li><span class="nw">\(x^2-6xy+5y^2\):</span> <span class="nw">\(\det A=-4\),</span> <b>indefinida</b>.</li>
-          <li><span class="nw">\(x^2+2xy+y^2=(x+y)^2\):</span> <span class="nw">\(\det A=0\),</span> <span class="nw">\(\tr A=2\),</span> <b>semidefinida positiva</b>.</li>
+          <li><span class="nw">\(6x^2+4xy+3y^2\):</span> <span class="nw">\(\det(A)=14\),</span> <span class="nw">\(\tr(A)=9\),</span> <b>definida positiva</b>.</li>
+          <li><span class="nw">\(x^2-6xy+5y^2\):</span> <span class="nw">\(\det(A)=-4\),</span> <b>indefinida</b>.</li>
+          <li><span class="nw">\(x^2+2xy+y^2=(x+y)^2\):</span> <span class="nw">\(\det(A)=0\),</span> <span class="nw">\(\tr(A)=2\),</span> <b>semidefinida positiva</b>.</li>
         </ul></div>
     </div>
   </div>
@@ -399,14 +356,13 @@
 <section class="slide" data-id="exame-fq" data-title="Exercício de avaliação: forma quadrática" data-sec="Formas quadráticas">
 <div class="wrap">
   <h2>Exercício de avaliação: forma quadrática</h2>
-  <div class="box erro"><span class="k">Exercício de avaliação 10, 2026/27, ex. 2</span>Considere a forma quadrática \(Q\colon\R^2\to\R\) definida por <span class="nw">\(Q(x,y)=2x^2+4xy-y^2\).</span>
-    <ol type="a" style="margin:.2em 0 0"><li>Determine a matriz simétrica \(A\) tal que <span class="nw">\(Q(x,y)=\begin{bmatrix}x&y\end{bmatrix}A\begin{bmatrix}x\\y\end{bmatrix}\).</span></li><li>Calcule os valores próprios de \(A\) e classifique a forma quadrática <span class="nw">\(Q\).</span></li><li>Diagonalize \(A\) ortogonalmente, isto é, determine uma matriz ortogonal \(P\) e uma matriz diagonal \(D\) tais que <span class="nw">\(A=PDP^T\).</span></li></ol></div>
+  <div class="box erro"><span class="k">Exercício de avaliação 10, 2026/27, ex. 2</span>Seja <span class="nw">\(Q(x,y)=2x^2+4xy-y^2\).</span> a) Escreva a matriz simétrica \(A\) de <span class="nw">\(Q\).</span> b) Calcule os valores próprios de \(A\) e classifique <span class="nw">\(Q\).</span> c) Determine uma matriz ortogonal \(P\) e uma matriz diagonal \(D\) tais que <span class="nw">\(A=PDP^T\).</span></div>
   <div class="cols">
     <div>
       <div class="box ex step"><span class="k">a) A matriz</span>Na diagonal, \(2\) e <span class="nw">\(-1\);</span> fora dela, metade de <span class="nw">\(4\).</span>
         \[A=\begin{bmatrix}2&2\\2&-1\end{bmatrix}.\]</div>
       <div class="box ex step"><span class="k">b) Valores próprios e classificação</span>\[\begin{aligned}\det(A-\lambda\Id)&=(2-\lambda)(-1-\lambda)-4\\&=\lambda^2-\lambda-6=(\lambda-3)(\lambda+2).\end{aligned}\]
-        \(\lambda=3\) e <span class="nw">\(\lambda=-2\)</span> (confirmação: \(\tr A=1=3+(-2)\) e <span class="nw">\(\det A=-6=3\cdot(-2)\)).</span>
+        \(\lambda=3\) e <span class="nw">\(\lambda=-2\)</span> (confirmação: \(\tr(A)=1=3+(-2)\) e <span class="nw">\(\det(A)=-6=3\cdot(-2)\)).</span>
         <p style="margin:.4em 0 0">Sinais contrários: \(Q\) é <b>indefinida</b>. Por exemplo, \(Q(1,0)=2\gt0\) e <span class="nw">\(Q(0,1)=-1\lt0\).</span></p></div>
     </div>
     <div>
@@ -428,7 +384,7 @@
     <div class="panel sticky">
       <div class="seg" data-out="tseg"></div>
       <div class="enun" data-out="enun" style="min-height:5.4em"></div>
-      <div class="box nota" style="margin-top:.6em"><span class="k">Lembrete</span>Matriz simétrica (metade dos termos cruzados), valores próprios, sinais. Confirme com \(\tr A=\sum\lambda_i\) e <span class="nw">\(\det A=\prod\lambda_i\).</span></div>
+      <div class="box nota" style="margin-top:.6em"><span class="k">Lembrete</span>Matriz simétrica (metade dos termos cruzados), valores próprios, sinais. Confirme com \(\tr(A)=\sum\lambda_i\) e <span class="nw">\(\det(A)=\prod\lambda_i\).</span></div>
     </div>
     <div>
       <div class="xsteps" data-out="steps"></div>
@@ -438,9 +394,9 @@
 </div>
 </section>
 
-<section class="slide" data-id="perguntas" data-title="Perguntas rápidas" data-sec="Formas quadráticas" data-w="mcq" data-set="all">
+<section class="slide" data-id="perguntas" data-title="Perguntas rápidas: formas quadráticas" data-sec="Formas quadráticas" data-w="mcq" data-set="fq">
 <div class="wrap">
-  <h2>Perguntas rápidas</h2>
+  <h2>Perguntas rápidas: formas quadráticas</h2>
   <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
     <div class="qnum" data-out="n"></div>
     <div class="enun" data-out="q" style="min-height:3em"></div>
@@ -451,13 +407,13 @@
 </div>
 </section>
 
-<!-- SECÇÃO 5: RESUMO E TREINO -->
+<!-- SECÇÃO 4: RESUMO E TREINO -->
 <section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
 <div class="wrap">
   <div class="sec-hero">
-    <p class="sec-num" aria-hidden="true">05</p>
+    <p class="sec-num" aria-hidden="true">8.4</p>
     <div>
-      <p class="kicker">Tema 8 · Secção 5 de 6</p>
+      <p class="kicker">Tema 8 · Secção 4 de 5</p>
       <h1>Resumo e treino</h1>
       <p class="lead">Flashcards com as ideias principais, o resumo do tema e exercícios para praticar, com soluções.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
@@ -472,13 +428,17 @@
   <h2>Flashcards</h2>
   <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
   <div class="flashcards" data-out="cards">
-    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se obtêm o traço e o determinante a partir dos valores próprios?</div></div><div class="fc-b"><div>\(\tr A=\lambda_1+\dots+\lambda_n\) e <span class="nw">\(\det A=\lambda_1\cdots\lambda_n\).</span></div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que têm de especial os vetores próprios de uma matriz simétrica?</div></div><div class="fc-b"><div>Os de valores próprios diferentes são ortogonais. E os valores próprios são reais.</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é uma matriz ortogonal?</div></div><div class="fc-b"><div><span class="nw">\(P^TP=\Id\),</span> ou seja <span class="nw">\(P^{-1}=P^T\):</span> as colunas formam uma base ortonormada.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Colunas ortogonais chegam para <span class="nw">\(P\)</span> ser ortogonal?</div></div><div class="fc-b"><div>Não: também têm de ter norma <span class="nw">\(1\).</span> Senão, <span class="nw">\(P^TP\neq\Id\).</span></div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que diz o teorema espetral?</div></div><div class="fc-b"><div>\(A\) é simétrica se e só se <span class="nw">\(A=PDP^T\),</span> com \(P\) ortogonal e \(D\) diagonal.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a vantagem de \(A=PDP^T\) sobre <span class="nw">\(A=PDP^{-1}\)?</span></div></div><div class="fc-b"><div>Não é preciso inverter <span class="nw">\(P\):</span> como \(P\) é ortogonal, <span class="nw">\(P^{-1}=P^T\).</span></div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>E se um espaço próprio tiver dimensão <span class="nw">\(2\)?</span></div></div><div class="fc-b"><div>Gram–Schmidt dentro desse espaço próprio, e depois normalizar.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é uma forma quadrática?</div></div><div class="fc-b"><div>Uma função <span class="nw">\(Q(x)=x^TAx\),</span> com \(A\) simétrica: só tem termos de grau <span class="nw">\(2\).</span></div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a matriz de <span class="nw">\(ax^2+2bxy+cy^2\)?</span></div></div><div class="fc-b"><div><span class="nw">\(\begin{bmatrix}a&b\\b&c\end{bmatrix}\):</span> metade do coeficiente de \(xy\) fora da diagonal.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se eliminam os termos cruzados?</div></div><div class="fc-b"><div>Com <span class="nw">\(x=Py\),</span> onde <span class="nw">\(A=PDP^T\):</span> <span class="nw">\(Q=\lambda_1y_1^2+\dots+\lambda_ny_n^2\).</span></div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se classifica uma forma quadrática?</div></div><div class="fc-b"><div>Pelos sinais dos valores próprios: todos \(\gt0\) definida positiva, sinais contrários indefinida, etc.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>E numa <span class="nw">\(2\times2\),</span> sem calcular os valores próprios?</div></div><div class="fc-b"><div><span class="nw">\(\det(A)\lt0\):</span> indefinida. <span class="nw">\(\det(A)\gt0\):</span> definida, com o sinal de <span class="nw">\(\tr(A)\).</span> <span class="nw">\(\det(A)=0\):</span> semidefinida.</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Para que serve a classificação?</div></div><div class="fc-b"><div>Diz se o gráfico de \(Q\) é uma taça (mínimo), uma cúpula (máximo) ou uma sela.</div></div></div></div>
   </div>
 </div>
@@ -488,10 +448,10 @@
 <div class="wrap">
   <h2>Resumo</h2>
   <div class="cols">
-    <div class="card" style="--c:var(--blue)"><h3>Traço e determinante</h3><p class="small">\(\tr A=\sum\lambda_i\) e <span class="nw">\(\det A=\prod\lambda_i\).</span> Numa <span class="nw">\(2\times2\):</span> <span class="nw">\(\lambda^2-(\tr A)\lambda+\det A=0\).</span></p></div>
     <div class="card" style="--c:var(--green)"><h3>Simétricas e ortogonais</h3><p class="small"><span class="nw">\(A^T=A\):</span> valores próprios reais e vetores próprios de valores próprios diferentes ortogonais. <span class="nw">\(P^TP=\Id\):</span> colunas ortonormadas, <span class="nw">\(P^{-1}=P^T\).</span></p></div>
     <div class="card" style="--c:var(--accent)"><h3>Teorema espetral</h3><p class="small">\(A\) simétrica <span class="nw">\(\iff A=PDP^T\).</span> Bases ortonormadas dos espaços próprios (Gram–Schmidt se preciso).</p></div>
     <div class="card" style="--c:var(--purple)"><h3>Formas quadráticas</h3><p class="small"><span class="nw">\(Q(x)=x^TAx\).</span> Com <span class="nw">\(x=Py\):</span> <span class="nw">\(Q=\sum\lambda_iy_i^2\).</span> Classificam-se pelos sinais dos valores próprios: taça, cúpula, sela ou calha.</p></div>
+    <div class="card" style="--c:var(--blue)"><h3>Atalho para \(2\times2\)</h3><p class="small"><span class="nw">\(\det(A)\lt0\):</span> indefinida. <span class="nw">\(\det(A)\gt0\):</span> definida, positiva ou negativa como o sinal de <span class="nw">\(\tr(A)\).</span> <span class="nw">\(\det(A)=0\):</span> semidefinida.</p></div>
   </div>
 </div>
 </section>
@@ -501,25 +461,30 @@
   <h2>Para casa</h2>
   <div class="cols">
     <div>
-      <div class="box erro"><span class="k">Exercício</span>Considere <span class="nw">\(A=\begin{bmatrix}5&-2\\-2&2\end{bmatrix}\).</span>
-        <ol type="a" style="margin:.2em 0 0"><li>Diagonalize \(A\) ortogonalmente.</li><li>Classifique \(Q(x,y)=5x^2-4xy+2y^2\) e escreva-a sem termo cruzado.</li></ol></div>
-      <div class="box nota step"><span class="k">Solução (para confirmar)</span>\(\lambda=6\) e <span class="nw">\(\lambda=1\),</span> <span class="nw">\(E_6=L(\{(2,-1)\})\),</span> <span class="nw">\(E_1=L(\{(1,2)\})\);</span> <span class="nw">\(P=\frac{1}{\sqrt5}\begin{bmatrix}2&1\\-1&2\end{bmatrix}\),</span> <span class="nw">\(D=\begin{bmatrix}6&0\\0&1\end{bmatrix}\).</span> \(Q\) é definida positiva e <span class="nw">\(Q=6X^2+Y^2\).</span></div>
+      <div class="box erro"><span class="k">1. Diagonalizar e classificar</span>Diagonalize ortogonalmente <span class="nw">\(A=\begin{bmatrix}5&-2\\-2&2\end{bmatrix}\).</span> Classifique \(Q(x,y)=5x^2-4xy+2y^2\) e escreva-a sem termo cruzado.</div>
+      <div class="box erro"><span class="k">2. Matriz \(3\times3\)</span>Diagonalize ortogonalmente <span class="nw">\(B=\begin{bmatrix}1&0&2\\0&3&0\\2&0&1\end{bmatrix}\).</span></div>
+      <div class="box erro"><span class="k">3. Só classificar</span>Sem calcular os valores próprios, classifique:
+        <p style="margin:.3em 0 0">a) <span class="nw">\(-2x^2+2xy-2y^2\)</span> &nbsp; b) <span class="nw">\(x^2+6xy+y^2\)</span> &nbsp; c) <span class="nw">\(x^2+4xy+4y^2\)</span></p></div>
     </div>
     <div>
+      <div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+        <p class="small">1. \(\lambda=6\) e <span class="nw">\(\lambda=1\),</span> <span class="nw">\(E_6=L(\{(2,-1)\})\),</span> <span class="nw">\(E_1=L(\{(1,2)\})\);</span> <span class="nw">\(P=\frac{1}{\sqrt5}\begin{bmatrix}2&1\\-1&2\end{bmatrix}\),</span> <span class="nw">\(D=\begin{bmatrix}6&0\\0&1\end{bmatrix}\).</span> \(Q\) é definida positiva e <span class="nw">\(Q=6X^2+Y^2\).</span></p>
+        <p class="small">2. \(\lambda=3\) (duplo), com <span class="nw">\(E_3=L(\{(0,1,0),(1,0,1)\})\),</span> e <span class="nw">\(\lambda=-1\),</span> com <span class="nw">\(E_{-1}=L(\{(-1,0,1)\})\).</span> A base já é ortogonal: basta dividir os dois últimos vetores por <span class="nw">\(\sqrt2\).</span></p>
+        <p class="small">3. a) \(\det=3\) e <span class="nw">\(\tr=-4\):</span> definida negativa. b) <span class="nw">\(\det=-8\):</span> indefinida. c) \(\det=0\) e <span class="nw">\(\tr=5\):</span> semidefinida positiva, <span class="nw">\((x+2y)^2\).</span></p></div>
+      <div class="box ideia"><span class="k">Treinar</span><a data-go="aleatorio-od" href="#aleatorio-od">Diagonalização ortogonal</a>, <a data-go="fq-treino" href="#fq-treino">matriz de uma forma quadrática</a> e <a data-go="aleatorio-fq" href="#aleatorio-fq">classificação</a>.</div>
       <div class="box ex"><span class="k">Mais exercícios</span>M. Esmeralda Sousa Dias, exercícios do capítulo 7 (pp. 463–464): 3 b) e c), 8 a), 10, 11 b) a d) e 13.</div>
-      <div class="box ideia"><span class="k">Treinar</span>Os exercícios aleatórios geram sempre exemplos novos, com a resolução passo a passo: <span class="linkcard" data-go="aleatorio-od" style="text-decoration:underline">diagonalização ortogonal</span>, <span class="linkcard" data-go="fq-treino" style="text-decoration:underline">matriz de uma forma quadrática</span> e <span class="linkcard" data-go="aleatorio-fq" style="text-decoration:underline">classificação</span>.</div>
     </div>
   </div>
 </div>
 </section>
 
-<!-- SECÇÃO 6: EXPLORAR EM CASA -->
+<!-- SECÇÃO 5: EXPLORAR EM CASA -->
 <section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
 <div class="wrap">
   <div class="sec-hero">
-    <p class="sec-num" aria-hidden="true">06</p>
+    <p class="sec-num" aria-hidden="true">8.5</p>
     <div>
-      <p class="kicker">Tema 8 · Secção 6 de 6</p>
+      <p class="kicker">Tema 8 · Secção 5 de 5</p>
       <h1>Explorar em casa</h1>
       <p class="lead">As justificações que ficaram de fora e alguns diapositivos para experimentar com calma: as contas do exemplo \(3\times3\), curvas de nível, formas quadráticas em três variáveis, e rotações e reflexões.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
@@ -536,17 +501,16 @@
     <div>
       <div class="box ideia"><span class="k">Vetores próprios de uma matriz simétrica</span>Para matrizes, <span class="nw">\((Au)\cdot v=(Au)^Tv=u^TA^Tv=u\cdot(A^Tv)\).</span> Se <span class="nw">\(A^T=A\),</span> \(Au=\lambda_1u\) e <span class="nw">\(Av=\lambda_2v\):</span>
         \[\lambda_1\,u\cdot v=(Au)\cdot v=u\cdot(Av)=\lambda_2\,u\cdot v,\]
-        logo \((\lambda_1-\lambda_2)\,u\cdot v=0\) e, como <span class="nw">\(\lambda_1\neq\lambda_2\),</span> <span class="nw">\(u\cdot v=0\).</span> (Que os valores próprios são reais não se demonstra aqui.)</div>
-      <div class="box nota step"><span class="k">Teorema espetral: a implicação fácil</span>Se <span class="nw">\(A=PDP^T\),</span> então <span class="nw">\(A^T=(P^T)^TD^TP^T=PDP^T=A\).</span> A outra implicação (toda a simétrica é ortogonalmente diagonalizável) é mais difícil.</div>
+        logo \((\lambda_1-\lambda_2)\,u\cdot v=0\) e, como <span class="nw">\(\lambda_1\neq\lambda_2\),</span> <span class="nw">\(u\cdot v=0\).</span></div>
+      <div class="box nota step"><span class="k">Teorema espetral: a implicação fácil</span>Se <span class="nw">\(A=PDP^T\),</span> então <span class="nw">\(A^T=(P^T)^TD^TP^T=PDP^T=A\).</span> A outra implicação (toda a simétrica é ortogonalmente diagonalizável) é mais difícil, tal como mostrar que os valores próprios são reais em dimensão maior do que <span class="nw">\(2\).</span></div>
     </div>
     <div>
-      <div class="box ideia step"><span class="k">Traço e determinante, caso geral</span>Os valores próprios são as raízes do polinómio característico (em <span class="nw">\(\mathbb C\),</span> com multiplicidades), logo
-        \[\det(A-\lambda\Id)=(\lambda_1-\lambda)(\lambda_2-\lambda)\cdots(\lambda_n-\lambda).\]
-        <ul>
-          <li>Com <span class="nw">\(\lambda=0\):</span> <span class="nw">\(\det A=\lambda_1\cdots\lambda_n\).</span></li>
-          <li>O coeficiente de \(\lambda^{n-1}\) é <span class="nw">\((-1)^{n-1}(\lambda_1+\dots+\lambda_n)\).</span> No determinante, só o produto da diagonal \((a_{11}-\lambda)\cdots(a_{nn}-\lambda)\) tem termos em <span class="nw">\(\lambda^{n-1}\),</span> com coeficiente <span class="nw">\((-1)^{n-1}(a_{11}+\dots+a_{nn})\).</span> Logo <span class="nw">\(\tr A=\lambda_1+\dots+\lambda_n\).</span></li>
-        </ul></div>
-      <div class="box ex step"><span class="k">Também com raízes duplas ou complexas</span><span class="nw">\(\begin{bmatrix}1&1\\0&1\end{bmatrix}\):</span> <span class="nw">\(\tr=2=1+1\),</span> <span class="nw">\(\det=1\).</span> A rotação <span class="nw">\(\begin{bmatrix}0&-1\\1&0\end{bmatrix}\):</span> <span class="nw">\(\tr=0=i+(-i)\),</span> <span class="nw">\(\det=1=i\cdot(-i)\).</span></div>
+      <div class="box ideia step"><span class="k">Valores próprios reais, no caso \(2\times2\)</span>Para <span class="nw">\(A=\begin{bmatrix}a&b\\b&c\end{bmatrix}\),</span> a equação característica é
+        \[\lambda^2-(a+c)\lambda+(ac-b^2)=0.\]
+        O que está dentro da raiz é
+        \[\begin{aligned}\Delta&=(a+c)^2-4(ac-b^2)\\&=a^2-2ac+c^2+4b^2=(a-c)^2+4b^2\ge0,\end{aligned}\]
+        uma soma de quadrados. Logo há sempre soluções reais.</div>
+      <div class="box ex step"><span class="k">E quando é que \(\Delta=0\)?</span>Só se \(a=c\) e <span class="nw">\(b=0\),</span> ou seja, <span class="nw">\(A=a\,\Id\).</span> Uma simétrica \(2\times2\) ou já é um múltiplo da identidade ou tem dois valores próprios diferentes.</div>
     </div>
   </div>
 </div>
@@ -605,7 +569,7 @@
         \[Q=5y_1^2+2y_2^2+2y_3^2.\]</div>
     </div>
     <div>
-      <div class="box ex step"><span class="k">Exemplo 2</span><span class="nw">\(Q(x,y,z)=2xy+2xz+2yz\ \leftrightarrow\ A=\begin{bmatrix}0&1&1\\1&0&1\\1&1&0\end{bmatrix}\).</span> Os valores próprios são <span class="nw">\(2\),</span> <span class="nw">\(-1\),</span> <span class="nw">\(-1\):</span> \(A+\Id\) tem as linhas todas iguais, logo \(\lambda=-1\) é duplo, e <span class="nw">\(\tr A=0=2-1-1\).</span></div>
+      <div class="box ex step"><span class="k">Exemplo 2</span><span class="nw">\(Q(x,y,z)=2xy+2xz+2yz\ \leftrightarrow\ A=\begin{bmatrix}0&1&1\\1&0&1\\1&1&0\end{bmatrix}\).</span> Os valores próprios são <span class="nw">\(2\),</span> <span class="nw">\(-1\),</span> <span class="nw">\(-1\):</span> \(A+\Id\) tem as linhas todas iguais, logo \(\lambda=-1\) é duplo, e <span class="nw">\(\tr(A)=0=2-1-1\).</span></div>
       <div class="box def step"><span class="k">Conclusão</span>Sinais contrários: \(Q\) é <b>indefinida</b>. Confirmação: \(Q(1,1,1)=6\gt0\) e <span class="nw">\(Q(1,-1,0)=-2\lt0\).</span></div>
     </div>
   </div>
@@ -618,10 +582,10 @@
   <div class="cols c46 mid">
     <div>
       <div class="box prop"><span class="k">Todas as matrizes ortogonais \(2\times2\)</span>
-        \[\begin{aligned}R_\theta&=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix},&\det R_\theta&=1,\\[4pt]S_\theta&=\begin{bmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{bmatrix},&\det S_\theta&=-1.\end{aligned}\]
-        \(R_\theta\) roda de <span class="nw">\(\theta\);</span> \(S_\theta\) é a reflexão na reta que faz um ângulo \(\frac\theta2\) com o eixo dos <span class="nw">\(x\).</span></div>
-      <div class="box nota step"><span class="k">Propriedades</span>Se \(P\) é ortogonal, <span class="nw">\((Px)\cdot(Py)=x^TP^TPy=x\cdot y\):</span> \(P\) preserva produtos internos, comprimentos e ângulos. E <span class="nw">\(\det P=\pm1\).</span></div>
-      <div class="box ex step"><span class="k">Experimente</span>As duas preservam comprimentos e ângulos. Só a reflexão troca a orientação: o "F" fica ao contrário.</div>
+        \[\begin{aligned}R_\theta&=\begin{bmatrix}\cos\theta&-\text{sen}\,\theta\\\text{sen}\,\theta&\cos\theta\end{bmatrix},&\det(R_\theta)&=1,\\[4pt]S_\theta&=\begin{bmatrix}\cos\theta&\text{sen}\,\theta\\\text{sen}\,\theta&-\cos\theta\end{bmatrix},&\det(S_\theta)&=-1.\end{aligned}\]
+        \(R_\theta\) <a href="../transformacoes-lineares/index.html#rotacao">roda</a> de <span class="nw">\(\theta\);</span> \(S_\theta\) é a reflexão na reta que faz um ângulo \(\frac\theta2\) com o eixo dos <span class="nw">\(x\).</span></div>
+      <div class="box nota step"><span class="k">Propriedades</span>Se \(P\) é ortogonal, <span class="nw">\((Px)\cdot(Py)=x^TP^TPy=x\cdot y\):</span> \(P\) preserva produtos internos, comprimentos e ângulos. E <span class="nw">\(\det(P)=\pm1\).</span></div>
+      <div class="box ex step"><span class="k">Experimente</span>As duas preservam comprimentos e ângulos. Só a reflexão troca a orientação: o «F» fica ao contrário.</div>
     </div>
     <div class="panel nosw">
       <div class="seg" data-out="kseg"></div>
@@ -646,7 +610,6 @@ const S5=Math.sqrt(5),P1=[2/S5,1/S5],P2=[-1/S5,2/S5];
 const ellPts=(rot,N)=>{const pts=[];N=N||120;const c=Math.cos(rot),s=Math.sin(rot);for(let k=0;k<=N;k++){const t=2*Math.PI*k/N,X=Math.SQRT2*Math.cos(t),Y=Math.sqrt(7)*Math.sin(t);const x=X*P1[0]+Y*P2[0],y=X*P1[1]+Y*P2[1];pts.push([c*x-s*y,s*x+c*y])}return pts};
 const TH=Math.atan2(1,2);/* ângulo de p₁ com o eixo dos x */
 const rotP=(p,a)=>[Math.cos(a)*p[0]-Math.sin(a)*p[1],Math.sin(a)*p[0]+Math.cos(a)*p[1]];
-
 
 /* ---------- capa: a elipse e os seus eixos ---------- */
 W.capa12={init(s){const svg=$('svg.cv',s),cap=$('[data-out=cap]',s),P=PlaneB(svg,[-3.3,3.3,-3.3,3.3]);let raf=0,t0=0,ph=-1;
@@ -718,7 +681,7 @@ W.exod={init(s){const en=$('[data-out=enun]',s),st=$('[data-out=steps]',s);const
   function nw(){let h='';
     if(md===2){const G=genOD2();if(!G)return;const A=G.A,[l1,l2]=G.l,t=A[0][0]+A[1][1],D=A[0][0]*A[1][1]-A[0][1]*A[1][0];
       setTeX(en,'Diagonalize ortogonalmente a matriz simétrica \\[A='+matT(A)+'.\\]');
-      h+=XS('Valores próprios','\\(\\tr A='+t+'\\), \\(\\det A='+D+'\\): \\[\\begin{aligned}\\det(A-\\lambda\\Id)&=('+A[0][0]+'-\\lambda)('+A[1][1]+'-\\lambda)-'+ppT(A[0][1])+'^2\\\\&=\\lambda^2'+(t?(t>0?'-':'+')+(Math.abs(t)===1?'':Math.abs(t))+'\\lambda':'')+(D?(D>0?'+':'-')+Math.abs(D):'')+'='+lamF(l1)+lamF(l2)+'.\\end{aligned}\\]Valores próprios: \\('+l1+'\\) e \\('+l2+'\\).');
+      h+=XS('Valores próprios','\\(\\tr(A)='+t+'\\), \\(\\det(A)='+D+'\\): \\[\\begin{aligned}\\det(A-\\lambda\\Id)&=('+A[0][0]+'-\\lambda)('+A[1][1]+'-\\lambda)-'+ppT(A[0][1])+'^2\\\\&=\\lambda^2'+(t?(t>0?'-':'+')+(Math.abs(t)===1?'':Math.abs(t))+'\\lambda':'')+(D?(D>0?'+':'-')+Math.abs(D):'')+'='+lamF(l1)+lamF(l2)+'.\\end{aligned}\\]Valores próprios: \\('+l1+'\\) e \\('+l2+'\\).');
       const E1=eigStep(A,l1,2,true),E2=eigStep(A,l2,2,true),v1=E1.basis[0],v2=E2.basis[0];
       h+=XS('Espaço próprio \\(E_{'+l1+'}\\)',E1.html);h+=XS('Espaço próprio \\(E_{'+l2+'}\\)',E2.html);
       h+=XS('Normalizar','\\('+vecT(v1)+'\\cdot'+vecT(v2)+'=0\\) ✓ (matriz simétrica). Normalizando: \\('+unitT(v1)+'\\) e \\('+unitT(v2)+'\\).');
@@ -726,7 +689,7 @@ W.exod={init(s){const en=$('[data-out=enun]',s),st=$('[data-out=steps]',s);const
     else{const G=genOD3();if(!G)return;const A=G.A,l1=G.l1,l2=G.l2;
       setTeX(en,'Sabendo que os valores próprios de \\[A='+matT(A)+'\\] são \\('+l1+'\\) e \\('+l2+'\\) (duplo), diagonalize \\(A\\) ortogonalmente.');
       const E1=eigStep(A,l1,3,true),E2=eigStep(A,l2,3,true),v1=E1.basis[0],[b1,b2]=E2.basis;
-      h+=XS('Confirmar com o traço','\\(\\tr A='+A[0][0]+(A[1][1]<0?'':'+')+A[1][1]+(A[2][2]<0?'':'+')+A[2][2]+'='+(A[0][0]+A[1][1]+A[2][2])+'\\) e \\('+l1+(l2<0?'':'+')+l2+(l2<0?'':'+')+l2+'='+(l1+2*l2)+'\\) ✓');
+      h+=XS('Confirmar com o traço','\\(\\tr(A)='+A[0][0]+(A[1][1]<0?'':'+')+A[1][1]+(A[2][2]<0?'':'+')+A[2][2]+'='+(A[0][0]+A[1][1]+A[2][2])+'\\) e \\('+l1+(l2<0?'':'+')+l2+(l2<0?'':'+')+l2+'='+(l1+2*l2)+'\\) ✓');
       h+=XS('Espaço próprio \\(E_{'+l1+'}\\)',E1.html);h+=XS('Espaço próprio \\(E_{'+l2+'}\\)',E2.html);
       const c=Q(iDot(b2,b1),iDot(b1,b1)),raw=subV(b2,sclV(c,b1)),w2=primV(raw),sc=primFac(raw);
       h+=XS('Gram–Schmidt em \\(E_{'+l2+'}\\)','\\('+vecT(b1)+'\\cdot'+vecT(b2)+'='+iDot(b1,b2)+'\\neq0\\). Fica \\(w_1='+vecT(b1)+'\\) e \\[w_2='+vecT(b2)+cvT(qn(c),b1)+'='+vecTt(raw)+(qeq(sc,Q(1))?'':'\\ \\to\\ '+vecT(w2))+'.\\]\\('+vecT(v1)+'\\) já é ortogonal a \\(E_{'+l2+'}\\).');
@@ -799,14 +762,14 @@ W.exfq={init(s){const en=$('[data-out=enun]',s),st=$('[data-out=steps]',s);const
   function nw(){let h='';const G=genFQ2();if(!G)return;const{a,b,c}=G;let ls=G.l.slice();
     if(md===2){const t=a+c,D=a*c-b*b;setTeX(en,'Classifique a forma quadrática \\[Q(x,y)='+qfT([a,c,0,2*b,0,0],2)+'\\] e escreva-a sem termo cruzado.');
       h+=XS('Matriz','\\(A='+matT([[a,b],[b,c]])+'\\) (o coeficiente de \\(xy\\) divide-se por \\(2\\)).');
-      h+=XS('Valores próprios','\\(\\det(A-\\lambda\\Id)=\\lambda^2'+(t?(t>0?'-':'+')+(Math.abs(t)===1?'':Math.abs(t))+'\\lambda':'')+(D?(D>0?'+':'-')+Math.abs(D):'')+'='+lamF(ls[0])+lamF(ls[1])+'\\): \\(\\lambda='+ls[0]+'\\) e \\(\\lambda='+ls[1]+'\\).<br><span class="small muted">Atalho: \\(\\det A='+D+'\\), \\(\\tr A='+t+'\\).</span>');
+      h+=XS('Valores próprios','\\(\\det(A-\\lambda\\Id)=\\lambda^2'+(t?(t>0?'-':'+')+(Math.abs(t)===1?'':Math.abs(t))+'\\lambda':'')+(D?(D>0?'+':'-')+Math.abs(D):'')+'='+lamF(ls[0])+lamF(ls[1])+'\\): \\(\\lambda='+ls[0]+'\\) e \\(\\lambda='+ls[1]+'\\).<br><span class="small muted">Atalho: \\(\\det(A)='+D+'\\), \\(\\tr(A)='+t+'\\).</span>');
       h+=XS('Classificação','Valores próprios '+clsWhy(ls)+': \\(Q\\) é <b>'+clsT(ls)+'</b>.');
       h+=XS('Sem termo cruzado','Com \\((x,y)=P(X,Y)\\), \\(P\\) ortogonal formada por vetores próprios: \\[Q='+canT(ls,['X','Y'])+'.\\]',1)}
     else{const d=pick([-4,-3,-2,2,3,4,5]);const iz=rnd(3),others=[0,1,2].filter(i=>i!==iz),M=[[0,0,0],[0,0,0],[0,0,0]];M[iz][iz]=d;M[others[0]][others[0]]=a;M[others[1]][others[1]]=c;M[others[0]][others[1]]=M[others[1]][others[0]]=b;
       const co=[M[0][0],M[1][1],M[2][2],2*M[0][1],2*M[0][2],2*M[1][2]],vz=QV[iz],t=a+c,D=a*c-b*b;ls=[ls[0],ls[1],d].sort((x,y)=>y-x);
       setTeX(en,'Classifique a forma quadrática \\[Q(x,y,z)='+qfT(co,3)+'\\] e escreva-a sem termos cruzados.');
       h+=XS('Matriz','\\(A='+matT(M)+'\\).');
-      h+=XS('Valores próprios','\\('+vz+'\\) não aparece em termos cruzados: desenvolvendo pela '+(['1.ª','2.ª','3.ª'][iz])+' linha,\\[\\det(A-\\lambda\\Id)=('+d+'-\\lambda)\\big(\\lambda^2'+(t?(t>0?'-':'+')+(Math.abs(t)===1?'':Math.abs(t))+'\\lambda':'')+(D?(D>0?'+':'-')+Math.abs(D):'')+'\\big).\\]Valores próprios: \\('+d+'\\), \\('+G.l[0]+'\\) e \\('+G.l[1]+'\\). Confirmação: \\(\\tr A='+(t+d)+'\\).');
+      h+=XS('Valores próprios','\\('+vz+'\\) não aparece em termos cruzados: desenvolvendo pela '+(['1.ª','2.ª','3.ª'][iz])+' linha,\\[\\det(A-\\lambda\\Id)=('+d+'-\\lambda)\\big(\\lambda^2'+(t?(t>0?'-':'+')+(Math.abs(t)===1?'':Math.abs(t))+'\\lambda':'')+(D?(D>0?'+':'-')+Math.abs(D):'')+'\\big).\\]Valores próprios: \\('+d+'\\), \\('+G.l[0]+'\\) e \\('+G.l[1]+'\\). Confirmação: \\(\\tr(A)='+(t+d)+'\\).');
       h+=XS('Classificação','Valores próprios '+clsWhy(ls)+': \\(Q\\) é <b>'+clsT(ls)+'</b>.');
       h+=XS('Sem termos cruzados','Com \\(x=Py\\), \\(P\\) ortogonal formada por vetores próprios: \\[Q='+canT(ls,['y_1','y_2','y_3'])+'.\\]',1)}
     sp.set(h)}
@@ -824,18 +787,6 @@ W.rotrefl={init(s){const svg=$('svg.pl',s),ro=$('[data-out=ro]',s),seg=$('[data-
     if(!refl&&th>.05)P.arc(0,th,30,'var(--ink)');
     const r=x=>fx(x,3);ro.innerHTML='P = ['+r(M[0])+' '+r(M[1])+'; '+r(M[2])+' '+r(M[3])+'] · det P = <b>'+(refl?'−1':'1')+'</b> · PᵀP = I'+(refl?' · reflexão na reta a '+fx(+inT.value/2,1)+'°':' · rotação de '+inT.value+'°')}
   inT.addEventListener('input',draw);draw()}};
-
-
-/* ---------- treino: valores próprios de uma 2×2 pelo traço e pelo determinante ---------- */
-function genTD(){for(let it=0;it<5000;it++){const a=rnd(11)-4,b=rnd(11)-5,c=rnd(11)-5,d=rnd(11)-4;if(!b||!c)continue;const t=a+d,D=a*d-b*c,dis=t*t-4*D;if(dis<=0)continue;const r=Math.round(Math.sqrt(dis));if(r*r!==dis||(t+r)%2)continue;const l1=(t+r)/2,l2=(t-r)/2;if(Math.abs(l1)>8||Math.abs(l2)>8)continue;return{A:[[a,b],[c,d]],t:t,D:D,l:[l1,l2]}}return null}
-W.trdet={init(s){const en=$('[data-out=enun]',s),st=$('[data-out=steps]',s);const sp=stepper(st,$('[data-act=next]',s),$('[data-act=all]',s));
-  function nw(){const G=genTD();if(!G)return;const{A,t,D,l}=G;
-    setTeX(en,'Calcule os valores próprios de \\[A='+matT(A)+'.\\]');
-    let h=XS('Traço e determinante','\\(\\tr A='+A[0][0]+(A[1][1]<0?'':'+')+A[1][1]+'='+t+'\\), \\(\\det A='+ppT(A[0][0])+'\\cdot'+ppT(A[1][1])+'-'+ppT(A[0][1])+'\\cdot'+ppT(A[1][0])+'='+D+'\\).');
-    h+=XS('Equação','\\(\\lambda^2'+(t?(t>0?'-':'+')+(Math.abs(t)===1?'':Math.abs(t))+'\\lambda':'')+(D?(D>0?'+':'-')+Math.abs(D):'')+'=0\\): dois números com soma \\('+t+'\\) e produto \\('+D+'\\).');
-    h+=XS('Valores próprios','\\(\\lambda='+l[0]+'\\) e \\(\\lambda='+l[1]+'\\). Confirmação: \\('+l[0]+(l[1]<0?'':'+')+l[1]+'='+t+'\\) e \\('+ppT(l[0])+'\\cdot'+ppT(l[1])+'='+D+'\\).',1);
-    sp.set(h)}
-  $('[data-act=new]',s).addEventListener('click',nw);nw()}};
 
 /* ---------- para que serve: o gráfico de z = ax²+2bxy+cy² ---------- */
 W.surf={init(s){const svg=$('svg.pl',s),ro=$('[data-out=ro]',s),seg=$('[data-out=pseg]',s),inp=k=>$('[data-in='+k+']',s);
@@ -874,11 +825,10 @@ const MCQS0={
  ['Qual é a matriz de \\(Q(x,y)=2x^2+6xy-y^2\\)?',['\\(\\begin{bmatrix}2&6\\\\6&-1\\end{bmatrix}\\)','\\(\\begin{bmatrix}2&3\\\\3&-1\\end{bmatrix}\\)','\\(\\begin{bmatrix}2&6\\\\0&-1\\end{bmatrix}\\)','\\(\\begin{bmatrix}2&3\\\\3&1\\end{bmatrix}\\)'],1,'Fora da diagonal fica metade do coeficiente de \\(xy\\): \\(\\frac62=3\\).'],
  ['Que forma quadrática tem a matriz \\(\\begin{bmatrix}1&-2\\\\-2&4\\end{bmatrix}\\)?',['\\(x^2-2xy+4y^2\\)','\\(x^2+4y^2\\)','\\(x^2-4xy-4y^2\\)','\\(x^2-4xy+4y^2\\)'],3,'\\(ax^2+2bxy+cy^2\\) com \\(b=-2\\): \\(x^2-4xy+4y^2=(x-2y)^2\\), semidefinida positiva.'],
  ['A matriz de \\(Q\\) tem valores próprios \\(3\\) e \\(-2\\). Então \\(Q\\) é…',['indefinida','definida positiva','semidefinida positiva','definida negativa'],0,'Valores próprios de sinais contrários: \\(Q\\) toma valores positivos e negativos.'],
- ['Classifique \\(Q(x,y)=-x^2+2xy-3y^2\\).',['definida positiva','indefinida','definida negativa','semidefinida negativa'],2,'\\(A=\\begin{bmatrix}-1&1\\\\1&-3\\end{bmatrix}\\): \\(\\det A=2\\gt0\\) e \\(\\tr A=-4\\lt0\\), os dois valores próprios são negativos.'],
+ ['Classifique \\(Q(x,y)=-x^2+2xy-3y^2\\).',['definida positiva','indefinida','definida negativa','semidefinida negativa'],2,'\\(A=\\begin{bmatrix}-1&1\\\\1&-3\\end{bmatrix}\\): \\(\\det(A)=2\\gt0\\) e \\(\\tr(A)=-4\\lt0\\), os dois valores próprios são negativos.'],
  ['Se \\(A=PDP^T\\) com \\(D=\\begin{bmatrix}4&0\\\\0&1\\end{bmatrix}\\) e \\(x=Py\\), então \\(Q(x)=x^TAx=\\)',['\\(16y_1^2+y_2^2\\)','\\(4y_1^2+y_2^2\\)','\\(4y_1^2+2y_1y_2+y_2^2\\)','\\(2y_1^2+y_2^2\\)'],1,'\\(Q=y^TDy=\\lambda_1y_1^2+\\lambda_2y_2^2=4y_1^2+y_2^2\\).'],
  ['\\(Q(x,y,z)=x^2+y^2+z^2+4xy\\) tem valores próprios \\(3\\), \\(1\\) e \\(-1\\). Então \\(Q\\) é…',['definida positiva','semidefinida positiva','indefinida','definida negativa'],2,'Há valores próprios positivos e negativos. Por exemplo, \\(Q(1,-1,0)=1+1-4=-2\\lt0\\) e \\(Q(1,1,0)=6\\gt0\\).']]};
-MCQS0.td=[['Uma matriz \\(2\\times2\\) tem \\(\\tr A=5\\) e \\(\\det A=6\\). Quais são os valores próprios?',['\\(1\\) e \\(6\\)','\\(-2\\) e \\(-3\\)','\\(2\\) e \\(3\\)','\\(5\\) e \\(6\\)'],2,'Soma \\(5\\) e produto \\(6\\): \\(\\lambda^2-5\\lambda+6=(\\lambda-2)(\\lambda-3)\\).']];
-Object.assign(MCQS,{all:[MCQS0.td[0]].concat(MCQS0.sim,MCQS0.fq)});
+Object.assign(MCQS,MCQS0);
 
 start();
 </script>

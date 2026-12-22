@@ -37,8 +37,8 @@
 <section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
 <div class="wrap">
   <h2>Plano</h2>
-  <div style="max-width:46em">
-    <ol class="plan">
+  <div style="max-width:62em">
+    <ol class="plan duas">
       <li data-go="sec-usual"><span><b>Produto interno usual</b><span class="small muted">Produto interno, norma e distância em \(\R^2\) e <span class="nw">\(\R^3\),</span> e as propriedades do produto interno.</span></span></li>
       <li data-go="sec-espaco"><span><b>Produto interno num espaço linear</b><span class="small muted">A definição geral, dois exemplos em \(\R^2\) e o produto interno dado pelo integral.</span></span></li>
       <li data-go="sec-norma"><span><b>Norma, distância e ângulo</b><span class="small muted">A desigualdade de Cauchy–Schwarz e o ângulo entre dois vetores.</span></span></li>
@@ -48,6 +48,7 @@
       <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
       <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Outro produto interno, Cauchy–Schwarz num gráfico, Gram–Schmidt com polinómios e aproximação de funções.</span></span></li>
     </ol>
+    <p class="antes"><b>Antes de começar:</b> convém estar à vontade com <a href="../espacos-lineares/index.html#sec-subespacos">subespaços</a>, <a href="../espacos-lineares/index.html#gerado">vetores que geram um subespaço</a> e <a href="../espacos-lineares/index.html#sec-bases">bases e coordenadas</a> (Tema 4). Este tema não usa valores próprios.</p>
   </div>
 </div>
 </section>
@@ -56,7 +57,7 @@
 <section class="slide secao" data-id="sec-usual" data-title="Produto interno usual" data-sec="Produto interno usual">
 <div class="wrap">
   <div class="sec-hero">
-    <p class="sec-num" aria-hidden="true">01</p>
+    <p class="sec-num" aria-hidden="true">7.1</p>
     <div>
       <p class="kicker">Tema 7 · Secção 1 de 8</p>
       <h1>Produto interno usual</h1>
@@ -97,7 +98,7 @@
       <div class="box prop"><span class="k">Propriedades</span>Para quaisquer \(u,v,w\in\R^n\) e <span class="nw">\(\alpha\in\R\):</span>
         <ol>
           <li><b>Simetria:</b> \(u\cdot v=v\cdot u\)</li>
-          <li><b>Positividade:</b> <span class="nw">\(u\cdot u\ge0\),</span> e \(u\cdot u=0\) só para \(u=0\)</li>
+          <li><b>Positividade:</b> <span class="nw">\(u\cdot u\ge0\),</span> e \(u\cdot u=0\) só para \(u=\mathbf 0\)</li>
           <li><b>Linearidade:</b> \((\alpha u)\cdot v=\alpha\,(u\cdot v)\)</li>
           <li><b>Distributividade:</b> \(u\cdot(v+w)=u\cdot v+u\cdot w\)</li>
         </ol></div>
@@ -112,7 +113,7 @@
           <li><span class="nw">\((\alpha u_1)v_1+(\alpha u_2)v_2=\alpha\,(u_1v_1+u_2v_2)\).</span></li>
           <li>\(u_1(v_1+w_1)+u_2(v_2+w_2)\) <span class="nw">\(=(u_1v_1+u_2v_2)+(u_1w_1+u_2w_2)\).</span></li>
         </ol></div>
-      <div class="box ex step"><span class="k">Em forma matricial</span>Com \(u\) e \(v\) em coluna, \(u\cdot v=u^Tv\) (linha × coluna):
+      <div class="box ex step"><span class="k">Em forma matricial</span>Com \(u\) e \(v\) em coluna, \(u\cdot v=u^Tv\) (o produto <a href="../matrizes/index.html#produto-passos">linha por coluna</a>):
         \[\begin{bmatrix}2&1&-1\end{bmatrix}\begin{bmatrix}1\\3\\2\end{bmatrix}=2+3-2=3.\]</div>
     </div>
   </div>
@@ -123,7 +124,7 @@
 <section class="slide secao" data-id="sec-espaco" data-title="Produto interno num espaço linear" data-sec="Produto interno num espaço linear">
 <div class="wrap">
   <div class="sec-hero">
-    <p class="sec-num" aria-hidden="true">02</p>
+    <p class="sec-num" aria-hidden="true">7.2</p>
     <div>
       <p class="kicker">Tema 7 · Secção 2 de 8</p>
       <h1>Produto interno num espaço linear</h1>
@@ -143,7 +144,7 @@
       <div class="box def"><span class="k">Definição</span>Seja \(V\) um espaço linear. Uma operação \(\langle\cdot,\cdot\rangle\colon V\times V\to\R\) é um <b>produto interno</b> se, para quaisquer \(u,v,w\in V\) e <span class="nw">\(\alpha\in\R\):</span>
         <ol>
           <li><b>Simetria:</b> \(\ip{u}{v}=\ip{v}{u}\)</li>
-          <li><b>Positividade:</b> <span class="nw">\(\ip{u}{u}\ge0\),</span> e \(\ip{u}{u}=0\) só para \(u=0_V\)</li>
+          <li><b>Positividade:</b> <span class="nw">\(\ip{u}{u}\ge0\),</span> e \(\ip{u}{u}=0\) só para \(u=\mathbf 0\)</li>
           <li><b>Linearidade:</b> \(\ip{\alpha u}{v}=\alpha\ip{u}{v}\)</li>
           <li><b>Distributividade:</b> \(\ip{u}{v+w}=\ip{u}{v}+\ip{u}{w}\)</li>
         </ol>
@@ -210,7 +211,7 @@
 <section class="slide secao" data-id="sec-norma" data-title="Norma, distância e ângulo" data-sec="Norma, distância e ângulo">
 <div class="wrap">
   <div class="sec-hero">
-    <p class="sec-num" aria-hidden="true">03</p>
+    <p class="sec-num" aria-hidden="true">7.3</p>
     <div>
       <p class="kicker">Tema 7 · Secção 3 de 8</p>
       <h1>Norma, distância e ângulo</h1>
@@ -239,11 +240,11 @@
     <div>
       <div class="box prop step"><span class="k">Propriedades</span>Para quaisquer \(u,v\in V\) e <span class="nw">\(\alpha\in\R\):</span>
         <ol>
-          <li><span class="nw">\(\norm{u}\ge0\),</span> e \(\norm{u}=0\) se e só se \(u=0_V\)</li>
+          <li><span class="nw">\(\norm{u}\ge0\),</span> e \(\norm{u}=0\) se e só se \(u=\mathbf 0\)</li>
           <li>\(\norm{\alpha u}=|\alpha|\,\norm{u}\)</li>
           <li>Desigualdade triangular: \(\norm{u+v}\le\norm{u}+\norm{v}\)</li>
         </ol></div>
-      <div class="box def step"><span class="k">Vetor unitário</span>\(u\) é unitário se <span class="nw">\(\norm{u}=1\).</span> Para <span class="nw">\(u\neq0\),</span> o vetor \(\dfrac{u}{\norm{u}}\) é unitário (<b>normalizar</b>). Exemplo: <span class="nw">\(\dfrac{(1,2,2)}{3}=\Big(\dfrac13,\dfrac23,\dfrac23\Big)\).</span></div>
+      <div class="box def step"><span class="k">Vetor unitário</span>\(u\) é unitário se <span class="nw">\(\norm{u}=1\).</span> Para <span class="nw">\(u\neq\mathbf 0\),</span> o vetor \(\dfrac{u}{\norm{u}}\) é unitário (<b>normalizar</b>). Exemplo: <span class="nw">\(\dfrac{(1,2,2)}{3}=\Big(\dfrac13,\dfrac23,\dfrac23\Big)\).</span></div>
     </div>
   </div>
 </div>
@@ -276,7 +277,7 @@
   <h2>Ângulo entre dois vetores</h2>
   <div class="cols c64 mid">
     <div>
-      <div class="box def"><span class="k">Definição</span>Para <span class="nw">\(u,v\neq0\),</span> o <b>ângulo</b> entre \(u\) e \(v\) é
+      <div class="box def"><span class="k">Definição</span>Para <span class="nw">\(u,v\neq\mathbf 0\),</span> o <b>ângulo</b> entre \(u\) e \(v\) é
         \[\angle(u,v)=\arccos\frac{\ip{u}{v}}{\norm{u}\,\norm{v}}.\]
         Por Cauchy–Schwarz, a fração está sempre entre \(-1\) e <span class="nw">\(1\).</span></div>
       <div class="box ex step"><span class="k">Exemplos</span>
@@ -313,9 +314,9 @@
 </div>
 </section>
 
-<section class="slide" data-id="perguntas-pi" data-title="Perguntas rápidas" data-sec="Norma, distância e ângulo" data-w="mcq" data-set="pi">
+<section class="slide" data-id="perguntas-pi" data-title="Perguntas rápidas: norma e ângulo" data-sec="Norma, distância e ângulo" data-w="mcq" data-set="pi">
 <div class="wrap">
-  <h2>Perguntas rápidas</h2>
+  <h2>Perguntas rápidas: norma e ângulo</h2>
   <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
     <div class="qnum" data-out="n"></div>
     <div class="enun" data-out="q" style="min-height:3em"></div>
@@ -330,7 +331,7 @@
 <section class="slide secao" data-id="sec-orto" data-title="Ortogonalidade e projeções" data-sec="Ortogonalidade e projeções">
 <div class="wrap">
   <div class="sec-hero">
-    <p class="sec-num" aria-hidden="true">04</p>
+    <p class="sec-num" aria-hidden="true">7.4</p>
     <div>
       <p class="kicker">Tema 7 · Secção 4 de 8</p>
       <h1>Ortogonalidade e projeções</h1>
@@ -347,7 +348,7 @@
   <h2>Vetores ortogonais</h2>
   <div class="cols">
     <div>
-      <div class="box def"><span class="k">Definição</span>Num espaço euclidiano, \(u\) e \(v\) são <b>ortogonais</b>, e escreve-se <span class="nw">\(u\perp v\),</span> se <span class="nw">\(\ip{u}{v}=0\).</span> Se <span class="nw">\(u,v\neq0\),</span> isto significa que <span class="nw">\(\angle(u,v)=90^\circ\).</span></div>
+      <div class="box def"><span class="k">Definição</span>Num espaço euclidiano, \(u\) e \(v\) são <b>ortogonais</b>, e escreve-se <span class="nw">\(u\perp v\),</span> se <span class="nw">\(\ip{u}{v}=0\).</span> Se <span class="nw">\(u,v\neq\mathbf 0\),</span> isto significa que <span class="nw">\(\angle(u,v)=90^\circ\).</span></div>
       <div class="box ex step"><span class="k">Exemplos</span>
         <ul>
           <li>\((1,1)\perp(1,-1)\) e <span class="nw">\((3,1)\perp(-1,3)\).</span></li>
@@ -370,7 +371,7 @@
   <h2>Exercício de exame: ortogonais e com a mesma norma</h2>
   <div class="cols c64 mid">
     <div>
-  <div class="box erro"><span class="k">2.º Teste 2025/26, ex. 4 (e 1.º Exame, ex. 5)</span>Para cada <span class="nw">\(k\in\R\),</span> considere os vetores de \(\R^3\) \(u_1=(k-1,2,k)\) e <span class="nw">\(u_2=(k,-1,2)\).</span>
+  <div class="box erro"><span class="k">2.º Teste 2025/26, ex. 4 (e 1.º Exame 2025/26, ex. 5)</span>Para cada <span class="nw">\(k\in\R\),</span> considere os vetores de \(\R^3\) \(u_1=(k-1,2,k)\) e <span class="nw">\(u_2=(k,-1,2)\).</span>
     <ol type="a" style="margin:.2em 0 0"><li>Quais os valores de \(k\) tais que \(u_1\) e \(u_2\) são ortogonais?</li><li>Quais os valores de \(k\) tais que \(u_1\) e \(u_2\) têm a mesma norma?</li></ol></div>
       <div class="box ex step"><span class="k">a) Ortogonais</span>\(u_1\cdot u_2=(k-1)k-2+2k\) <span class="nw">\(=k^2+k-2=(k+2)(k-1)\),</span> logo \(u_1\perp u_2\iff k=-2\) ou <span class="nw">\(k=1\).</span></div>
       <div class="box ex step"><span class="k">b) Mesma norma</span>\(\norm{u_1}^2=(k-1)^2+4+k^2=2k^2-2k+5\) e <span class="nw">\(\norm{u_2}^2=k^2+5\).</span> Como as normas são <span class="nw">\(\ge0\),</span> basta comparar os quadrados: \(k^2-2k=0\iff k=0\) ou <span class="nw">\(k=2\).</span></div>
@@ -413,9 +414,9 @@
   <h2>Projeção ortogonal sobre um vetor</h2>
   <div class="cols c64 mid">
     <div>
-      <div class="box def"><span class="k">Definição</span>Para <span class="nw">\(v\neq0\),</span> a <b>projeção ortogonal</b> de \(u\) sobre \(v\) é
+      <div class="box def"><span class="k">Definição</span>Para <span class="nw">\(v\neq\mathbf 0\),</span> a <b>projeção ortogonal</b> de \(u\) sobre \(v\) é
         \[P_v(u)=\frac{\ip{u}{v}}{\norm{v}^2}\,v.\]</div>
-      <div class="box ideia step"><span class="k">De onde vem</span>A "sombra" de \(u\) na direção de \(v\) tem comprimento <span class="nw">\(\norm{u}\cos\theta=\frac{\ip{u}{v}}{\norm{v}}\).</span> Multiplica-se pelo vetor unitário <span class="nw">\(\frac{v}{\norm{v}}\).</span></div>
+      <div class="box ideia step"><span class="k">De onde vem</span>A «sombra» de \(u\) na direção de \(v\) tem comprimento <span class="nw">\(\norm{u}\cos\theta=\frac{\ip{u}{v}}{\norm{v}}\).</span> Multiplica-se pelo vetor unitário <span class="nw">\(\frac{v}{\norm{v}}\).</span></div>
       <div class="box ex step"><span class="k">No exemplo: <span class="nw">\(u=(1,2)\),</span> \(v=(3,1)\)</span><span class="nw">\(P_v(u)=\frac{(1,2)\cdot(3,1)}{\norm{(3,1)}^2}(3,1)=\frac{5}{10}(3,1)=\big(\frac32,\frac12\big)\).</span> E \(u-P_v(u)=\big(-\frac12,\frac32\big)\) é ortogonal a <span class="nw">\(v\):</span> <span class="nw">\(-\frac32+\frac32=0\).</span></div>
       <div class="box def step"><span class="k">Decomposição</span><span class="nw">\(u=P_v(u)+\big(u-P_v(u)\big)\):</span> a primeira parcela tem a direção de \(v\) e a segunda é ortogonal a <span class="nw">\(v\).</span> No exemplo, <span class="nw">\((1,2)=\big(\frac32,\frac12\big)+\big(-\frac12,\frac32\big)\).</span></div>
     </div>
@@ -449,7 +450,7 @@
 <section class="slide secao" data-id="sec-gs" data-title="Bases ortogonais e Gram–Schmidt" data-sec="Bases ortogonais e Gram–Schmidt">
 <div class="wrap">
   <div class="sec-hero">
-    <p class="sec-num" aria-hidden="true">05</p>
+    <p class="sec-num" aria-hidden="true">7.5</p>
     <div>
       <p class="kicker">Tema 7 · Secção 5 de 8</p>
       <h1>Bases ortogonais e Gram–Schmidt</h1>
@@ -467,8 +468,8 @@
   <div class="cols">
     <div>
       <div class="box def"><span class="k">Definição</span>Um conjunto \(S\) de vetores de um espaço euclidiano é <b>ortogonal</b> se os seus vetores são ortogonais dois a dois. Se, além disso, todos têm norma <span class="nw">\(1\),</span> é <b>ortonormado</b>. Uma base ortogonal (ou ortonormada) é uma base que é um conjunto ortogonal (ou ortonormado).</div>
-      <div class="box prop step"><span class="k">Propriedade</span>Um conjunto ortogonal de vetores não nulos é linearmente independente.
-        <p class="small" style="margin:.4em 0 0">Porquê: se <span class="nw">\(c_1v_1+\dots+c_kv_k=0\),</span> fazendo o produto interno com \(v_j\) fica <span class="nw">\(c_j\norm{v_j}^2=0\),</span> logo <span class="nw">\(c_j=0\).</span></p></div>
+      <div class="box prop step"><span class="k">Propriedade</span>Um conjunto ortogonal de vetores não nulos é <a href="../espacos-lineares/index.html#independencia">linearmente independente</a>.
+        <p class="small" style="margin:.4em 0 0">Porquê: se <span class="nw">\(c_1v_1+\dots+c_kv_k=\mathbf 0\),</span> fazendo o produto interno com \(v_j\) fica <span class="nw">\(c_j\norm{v_j}^2=0\),</span> logo <span class="nw">\(c_j=0\).</span></p></div>
     </div>
     <div>
       <div class="box ex step"><span class="k">Exemplos</span>
@@ -492,7 +493,7 @@
         \[c_i=\frac{\ip{v}{v_i}}{\norm{v_i}^2}.\]
         Se \(B\) é ortonormada, <span class="nw">\(c_i=\ip{v}{v_i}\).</span>
         <p class="small step" style="margin:.4em 0 0">Porquê: <span class="nw">\(\ip{v}{v_1}=c_1\ip{v_1}{v_1}+c_2\ip{v_2}{v_1}+\dots=c_1\norm{v_1}^2\),</span> porque os outros termos são <span class="nw">\(0\).</span></p></div>
-      <div class="box ex step"><span class="k">Exemplo</span>\(B=\{(1,1),(1,-1)\}\) e <span class="nw">\(v=(3,1)\):</span> <span class="nw">\(c_1=\frac{3+1}{2}=2\),</span> <span class="nw">\(c_2=\frac{3-1}{2}=1\),</span> logo <span class="nw">\((3,1)=2(1,1)+1(1,-1)\).</span> <b>Sem resolver nenhum sistema!</b></div>
+      <div class="box ex step"><span class="k">Exemplo</span>\(B=\{(1,1),(1,-1)\}\) e <span class="nw">\(v=(3,1)\):</span> <span class="nw">\(c_1=\frac{3+1}{2}=2\),</span> <span class="nw">\(c_2=\frac{3-1}{2}=1\),</span> logo <span class="nw">\((3,1)=2(1,1)+1(1,-1)\).</span> <b>Sem resolver nenhum sistema!</b> <span class="small muted">(Numa base qualquer, era <a href="../espacos-lineares/index.html#coordenadas">preciso resolver um</a>.)</span></div>
       <div class="box nota step"><span class="k">Outra leitura</span><span class="nw">\(c_iv_i=P_{v_i}(v)\):</span> numa base ortogonal, \(v\) é a soma das suas projeções sobre os vetores da base.</div>
     </div>
     <div class="panel nosw">
@@ -540,7 +541,7 @@
           <li>Pode multiplicar-se cada \(\ww{k}\) por um número diferente de \(0\) para evitar frações, antes de passar ao seguinte.</li>
           <li>Para uma base <b>ortonormada</b>, divide-se cada \(\ww{k}\) pela sua norma no fim.</li>
         </ol></div>
-      <div class="box prop step"><span class="k">Consequência</span>Todo o espaço euclidiano de dimensão finita (diferente de <span class="nw">\(\{0\}\))</span> tem uma base ortonormada.</div>
+      <div class="box prop step"><span class="k">Consequência</span>Todo o espaço euclidiano de dimensão finita (diferente de <span class="nw">\(\{\mathbf 0\}\))</span> tem uma base ortonormada.</div>
     </div>
   </div>
 </div>
@@ -580,7 +581,7 @@
     </div>
     <div>
       <div class="box nota step"><span class="k">A ordem importa</span>Começando por <span class="nw">\(\vv{2}\):</span> \(\ww{1}=(1,0,1)\) e <span class="nw">\(\ww{2}=(1,1,0)-\frac12(1,0,1)=\big(\frac12,1,-\frac12\big)\to(1,2,-1)\).</span> Obtém-se outra base ortogonal de <span class="nw">\(W\),</span> <span class="nw">\(\{(1,0,1),(1,2,-1)\}\),</span> também correta.</div>
-      <div class="box ideia step"><span class="k">Com três vetores</span>Num subespaço de dimensão \(3\) (de <span class="nw">\(\R^4\),</span> por exemplo), o 3.º passo tira a \(\vv{3}\) as projeções sobre \(\ww{1}\) e sobre <span class="nw">\(\ww{2}\):</span> <span class="nw">\(\ww{3}=\vv{3}-P_{\ww{1}}(\vv{3})-P_{\ww{2}}(\vv{3})\).</span> Pode experimentar no exercício aleatório.</div>
+      <div class="box ideia step"><span class="k">Com três vetores</span>Num subespaço de dimensão \(3\) (de <span class="nw">\(\R^4\),</span> por exemplo), o 3.º passo tira a \(\vv{3}\) as projeções sobre \(\ww{1}\) e sobre <span class="nw">\(\ww{2}\):</span> <span class="nw">\(\ww{3}=\vv{3}-P_{\ww{1}}(\vv{3})-P_{\ww{2}}(\vv{3})\).</span> É o que se faz no <a data-go="avaliacao-gs" href="#avaliacao-gs">exercício de avaliação</a>.</div>
     </div>
   </div>
 </div>
@@ -589,7 +590,7 @@
 <section class="slide" data-id="exame-gs" data-title="Exercício de exame: Gram–Schmidt" data-sec="Bases ortogonais e Gram–Schmidt">
 <div class="wrap">
   <h2>Exercício de exame: Gram–Schmidt</h2>
-  <div class="box erro"><span class="k">2.º Teste 2025/26, ex. 4c)</span>Com \(u_1=(k-1,2,k)\) e \(u_2=(k,-1,2)\) e considerando <span class="nw">\(k=0\),</span> use o método de Gram–Schmidt para obter uma base <b>ortogonal</b> do subespaço gerado por \(u_1\) e <span class="nw">\(u_2\).</span></div>
+  <div class="box erro"><span class="k">2.º Teste 2025/26, ex. 4.c)</span>Com \(u_1=(k-1,2,k)\) e \(u_2=(k,-1,2)\) e considerando <span class="nw">\(k=0\),</span> use o método de Gram–Schmidt para obter uma base <b>ortogonal</b> do subespaço gerado por \(u_1\) e <span class="nw">\(u_2\).</span></div>
   <div class="cols">
     <div>
       <div class="box ex step"><span class="k">Os vetores</span>Com <span class="nw">\(k=0\):</span> \(\vv{1}=u_1=(-1,2,0)\) e <span class="nw">\(\vv{2}=u_2=(0,-1,2)\).</span> Formam uma base do subespaço, mas não são ortogonais: <span class="nw">\(\vv{1}\cdot\vv{2}=-2\).</span></div>
@@ -601,6 +602,31 @@
       <div class="box ex step"><span class="k">Verificação</span><span class="nw">\(\ww{1}\cdot\ww{2}=(-1,2,0)\cdot(-2,-1,10)=2-2+0=0\).</span> ✓</div>
       <div class="box def step"><span class="k">Resposta</span>\(\{(-1,2,0),\ (-2,-1,10)\}\) é uma base ortogonal de <span class="nw">\(L(\{u_1,u_2\})\).</span></div>
       <div class="box nota step"><span class="k">Atenção</span>Pede-se uma base ortogonal: não é preciso normalizar. Com <span class="nw">\(k=0\),</span> \(u_1\) e \(u_2\) têm a mesma norma, \(\sqrt5\) (alínea b).</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- EXERCÍCIO DE AVALIAÇÃO 9 -->
+<section class="slide" data-id="avaliacao-gs" data-title="Exercício de avaliação: base ortonormada em ℝ⁴" data-sec="Bases ortogonais e Gram–Schmidt">
+<div class="wrap">
+  <h2>Exercício de avaliação: base ortonormada em \(\R^4\)</h2>
+  <div class="box erro"><span class="k">Exercício de avaliação 9, 2026/27</span>Use o método de Gram–Schmidt para obter uma base <b>ortonormada</b> do subespaço de \(\R^4\) gerado por <span class="nw">\(\vv{1}=(1,0,-1,2)\),</span> \(\vv{2}=(0,1,1,-1)\) e <span class="nw">\(\vv{3}=(2,1,0,-1)\).</span></div>
+  <div class="cols">
+    <div>
+      <div class="box ex step"><span class="k">1.º vetor</span><span class="nw">\(\ww{1}=\vv{1}=(1,0,-1,2)\),</span> com <span class="nw">\(\norm{\ww{1}}^2=6\).</span></div>
+      <div class="box ex step"><span class="k">2.º vetor</span><span class="nw">\(\vv{2}\cdot\ww{1}=-1-2=-3\):</span>
+        \[\ww{2}=(0,1,1,-1)+\tfrac12(1,0,-1,2)=\big(\tfrac12,1,\tfrac12,0\big).\]
+        Multiplicando por <span class="nw">\(2\):</span> <span class="nw">\(\ww{2}=(1,2,1,0)\),</span> com <span class="nw">\(\norm{\ww{2}}^2=6\).</span></div>
+      <div class="box ex step"><span class="k">3.º vetor</span>\(\vv{3}\cdot\ww{1}=2-2=0\) e <span class="nw">\(\vv{3}\cdot\ww{2}=2+2=4\):</span>
+        \[\ww{3}=(2,1,0,-1)-\tfrac46(1,2,1,0)=\big(\tfrac43,-\tfrac13,-\tfrac23,-1\big).\]
+        Multiplicando por <span class="nw">\(3\):</span> \(\ww{3}=(4,-1,-2,-3)\) e <span class="nw">\(\norm{\ww{3}}^2=30\).</span></div>
+    </div>
+    <div>
+      <div class="box nota step"><span class="k">Verificação</span><span class="nw">\(\ww{1}\cdot\ww{2}=1-1=0\),</span> \(\ww{1}\cdot\ww{3}=4+2-6=0\) e <span class="nw">\(\ww{2}\cdot\ww{3}=4-2-2=0\).</span> ✓</div>
+      <div class="box def step"><span class="k">Normalizar</span>Dividir cada vetor pela sua norma:
+        \[\begin{aligned}\Big\{&\tfrac{1}{\sqrt6}(1,0,-1,2),\ \tfrac{1}{\sqrt6}(1,2,1,0),\\&\tfrac{1}{\sqrt{30}}(4,-1,-2,-3)\Big\}\end{aligned}\]</div>
+      <div class="box erro step"><span class="k">Atenção</span>No 3.º passo usam-se \(\ww{1}\) e <span class="nw">\(\ww{2}\),</span> e não \(\vv{1}\) e <span class="nw">\(\vv{2}\).</span> E só se normaliza no fim, para as raízes não entrarem nas contas.</div>
     </div>
   </div>
 </div>
@@ -623,7 +649,7 @@
 </div>
 </section>
 
-<section class="slide" data-id="perguntas-orto" data-title="Perguntas rápidas: ortogonalidade" data-sec="Bases ortogonais e Gram–Schmidt" data-w="mcq" data-set="orto">
+<section class="slide" data-id="perguntas-orto" data-title="Perguntas rápidas: ortogonalidade e Gram–Schmidt" data-sec="Bases ortogonais e Gram–Schmidt" data-w="mcq" data-set="orto">
 <div class="wrap">
   <h2>Perguntas rápidas: ortogonalidade e Gram–Schmidt</h2>
   <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
@@ -640,7 +666,7 @@
 <section class="slide secao" data-id="sec-proj" data-title="Projeção num subespaço" data-sec="Projeção num subespaço">
 <div class="wrap">
   <div class="sec-hero">
-    <p class="sec-num" aria-hidden="true">06</p>
+    <p class="sec-num" aria-hidden="true">7.6</p>
     <div>
       <p class="kicker">Tema 7 · Secção 6 de 8</p>
       <h1>Projeção num subespaço</h1>
@@ -685,7 +711,7 @@
     </div>
     <div>
       <div class="box ex step"><span class="k">3. A parte ortogonal</span><span class="nw">\(u-P_W(u)=\big(-\frac43,\frac43,\frac43\big)\),</span> e é ortogonal a \((1,1,0)\) e a <span class="nw">\((1,0,1)\):</span> \(-\frac43+\frac43=0\) e <span class="nw">\(-\frac43+\frac43=0\).</span> ✓</div>
-      <div class="box nota step"><span class="k">Erro frequente</span>Com a base não ortogonal, a "fórmula" daria <span class="nw">\(\frac32(1,1,0)+\frac42(1,0,1)=\big(\frac72,\frac32,2\big)\),</span> mas \(u-\big(\frac72,\frac32,2\big)=\big(-\frac52,\frac12,1\big)\) não é ortogonal a <span class="nw">\((1,1,0)\).</span></div>
+      <div class="box nota step"><span class="k">Erro frequente</span>Com a base não ortogonal, a «fórmula» daria <span class="nw">\(\frac32(1,1,0)+\frac42(1,0,1)=\big(\frac72,\frac32,2\big)\),</span> mas \(u-\big(\frac72,\frac32,2\big)=\big(-\frac52,\frac12,1\big)\) não é ortogonal a <span class="nw">\((1,1,0)\).</span></div>
     </div>
   </div>
 </div>
@@ -749,6 +775,29 @@
 </div>
 </section>
 
+<!-- EXERCÍCIO DE AVALIAÇÃO 10 -->
+<section class="slide" data-id="avaliacao-dist" data-title="Exercício de avaliação: projeção e distância" data-sec="Projeção num subespaço">
+<div class="wrap">
+  <h2>Exercício de avaliação: projeção e distância</h2>
+  <div class="box erro"><span class="k">Exercício de avaliação 10, 2026/27, ex. 1</span>Seja \(S\) o subespaço de \(\R^3\) gerado por \((1,1,1)\) e <span class="nw">\((1,2,0)\).</span>
+    <ol type="a" style="margin:.2em 0 0"><li>Use o método de Gram–Schmidt para obter uma base ortogonal de <span class="nw">\(S\).</span></li><li>Determine a projeção ortogonal de \(v=(-1,1,3)\) sobre <span class="nw">\(S\).</span></li><li>Determine a distância de \(v\) a <span class="nw">\(S\).</span></li></ol></div>
+  <div class="cols">
+    <div>
+      <div class="box ex step"><span class="k">a) Base ortogonal</span><span class="nw">\(\ww{1}=(1,1,1)\),</span> \(\norm{\ww{1}}^2=3\) e <span class="nw">\((1,2,0)\cdot\ww{1}=3\):</span>
+        \[\ww{2}=(1,2,0)-\tfrac33(1,1,1)=(0,1,-1).\]
+        Base ortogonal: <span class="nw">\(\{(1,1,1),(0,1,-1)\}\).</span></div>
+      <div class="box ex step"><span class="k">b) Projeção</span><span class="nw">\(v\cdot\ww{1}=3\),</span> \(v\cdot\ww{2}=1-3=-2\) e <span class="nw">\(\norm{\ww{2}}^2=2\):</span>
+        \[P_S(v)=\tfrac33(1,1,1)-\tfrac22(0,1,-1)=(1,0,2).\]</div>
+    </div>
+    <div>
+      <div class="box ex step"><span class="k">c) Distância</span>\(v-P_S(v)=(-2,1,1)\) e
+        \[d(v,S)=\norm{(-2,1,1)}=\sqrt{4+1+1}=\sqrt6\approx2{,}45.\]</div>
+      <div class="box ideia step"><span class="k">Verificação</span>\(v-P_S(v)\) tem de ser ortogonal aos vetores do enunciado: \((-2,1,1)\cdot(1,1,1)=0\) e <span class="nw">\((-2,1,1)\cdot(1,2,0)=-2+2=0\).</span> ✓ Se não der zero, há um erro na projeção ou em Gram–Schmidt.</div>
+    </div>
+  </div>
+</div>
+</section>
+
 <section class="slide" data-id="aleatorio-proj" data-title="Exercício aleatório: projeção num subespaço" data-sec="Projeção num subespaço" data-w="exproj">
 <div class="wrap">
   <h2>Exercício aleatório: projeção num subespaço</h2>
@@ -783,7 +832,7 @@
 <section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
 <div class="wrap">
   <div class="sec-hero">
-    <p class="sec-num" aria-hidden="true">07</p>
+    <p class="sec-num" aria-hidden="true">7.7</p>
     <div>
       <p class="kicker">Tema 7 · Secção 7 de 8</p>
       <h1>Resumo e treino</h1>
@@ -800,7 +849,7 @@
   <h2>Flashcards</h2>
   <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
   <div class="flashcards" data-out="cards">
-    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quais são as quatro propriedades de um produto interno?</div></div><div class="fc-b"><div>Simetria, positividade (<span class="nw">\(\ip{u}{u}\ge0\),</span> \(=0\) só para <span class="nw">\(u=0\)),</span> linearidade e distributividade.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quais são as quatro propriedades de um produto interno?</div></div><div class="fc-b"><div>Simetria, positividade (<span class="nw">\(\ip{u}{u}\ge0\),</span> \(=0\) só para <span class="nw">\(u=\mathbf 0\)),</span> linearidade e distributividade.</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o produto interno usual em <span class="nw">\(\R^n\)?</span></div></div><div class="fc-b"><div>\(u\cdot v=u_1v_1+\dots+u_nv_n\)</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calculam a norma e a distância?</div></div><div class="fc-b"><div>\(\norm{u}=\sqrt{\ip{u}{u}}\) e <span class="nw">\(d(u,v)=\norm{v-u}\).</span></div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que diz a desigualdade de Cauchy–Schwarz?</div></div><div class="fc-b"><div><span class="nw">\(|\ip{u}{v}|\le\norm{u}\norm{v}\),</span> com igualdade se um vetor é múltiplo do outro.</div></div></div></div>
@@ -835,13 +884,19 @@
   <h2>Para casa</h2>
   <div class="cols">
     <div>
-      <div class="box erro"><span class="k">Exercício</span>Considere os vetores \(v_1=(1,2,2)\) e \(v_2=(3,0,3)\) de \(\R^3\) e <span class="nw">\(W=L(\{v_1,v_2\})\).</span>
-        <ol type="a" style="margin:.2em 0 0"><li>Use o método de Gram–Schmidt para obter uma base ortogonal de <span class="nw">\(W\).</span></li><li>Determine a projeção ortogonal de \(u=(5,1,1)\) sobre \(W\) e a distância de \(u\) a <span class="nw">\(W\).</span></li></ol></div>
-      <div class="box nota step"><span class="k">Solução (para confirmar)</span>a) \(w_1=(1,2,2)\) e <span class="nw">\(w_2=(3,0,3)-(1,2,2)=(2,-2,1)\).</span> b) <span class="nw">\(P_W(u)=w_1+w_2=(3,0,3)\),</span> \(u-P_W(u)=(2,1,-2)\) e <span class="nw">\(d(u,W)=3\).</span></div>
+      <div class="box erro"><span class="k">1. Projeção num plano</span>Sejam <span class="nw">\(v_1=(1,2,2)\),</span> \(v_2=(3,0,3)\) e <span class="nw">\(W=L(\{v_1,v_2\})\).</span> Obtenha uma base ortogonal de \(W\) por Gram–Schmidt. Determine a projeção ortogonal de \(u=(5,1,1)\) sobre \(W\) e a distância de \(u\) a <span class="nw">\(W\).</span></div>
+      <div class="box erro"><span class="k">2. Ortogonais</span>Para que valores de \(k\) são \((1,k,2)\) e \((k,-3,1)\) ortogonais? Para esse valor, qual é a norma de cada um?</div>
+      <div class="box erro"><span class="k">3. Ângulo e distância</span>Calcule o ângulo e a distância entre \((1,0,1)\) e <span class="nw">\((0,1,1)\).</span></div>
+      <div class="box erro"><span class="k">4. Coordenadas</span>Sem resolver um sistema, escreva \((5,1)\) como combinação linear de \((1,1)\) e <span class="nw">\((1,-1)\).</span></div>
     </div>
     <div>
-      <div class="box ex"><span class="k">Mais exercícios</span>Apontamentos de L. Cruz-Filipe e P. Engrácia, secção 2.6: exercícios 38, 40, 41, 42, 46, 47, 49, 50, 51, 53 e 54; problemas 96 e 97.</div>
-      <div class="box ideia"><span class="k">Treinar</span>Os exercícios aleatórios geram sempre exemplos novos, com a resolução passo a passo: <span class="linkcard" data-go="exn" style="text-decoration:underline">norma, distância e ângulo</span>, <span class="linkcard" data-go="treino-orto" style="text-decoration:underline">agudo, reto ou obtuso</span>, <span class="linkcard" data-go="exn-proj" style="text-decoration:underline">projeção sobre um vetor</span>, <span class="linkcard" data-go="aleatorio-gs" style="text-decoration:underline">Gram–Schmidt</span> e <span class="linkcard" data-go="aleatorio-proj" style="text-decoration:underline">projeção num subespaço</span>.</div>
+      <div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+        <p class="small">1. \(w_1=(1,2,2)\) e <span class="nw">\(w_2=(3,0,3)-(1,2,2)=(2,-2,1)\).</span> <span class="nw">\(P_W(u)=w_1+w_2=(3,0,3)\),</span> \(u-P_W(u)=(2,1,-2)\) e <span class="nw">\(d(u,W)=3\).</span></p>
+        <p class="small">2. \(k-3k+2=0\) dá <span class="nw">\(k=1\).</span> As normas são \(\sqrt6\) e <span class="nw">\(\sqrt{11}\).</span></p>
+        <p class="small">3. <span class="nw">\(\cos\theta=\frac12\),</span> logo <span class="nw">\(\theta=60^\circ\).</span> A distância é <span class="nw">\(\sqrt2\).</span></p>
+        <p class="small">4. <span class="nw">\((5,1)=3(1,1)+2(1,-1)\).</span></p></div>
+      <div class="box ideia"><span class="k">Treinar</span><a data-go="exn" href="#exn">Norma, distância e ângulo</a>, <a data-go="treino-orto" href="#treino-orto">agudo, reto ou obtuso</a>, <a data-go="exn-proj" href="#exn-proj">projeção sobre um vetor</a>, <a data-go="aleatorio-gs" href="#aleatorio-gs">Gram–Schmidt</a> e <a data-go="aleatorio-proj" href="#aleatorio-proj">projeção num subespaço</a>.</div>
+      <div class="box ex"><span class="k">Mais exercícios</span>Apontamentos de L. Cruz-Filipe e P. Engrácia, secção 2.6: exercícios 38, 40 a 42, 46, 47, 49 a 51, 53 e 54; problemas 96 e 97.</div>
     </div>
   </div>
 </div>
@@ -851,7 +906,7 @@
 <section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
 <div class="wrap">
   <div class="sec-hero">
-    <p class="sec-num" aria-hidden="true">08</p>
+    <p class="sec-num" aria-hidden="true">7.8</p>
     <div>
       <p class="kicker">Tema 7 · Secção 8 de 8</p>
       <h1>Explorar em casa</h1>
@@ -1027,7 +1082,7 @@ W.exn={init(s){const mode=s.dataset.mode||'ang',en=$('[data-out=enun]',s),st=$('
       h+=XS('Ângulo','\\[\\cos\\theta=\\frac{u\\cdot v}{\\norm{u}\\,\\norm{v}}='+cosTeX(d,p)+(an.exact?'':'\\approx '+dT(qv(d)/Math.sqrt(qv(p)),3))+'\\]\\(\\theta='+(an.exact?'\\arccos\\Big('+cosTeX(d,p).split('=').pop()+'\\Big)='+an.deg+'^\\circ':'\\arccos('+dT(qv(d)/Math.sqrt(qv(p)),3)+')\\approx '+dT(an.deg,1)+'^\\circ')+'\\).');
       const k=d.n===0?'\\(u\\cdot v=0\\): <b>\\(u\\) e \\(v\\) são ortogonais</b>, o ângulo é reto.':d.n>0?'\\(u\\cdot v\\gt0\\): o ângulo é <b>agudo</b>.':'\\(u\\cdot v\\lt0\\): o ângulo é <b>obtuso</b>.';
       h+=XS('Conclusão',k+' \\(\\theta'+(an.exact?'='+an.deg:'\\approx '+dT(an.deg,1))+'^\\circ\\).',1)}
-    else{setTeX(en,'Considere \\(u='+vecT(u)+'\\) e \\(v='+vecT(v)+'\\) em \\(\\R^'+n+'\\), com o produto interno usual. Determine a projeção ortogonal de \\(u\\) sobre \\(v\\) e verifique que \\(u-P_v(u)\\) é ortogonal a \\(v\\).');
+    else{setTeX(en,'Considere \\(u='+vecT(u)+'\\) e \\(v='+vecT(v)+'\\) em \\(\\R^'+n+'\\), com o produto interno usual. Determine a projeção ortogonal de \\(u\\) sobre \\(v\\) e verifique que \\(u-P_v(u)\\) é ortogonal a <span class="nw">\\(v\\).</span>');
       const c=qdiv(d,b),Pv=sclV(c,v),r=subV(u,Pv),r2=dotQ(r,r);
       h+=XS('Produto interno e norma de \\(v\\)','\\(u\\cdot v='+prodSumT(u,v)+'='+qT(d)+'\\) e \\(\\norm{v}^2='+sqSumT(v)+'='+qT(b)+'\\).');
       h+=XS('Projeção','\\[P_v(u)=\\frac{u\\cdot v}{\\norm{v}^2}\\,v=\\frac{'+qT(d)+'}{'+qT(b)+'}'+vecT(v)+'='+vecT(Pv)+'\\]');
@@ -1164,7 +1219,7 @@ W.leg={init(s){const svg=$('svg.fig',s),res=$('[data-out=res]',s),lgd=$('[data-o
 Object.assign(MCQS,{
  pi:[
  ['Qual é o produto interno usual de \\((1,-2,3)\\) e \\((2,1,0)\\)?',['\\(0\\)','\\(4\\)','\\(-1\\)','\\(1\\)'],0,'\\(1\\cdot2+(-2)\\cdot1+3\\cdot0=0\\): os vetores são ortogonais.'],
- ['Qual destas operações é um produto interno em \\(\\R^2\\)?',['\\(\\ip{(a,b)}{(c,d)}=ac-bd\\)','\\(\\ip{(a,b)}{(c,d)}=ad+bc\\)','\\(\\ip{(a,b)}{(c,d)}=3ac+bd\\)','\\(\\ip{(a,b)}{(c,d)}=ac+bd+1\\)'],2,'\\(3ac+bd\\) é simétrica, linear e distributiva, e \\(\\ip{(a,b)}{(a,b)}=3a^2+b^2\\gt0\\) se \\((a,b)\\neq0\\). As outras falham: \\(ac-bd\\) e \\(ad+bc\\) dão valores negativos em \\((0,1)\\) e em \\((1,-1)\\); \\(ac+bd+1\\) não é linear.'],
+ ['Qual destas operações é um produto interno em \\(\\R^2\\)?',['\\(\\ip{(a,b)}{(c,d)}=ac-bd\\)','\\(\\ip{(a,b)}{(c,d)}=ad+bc\\)','\\(\\ip{(a,b)}{(c,d)}=3ac+bd\\)','\\(\\ip{(a,b)}{(c,d)}=ac+bd+1\\)'],2,'\\(3ac+bd\\) é simétrica, linear e distributiva, e \\(\\ip{(a,b)}{(a,b)}=3a^2+b^2\\gt0\\) se \\((a,b)\\neq(0,0)\\). As outras falham: \\(ac-bd\\) e \\(ad+bc\\) dão valores negativos em \\((0,1)\\) e em \\((1,-1)\\); \\(ac+bd+1\\) não é linear.'],
  ['Com o produto interno \\(\\ip{(a,b)}{(c,d)}=ac+2bd\\), quanto vale \\(\\norm{(1,1)}\\)?',['\\(\\sqrt2\\)','\\(3\\)','\\(2\\)','\\(\\sqrt3\\)'],3,'\\(\\ip{(1,1)}{(1,1)}=1+2=3\\), logo \\(\\norm{(1,1)}=\\sqrt3\\). Com o produto interno usual seria \\(\\sqrt2\\).'],
  ['Se \\(\\norm{u}=3\\), \\(\\norm{v}=2\\) e \\(\\ip{u}{v}=1\\), quanto vale \\(\\norm{u+v}^2\\)?',['\\(13\\)','\\(15\\)','\\(14\\)','\\(25\\)'],1,'\\(\\norm{u+v}^2=\\norm{u}^2+2\\ip{u}{v}+\\norm{v}^2=9+2+4=15\\).'],
  ['Podem existir \\(u\\) e \\(v\\) com \\(\\norm{u}=1\\), \\(\\norm{v}=2\\) e \\(\\ip{u}{v}=3\\)?',['Sim','Não, por Cauchy–Schwarz','Só se \\(u\\perp v\\)','Só em \\(\\R^3\\)'],1,'Cauchy–Schwarz obriga a \\(|\\ip{u}{v}|\\le\\norm{u}\\norm{v}=2\\), e \\(3\\gt2\\).'],
@@ -1262,7 +1317,7 @@ W.exproj={init(s){const en=$('[data-out=enun]',s),st=$('[data-out=steps]',s);con
 /* integração numérica (regra de Simpson) */
 function rint(f,a,b,N){const h=(b-a)/N;let s=0;for(let j=0;j<=N;j++){const w=(j===0||j===N)?1:(j%2?4:2);s+=w*f(a+j*h)}return s*h/3}
 W.apx={init(s){const svg=$('svg.fig',s),ro=$('[data-out=ro]',s),seg=$('[data-out=fseg]',s),inN=$('[data-in=n]',s),outN=$('[data-out=n]',s);
-  const A0=-5,B0=5,NM=5,NI=1000,FS=[['\\(x^2\\)',t=>t*t],['\\(\\sin x\\)',Math.sin],['\\(e^{x/2}\\)',t=>Math.exp(t/2)],['\\(|x|\\)',Math.abs]];let fi=0;
+  const A0=-5,B0=5,NM=5,NI=1000,FS=[['\\(x^2\\)',t=>t*t],['\\(\\text{sen}\\,x\\)',Math.sin],['\\(e^{x/2}\\)',t=>Math.exp(t/2)],['\\(|x|\\)',Math.abs]];let fi=0;
   /* base ortogonal de P_5 em [−5,5] (Gram–Schmidt aplicado a 1, x, …, x⁵), com os coeficientes nos monómios */
   const B=[[1],[0,1],[-25/3,0,1],[0,-15,0,1],[375/7,0,-150/7,0,1],[0,3125/21,0,-250/9,0,1]],ev=(c,t)=>c.reduce((s,a,i)=>s+a*Math.pow(t,i),0);
   const NN=B.map(b=>rint(t=>ev(b,t)**2,A0,B0,NI)),tj=j=>A0+(B0-A0)*j/200;
@@ -1292,7 +1347,7 @@ W.apx={init(s){const svg=$('svg.fig',s),ro=$('[data-out=ro]',s),seg=$('[data-out
 MCQS.proj=[
  ['\\(W=L(\\{(1,0,0),(0,1,0)\\})\\) é o plano \\(xOy\\). Qual é \\(P_W(3,-2,5)\\)?',['\\((0,0,5)\\)','\\((3,-2,0)\\)','\\((3,-2,5)\\)','\\((3,0,0)\\)'],1,'A base é ortonormada: \\(P_W(u)=3(1,0,0)-2(0,1,0)=(3,-2,0)\\). E \\(u-P_W(u)=(0,0,5)\\) é perpendicular ao plano.'],
  ['\\(\\{w_1,w_2\\}\\) é uma base ortogonal de \\(W\\), \\(u\\cdot w_1=4\\), \\(\\norm{w_1}^2=2\\), \\(u\\cdot w_2=-3\\) e \\(\\norm{w_2}^2=3\\). Então \\(P_W(u)=\\)',['\\(4w_1-3w_2\\)','\\(\\frac12w_1-\\frac13w_2\\)','\\(2w_1-w_2\\)','\\(8w_1-9w_2\\)'],2,'\\(P_W(u)=\\frac42w_1+\\frac{-3}{3}w_2=2w_1-w_2\\).'],
- ['Sabe-se que \\(P_W(u)=u\\). O que se conclui?',['\\(u\\in W\\)','\\(u\\) é ortogonal a \\(W\\)','\\(u=0\\)','\\(W=\\R^n\\)'],0,'\\(u\\) é o vetor de \\(W\\) mais próximo de si próprio: \\(d(u,W)=0\\) e \\(u\\in W\\).'],
+ ['Sabe-se que \\(P_W(u)=u\\). O que se conclui?',['\\(u\\in W\\)','\\(u\\) é ortogonal a \\(W\\)','\\(u=\\mathbf 0\\)','\\(W=\\R^n\\)'],0,'\\(u\\) é o vetor de \\(W\\) mais próximo de si próprio: \\(d(u,W)=0\\) e \\(u\\in W\\).'],
  ['Se \\(u\\) é ortogonal a todos os vetores de \\(W\\), quanto vale \\(P_W(u)\\)?',['\\(u\\)','\\(-u\\)','não está definida','\\(0\\)'],3,'Todos os coeficientes \\(\\frac{\\ip{u}{w_i}}{\\norm{w_i}^2}\\) são \\(0\\).'],
  ['Qual é a distância de \\(u=(1,2,2)\\) ao plano \\(xOy\\)?',['\\(2\\)','\\(3\\)','\\(\\sqrt5\\)','\\(1\\)'],0,'\\(P_W(u)=(1,2,0)\\) e \\(\\norm{u-P_W(u)}=\\norm{(0,0,2)}=2\\).']];
 
