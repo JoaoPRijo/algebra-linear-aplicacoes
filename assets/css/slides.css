@@ -356,6 +356,7 @@ a.brand:hover{color:var(--teal)}
 .plan{counter-reset:p}
 .plan li{grid-template-columns:2.6em minmax(0,1fr)}
 .plan li::before{content:var(--tema,"") counter(p)}
+@media (min-width:881px){.plan.duas{columns:2;column-gap:1.6em}.plan.duas li{break-inside:avoid}}
 .antes{font-size:.86em;color:var(--muted);border-top:1px solid var(--line);margin-top:.9em;padding:.6em .7em 0}
 .antes b{color:var(--ink);font-weight:600}
 .idx-top{display:flex;align-items:center;justify-content:space-between;gap:1em}
@@ -396,6 +397,7 @@ mjx-container g.cm,mjx-container g.cm *{fill:var(--blue);stroke:var(--blue)}
 mjx-container g.pp,mjx-container g.pp *{fill:var(--accent);stroke:var(--accent)}
 /* matrizes lado a lado num painel */
 .painel-m{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5em .8em;font-size:1.05em;margin:.3em 0}
+.painel-m .par-m{display:inline-flex;align-items:center;gap:.5em}
 .painel-m .ig{font-size:1.15em;color:var(--ink)}
 .painel-m.gr{font-size:1.2em}
 .painel-m.sm{font-size:.88em}

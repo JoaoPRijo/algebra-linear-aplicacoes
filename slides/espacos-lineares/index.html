@@ -1,0 +1,1845 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Álgebra Linear e Aplicações, Iscte Sintra: espaços e subespaços lineares, combinações lineares, independência linear, bases, coordenadas, dimensão, mudança de base, espaço das linhas, espaço das colunas, núcleo e teorema da dimensão. Slides interativos com exercícios resolvidos e treinos.">
+<title>4. Espaços lineares · ALA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-tema="4">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 4 · Licenciatura em MATD</p>
+      <h1>Espaços lineares</h1>
+      <p class="lead">Vetores, polinómios e matrizes têm muito em comum: somam-se, multiplicam-se por números e descrevem-se com muito poucos elementos.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span><span><kbd>B</kbd> ecrã preto</span></p>
+    </div>
+    <figure>
+      <svg class="pl cv" viewBox="0 0 400 400" aria-label="Um vetor do plano obtido a partir de múltiplos de dois vetores"></svg>
+      <figcaption><span data-out="cap" style="display:block;min-height:4.2em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:62em">
+    <ol class="plan duas">
+      <li data-go="sec-espacos"><span><b>Espaços lineares</b><span class="small muted">Somar e multiplicar por números: <span class="nw">\(\R^n\),</span> matrizes, polinómios e funções.</span></span></li>
+      <li data-go="sec-subespacos"><span><b>Subespaços</b><span class="small muted">As três condições, exemplos em <span class="nw">\(\R^2\),</span> <span class="nw">\(\R^3\),</span> matrizes, funções e polinómios.</span></span></li>
+      <li data-go="sec-combinacoes"><span><b>Combinações lineares</b><span class="small muted">Combinação linear, expansão linear \(L(S)\) e passar de equações a geradores.</span></span></li>
+      <li data-go="sec-independencia"><span><b>Independência linear</b><span class="small muted">Definição, como se decide, atalhos e exemplos em <span class="nw">\(\R^3\),</span> polinómios e matrizes.</span></span></li>
+      <li data-go="sec-bases"><span><b>Bases, coordenadas e dimensão</b><span class="small muted">Base, coordenadas, dimensão e bases de subespaços.</span></span></li>
+      <li data-go="sec-mudanca"><span><b>Mudança de base</b><span class="small muted">A matriz <span class="nw">\(P_{CB}\),</span> como se calcula e para que serve.</span></span></li>
+      <li data-go="sec-associados"><span><b>Espaços associados a uma matriz</b><span class="small muted">Linhas, colunas, núcleo, característica, nulidade e teorema da dimensão.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Cores, soluções de um sistema e uma demonstração.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> quase todas as contas deste tema são sistemas. Convém dominar a <a href="../sistemas-equacoes-lineares/index.html#sec-gauss">eliminação de Gauss</a> e a <a href="../sistemas-equacoes-lineares/index.html#ler-solucao">leitura da solução</a> (Tema 1), a <a href="../matrizes/index.html#sec-inversa">matriz inversa</a> (Tema 2) e saber quando é que um <a href="../determinantes/index.html#det-invertivel">determinante é zero</a> (Tema 3).</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.1: ESPAÇOS LINEARES -->
+<section class="slide secao" data-id="sec-espacos" data-title="Espaços lineares" data-sec="Espaços lineares">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.1</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 1 de 9</p>
+      <h1>Espaços lineares</h1>
+      <p class="lead">Vetores do plano, polinómios e matrizes parecem coisas diferentes, mas fazem-se com eles as mesmas duas contas. Estudam-se todos de uma vez.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="motivo" data-title="O que têm em comum?" data-sec="Espaços lineares">
+<div class="wrap">
+  <h2>O que têm em comum?</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Vetores de \(\R^2\)</h3>
+\[(1,3)+(2,5)=(3,8)\]
+\[2\,(1,3)=(2,6)\]</div>
+<div class="card" style="--c:var(--green)"><h3>Polinómios</h3>
+\[(x^2-1)+(2x+1)=x^2+2x\]
+\[3\,(x^2-1)=3x^2-3\]</div>
+<div class="card" style="--c:var(--accent)"><h3>Matrizes \(2\times2\)</h3>
+\[\begin{bmatrix}1&0\\2&-1\end{bmatrix}+\begin{bmatrix}0&3\\1&1\end{bmatrix}=\begin{bmatrix}1&3\\3&0\end{bmatrix}\]
+\[2\begin{bmatrix}1&0\\2&-1\end{bmatrix}=\begin{bmatrix}2&0\\4&-2\end{bmatrix}\]</div>
+</div>
+<div class="cols">
+<div class="box ideia step"><span class="k">As mesmas duas operações</span>Nos três casos sabemos <b>somar</b> dois elementos e <b>multiplicar</b> um elemento por um número, e as regras das contas são sempre as mesmas. O que se provar usando só essas regras vale para os três.</div>
+<div class="box ex step"><span class="k">Na papelaria</span>Uma compra de \(1\) caderno e \(3\) canetas é o vetor <span class="nw">\((1,3)\).</span> A segunda compra foi <span class="nw">\((2,5)\).</span> No total, <span class="nw">\((1,3)+(2,5)=(3,8)\):</span> três cadernos e oito canetas. O dobro da primeira é <span class="nw">\((2,6)\).</span></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="soma-r2" data-title="As duas operações em R²" data-sec="Espaços lineares" data-w="soma">
+<div class="wrap">
+  <h2>As duas operações em \(\R^2\)</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box def"><span class="k">Em <span class="nw">\(\R^n\),</span> faz-se entrada a entrada</span>
+\[u+v=(u_1+v_1,\ \dots,\ u_n+v_n)\]
+\[\alpha u=(\alpha u_1,\ \dots,\ \alpha u_n)\]</div>
+<div class="box ideia step"><span class="k">No desenho</span>
+<ul><li>\(u+v\) é a diagonal do paralelogramo de lados \(u\) e <span class="nw">\(v\).</span></li><li>\(\alpha u\) fica na mesma reta que <span class="nw">\(u\):</span> estica, encolhe ou, se <span class="nw">\(\alpha\lt0\),</span> vira ao contrário.</li></ul></div>
+<div class="readout" data-out="ro" style="min-height:4.6em"></div>
+</div>
+<div class="panel nosw">
+<div class="seg" data-out="pre"></div>
+<svg class="pl" style="--plw:50vh" viewBox="0 0 400 400" aria-label="Soma de dois vetores e produto de um vetor por um número"></svg>
+<div class="ctrl"><label data-out="lb">\(\alpha\) <input type="range" min="-2" max="2" step="0.25" value="1.5" data-in="a" aria-label="Valor de alfa"></label><span class="tiny muted">Arraste as pontas de \(u\) e <span class="nw">\(v\).</span></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="definicao" data-title="O que é um espaço linear" data-sec="Espaços lineares">
+<div class="wrap">
+  <h2>O que é um espaço linear</h2>
+<div class="box def"><span class="k">Definição</span>Um <b>espaço linear</b> (ou <b>espaço vetorial</b>) é um conjunto <span class="nw">\(V\),</span> cujos elementos se chamam <b>vetores</b>, onde se podem somar vetores e multiplicá-los por escalares (números reais), sem sair de <span class="nw">\(V\),</span> e onde, para quaisquer \(u,v,w\in V\) e <span class="nw">\(\alpha,\beta\in\R\):</span></div>
+<div class="cols">
+<div class="box prop step"><span class="k">Regras da soma</span>
+<ol><li>\(u+(v+w)=(u+v)+w\)</li><li>\(u+v=v+u\)</li><li>Há um vetor <b>zero</b>, <span class="nw">\(\mathbf 0\),</span> tal que \(u+\mathbf 0=u\)</li><li>Cada \(u\) tem um <b>simétrico</b>, <span class="nw">\(-u\),</span> tal que \(u+(-u)=\mathbf 0\)</li></ol></div>
+<div class="box prop step"><span class="k">Regras do produto por escalares</span>
+<ol start="5"><li>\(\alpha(\beta u)=(\alpha\beta)u\)</li><li>\(1\,u=u\)</li><li>\((\alpha+\beta)u=\alpha u+\beta u\) e \(\alpha(u+v)=\alpha u+\alpha v\)</li></ol></div>
+</div>
+<div class="cols">
+<div class="box ideia step"><span class="k">Não é preciso decorar</span>São as regras que já usa sem pensar. O importante é a ideia: um vetor é <b>qualquer coisa</b> que se possa somar e multiplicar por números com estas regras.</div>
+<div class="box nota step"><span class="k">Consequências</span><span class="nw">\(0\,u=\mathbf 0\),</span> \(\alpha\,\mathbf 0=\mathbf 0\) e <span class="nw">\((-1)\,u=-u\).</span></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplos-espacos" data-title="Os espaços lineares que vamos usar" data-sec="Espaços lineares">
+<div class="wrap">
+  <h2>Os espaços lineares que vamos usar</h2>
+<table class="vals">
+<tr><th>Espaço</th><th>Os vetores são…</th><th>O vetor zero</th></tr>
+<tr><td>\(\R^n\)</td><td>listas de \(n\) números, \((u_1,\dots,u_n)\)</td><td>\((0,\dots,0)\)</td></tr>
+<tr class="step"><td>\(M_{n\times m}\)</td><td>matrizes \(n\times m\)</td><td>a matriz nula \(n\times m\)</td></tr>
+<tr class="step"><td>\(P_n\)</td><td>polinómios de grau <b>menor ou igual</b> a \(n\)</td><td>o polinómio \(0\)</td></tr>
+<tr class="step"><td>\(P\)</td><td>todos os polinómios</td><td>o polinómio \(0\)</td></tr>
+<tr class="step"><td>\(\mathcal F(\R)\)</td><td>funções \(f\colon\R\to\R\)</td><td>a função que vale sempre \(0\)</td></tr>
+<tr class="step"><td>\(\R^{\mathbb N}\)</td><td>sucessões \((u_1,u_2,u_3,\dots)\)</td><td>\((0,0,0,\dots)\)</td></tr>
+</table>
+<div class="cols">
+<div class="box ideia step"><span class="k">Traduzir para listas de números</span>Para somar polinómios somam-se os coeficientes, e para somar matrizes somam-se as entradas. Por isso
+\[a+bx+cx^2\ \longleftrightarrow\ (a,b,c)\qquad\begin{bmatrix}a&b\\c&d\end{bmatrix}\ \longleftrightarrow\ (a,b,c,d)\]
+e as contas em \(P_2\) e em \(M_{2\times2}\) são contas em \(\R^3\) e em <span class="nw">\(\R^4\).</span></div>
+<div class="box nota step"><span class="k">Porquê «menor ou igual»?</span><span class="nw">\((x^2+1)+(-x^2)=1\):</span> somando dois polinómios de grau \(2\) pode sair um de grau <span class="nw">\(0\).</span> Só com os de grau exatamente <span class="nw">\(2\),</span> a soma saía do conjunto.</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.2: SUBESPAÇOS -->
+<section class="slide secao" data-id="sec-subespacos" data-title="Subespaços" data-sec="Subespaços">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.2</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 2 de 9</p>
+      <h1>Subespaços</h1>
+      <p class="lead">Dentro de um espaço linear há conjuntos mais pequenos que também são espaços lineares. Bastam três perguntas para os reconhecer.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="subespaco" data-title="O que é um subespaço" data-sec="Subespaços">
+<div class="wrap">
+  <h2>O que é um subespaço</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>Seja \(V\) um espaço linear e \(W\) um subconjunto de <span class="nw">\(V\).</span> \(W\) é um <b>subespaço linear</b> de \(V\) se:
+<ol><li>o vetor zero pertence a <span class="nw">\(W\);</span></li><li><b>fecho para a soma</b>: se <span class="nw">\(u,v\in W\),</span> então <span class="nw">\(u+v\in W\);</span></li><li><b>fecho para o produto por escalares</b>: se \(u\in W\) e <span class="nw">\(\alpha\in\R\),</span> então <span class="nw">\(\alpha u\in W\).</span></li></ol></div>
+<div class="box ideia step"><span class="k">A ideia</span>As contas com vetores de \(W\) nunca saem de <span class="nw">\(W\).</span> As regras das contas já se sabe que valem, porque valem em <span class="nw">\(V\).</span> Por isso \(W\) é ele próprio um espaço linear.</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Por onde começar</span>
+<ul><li><b>Primeiro o zero</b>: se <span class="nw">\(\mathbf 0\notin W\),</span> não é subespaço, e acabou.</li><li>Para mostrar que <b>é</b>, provam-se as três condições com letras, para <b>todos</b> os vetores.</li><li>Para mostrar que <b>não é</b>, basta <b>um</b> exemplo com números em que uma condição falhe.</li></ul></div>
+<div class="box nota step"><span class="k">Subespaços triviais</span>Qualquer espaço \(V\) tem dois: \(\{\mathbf 0\}\) e o próprio <span class="nw">\(V\).</span></div>
+<div class="box erro step"><span class="k">Erro frequente</span>«O zero pertence, logo é subespaço.» Não chega: é só a primeira das três condições.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="subespacos-r2" data-title="Dentro ou fora?" data-sec="Subespaços" data-w="subesp">
+<div class="wrap">
+  <h2>Dentro ou fora?</h2>
+<div class="cols c46 mid">
+<div>
+<div class="seg" data-out="pre"></div>
+<p class="small" style="margin:.6em 0">Os vetores \(u\) e \(v\) estão sempre no conjunto <span class="nw">\(W\),</span> a azul. Arraste-os e veja se \(u+v\) e \(\alpha u\) também lá ficam.</p>
+<div class="readout" data-out="ro" style="min-height:8.5em"></div>
+<div class="box prop step"><span class="k">Os subespaços de \(\R^2\)</span>São só estes: <span class="nw">\(\{(0,0)\}\),</span> as <b>retas que passam na origem</b> e o próprio <span class="nw">\(\R^2\).</span></div>
+</div>
+<div class="panel nosw">
+<svg class="pl" style="--plw:52vh" viewBox="0 0 400 400" aria-label="Um conjunto do plano e a soma de dois dos seus vetores"></svg>
+<div class="ctrl"><label>\(\alpha\) <input type="range" min="-2" max="2" step="0.25" value="-1" data-in="a" aria-label="Valor de alfa"></label><button class="btn" data-act="contra">Mostrar um contraexemplo</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplos-r2" data-title="Como se escreve a resposta" data-sec="Subespaços">
+<div class="wrap">
+  <h2>Como se escreve a resposta</h2>
+<div class="cols3">
+<div class="box ex"><span class="k">\(W=\{(x,y)\colon x+y=0\}\)</span>
+<p class="step"><b>Zero:</b> <span class="nw">\(0+0=0\).</span> Pertence.</p>
+<p class="step"><b>Soma:</b> se \(x_1+y_1=0\) e <span class="nw">\(x_2+y_2=0\),</span> então</p>
+\[(x_1+x_2)+(y_1+y_2)=0+0=0.\]
+<p class="step"><b>Escalares:</b> se <span class="nw">\(x+y=0\),</span> então</p>
+\[\alpha x+\alpha y=\alpha(x+y)=0.\]
+<p class="step"><b>É subespaço.</b></p>
+</div>
+<div class="box ex step"><span class="k">\(W=\{(x,y)\colon -x+y=3\}\)</span>
+<p class="step"><b>Zero:</b> <span class="nw">\(-0+0=0\neq3\).</span> Não pertence.</p>
+<p class="step"><b>Não é subespaço.</b> Não é preciso ver mais nada.</p>
+</div>
+<div class="box ex step"><span class="k">\(W=\{(x,y)\colon xy\geq0\}\)</span>
+<p class="step"><b>Zero:</b> <span class="nw">\(0\cdot0\geq0\).</span> Pertence.</p>
+<p class="step"><b>Escalares:</b> <span class="nw">\((\alpha x)(\alpha y)=\alpha^2xy\geq0\).</span> Verifica-se.</p>
+<p class="step"><b>Soma:</b> \(u=(1,2)\) e \(v=(-2,-1)\) estão em <span class="nw">\(W\),</span> mas</p>
+\[u+v=(-1,1)\]
+e <span class="nw">\(-1\cdot1\lt0\).</span> <b>Falha.</b>
+<p class="step"><b>Não é subespaço.</b></p>
+</div>
+</div>
+<div class="box ideia step"><span class="k">Duas perguntas ao olhar para a condição</span>Há um número sozinho diferente de zero, como o <span class="nw">\(3\)?</span> O zero fica de fora. Há produtos, quadrados, módulos ou desigualdades? Desconfie e procure um contraexemplo.</div>
+</div>
+</section>
+
+<section class="slide" data-id="homogeneo" data-title="Sistemas homogéneos dão subespaços" data-sec="Subespaços">
+<div class="wrap">
+  <h2>Sistemas homogéneos dão subespaços</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Proposição</span>Se \(A\) é uma matriz <span class="nw">\(n\times m\),</span> o conjunto das soluções de \(AX=\mathbf 0\) é um subespaço de <span class="nw">\(\R^m\).</span></div>
+<div class="box ideia step"><span class="k">Porquê</span>
+<ul><li><span class="nw">\(A\mathbf 0=\mathbf 0\);</span></li><li>se \(AX=\mathbf 0\) e <span class="nw">\(AY=\mathbf 0\),</span> então <span class="nw">\(A(X+Y)=AX+AY=\mathbf 0\);</span></li><li>se <span class="nw">\(AX=\mathbf 0\),</span> então <span class="nw">\(A(\alpha X)=\alpha AX=\mathbf 0\).</span></li></ul></div>
+<div class="box erro step"><span class="k">Só os homogéneos</span>Se <span class="nw">\(b\neq\mathbf 0\),</span> as soluções de \(AX=b\) <b>não</b> formam um subespaço: \(X=\mathbf 0\) não é solução.</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Um plano pela origem</span>\(W=\{(x,y,z)\colon x-y-z=0\}\) é o conjunto das soluções de um sistema homogéneo com uma só equação. É um subespaço de <span class="nw">\(\R^3\).</span></div>
+<div class="box ex step"><span class="k">Uma reta pela origem</span>
+\[\begin{cases}x-y-z=0\\x-2y=0\end{cases}\]
+Também é um subespaço de <span class="nw">\(\R^3\):</span> os vetores que estão nos dois planos.</div>
+<div class="box ex step"><span class="k">Um plano que não passa na origem</span>\(\{(x,y,z)\colon x-y-z=2\}\) não é um subespaço, porque <span class="nw">\(0-0-0\neq2\).</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="subespacos-r3" data-title="Os subespaços de R³" data-sec="Subespaços" data-w="sub3">
+<div class="wrap">
+  <h2>Os subespaços de \(\R^3\)</h2>
+<div class="cols c46 mid">
+<div>
+<div class="seg" data-out="pre"></div>
+<div class="readout" data-out="ro" style="min-height:8em"></div>
+<div class="box prop step"><span class="k">São só estes</span>
+<ul><li><span class="nw">\(\{(0,0,0)\}\),</span></li><li>as <b>retas</b> que passam na origem,</li><li>os <b>planos</b> que passam na origem,</li><li>o próprio <span class="nw">\(\R^3\).</span></li></ul></div>
+</div>
+<div class="panel nosw">
+<svg class="pl" style="--plw:52vh" viewBox="0 0 400 400" aria-label="Subespaços de R³: ponto, reta, plano e o espaço todo"></svg>
+<div class="ctrl"><button class="btn" data-act="spin" aria-pressed="true">Rodar</button><span class="tiny muted">Arraste para ver de outro lado.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="subespacos-matrizes" data-title="Subespaços de matrizes" data-sec="Subespaços">
+<div class="wrap">
+  <h2>Subespaços de matrizes</h2>
+<p class="lead">Quais destes conjuntos são subespaços de <span class="nw">\(M_{2\times2}\)?</span></p>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">As matrizes diagonais: sim</span>
+\[\begin{bmatrix}a&0\\0&d\end{bmatrix}+\begin{bmatrix}a'&0\\0&d'\end{bmatrix}=\begin{bmatrix}a+a'&0\\0&d+d'\end{bmatrix}\]
+\[\alpha\begin{bmatrix}a&0\\0&d\end{bmatrix}=\begin{bmatrix}\alpha&a&0\\0&\alpha&d\end{bmatrix}\]
+<p class="small">A matriz nula também é diagonal.</p></div>
+<div class="box ex step"><span class="k">As matrizes com <span class="nw">\(\det(A)=0\):</span> não</span>
+\[\begin{bmatrix}1&0\\0&0\end{bmatrix}+\begin{bmatrix}0&0\\0&1\end{bmatrix}=\begin{bmatrix}1&0\\0&1\end{bmatrix}\]
+<p class="small">As duas primeiras têm determinante <span class="nw">\(0\),</span> a soma tem determinante <span class="nw">\(1\).</span> Falha a soma.</p></div>
+<div class="box ex step"><span class="k">As matrizes invertíveis: não</span><p class="small">A matriz nula não é invertível. (Teste Modelo 2, 2026/27, ex. 7.b)</p></div>
+</div>
+<div>
+<div class="box erro step"><span class="k">1.º Teste 2025/26, ex. 3.a)</span>Justifique se as matrizes <b>simétricas</b>, isto é, com <span class="nw">\(A^T=A\),</span> formam ou não um subespaço de <span class="nw">\(M_{2\times2}\).</span></div>
+<div class="box ex step"><span class="k">Resolução: sim</span>
+<p class="step"><b>Zero:</b> a transposta da matriz nula é a matriz nula.</p>
+<p class="step"><b>Soma:</b> se \(A^T=A\) e <span class="nw">\(B^T=B\),</span> então <span class="nw">\((A+B)^T=A^T+B^T=A+B\).</span></p>
+<p class="step"><b>Escalares:</b> se <span class="nw">\(A^T=A\),</span> então <span class="nw">\((\alpha A)^T=\alpha A^T=\alpha A\).</span></p>
+<p class="step">Verificam-se as três condições: é um subespaço.</p>
+</div>
+<div class="box nota step"><span class="k">Repare</span>Usaram-se só as <a href="../matrizes/index.html#transposta">propriedades da transposta</a>. A mesma prova serve para matrizes <span class="nw">\(n\times n\).</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="polinomios" data-title="Polinómios dentro das funções" data-sec="Subespaços">
+<div class="wrap">
+  <h2>Polinómios dentro das funções</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box def"><span class="k">Polinómios</span>\(P_n\) é o conjunto dos polinómios
+\[p(x)=a_0+a_1x+a_2x^2+\cdots+a_nx^n,\]
+de grau menor ou igual a <span class="nw">\(n\).</span> \(P\) é o conjunto de todos os polinómios.</div>
+<div class="box prop step"><span class="k">São subespaços, uns dentro dos outros</span>
+\[P_0\subset P_1\subset P_2\subset P_3\subset\cdots\subset P\subset\mathcal F(\R)\]
+<p class="small">O zero é um polinómio, a soma de dois polinómios não tem grau maior do que o maior dos dois, e multiplicar por um número não aumenta o grau.</p></div>
+<div class="box ideia step"><span class="k">Outros subespaços de \(\mathcal F(\R)\)</span>As funções <b>contínuas</b>, as funções <b>pares</b> <span class="nw">(\(f(-x)=f(x)\))</span> e as que <b>tendem para \(0\)</b> em <span class="nw">\(+\infty\).</span> As que verificam \(|f(x)|\leq1\) não: \(f(x)=1\) está lá e \(2f\) não.</div>
+</div>
+<div class="panel nosw">
+<svg class="fig" viewBox="0 0 460 330" aria-label="Conjuntos de polinómios, uns dentro dos outros, dentro das funções">
+<g style="stroke-width:1.8"><ellipse cx="230" cy="135" rx="222" ry="126" style="fill:var(--accent);fill-opacity:.08;stroke:var(--accent)"/><ellipse cx="184" cy="135" rx="172" ry="106" style="fill:var(--green);fill-opacity:.1;stroke:var(--green)"/><ellipse cx="142" cy="135" rx="126" ry="84" style="fill:var(--blue);fill-opacity:.09;stroke:var(--blue)"/><ellipse cx="108" cy="135" rx="89" ry="64" style="fill:var(--blue);fill-opacity:.12;stroke:var(--blue)"/><ellipse cx="78" cy="135" rx="56" ry="44" style="fill:var(--blue);fill-opacity:.16;stroke:var(--blue)"/><ellipse cx="48" cy="135" rx="24" ry="22" style="fill:var(--blue);fill-opacity:.25;stroke:var(--blue)"/></g>
+<g text-anchor="middle" style="font-size:18px;font-style:italic;fill:var(--ink)"><text x="48" y="128">P₀</text><text x="103" y="128">P₁</text><text x="165" y="128">P₂</text><text x="231" y="128">P₃</text><text x="306" y="128">…  P</text><text x="402" y="128">F(ℝ)</text></g>
+<g style="stroke:var(--muted);stroke-width:1.3"><line x1="48" y1="146" x2="48" y2="288"/><line x1="106" y1="146" x2="118" y2="288"/><line x1="172" y1="146" x2="198" y2="288"/><line x1="238" y1="146" x2="288" y2="288"/><line x1="402" y1="146" x2="402" y2="288"/></g>
+<g style="fill:var(--ink)"><circle cx="48" cy="146" r="4"/><circle cx="106" cy="146" r="4"/><circle cx="172" cy="146" r="4"/><circle cx="238" cy="146" r="4"/><circle cx="402" cy="146" r="4"/></g>
+<g text-anchor="middle" style="font-size:17px;fill:var(--ink)"><text x="48" y="310">5</text><text x="118" y="310">2x − 1</text><text x="198" y="310">x² + 1</text><text x="288" y="310">x³ − 2x</text><text x="402" y="310">eˣ</text></g>
+</svg>
+<p class="tiny muted">Cada função está em todos os conjuntos à sua volta: \(2x-1\) está em <span class="nw">\(P_1\),</span> em <span class="nw">\(P_2\),</span> em \(P_3\)…</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-subespaco" data-title="Treino: é um subespaço?" data-sec="Subespaços" data-w="banco" data-set="sub">
+<div class="wrap">
+  <h2>Treino: é um subespaço?</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="qf" data-out="q" style="min-height:5.5em"></div>
+      <div class="opts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Como fazer</span>
+<ol><li>O zero está no conjunto?</li><li>Se sim, somando dois elementos quaisquer continua-se lá dentro?</li><li>E multiplicando por um número qualquer, incluindo os <b>negativos</b> e as frações?</li></ol></div>
+<div class="box ideia"><span class="k">Reconhecer depressa</span>Condições lineares <b>iguais a zero</b> dão subespaços. São só essas que aparecem na maior parte dos exercícios em <span class="nw">\(\R^n\).</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exame-subespaco" data-title="Exercício de avaliação: provar que é (ou não) subespaço" data-sec="Subespaços">
+<div class="wrap">
+  <h2>Exercício de avaliação: provar que é (ou não) subespaço</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Exercício de avaliação 4, 2026/27, ex. 2</span>Justifique se são ou não subespaços de \(\R^2\) os conjuntos
+\[W_1=\{(x,y)\colon xy\geq0\}\qquad W_2=\{(x,y)\colon 2x-y=0\}.\]</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step"><span class="nw">\(W_1\):</span> \((1,2)\) e \((-2,-1)\) estão em <span class="nw">\(W_1\),</span> mas a soma \((-1,1)\) não. <b>Não é</b> subespaço.</p>
+<p class="step"><span class="nw">\(W_2\):</span> <span class="nw">\(2\cdot0-0=0\),</span> logo <span class="nw">\((0,0)\in W_2\).</span></p>
+<p class="step">Se \(2x_1-y_1=0\) e <span class="nw">\(2x_2-y_2=0\),</span> então <span class="nw">\(2(x_1+x_2)-(y_1+y_2)=0+0=0\).</span></p>
+<p class="step"><span class="nw">\(2(\alpha x)-\alpha y=\alpha(2x-y)=0\).</span> \(W_2\) <b>é</b> subespaço.</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">Teste Modelo 1, 2026/27, ex. 3 (1.ª parte)</span>Mostre que \(W=\{p\in P_2\colon p(1)=0\}\) é um subespaço de <span class="nw">\(P_2\).</span></div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step"><b>Zero:</b> o polinómio nulo vale \(0\) em todo o lado, também em <span class="nw">\(1\).</span></p>
+<p class="step"><b>Soma:</b> se \(p(1)=0\) e <span class="nw">\(q(1)=0\),</span> então</p>
+\[(p+q)(1)=p(1)+q(1)=0.\]
+<p class="step"><b>Escalares:</b> se <span class="nw">\(p(1)=0\),</span> então <span class="nw">\((\alpha p)(1)=\alpha\,p(1)=0\).</span></p>
+</div>
+<div class="box nota step"><span class="k">Num teste</span>Escreva sempre as três condições, com letras. Um exemplo com números <b>não prova</b> que é subespaço, só serve para provar que não é.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.3: COMBINAÇÕES LINEARES -->
+<section class="slide secao" data-id="sec-combinacoes" data-title="Combinações lineares" data-sec="Combinações lineares">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.3</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 3 de 9</p>
+      <h1>Combinações lineares</h1>
+      <p class="lead">Com poucos vetores e as duas operações constrói-se um subespaço inteiro. Saber se um vetor lá está é resolver um sistema.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="combinacoes" data-title="O que é uma combinação linear" data-sec="Combinações lineares" data-w="comb">
+<div class="wrap">
+  <h2>O que é uma combinação linear</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box def"><span class="k">Definição</span>Um vetor \(u\) é uma <b>combinação linear</b> de \(v_1,\dots,v_k\) se houver números \(\alpha_1,\dots,\alpha_k\) com
+\[u=\alpha_1v_1+\alpha_2v_2+\cdots+\alpha_kv_k.\]</div>
+<div class="box ex"><span class="k">Experimente</span>Mude \(\alpha\) e \(\beta\) até a soma chegar ao alvo.</div>
+<div class="readout" data-out="ro" style="min-height:6em"></div>
+<div class="box ideia step"><span class="k">O que se descobre</span>Com dois vetores em <b>direções diferentes</b> chega-se a qualquer ponto do plano, e só de uma maneira. Se estiverem na <b>mesma reta</b>, nunca se sai dessa reta.</div>
+</div>
+<div class="panel nosw">
+<div class="seg" data-out="pre"></div>
+<svg class="pl" style="--plw:46vh" viewBox="0 0 400 400" aria-label="Combinação linear de dois vetores do plano e um ponto-alvo"></svg>
+<div class="ctrl"><label>\(\alpha\) <input type="range" min="-3" max="3" step="0.5" value="1" data-in="a" aria-label="Coeficiente alfa"></label><label>\(\beta\) <input type="range" min="-3" max="3" step="0.5" value="-1" data-in="b" aria-label="Coeficiente beta"></label><button class="btn" data-act="new">Outro alvo</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="pertence" data-title="Resolver um sistema para saber se é combinação linear" data-sec="Combinações lineares">
+<div class="wrap">
+  <h2>Resolver um sistema para saber se é combinação linear</h2>
+<p class="lead"><span class="nw">\(S=\{(2,-1,0),(1,3,-1)\}\).</span> Quais destes vetores são combinações lineares dos elementos de <span class="nw">\(S\)?</span></p>
+<div class="cols">
+<div class="box ex"><span class="k">\(u=(5,1,-1)\)</span>
+<p>\(\alpha(2,-1,0)+\beta(1,3,-1)=(5,1,-1)\) é o sistema</p>
+\[\begin{cases}2\alpha+\beta=5\\-\alpha+3\beta=1\\-\beta=-1\end{cases}\]
+<p class="step">\(\left[\begin{array}{rr|r}2&1&5\\-1&3&1\\0&-1&-1\end{array}\right]\) \(\xrightarrow{2L_2+L_1}\left[\begin{array}{rr|r}2&1&5\\0&7&7\\0&-1&-1\end{array}\right]\) \(\xrightarrow{7L_3+L_2}\left[\begin{array}{rr|r}2&1&5\\0&7&7\\0&0&0\end{array}\right]\)</p>
+<p class="step">É possível: \(\beta=1\) e <span class="nw">\(\alpha=2\).</span></p>
+<p class="step"><b>É</b> combinação linear: <span class="nw">\((5,1,-1)=2(2,-1,0)+(1,3,-1)\).</span></p>
+</div>
+<div class="box ex step"><span class="k">\(w=(-1,2,3)\)</span>
+<p>Os coeficientes são os mesmos, só mudam os termos independentes:</p>
+<p class="step">\(\left[\begin{array}{rr|r}2&1&-1\\-1&3&2\\0&-1&3\end{array}\right]\) \(\xrightarrow{2L_2+L_1}\left[\begin{array}{rr|r}2&1&-1\\0&7&3\\0&-1&3\end{array}\right]\) \(\xrightarrow{7L_3+L_2}\left[\begin{array}{rr|r}2&1&-1\\0&7&3\\0&0&24\end{array}\right]\)</p>
+<p class="step">A última linha diz <span class="nw">\(0=24\):</span> o sistema é impossível.</p>
+<p class="step"><b>Não é</b> combinação linear dos elementos de <span class="nw">\(S\).</span></p>
+</div>
+</div>
+<div class="box prop step"><span class="k">Regra</span>Na matriz do sistema, os vetores de \(S\) são as <b class="cm">colunas</b> e o vetor que se quer obter fica à direita da barra. Sistema <b>possível</b>: é combinação linear. Sistema <b>impossível</b>: não é.</div>
+</div>
+</section>
+
+<section class="slide" data-id="expansao" data-title="Tudo o que se consegue obter: L(S)" data-sec="Combinações lineares">
+<div class="wrap">
+  <h2>Tudo o que se consegue obter: \(L(S)\)</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Expansão linear</span>Se \(S=\{v_1,\dots,v_k\}\) é um conjunto de vetores de <span class="nw">\(V\),</span> a <b>expansão linear</b> de \(S\) é o conjunto de <b>todas</b> as combinações lineares dos seus elementos:
+\[L(S)=\{\alpha_1v_1+\cdots+\alpha_kv_k\colon\alpha_1,\dots,\alpha_k\in\R\}.\]
+<p class="small">Também se diz <b>subespaço gerado</b> por <span class="nw">\(S\),</span> e que \(S\) <b>gera</b> <span class="nw">\(L(S)\).</span></p></div>
+<div class="box teo step"><span class="k">Proposição</span>\(L(S)\) é um subespaço de <span class="nw">\(V\).</span> É o <b>menor</b> subespaço que contém <span class="nw">\(S\).</span></div>
+<div class="box ideia step"><span class="k">Porquê</span>Somar duas combinações lineares, ou multiplicar uma por um número, dá outra combinação linear dos mesmos vetores. E um subespaço que contenha \(S\) tem de conter todas, por causa dos fechos.</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Já vimos dois</span>
+<p class="step">\((5,1,-1)\in L(\{(2,-1,0),(1,3,-1)\})\)</p>
+<p class="step">\((-1,2,3)\notin L(\{(2,-1,0),(1,3,-1)\})\)</p>
+</div>
+<div class="box ex step"><span class="k">Gerar o espaço todo</span>
+<p class="step"><span class="nw">\(\R^2=L(\{(1,0),(0,1)\})\),</span> porque <span class="nw">\((x,y)=x(1,0)+y(0,1)\).</span></p>
+<p class="step"><span class="nw">\(P_2=L(\{1,x,x^2\})\),</span> porque \(a+bx+cx^2\) já é uma combinação linear de <span class="nw">\(1\),</span> \(x\) e <span class="nw">\(x^2\).</span></p>
+<p class="step">\(M_{2\times2}=L\left(\left\{\begin{bmatrix}1&0\\0&0\end{bmatrix},\begin{bmatrix}0&1\\0&0\end{bmatrix},\begin{bmatrix}0&0\\1&0\end{bmatrix},\begin{bmatrix}0&0\\0&1\end{bmatrix}\right\}\right)\)</p>
+</div>
+<div class="box nota step"><span class="k">Três maneiras de dizer o mesmo</span><span class="nw">«\(u\)</span> é combinação linear de <span class="nw">\(S\)»,</span> <span class="nw">«\(u\in L(S)\)»</span> e <span class="nw">«\(u\)</span> pertence ao subespaço gerado por <span class="nw">\(S\)».</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="gerado" data-title="Reta, plano ou o espaço todo?" data-sec="Combinações lineares" data-w="gerado">
+<div class="wrap">
+  <h2>Reta, plano ou o espaço todo?</h2>
+<div class="cols c46 mid">
+<div>
+<div class="seg" data-out="pre"></div>
+<div class="readout" data-out="ro" style="min-height:9em"></div>
+<div class="box ideia step"><span class="k">O número de vetores não chega</span>Três vetores podem gerar só um plano. O que conta é se cada vetor novo aponta <b>para fora</b> do que os anteriores já geravam.</div>
+</div>
+<div class="panel nosw">
+<svg class="pl" style="--plw:46vh" viewBox="0 0 400 400" aria-label="Subespaço de R3 gerado por um, dois ou três vetores"></svg>
+<div class="ctrl"><label>\(\alpha\) <input type="range" min="-1" max="1" step="0.25" value="1" data-in="a" aria-label="Coeficiente de v1"></label><label data-out="lb">\(\beta\) <input type="range" min="-1" max="1" step="0.25" value="1" data-in="b" aria-label="Coeficiente de v2"></label><label data-out="lc">\(\gamma\) <input type="range" min="-1" max="1" step="0.25" value="0.5" data-in="c" aria-label="Coeficiente de v3"></label><button class="btn" data-act="spin" aria-pressed="true">Rodar</button></div>
+<p class="tiny muted"><span class="nw">\(\alpha\),</span> \(\beta\) e \(\gamma\) são os coeficientes da combinação linear, a preto.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="comb-outros" data-title="O mesmo com polinómios e matrizes" data-sec="Combinações lineares">
+<div class="wrap">
+  <h2>O mesmo com polinómios e matrizes</h2>
+<div class="cols">
+<div class="box ex"><span class="k">Polinómios: \(S=\{1-x,\ x+2x^2\}\)</span>
+<p><span class="nw">\(2+x+6x^2\in L(S)\)?</span></p>
+<p class="step">\(\alpha(1-x)+\beta(x+2x^2)=\alpha+(-\alpha+\beta)x+2\beta x^2\)</p>
+<p class="step">Dois polinómios são iguais quando têm os <b>mesmos coeficientes</b>:</p>
+\[\begin{cases}\alpha=2\\-\alpha+\beta=1\\2\beta=6\end{cases}\]
+<p class="step"><span class="nw">\(\alpha=2\),</span> <span class="nw">\(\beta=3\),</span> e a segunda equação confirma: <span class="nw">\(-2+3=1\).</span></p>
+<p class="step"><b>Sim</b>: <span class="nw">\(2+x+6x^2=2(1-x)+3(x+2x^2)\).</span></p>
+<p class="step">E <span class="nw">\(1+x+x^2\)?</span> Obrigaria a <span class="nw">\(\alpha=1\),</span> \(\beta=2\) e <span class="nw">\(2\beta=1\).</span> Impossível: <b>não</b> pertence.</p>
+</div>
+<div class="box ex step"><span class="k">Matrizes: \(S=\left\{\begin{bmatrix}0&-3\\2&1\end{bmatrix},\begin{bmatrix}2&2\\-1&0\end{bmatrix},\begin{bmatrix}-2&1\\0&-1\end{bmatrix}\right\}\)</span>
+<p><span class="nw">\(\begin{bmatrix}0&-3\\3&1\end{bmatrix}\in L(S)\)?</span></p>
+<p class="step">Iguala-se entrada a entrada:</p>
+\[\begin{cases}2\beta-2\gamma=0\\-3\alpha+2\beta+\gamma=-3\\2\alpha-\beta=3\\\alpha-\gamma=1\end{cases}\]
+<p class="step">Da 1.ª, <span class="nw">\(\beta=\gamma\).</span> Da 4.ª, <span class="nw">\(\alpha=1+\gamma\).</span> Na 3.ª, <span class="nw">\(2+2\gamma-\gamma=3\),</span> logo <span class="nw">\(\gamma=1\).</span></p>
+<p class="step"><span class="nw">\(\alpha=2\),</span> <span class="nw">\(\beta=1\),</span> <span class="nw">\(\gamma=1\).</span> Na 2.ª: <span class="nw">\(-6+2+1=-3\).</span> Confirma.</p>
+<p class="step"><b>Sim</b>: é \(2\) vezes a primeira, mais a segunda, mais a terceira.</p>
+</div>
+</div>
+<div class="box ideia step"><span class="k">O segredo é o mesmo</span>Escreve-se a combinação linear com letras, iguala-se coeficiente a coeficiente (ou entrada a entrada) e sai um sistema. A partir daí é o <a href="../sistemas-equacoes-lineares/index.html#sec-resolver">Tema 1</a>.</div>
+</div>
+</section>
+
+<section class="slide" data-id="equacoes-geradores" data-title="Equações ou geradores" data-sec="Combinações lineares">
+<div class="wrap">
+  <h2>Equações ou geradores</h2>
+<p class="lead">Um subespaço pode ser dado por <b>equações</b> (que condição verificam os seus vetores) ou por <b>geradores</b> (de que vetores são combinação linear). Convém saber passar de um lado para o outro.</p>
+<div class="cols">
+<div class="box ex step"><span class="k">Das equações para os geradores</span>
+<p>\(W=\{(x,y,z)\colon x-y-z=0\}\)</p>
+<p class="step">Resolve-se o sistema: <span class="nw">\(x=y+z\),</span> com \(y\) e \(z\) livres.</p>
+<p class="step">Os vetores de \(W\) são <span class="nw">\((y+z,\ y,\ z)\).</span></p>
+<p class="step">Separam-se as letras: <span class="nw">\(=y(1,1,0)+z(1,0,1)\).</span></p>
+<p class="step">Logo <span class="nw">\(W=L(\{(1,1,0),(1,0,1)\})\).</span></p>
+<p class="step"><span class="small">É o plano do diapositivo <a data-go="gerado" href="#gerado">Reta, plano ou o espaço todo?</a></span></p>
+</div>
+<div class="box ex step"><span class="k">Dos geradores para as equações</span>
+<p><span class="nw">\(W=L(\{(2,-1,0),(1,3,-1)\})\).</span> Que \((x,y,z)\) estão em <span class="nw">\(W\)?</span></p>
+<p class="step">\(\left[\begin{array}{rr|r}2&1&x\\-1&3&y\\0&-1&z\end{array}\right]\) \(\xrightarrow{2L_2+L_1}\left[\begin{array}{rr|r}2&1&x\\0&7&x+2y\\0&-1&z\end{array}\right]\)</p>
+<p class="step">\(\xrightarrow{7L_3+L_2}\left[\begin{array}{rr|r}2&1&x\\0&7&x+2y\\0&0&x+2y+7z\end{array}\right]\)</p>
+<p class="step">É possível só se <span class="nw">\(x+2y+7z=0\).</span> Esta é a equação de <span class="nw">\(W\).</span></p>
+<p class="step"><span class="small">Confirmar: \((5,1,-1)\) dá <span class="nw">\(5+2-7=0\),</span> e \((-1,2,3)\) dá <span class="nw">\(-1+4+21=24\).</span></span></p>
+</div>
+</div>
+<div class="box ideia step"><span class="k">Qual é mais útil?</span>As equações servem para ver depressa se um vetor pertence. Os geradores servem para construir vetores do subespaço e, daqui a pouco, para encontrar uma <a data-go="base-subespaco" href="#base-subespaco">base</a>.</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-combinacao" data-title="Exercício aleatório: pertence a L(S)?" data-sec="Combinações lineares" data-w="excomb">
+<div class="wrap">
+  <h2>Exercício aleatório: pertence a <span class="nw">\(L(S)\)?</span></h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="tiny muted">Escreva o sistema antes de carregar em «Passo seguinte».</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exame-combinacao" data-title="Exercício de exame: combinação linear de matrizes" data-sec="Combinações lineares">
+<div class="wrap">
+  <h2>Exercício de exame: combinação linear de matrizes</h2>
+<div class="box erro"><span class="k">1.º Teste 2025/26, ex. 3.b)</span>Verifique se \(A=\begin{bmatrix}-3&3\\1&2\end{bmatrix}\) pertence a \(L(S)\) e, em caso afirmativo, escreva \(A\) como combinação linear dos elementos de <span class="nw">\(S\).</span>
+\[S=\left\{\begin{bmatrix}-1&1\\2&0\end{bmatrix},\ \begin{bmatrix}0&2\\1&0\end{bmatrix},\ \begin{bmatrix}1&0\\1&-1\end{bmatrix}\right\}\]</div>
+<div class="cols c64">
+<div class="box ex"><span class="k">Resolução</span>
+<p>\(\alpha\begin{bmatrix}-1&1\\2&0\end{bmatrix}+\beta\begin{bmatrix}0&2\\1&0\end{bmatrix}+\gamma\begin{bmatrix}1&0\\1&-1\end{bmatrix}=\begin{bmatrix}-3&3\\1&2\end{bmatrix}\)</p>
+<p class="step">\(\begin{cases}-\alpha+\gamma=-3\\\alpha+2\beta=3\\2\alpha+\beta+\gamma=1\\-\gamma=2\end{cases}\)</p>
+<p class="step">Da 4.ª equação, <span class="nw">\(\gamma=-2\).</span> Da 1.ª, <span class="nw">\(\alpha=\gamma+3=1\).</span> Da 2.ª, <span class="nw">\(\beta=\frac{3-1}2=1\).</span></p>
+<p class="step">Falta verificar a 3.ª: <span class="nw">\(2+1-2=1\).</span> Confirma, o sistema é possível.</p>
+<p class="step">\(A\in L(S)\) e <span class="nw">\(A=\begin{bmatrix}-1&1\\2&0\end{bmatrix}+\begin{bmatrix}0&2\\1&0\end{bmatrix}-2\begin{bmatrix}1&0\\1&-1\end{bmatrix}\).</span></p>
+</div>
+<div>
+<div class="box erro step"><span class="k">Não se esqueça da última equação</span>Com quatro equações e três incógnitas, três equações chegam para encontrar <span class="nw">\(\alpha\),</span> \(\beta\) e <span class="nw">\(\gamma\).</span> A que sobra <b>tem de ser verificada</b>: é ela que diz se \(A\) pertence ou não a <span class="nw">\(L(S)\).</span></div>
+<div class="box ideia step"><span class="k">Confirmar o resultado</span>Faça a conta ao contrário: some as três matrizes com os coeficientes que encontrou e veja se dá <span class="nw">\(A\).</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.4: INDEPENDÊNCIA LINEAR -->
+<section class="slide secao" data-id="sec-independencia" data-title="Independência linear" data-sec="Independência linear">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.4</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 4 de 9</p>
+      <h1>Independência linear</h1>
+      <p class="lead">Num conjunto de geradores pode haver vetores a mais. A independência linear é a maneira de saber se há.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="a-mais" data-title="Um vetor a mais" data-sec="Independência linear">
+<div class="wrap">
+  <h2>Um vetor a mais</h2>
+<div class="cols">
+<div>
+<div class="box ex"><span class="k">O plano de há pouco</span>\(v_1=(1,1,0)\) e \(v_2=(1,0,1)\) geram um plano <span class="nw">\(W\).</span> Juntamos
+\[v_3=(2,1,1).\]
+O que é que se ganha?</div>
+<div class="box ideia step"><span class="k">Nada</span><span class="nw">\(v_3=v_1+v_2\).</span> Tudo o que se faz com \(v_3\) já se fazia sem ele:
+\[\alpha v_1+\beta v_2+\gamma v_3=(\alpha+\gamma)v_1+(\beta+\gamma)v_2.\]
+Por isso <span class="nw">\(L(\{v_1,v_2,v_3\})=L(\{v_1,v_2\})\).</span></div>
+</div>
+<div>
+<div class="box ideia step"><span class="k">Qual deles está a mais?</span>Podia ser qualquer um, porque \(v_1=v_3-v_2\) e <span class="nw">\(v_2=v_3-v_1\).</span> O problema não é de um vetor, é do <b>conjunto</b>: há uma relação entre eles,
+\[v_1+v_2-v_3=\mathbf 0.\]</div>
+<div class="box nota step"><span class="k">Uma maneira justa de perguntar</span>Em vez de escolher um vetor, pergunta-se: <b>há alguma combinação linear que dê <span class="nw">\(\mathbf 0\),</span> sem ser com todos os coeficientes iguais a zero?</b></div>
+<div class="box prop step"><span class="k">Os dois casos</span>
+<ul><li>Se há, os vetores são <b>dependentes</b>: algum está a mais.</li><li>Se não há, são <b>independentes</b>: todos fazem falta.</li></ul></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="independencia" data-title="Independência linear" data-sec="Independência linear">
+<div class="wrap">
+  <h2>Independência linear</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>Um conjunto \(\{v_1,\dots,v_k\}\) é <b>linearmente independente</b> se
+\[\alpha_1v_1+\cdots+\alpha_kv_k=\mathbf 0\ \text{ só com }\ \alpha_1=\cdots=\alpha_k=0.\]
+Caso contrário, é <b>linearmente dependente</b>.</div>
+<div class="box prop step"><span class="k">O que quer dizer</span>Um conjunto com dois ou mais vetores é linearmente dependente se e só se <b>algum</b> deles é combinação linear dos outros.</div>
+<div class="box ideia step"><span class="k">Porquê</span>Se <span class="nw">\(\alpha_1\neq0\),</span> na igualdade acima pode dividir-se por \(\alpha_1\) e escrever \(v_1\) à custa dos outros. E se \(v_1\) é combinação linear dos outros, passando tudo para o mesmo lado fica uma combinação que dá \(\mathbf 0\) com <span class="nw">\(\alpha_1=1\).</span></div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Como se decide</span>Põem-se os vetores como <b class="cm">colunas</b> de uma matriz \(A\) e faz-se eliminação de Gauss. O sistema \(A\,\alpha=\mathbf 0\) é homogéneo, por isso é sempre <a href="../sistemas-equacoes-lineares/index.html#classificacao">possível</a>:
+<table class="vals"><tr><th>Pivots</th><th>Sistema</th><th>Conjunto</th></tr><tr><td>um em <b>cada</b> coluna</td><td>determinado</td><td><b>independente</b></td></tr><tr><td>há colunas sem pivot</td><td>indeterminado</td><td><b>dependente</b></td></tr></table></div>
+<div class="box erro step"><span class="k">Não troque as perguntas</span>
+<ul><li><span class="nw">«\(u\)</span> é combinação linear de <span class="nw">\(S\)?»</span> O sistema tem de ser <b>possível</b>.</li><li><span class="nw">«\(S\)</span> é independente?» O sistema (com zeros à direita) tem de ser <b>determinado</b>.</li></ul></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="ind-exemplos" data-title="Dois exemplos em R³" data-sec="Independência linear">
+<div class="wrap">
+  <h2>Dois exemplos em \(\R^3\)</h2>
+<div class="cols">
+<div class="box ex"><span class="k">a) \(\{(1,-1,0),(1,1,1),(0,2,1)\}\)</span>
+<p>Os vetores são as colunas. Os zeros à direita da barra não mudam, por isso não se escrevem.</p>
+<p class="step">\(\begin{bmatrix}1&1&0\\-1&1&2\\0&1&1\end{bmatrix}\) \(\xrightarrow{L_2+L_1}\begin{bmatrix}1&1&0\\0&2&2\\0&1&1\end{bmatrix}\) \(\xrightarrow{2L_3-L_2}\begin{bmatrix}1&1&0\\0&2&2\\0&0&0\end{bmatrix}\)</p>
+<p class="step">A 3.ª coluna não tem pivot: é linearmente <b>dependente</b>.</p>
+<p class="step"><b>Que relação há?</b> \(\beta=-\gamma\) e <span class="nw">\(\alpha=-\beta=\gamma\).</span> Com <span class="nw">\(\gamma=1\):</span></p>
+\[(1,-1,0)-(1,1,1)+(0,2,1)=\mathbf 0.\]
+<p class="step">Por exemplo, <span class="nw">\((0,2,1)=-(1,-1,0)+(1,1,1)\).</span></p>
+</div>
+<div class="box ex step"><span class="k">b) \(\{(1,-1,2),(2,-1,3),(0,1,1)\}\)</span>
+<p class="step">\(\begin{bmatrix}1&2&0\\-1&-1&1\\2&3&1\end{bmatrix}\) \(\xrightarrow{\substack{L_2+L_1\\L_3-2L_1}}\begin{bmatrix}1&2&0\\0&1&1\\0&-1&1\end{bmatrix}\) \(\xrightarrow{L_3+L_2}\begin{bmatrix}1&2&0\\0&1&1\\0&0&2\end{bmatrix}\)</p>
+<p class="step">Há um pivot em cada coluna: \(\alpha=\beta=\gamma=0\) é a única solução.</p>
+<p class="step">É linearmente <b>independente</b>.</p>
+</div>
+</div>
+<div class="box ideia step"><span class="k">O que a eliminação mostra</span>As colunas <b>com pivot</b> correspondem a vetores que fazem falta. As colunas <b>sem pivot</b> são vetores que se escrevem à custa dos anteriores.</div>
+</div>
+</section>
+
+<section class="slide" data-id="ind-espaco" data-title="Três vetores no espaço" data-sec="Independência linear" data-w="indep">
+<div class="wrap">
+  <h2>Três vetores no espaço</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box ex"><span class="k">Um deles depende de \(k\)</span>
+\[v_1=(1,-1,0)\quad v_2=(1,1,1)\quad v_3=(0,2,k)\]
+<p class="small">\(v_1\) e \(v_2\) geram o plano azul. O valor de \(k\) é a altura de <span class="nw">\(v_3\).</span></p></div>
+<div class="readout" data-out="ro" style="min-height:6.5em"></div>
+<div class="box ideia step"><span class="k">Ver com o determinante</span>Com três vetores em \(\R^3\) a matriz é quadrada:
+\[\begin{vmatrix}1&1&0\\-1&1&2\\0&1&k\end{vmatrix}=2k-2.\]
+É zero só para <span class="nw">\(k=1\).</span> É o valor em que \(v_3\) cai no plano e o <a href="../determinantes/index.html#det-n">volume</a> é nulo.</div>
+</div>
+<div class="panel nosw">
+<svg class="pl" style="--plw:50vh" viewBox="0 0 400 400" aria-label="Plano gerado por dois vetores e um terceiro vetor que pode ou não estar no plano"></svg>
+<div class="ctrl"><label>\(k\) <input type="range" min="-1" max="2.5" step="0.25" value="2" data-in="k" aria-label="Valor de k"></label><button class="btn" data-act="spin" aria-pressed="true">Rodar</button><span class="tiny muted">Arraste para ver de outro lado.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="ind-atalhos" data-title="Ver sem fazer contas (ou quase)" data-sec="Independência linear">
+<div class="wrap">
+  <h2>Ver sem fazer contas (ou quase)</h2>
+<table class="vals">
+<tr><th>Situação</th><th>Conclusão</th><th>Exemplo</th></tr>
+<tr><td>O vetor \(\mathbf 0\) está no conjunto</td><td><b>dependente</b></td><td>\(\{(1,2),(0,0)\}\)</td></tr>
+<tr class="step"><td>Dois vetores, um múltiplo do outro</td><td><b>dependente</b></td><td>\(\{(2,-4,6),(-1,2,-3)\}\)</td></tr>
+<tr class="step"><td>Dois vetores, nenhum múltiplo do outro</td><td><b>independente</b></td><td>\(\{(1,0,2),(1,0,3)\}\)</td></tr>
+<tr class="step"><td>Mais de \(n\) vetores em \(\R^n\)</td><td><b>dependente</b></td><td>\(4\) vetores de <span class="nw">\(\R^3\),</span> quaisquer que sejam</td></tr>
+<tr class="step"><td>Exatamente \(n\) vetores em \(\R^n\)</td><td>calcular o <b>determinante</b>: independente se e só se \(\det\neq0\)</td><td>\(\begin{vmatrix}1&2\\3&5\end{vmatrix}=-1\neq0\)</td></tr>
+</table>
+<div class="cols">
+<div class="box ideia step"><span class="k">Porque é que quatro vetores de \(\R^3\) são sempre dependentes?</span>A matriz tem \(3\) linhas e \(4\) colunas. Há no máximo \(3\) pivots, logo há sempre pelo menos uma coluna sem pivot.</div>
+<div class="box erro step"><span class="k">Com três ou mais vetores, não basta comparar dois a dois</span>Em \(\{(1,1,0),(1,0,1),(2,1,1)\}\) nenhum é múltiplo de outro, e no entanto o conjunto é dependente: o terceiro é a soma dos outros dois.</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="ind-outros" data-title="Polinómios e matrizes" data-sec="Independência linear">
+<div class="wrap">
+  <h2>Polinómios e matrizes</h2>
+<div class="cols">
+<div class="box ex"><span class="k">\(\{1-x,\ 1+x^2,\ x+x^2\}\) em \(P_2\)</span>
+<p>\(\alpha(1-x)+\beta(1+x^2)+\gamma(x+x^2)=0\)</p>
+<p class="step">Coeficiente a coeficiente: \(\begin{cases}\alpha+\beta=0\\-\alpha+\gamma=0\\\beta+\gamma=0\end{cases}\)</p>
+<p class="step">A matriz tem nas colunas as listas de coeficientes, <span class="nw">\((1,-1,0)\),</span> \((1,0,1)\) e <span class="nw">\((0,1,1)\):</span></p>
+\[\begin{vmatrix}1&1&0\\-1&0&1\\0&1&1\end{vmatrix}=1\cdot(0-1)-1\cdot(-1-0)=0\]
+<p class="step">É linearmente <b>dependente</b>. E de facto <span class="nw">\((1+x^2)-(1-x)=x+x^2\).</span></p>
+</div>
+<div class="box ex step"><span class="k">\(\left\{\begin{bmatrix}1&0\\0&1\end{bmatrix},\begin{bmatrix}0&1\\1&0\end{bmatrix},\begin{bmatrix}1&1\\0&0\end{bmatrix}\right\}\) em \(M_{2\times2}\)</span>
+<p>\(\alpha\begin{bmatrix}1&0\\0&1\end{bmatrix}+\beta\begin{bmatrix}0&1\\1&0\end{bmatrix}+\gamma\begin{bmatrix}1&1\\0&0\end{bmatrix}=\begin{bmatrix}0&0\\0&0\end{bmatrix}\)</p>
+<p class="step">Entrada a entrada: \(\begin{cases}\alpha+\gamma=0\\\beta+\gamma=0\\\beta=0\\\alpha=0\end{cases}\)</p>
+<p class="step">\(\alpha=\beta=0\) e, na 1.ª equação, <span class="nw">\(\gamma=0\).</span> É linearmente <b>independente</b>.</p>
+<p class="step"><span class="small">Não há determinante: a matriz do sistema é <span class="nw">\(4\times3\).</span></span></p>
+</div>
+</div>
+<div class="box ideia step"><span class="k">Trabalhar com as listas de coeficientes</span>Em vez dos polinómios \(a+bx+cx^2\) pode-se trabalhar com <span class="nw">\((a,b,c)\),</span> e em vez das matrizes com a lista das quatro entradas. A resposta é a mesma. Só é preciso usar sempre a <b>mesma ordem</b>.</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-independencia" data-title="Exercício aleatório: independência linear" data-sec="Independência linear" data-w="exind">
+<div class="wrap">
+  <h2>Exercício aleatório: independência linear</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="tiny muted">Veja primeiro se algum dos <a data-go="ind-atalhos" href="#ind-atalhos">atalhos</a> resolve.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exame-independencia" data-title="Exercício de avaliação: independência linear" data-sec="Independência linear">
+<div class="wrap">
+  <h2>Exercício de avaliação: independência linear</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Exercício de avaliação 5, 2026/27, ex. 1 (1.ª parte)</span>Verifique se o conjunto \(S=\{(1,3,2),(0,2,-1),(1,1,1)\}\) de \(\R^3\) é linearmente independente.</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">São três vetores de <span class="nw">\(\R^3\):</span> basta calcular o determinante.</p>
+<p class="step">\(\begin{vmatrix}1&0&1\\3&2&1\\2&-1&1\end{vmatrix}=1\cdot(2+1)+1\cdot(-3-4)=-4\)</p>
+<p class="step"><span class="nw">\(-4\neq0\),</span> logo \(S\) é linearmente <b>independente</b>.</p>
+</div>
+<div class="box ideia step"><span class="k">Em linhas ou em colunas?</span>Para o determinante é indiferente, porque <span class="nw">\(\det(A^T)=\det(A)\).</span> Para a eliminação de Gauss, ponha os vetores em colunas.</div>
+</div>
+<div>
+<div class="box erro"><span class="k">Teste Modelo 1, 2026/27, ex. 6.c)</span>Verdadeiro ou falso? Qualquer conjunto formado por quatro vetores de \(\R^3\) é linearmente dependente.</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Com os quatro vetores nas colunas, a matriz é \(3\times4\) e tem no máximo \(3\) pivots.</p>
+<p class="step">Há pelo menos uma variável livre: o sistema homogéneo é indeterminado.</p>
+<p class="step">A afirmação é <b>verdadeira</b>.</p>
+</div>
+<div class="box erro step"><span class="k">E três vetores de <span class="nw">\(\R^3\)?</span> E três de <span class="nw">\(\R^4\)?</span></span>Pode acontecer uma coisa ou outra. O atalho só serve quando há <b>mais vetores do que entradas</b>.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-ind" data-title="Perguntas rápidas: combinações e independência" data-sec="Independência linear" data-w="mcq" data-set="ind">
+<div class="wrap">
+  <h2>Perguntas rápidas: combinações e independência</h2>
+  <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.5: BASES, COORDENADAS E DIMENSÃO -->
+<section class="slide secao" data-id="sec-bases" data-title="Bases, coordenadas e dimensão" data-sec="Bases, coordenadas e dimensão">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.5</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 5 de 9</p>
+      <h1>Bases, coordenadas e dimensão</h1>
+      <p class="lead">Uma base tem os vetores suficientes para gerar tudo e nenhum a mais. Com ela, cada vetor passa a ser uma lista de números.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="base-def" data-title="O que é uma base" data-sec="Bases, coordenadas e dimensão">
+<div class="wrap">
+  <h2>O que é uma base</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>Um conjunto \(B\) de vetores é uma <b>base</b> de \(V\) se:
+<ol><li>é <b>linearmente independente</b>;</li><li><b>gera</b> <span class="nw">\(V\),</span> ou seja, <span class="nw">\(L(B)=V\).</span></li></ol></div>
+<div class="box ideia step"><span class="k">Nem a menos, nem a mais</span>Gerar \(V\) diz que os vetores são <b>suficientes</b>: chega-se a todo o lado. Ser independente diz que <b>nenhum está a mais</b>. Uma base é a maneira mais económica de descrever um espaço.</div>
+<div class="box ex step"><span class="k">Uma base de \(\R^2\) que não é a habitual</span><span class="nw">\(\{(2,1),(-1,1)\}\):</span> são independentes, porque não são múltiplos um do outro, e <a data-go="combinacoes" href="#combinacoes">já vimos</a> que chegam a qualquer ponto do plano.</div>
+</div>
+<div class="box prop step"><span class="k">As bases canónicas</span>
+<table class="vals"><tr><th>Espaço</th><th>Base canónica</th></tr>
+<tr><td>\(\R^2\)</td><td>\(\{(1,0),(0,1)\}\)</td></tr>
+<tr><td>\(\R^3\)</td><td>\(\{(1,0,0),(0,1,0),(0,0,1)\}\)</td></tr>
+<tr><td>\(P_2\)</td><td>\(\{1,\ x,\ x^2\}\)</td></tr>
+<tr><td>\(P_n\)</td><td>\(\{1,\ x,\ x^2,\dots,x^n\}\)</td></tr>
+<tr><td>\(M_{2\times2}\)</td><td>\(\left\{\begin{bmatrix}1&0\\0&0\end{bmatrix},\begin{bmatrix}0&1\\0&0\end{bmatrix},\begin{bmatrix}0&0\\1&0\end{bmatrix},\begin{bmatrix}0&0\\0&1\end{bmatrix}\right\}\)</td></tr></table>
+<p class="small">São as mais simples, mas há infinitas outras. Escolher bem a base pode simplificar muito um problema: é a ideia central do <a href="../valores-vetores-proprios/index.html">Tema 6</a>.</p></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="coordenadas" data-title="Coordenadas numa base" data-sec="Bases, coordenadas e dimensão" data-w="coord">
+<div class="wrap">
+  <h2>Coordenadas numa base</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box teo"><span class="k">Teorema</span>Se \(B=\{v_1,\dots,v_n\}\) é uma base de <span class="nw">\(V\),</span> cada \(u\in V\) escreve-se de <b>uma única maneira</b> como
+\[u=\alpha_1v_1+\cdots+\alpha_nv_n.\]</div>
+<div class="box def step"><span class="k">Coordenadas</span>Os números \(\alpha_1,\dots,\alpha_n\) são as <b>coordenadas</b> de \(u\) na base <span class="nw">\(B\):</span>
+\[(u)_B=(\alpha_1,\dots,\alpha_n).\]</div>
+<div class="readout" data-out="ro" style="min-height:5em"></div>
+<div class="box ideia step"><span class="k">É outro papel quadriculado</span>\((u)_B=(2,1)\) quer dizer: a partir da origem, \(2\) passos iguais a \(v_1\) e \(1\) passo igual a <span class="nw">\(v_2\).</span></div>
+</div>
+<div class="panel nosw">
+<div class="seg" data-out="pre"></div>
+<svg class="pl" style="--plw:50vh" viewBox="0 0 400 400" aria-label="Quadrícula de uma base do plano e um vetor u"></svg>
+<p class="tiny muted">A quadrícula é formada por múltiplos de \(v_1\) e <span class="nw">\(v_2\).</span> Arraste a ponta de <span class="nw">\(u\).</span></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="coord-exemplo" data-title="Calcular as coordenadas em R³" data-sec="Bases, coordenadas e dimensão">
+<div class="wrap">
+  <h2>Calcular as coordenadas: um exemplo em \(\R^3\)</h2>
+<p style="margin:.1em 0 .5em">Quais são as coordenadas de \(u=(-1,4,1)\) na base \(B=\{(-1,3,1),(0,1,2),(1,-2,0)\}\) de <span class="nw">\(\R^3\)?</span></p>
+<div class="cols">
+<div class="box ex"><span class="k">Resolver o sistema</span>
+<p>\(\alpha(-1,3,1)+\beta(0,1,2)+\gamma(1,-2,0)=(-1,4,1)\)</p>
+<p class="step">\(\left[\begin{array}{rrr|r}-1&0&1&-1\\3&1&-2&4\\1&2&0&1\end{array}\right]\) \(\xrightarrow{\substack{L_2+3L_1\\L_3+L_1}}\left[\begin{array}{rrr|r}-1&0&1&-1\\0&1&1&1\\0&2&1&0\end{array}\right]\)</p>
+<p class="step">\(\xrightarrow{L_3-2L_2}\left[\begin{array}{rrr|r}-1&0&1&-1\\0&1&1&1\\0&0&-1&-2\end{array}\right]\)</p>
+<p class="step"><span class="nw">\(\gamma=2\),</span> <span class="nw">\(\beta=1-2=-1\),</span> <span class="nw">\(\alpha=1+2=3\).</span></p>
+<p class="step"><span class="nw">\((u)_B=(3,-1,2)\).</span></p>
+<p class="step"><span class="small">Confirmar: <span class="nw">\(3(-1,3,1)-(0,1,2)+2(1,-2,0)=(-1,4,1)\).</span></span></p>
+</div>
+<div>
+<div class="box prop step"><span class="k">Com a matriz da base</span>Seja \(P_B\) a matriz que tem os vetores de \(B\) nas <b class="cm">colunas</b>. O sistema é <span class="nw">\(P_B\,(u)_B=u\),</span> logo
+\[(u)_B=P_B^{-1}u.\]</div>
+<div class="box ex step"><span class="k">Vários vetores, a mesma base</span>Quando há muitos vetores, compensa calcular \(P_B^{-1}\) uma só vez. Aqui
+\[P_B^{-1}=\begin{bmatrix}4&2&-1\\-2&-1&1\\5&2&-1\end{bmatrix}.\]
+Por exemplo, se <span class="nw">\(w=(1,2,3)\),</span> <span class="nw">\((w)_B=P_B^{-1}\begin{bmatrix}1\\2\\3\end{bmatrix}=\begin{bmatrix}5\\-1\\6\end{bmatrix}\).</span></div>
+<div class="box nota step"><span class="k">Na base canónica</span>As coordenadas de \((-1,4,1)\) na base canónica são os próprios números <span class="nw">\(-1\),</span> \(4\) e <span class="nw">\(1\).</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="dimensao" data-title="Dimensão" data-sec="Bases, coordenadas e dimensão">
+<div class="wrap">
+  <h2>Dimensão</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Teorema</span>Todas as bases de um espaço linear \(V\) têm o <b>mesmo número</b> de vetores.</div>
+<div class="box def step"><span class="k">Definição</span>Esse número é a <b>dimensão</b> de <span class="nw">\(V\),</span> <span class="nw">\(\dim(V)\).</span></div>
+<div class="box prop step"><span class="k">Se \(\dim(V)=n\)</span>
+<ul><li>mais de \(n\) vetores: são sempre <b>dependentes</b>;</li><li>menos de \(n\) vetores: <b>nunca geram</b> <span class="nw">\(V\).</span></li></ul></div>
+<div class="box ideia step"><span class="k">O que a dimensão mede</span>Quantos números são precisos para descrever um vetor do espaço. Numa reta basta um, num plano dois, no espaço três.</div>
+</div>
+<div class="box prop step"><span class="k">Contar a base canónica</span>
+<table class="vals"><tr><th>Espaço</th><th>Dimensão</th><th>Exemplo</th></tr>
+<tr><td>\(\R^n\)</td><td>\(n\)</td><td>\(\dim(\R^3)=3\)</td></tr>
+<tr><td>\(M_{n\times m}\)</td><td>\(nm\)</td><td>\(\dim(M_{2\times3})=6\)</td></tr>
+<tr><td>\(P_n\)</td><td>\(n+1\)</td><td>\(\dim(P_2)=3\)</td></tr>
+<tr><td>\(\{\mathbf 0\}\)</td><td>\(0\)</td><td></td></tr>
+<tr><td><span class="nw">\(P\),</span> \(\mathcal F(\R)\)</td><td>infinita</td><td>\(1,x,x^2,x^3,\dots\) nunca acaba</td></tr></table>
+<div class="box erro"><span class="k">Cuidado com \(P_n\)</span>\(\dim(P_2)\) é <span class="nw">\(3\),</span> e não <span class="nw">\(2\):</span> há o termo constante, o de \(x\) e o de <span class="nw">\(x^2\).</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="dimensao-util" data-title="A dimensão poupa metade do trabalho" data-sec="Bases, coordenadas e dimensão">
+<div class="wrap">
+  <h2>A dimensão poupa metade do trabalho</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Teorema</span>Se \(\dim(V)=n\) e \(S\) tem <b>exatamente \(n\)</b> vetores de <span class="nw">\(V\),</span> basta verificar <b>uma</b> das condições:
+<ul><li>se \(S\) é linearmente independente, é uma base;</li><li>se \(S\) gera <span class="nw">\(V\),</span> é uma base.</li></ul></div>
+<div class="box prop step"><span class="k">Plano para decidir se é base</span>
+<ol><li><b>Contar</b> os vetores. Se não são <span class="nw">\(n\),</span> não é base.</li><li>Se são <span class="nw">\(n\),</span> ver se são <b>independentes</b> (com o determinante ou com Gauss).</li></ol></div>
+</div>
+<div class="box ex"><span class="k">São bases de <span class="nw">\(\R^3\)?</span></span>
+<p>a) \(\{(1,2,3),(0,1,-2),(3,2,0),(1,-1,1)\}\)</p>
+<p class="step">São \(4\) vetores: dependentes. <b>Não é base.</b></p>
+<p>b) \(\{(2,5,0),(0,1,0)\}\)</p>
+<p class="step">São \(2\) vetores: não geram <span class="nw">\(\R^3\).</span> <b>Não é base.</b></p>
+<p>c) \(\{(-1,3,1),(0,1,2),(1,4,0)\}\)</p>
+<p class="step">São \(3\) vetores. \(\begin{vmatrix}-1&0&1\\3&1&4\\1&2&0\end{vmatrix}=-1\cdot(0-8)+1\cdot(6-1)=13\neq0\)</p>
+<p class="step">São independentes, logo <b>é base</b>. Não é preciso verificar que geram <span class="nw">\(\R^3\).</span></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="base-subespaco" data-title="Base e dimensão de um subespaço" data-sec="Bases, coordenadas e dimensão">
+<div class="wrap">
+  <h2>Base e dimensão de um subespaço</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Receita</span>
+<ol><li>Resolver as equações que definem o subespaço.</li><li>Escrever o vetor geral só com as variáveis livres.</li><li>Separar as letras: sai um gerador por cada variável livre.</li></ol>
+Esses vetores são independentes, logo formam uma base. A dimensão é o <b>número de variáveis livres</b>.</div>
+<div class="box ex step"><span class="k">\(W=\{(x,y,z)\colon x-y-z=0\}\)</span>
+<p class="step"><span class="nw">\(x=y+z\),</span> logo <span class="nw">\((y+z,y,z)=y(1,1,0)+z(1,0,1)\).</span></p>
+<p class="step">Base: <span class="nw">\(\{(1,1,0),(1,0,1)\}\).</span> <span class="nw">\(\dim(W)=2\).</span></p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Em <span class="nw">\(\R^4\),</span> com duas equações</span>
+<p>\(W=\{(x,y,z,w)\colon x+y-z=0,\ y+w=0\}\)</p>
+<p class="step">\(y=-w\) e <span class="nw">\(x=z-y=z+w\).</span></p>
+<p class="step">\((z+w,-w,z,w)=z(1,0,1,0)+w(1,-1,0,1)\)</p>
+<p class="step">Base: <span class="nw">\(\{(1,0,1,0),(1,-1,0,1)\}\).</span> <span class="nw">\(\dim(W)=2\).</span></p>
+</div>
+<div class="box ex step"><span class="k">As matrizes simétricas \(2\times2\)</span>
+<p class="step">\(\begin{bmatrix}a&b\\b&d\end{bmatrix}=a\begin{bmatrix}1&0\\0&0\end{bmatrix}+b\begin{bmatrix}0&1\\1&0\end{bmatrix}+d\begin{bmatrix}0&0\\0&1\end{bmatrix}\)</p>
+<p class="step">Estas três matrizes são uma base: a dimensão é <span class="nw">\(3\).</span></p>
+</div>
+<div class="box ideia step"><span class="k">Confirmar com a dimensão</span>Um subespaço de \(\R^3\) definido por <b>uma</b> equação é um plano: dimensão <span class="nw">\(2\).</span> Cada equação que não seja consequência das outras tira \(1\) à dimensão.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-base" data-title="Exercício aleatório: bases e coordenadas" data-sec="Bases, coordenadas e dimensão" data-w="exbase">
+<div class="wrap">
+  <h2>Exercício aleatório: bases e coordenadas</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="tiny muted">Comece por contar os vetores e comparar com a dimensão do espaço.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exame-base" data-title="Exercício de exame: base de um espaço de polinómios" data-sec="Bases, coordenadas e dimensão">
+<div class="wrap">
+  <h2>Exercício de exame: base de um espaço de polinómios</h2>
+<div class="box erro"><span class="k">1.º Exame 2025/26, ex. 3</span>Considere o espaço <span class="nw">\(P_2\).</span> a) Mostre que \(S=\{x^2-x+1,\ 2x+1,\ x^2+x\}\) é uma base de <span class="nw">\(P_2\).</span> b) Indique as coordenadas de \(p(x)=-3x^2+5x+2\) na base <span class="nw">\(S\).</span></div>
+<div class="cols">
+<div class="box ex"><span class="k">a) É uma base</span>
+<p>\(\dim(P_2)=3\) e \(S\) tem \(3\) elementos: basta mostrar que é independente.</p>
+<p class="step">Coeficientes pela ordem <span class="nw">\(1\),</span> <span class="nw">\(x\),</span> <span class="nw">\(x^2\),</span> em colunas: <span class="nw">\((1,-1,1)\),</span> <span class="nw">\((1,2,0)\),</span> <span class="nw">\((0,1,1)\).</span></p>
+<p class="step">\(\begin{vmatrix}1&1&0\\-1&2&1\\1&0&1\end{vmatrix}=1\cdot(2-0)-1\cdot(-1-1)=4\neq0\)</p>
+<p class="step">\(S\) é independente e tem \(3\) elementos, logo é uma base de <span class="nw">\(P_2\).</span></p>
+</div>
+<div class="box ex step"><span class="k">b) As coordenadas</span>
+<p>\(\alpha(x^2-x+1)+\beta(2x+1)+\gamma(x^2+x)=p(x)\)</p>
+<p class="step">\(\begin{cases}\alpha+\beta=2\\-\alpha+2\beta+\gamma=5\\\alpha+\gamma=-3\end{cases}\)</p>
+<p class="step">\(\beta=2-\alpha\) e <span class="nw">\(\gamma=-3-\alpha\).</span> Na 2.ª: <span class="nw">\(-\alpha+4-2\alpha-3-\alpha=5\),</span> logo <span class="nw">\(\alpha=-1\).</span></p>
+<p class="step">\(\beta=3\) e <span class="nw">\(\gamma=-2\):</span> <span class="nw">\((p)_S=(-1,3,-2)\).</span></p>
+</div>
+</div>
+<div class="box erro step"><span class="k">A ordem dos coeficientes</span>O enunciado começa pelo <span class="nw">\(x^2\),</span> mas a matriz foi escrita pela ordem <span class="nw">\(1,x,x^2\).</span> Qualquer ordem serve, desde que seja a mesma em <b>todos</b> os polinómios.</div>
+</div>
+</section>
+
+<section class="slide" data-id="exame-base-2" data-title="Exercício de avaliação: base de um subespaço" data-sec="Bases, coordenadas e dimensão">
+<div class="wrap">
+  <h2>Exercício de avaliação: base de um subespaço</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Teste Modelo 1, 2026/27, ex. 3.b) e c)</span>b) Determine uma base e a dimensão de <span class="nw">\(W=\{p\in P_2\colon p(1)=0\}\).</span> c) Mostre que \(S=\{1+x,\ x+x^2,\ 1+x^2\}\) é uma base de \(P_2\) e determine as coordenadas de \(p(x)=5+x+2x^2\) em <span class="nw">\(S\).</span></div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step"><b>b)</b> \(p=a+bx+cx^2\) e <span class="nw">\(p(1)=a+b+c=0\),</span> logo <span class="nw">\(a=-b-c\).</span></p>
+<p class="step">\(p=-b-c+bx+cx^2=b(x-1)+c(x^2-1)\)</p>
+<p class="step">Base: <span class="nw">\(\{x-1,\ x^2-1\}\).</span> <span class="nw">\(\dim(W)=2\).</span></p>
+<p class="step"><b>c)</b> \(\begin{vmatrix}1&0&1\\1&1&0\\0&1&1\end{vmatrix}=2\neq0\) e são \(3=\dim(P_2)\) elementos: é base.</p>
+<p class="step"><span class="nw">\(\alpha+\gamma=5\),</span> <span class="nw">\(\alpha+\beta=1\),</span> \(\beta+\gamma=2\) dá <span class="nw">\((p)_S=(2,-1,3)\).</span></p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">Teste Modelo 2, 2026/27, ex. 3.b) e c)</span>Seja <span class="nw">\(W=\{(x,y,z)\colon x-2y+z=0\}\).</span> b) Determine uma base e a dimensão. c) Verifique que \(u=(3,1,-1)\in W\) e determine as suas coordenadas nessa base.</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step"><b>b)</b> <span class="nw">\(x=2y-z\),</span> logo <span class="nw">\((2y-z,y,z)=y(2,1,0)+z(-1,0,1)\).</span></p>
+<p class="step">Base: <span class="nw">\(B=\{(2,1,0),(-1,0,1)\}\).</span> <span class="nw">\(\dim(W)=2\).</span></p>
+<p class="step"><b>c)</b> <span class="nw">\(3-2\cdot1-1=0\),</span> logo <span class="nw">\(u\in W\).</span> Com \(y=1\) e <span class="nw">\(z=-1\),</span> <span class="nw">\((u)_B=(1,-1)\).</span></p>
+</div>
+<div class="box nota step"><span class="k">Há muitas respostas certas</span>Com outra base as coordenadas são outras. Em <span class="nw">\(\{(1,1,1),(2,1,0)\}\),</span> por exemplo, são <span class="nw">\((-1,2)\).</span></div>
+<div class="box erro step"><span class="k">1.º Teste 2025/26, ex. 3.c)</span>As três matrizes de <a data-go="exame-combinacao" href="#exame-combinacao">S</a> formam uma base de <span class="nw">\(M_{2\times2}\)?</span> <span class="step">Não: <span class="nw">\(\dim(M_{2\times2})=4\),</span> e três matrizes não chegam para gerar o espaço.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-base" data-title="Perguntas rápidas: bases e dimensão" data-sec="Bases, coordenadas e dimensão" data-w="mcq" data-set="bas">
+<div class="wrap">
+  <h2>Perguntas rápidas: bases e dimensão</h2>
+  <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.6: MUDANÇA DE BASE -->
+<section class="slide secao" data-id="sec-mudanca" data-title="Mudança de base" data-sec="Mudança de base">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.6</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 6 de 9</p>
+      <h1>Mudança de base</h1>
+      <p class="lead">O mesmo vetor tem coordenadas diferentes em bases diferentes. Uma matriz faz a tradução.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="mudanca-ideia" data-title="O mesmo vetor, duas descrições" data-sec="Mudança de base" data-w="mudanca">
+<div class="wrap">
+  <h2>O mesmo vetor, duas descrições</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box ex"><span class="k">Duas bases de \(\R^2\)</span>
+\[B=\{\vd{(2,1)},\vd{(-1,1)}\}\qquad C=\{\rx{(1,0)},\rx{(1,1)}\}\]</div>
+<div class="readout" data-out="ro" style="min-height:8.5em"></div>
+<div class="box ideia step"><span class="k">O que muda e o que não muda</span>O vetor \(u\) é sempre a mesma seta. O que muda é a <b>quadrícula</b> com que se medem os passos, e por isso mudam os números.</div>
+<div class="box ideia step"><span class="k">A pergunta desta secção</span>Se só soubermos <span class="nw">\((u)_B\),</span> como é que se obtém <span class="nw">\((u)_C\)?</span></div>
+</div>
+<div class="panel nosw">
+<div class="seg" data-out="pre"></div>
+<svg class="pl" style="--plw:50vh" viewBox="0 0 400 400" aria-label="O vetor u nas quadrículas das bases B e C"></svg>
+<p class="tiny muted">Arraste a ponta de \(u\) e troque de quadrícula.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mudanca-matriz" data-title="A matriz mudança de base" data-sec="Mudança de base">
+<div class="wrap">
+  <h2>A matriz mudança de base</h2>
+<div class="cols">
+<div>
+<div class="box ideia"><span class="k">Basta traduzir os vetores da base</span>Se <span class="nw">\((u)_B=(u_1,u_2)\),</span> então <span class="nw">\(u=u_1\vd{v_1}+u_2\vd{v_2}\).</span> Passando para as coordenadas em <span class="nw">\(C\),</span>
+\[(u)_C=u_1(\vd{v_1})_{C}+u_2(\vd{v_2})_{C}.\]
+Isto é o produto de uma matriz, com colunas \((\vd{v_1})_C\) e <span class="nw">\((\vd{v_2})_C\),</span> por <span class="nw">\((u)_B\).</span></div>
+<div class="box def step"><span class="k">Definição</span>A <b>matriz mudança de base</b> de \(B\) para \(C\) é a matriz cujas <b class="cm">colunas</b> são as coordenadas, <b>na base \(C\)</b>, dos vetores de <span class="nw">\(B\):</span>
+\[P_{CB}=\begin{bmatrix}\vdots&{}&\vdots\\(\vd{v_1})_C&\cdots&(\vd{v_n})_C\\\vdots&{}&\vdots\end{bmatrix}.\]</div>
+<div class="box teo step"><span class="k">Teorema</span>
+\[(u)_C=P_{CB}\,(u)_B\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">No exemplo</span>
+<p>\(B=\{\vd{(2,1)},\vd{(-1,1)}\}\), \(C=\{\rx{(1,0)},\rx{(1,1)}\}\)</p>
+<p class="step"><span class="nw">\(\vd{(2,1)}=1\,\rx{(1,0)}+1\,\rx{(1,1)}\),</span> logo a 1.ª coluna é <span class="nw">\(\begin{bmatrix}1\\1\end{bmatrix}\).</span></p>
+<p class="step"><span class="nw">\(\vd{(-1,1)}=-2\,\rx{(1,0)}+1\,\rx{(1,1)}\),</span> logo a 2.ª coluna é <span class="nw">\(\begin{bmatrix}-2\\1\end{bmatrix}\).</span></p>
+<p class="step">\(P_{CB}=\begin{bmatrix}1&-2\\1&1\end{bmatrix}\)</p>
+<p class="step">Se <span class="nw">\((u)_B=(1,1)\),</span> então <span class="nw">\((u)_C=\begin{bmatrix}1&-2\\1&1\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}-1\\2\end{bmatrix}\).</span></p>
+<p class="step"><span class="small">Confirmar: \(\vd{(2,1)}+\vd{(-1,1)}=(1,2)\) e <span class="nw">\(-\rx{(1,0)}+2\,\rx{(1,1)}=(1,2)\).</span></span></p>
+</div>
+<div class="box ideia step"><span class="k">Como ler \(P_{CB}\)</span>Da direita para a esquerda: <b>entra</b> em <span class="nw">\(B\),</span> <b>sai</b> em <span class="nw">\(C\).</span> O \(B\) de \(P_{CB}\) fica encostado ao \(B\) de <span class="nw">\((u)_B\).</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mudanca-propriedades" data-title="Propriedades e uma maneira prática de calcular" data-sec="Mudança de base">
+<div class="wrap">
+  <h2>Propriedades e uma maneira prática de calcular</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Propriedades</span>Se <span class="nw">\(B\),</span> \(C\) e \(D\) são bases do mesmo espaço:
+<ul><li><b>voltar para trás</b> é usar a inversa: <span class="nw">\(P_{BC}=P_{CB}^{-1}\);</span></li><li><b>passar por outra base</b> é multiplicar: <span class="nw">\(P_{CB}=P_{CD}\,P_{DB}\).</span></li></ul></div>
+<div class="box ideia step"><span class="k">Em <span class="nw">\(\R^n\),</span> passar pela base canónica \(E\)</span>As coordenadas em \(E\) são as próprias entradas, por isso
+<ul><li><span class="nw">\(P_{EB}=P_B\),</span> a matriz com os vetores de \(B\) nas colunas;</li><li><span class="nw">\(P_{BE}=P_B^{-1}\);</span></li><li><span class="nw">\(P_{CB}=P_{CE}\,P_{EB}=P_C^{-1}P_B\).</span></li></ul></div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Na prática</span>Para obter \(P_C^{-1}P_B\) não é preciso calcular a inversa. Faz-se tudo de uma vez, como na <a href="../matrizes/index.html#gauss-jordan-inversa">inversa por Gauss–Jordan</a>:
+\[[\,P_C\mid P_B\,]\xrightarrow{\text{Gauss–Jordan}}[\,\Id\mid P_{CB}\,]\]</div>
+<div class="box erro step"><span class="k">Qual fica à esquerda?</span>A base de <b>chegada</b>, <span class="nw">\(C\).</span> É em relação a ela que se querem as coordenadas.</div>
+<div class="box ex step"><span class="k">Voltar para trás, no exemplo</span>
+\[P_{BC}=\begin{bmatrix}1&-2\\1&1\end{bmatrix}^{-1}=\frac13\begin{bmatrix}1&2\\-1&1\end{bmatrix}\]
+<p class="small">De facto, <span class="nw">\(P_{BC}\begin{bmatrix}-1\\2\end{bmatrix}=\frac13\begin{bmatrix}3\\3\end{bmatrix}=\begin{bmatrix}1\\1\end{bmatrix}\),</span> que era <span class="nw">\((u)_B\).</span></p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mudanca-exemplo" data-title="Exemplo em R³" data-sec="Mudança de base">
+<div class="wrap">
+  <h2>Exemplo em \(\R^3\)</h2>
+<p class="small" style="margin:.2em 0 .6em">Determinar <span class="nw">\(P_{CB}\),</span> com \(B=\{\vd{(1,-1,2)},\vd{(2,-1,3)},\vd{(0,1,1)}\}\) e <span class="nw">\(C=\{\rx{(-1,3,1)},\rx{(0,1,2)},\rx{(1,-2,0)}\}\).</span></p>
+<div class="cols c64">
+<div class="box ex"><span class="k">Gauss–Jordan, com \(P_C\) à esquerda</span>
+<p>\(\left[\begin{array}{rrr|rrr}-1&0&1&1&2&0\\3&1&-2&-1&-1&1\\1&2&0&2&3&1\end{array}\right]\) \(\xrightarrow{\substack{L_2+3L_1\\L_3+L_1}}\left[\begin{array}{rrr|rrr}-1&0&1&1&2&0\\0&1&1&2&5&1\\0&2&1&3&5&1\end{array}\right]\)</p>
+<p class="step">\(\xrightarrow{L_3-2L_2}\left[\begin{array}{rrr|rrr}-1&0&1&1&2&0\\0&1&1&2&5&1\\0&0&-1&-1&-5&-1\end{array}\right]\) \(\xrightarrow{\substack{L_1+L_3\\L_2+L_3}}\left[\begin{array}{rrr|rrr}-1&0&0&0&-3&-1\\0&1&0&1&0&0\\0&0&-1&-1&-5&-1\end{array}\right]\)</p>
+<p class="step">\(\xrightarrow{\substack{-L_1\\-L_3}}\left[\begin{array}{rrr|rrr}1&0&0&0&3&1\\0&1&0&1&0&0\\0&0&1&1&5&1\end{array}\right]\qquad P_{CB}=\begin{bmatrix}0&3&1\\1&0&0\\1&5&1\end{bmatrix}\)</p>
+</div>
+<div>
+<div class="box ex step"><span class="k">Usar a matriz</span>Se <span class="nw">\((u)_B=(1,-2,3)\),</span>
+\[(u)_C=\begin{bmatrix}0&3&1\\1&0&0\\1&5&1\end{bmatrix}\begin{bmatrix}1\\-2\\3\end{bmatrix}=\begin{bmatrix}-3\\1\\-6\end{bmatrix}.\]</div>
+<div class="box ideia step"><span class="k">Confirmar com o vetor \(u\)</span>
+<p class="small">Em <span class="nw">\(B\):</span> <span class="nw">\((1,-1,2)-2(2,-1,3)+3(0,1,1)=(-3,4,-1)\).</span></p>
+<p class="small">Em <span class="nw">\(C\):</span> <span class="nw">\(-3(-1,3,1)+(0,1,2)-6(1,-2,0)=(-3,4,-1)\).</span></p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-mudanca" data-title="Exercício aleatório: mudança de base" data-sec="Mudança de base" data-w="exmud">
+<div class="wrap">
+  <h2>Exercício aleatório: mudança de base</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="tiny muted">Confirme sempre o resultado, calculando \(u\) a partir das duas listas de coordenadas.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exame-mudanca" data-title="Exercício de avaliação: mudança de base em R²" data-sec="Mudança de base">
+<div class="wrap">
+  <h2>Exercício de avaliação: mudança de base em \(\R^2\)</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Teste Modelo 2, 2026/27, ex. 4</span>\(B=\{(1,1),(2,1)\}\) e <span class="nw">\(C=\{(1,0),(-1,1)\}\).</span> a) Determine <span class="nw">\(P_{CB}\).</span> b) Sabendo que <span class="nw">\((u)_B=(1,-2)\),</span> determine \((u)_C\) e <span class="nw">\(u\).</span></div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step"><b>a)</b> \(\left[\begin{array}{rr|rr}1&-1&1&2\\0&1&1&1\end{array}\right]\) <span class="nw">\(\xrightarrow{L_1+L_2}\left[\begin{array}{rr|rr}1&0&2&3\\0&1&1&1\end{array}\right]\),</span> logo <span class="nw">\(P_{CB}=\begin{bmatrix}2&3\\1&1\end{bmatrix}\).</span></p>
+<p class="step"><b>b)</b> \((u)_C=\begin{bmatrix}2&3\\1&1\end{bmatrix}\begin{bmatrix}1\\-2\end{bmatrix}=\begin{bmatrix}-4\\-1\end{bmatrix}\)</p>
+<p class="step">\(u=1(1,1)-2(2,1)=(-3,-1)\)</p>
+<p class="step"><span class="small">Confirmar: <span class="nw">\(-4(1,0)-1(-1,1)=(-3,-1)\).</span></span></p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">Teste Modelo 1, 2026/27, ex. 5</span>\(B=\{(1,1),(1,2)\}\) e <span class="nw">\(C=\{(1,-1),(0,1)\}\).</span> a) Determine <span class="nw">\(P_{CB}\).</span> b) Sabendo que <span class="nw">\((u)_B=(3,-1)\),</span> determine \((u)_C\) e <span class="nw">\(u\).</span></div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step"><b>a)</b> \(\left[\begin{array}{rr|rr}1&0&1&1\\-1&1&1&2\end{array}\right]\) <span class="nw">\(\xrightarrow{L_2+L_1}\left[\begin{array}{rr|rr}1&0&1&1\\0&1&2&3\end{array}\right]\),</span> logo <span class="nw">\(P_{CB}=\begin{bmatrix}1&1\\2&3\end{bmatrix}\).</span></p>
+<p class="step"><b>b)</b> \((u)_C=\begin{bmatrix}1&1\\2&3\end{bmatrix}\begin{bmatrix}3\\-1\end{bmatrix}=\begin{bmatrix}2\\3\end{bmatrix}\)</p>
+<p class="step">\(u=3(1,1)-1(1,2)=(2,1)\)</p>
+<p class="step"><span class="small">Confirmar: <span class="nw">\(2(1,-1)+3(0,1)=(2,1)\).</span></span></p>
+</div>
+</div>
+</div>
+<div class="box erro step"><span class="k">O engano mais comum</span>Trocar as bases e calcular <span class="nw">\(P_{BC}\).</span> A confirmação no fim apanha-o sempre: se os dois vetores \(u\) não coincidirem, há um erro.</div>
+</div>
+</section>
+
+<section class="slide" data-id="avaliacao-mudanca" data-title="Exercício de avaliação: mudança de base em R³" data-sec="Mudança de base">
+<div class="wrap">
+  <h2>Exercício de avaliação: mudança de base em \(\R^3\)</h2>
+<div class="box erro"><span class="k">Exercício de avaliação 6, 2026/27, ex. 1</span>Considere as bases de <span class="nw">\(\R^3\),</span> \(B=\{(2,1,0),(1,1,-1),(2,1,1)\}\) e <span class="nw">\(C=\{(1,2,0),(0,1,-3),(0,-1,2)\}\).</span> Determine <span class="nw">\(P_{CB}\).</span></div>
+<div class="cols c64">
+<div class="box ex"><span class="k">Resolução</span>
+<p>\(\left[\begin{array}{rrr|rrr}1&0&0&2&1&2\\2&1&-1&1&1&1\\0&-3&2&0&-1&1\end{array}\right]\) \(\xrightarrow{L_2-2L_1}\left[\begin{array}{rrr|rrr}1&0&0&2&1&2\\0&1&-1&-3&-1&-3\\0&-3&2&0&-1&1\end{array}\right]\)</p>
+<p class="step">\(\xrightarrow{L_3+3L_2}\left[\begin{array}{rrr|rrr}1&0&0&2&1&2\\0&1&-1&-3&-1&-3\\0&0&-1&-9&-4&-8\end{array}\right]\) \(\xrightarrow{L_2-L_3}\left[\begin{array}{rrr|rrr}1&0&0&2&1&2\\0&1&0&6&3&5\\0&0&-1&-9&-4&-8\end{array}\right]\)</p>
+<p class="step">\(\xrightarrow{-L_3}\left[\begin{array}{rrr|rrr}1&0&0&2&1&2\\0&1&0&6&3&5\\0&0&1&9&4&8\end{array}\right]\qquad P_{CB}=\begin{bmatrix}2&1&2\\6&3&5\\9&4&8\end{bmatrix}\)</p>
+</div>
+<div>
+<div class="box ideia step"><span class="k">Verificar uma coluna</span>A 1.ª coluna diz que
+\[(2,1,0)=2(1,2,0)+6(0,1,-3)+9(0,-1,2).\]
+<p class="small">Contas: <span class="nw">\(2\),</span> <span class="nw">\(4+6-9=1\),</span> <span class="nw">\(-18+18=0\).</span> Certo.</p></div>
+<div class="box nota step"><span class="k">Para treinar</span>Qual é <span class="nw">\(P_{BC}\)?</span> <span class="step">É a inversa: <span class="nw">\(P_{BC}=\begin{bmatrix}-4&0&1\\3&2&-2\\3&-1&0\end{bmatrix}\).</span> Confirme fazendo <span class="nw">\(P_{BC}P_{CB}=\Id\).</span></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.7: ESPAÇOS ASSOCIADOS A UMA MATRIZ -->
+<section class="slide secao" data-id="sec-associados" data-title="Espaços associados a uma matriz" data-sec="Espaços associados a uma matriz">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.7</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 7 de 9</p>
+      <h1>Espaços associados a uma matriz</h1>
+      <p class="lead">Cada matriz traz consigo três subespaços: o das linhas, o das colunas e o núcleo. Uma só eliminação de Gauss dá uma base de cada um.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="linhas-colunas" data-title="Espaço das linhas e espaço das colunas" data-sec="Espaços associados a uma matriz">
+<div class="wrap">
+  <h2>Espaço das linhas e espaço das colunas</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>Seja \(A\) uma matriz <span class="nw">\(n\times m\).</span>
+<ul><li>O <b class="cn">espaço das linhas</b>, <span class="nw">\(\lin(A)\),</span> é o subespaço de \(\R^m\) gerado pelas linhas de <span class="nw">\(A\).</span></li><li>O <b class="cm">espaço das colunas</b>, <span class="nw">\(\col(A)\),</span> é o subespaço de \(\R^n\) gerado pelas colunas de <span class="nw">\(A\).</span></li></ul></div>
+<div class="box ex step"><span class="k">Exemplo</span><span class="nw">\(A=\begin{bmatrix}3&-1\\4&0\\-2&1\\5&2\end{bmatrix}\),</span> que é <span class="nw">\(4\times2\).</span>
+<p class="step">\(\lin(A)=L(\{(3,-1),(4,0),(-2,1),(5,2)\})\) é um subespaço de <span class="nw">\(\R^2\).</span></p>
+<p class="step">\(\col(A)=L(\{(3,4,-2,5),(-1,0,1,2)\})\) é um subespaço de <span class="nw">\(\R^4\).</span></p>
+</div>
+</div>
+<div>
+<div class="box ideia step"><span class="k">Multiplicar por um vetor é combinar colunas</span>
+\[\begin{bmatrix}3&-1\\4&0\\-2&1\\5&2\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=x\begin{bmatrix}3\\4\\-2\\5\end{bmatrix}+y\begin{bmatrix}-1\\0\\1\\2\end{bmatrix}\]</div>
+<div class="box prop step"><span class="k">Consequência</span>\(b\) pertence a \(\col(A)\) <b>se e só se</b> o sistema \(AX=b\) é <b>possível</b>.</div>
+<div class="box nota step"><span class="k">Os dois espaços vivem em sítios diferentes</span>Uma linha tem tantas entradas como colunas há na matriz, <span class="nw">\(m\).</span> Uma coluna tem tantas entradas como linhas há, <span class="nw">\(n\).</span> Só nas matrizes quadradas é que os dois são subespaços do mesmo <span class="nw">\(\R^n\).</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="nucleo-matriz" data-title="Núcleo de uma matriz" data-sec="Espaços associados a uma matriz">
+<div class="wrap">
+  <h2>Núcleo de uma matriz</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>O <b>núcleo</b> de uma matriz <span class="nw">\(A\),</span> <span class="nw">\(n\times m\),</span> é o conjunto das soluções do sistema homogéneo:
+\[\mathcal N(A)=\{X\in\R^m\colon AX=\mathbf 0\}.\]
+<a data-go="homogeneo" href="#homogeneo">Já vimos</a> que é um subespaço de <span class="nw">\(\R^m\).</span> A sua dimensão chama-se <b>nulidade</b> de <span class="nw">\(A\),</span> <span class="nw">\(\nul(A)\).</span></div>
+<div class="box ideia step"><span class="k">Duas leituras do núcleo</span>
+<ul><li>São os vetores que \(A\) transforma em zero.</li><li>São os coeficientes das combinações lineares das <b class="cm">colunas</b> que dão <span class="nw">\(\mathbf 0\).</span> Por isso, \(\mathcal N(A)=\{\mathbf 0\}\) quer dizer que as colunas são independentes.</li></ul></div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Pertence ao núcleo?</span><span class="nw">\(A=\begin{bmatrix}1&3&2&7\\2&6&1&2\\-2&-6&1&6\end{bmatrix}\).</span>
+<p class="step"><span class="nw">\(A\begin{bmatrix}-3\\1\\0\\0\end{bmatrix}=\begin{bmatrix}-3+3\\-6+6\\6-6\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix}\):</span> <span class="nw">\((-3,1,0,0)\in\mathcal N(A)\).</span></p>
+<p class="step"><span class="nw">\(A\begin{bmatrix}1\\0\\0\\0\end{bmatrix}=\begin{bmatrix}1\\2\\-2\end{bmatrix}\neq\mathbf 0\):</span> <span class="nw">\((1,0,0,0)\notin\mathcal N(A)\).</span></p>
+</div>
+<div class="box nota step"><span class="k">Sem fazer sistemas</span>Para saber se um vetor <b>dado</b> está no núcleo, basta multiplicar. Só para encontrar <b>todos</b> é que é preciso resolver <span class="nw">\(AX=\mathbf 0\).</span></div>
+<div class="box nota step"><span class="k">Outra notação</span>Também se escreve <span class="nw">\(\ker(A)\).</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="bases-associados" data-title="Uma eliminação, três bases" data-sec="Espaços associados a uma matriz">
+<div class="wrap">
+  <h2>Uma eliminação, três bases</h2>
+<p class="lead">Faz-se a eliminação em \(A\) até uma matriz em escada \(U\) (de preferência reduzida). Depois lê-se:</p>
+<div class="cols3">
+<div class="card" style="--c:var(--green)"><h3>Linhas</h3><p>As <b>linhas não nulas de \(U\)</b> são uma base de <span class="nw">\(\lin(A)\).</span></p><p class="small">As operações trocam linhas por combinações lineares delas: o espaço das linhas não muda, <span class="nw">\(\lin(A)=\lin(U)\).</span></p></div>
+<div class="card" style="--c:var(--blue)"><h3>Colunas</h3><p>As <b>colunas de \(A\)</b> nas posições dos pivots são uma base de <span class="nw">\(\col(A)\).</span></p><p class="small">Atenção: colunas de <span class="nw">\(A\),</span> e <b>não</b> de <span class="nw">\(U\).</span> As operações mudam o espaço das colunas.</p></div>
+<div class="card" style="--c:var(--accent)"><h3>Núcleo</h3><p>Resolve-se <span class="nw">\(UX=\mathbf 0\).</span> Sai <b>um vetor por cada variável livre</b>, e juntos são uma base de <span class="nw">\(\mathcal N(A)\).</span></p><p class="small">As operações não mudam as soluções do sistema: <span class="nw">\(\mathcal N(A)=\mathcal N(U)\).</span></p></div>
+</div>
+<div class="cols">
+<div class="box erro step"><span class="k">Porque é que não servem as colunas de <span class="nw">\(U\)?</span></span>
+\[A=\begin{bmatrix}1&1\\2&2\end{bmatrix}\xrightarrow{L_2-2L_1}U=\begin{bmatrix}1&1\\0&0\end{bmatrix}\]
+<span class="nw">\(\col(A)=L(\{(1,2)\})\),</span> mas a 1.ª coluna de \(U\) é <span class="nw">\((1,0)\),</span> que não está em <span class="nw">\(\col(A)\).</span></div>
+<div class="box ideia step"><span class="k">O que se mantém nas colunas</span>As <b>relações</b> entre elas: em \(A\) e em \(U\) a 2.ª coluna é igual à 1.ª. É por isso que a posição dos pivots diz que colunas de \(A\) fazem falta.</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="associados-passos" data-title="As três bases lado a lado" data-sec="Espaços associados a uma matriz" data-w="assoc">
+<div class="wrap">
+  <h2>As três bases lado a lado</h2>
+<div class="cols c46 mid">
+<div class="panel nosw">
+<div class="seg" data-out="pre"></div>
+<div class="seg" data-out="q"></div>
+<div class="painel-m" style="min-height:8.5em;gap:1em"><span class="par-m"><span class="ig"><i>A</i> =</span><span data-out="A"></span></span><span class="par-m"><span class="ig"><i>U</i> =</span><span data-out="U"></span></span></div>
+<p class="tiny muted">\(U\) é a escada de linhas reduzida de <span class="nw">\(A\).</span> Os pivots estão sublinhados.</p>
+</div>
+<div>
+<div class="readout" data-out="ro" style="min-height:14em"></div>
+<div class="box ideia step"><span class="k">Onde olhar</span><b class="cn">Linhas</b>: em <span class="nw">\(U\).</span> <b class="cm">Colunas</b>: os pivots em <span class="nw">\(U\),</span> os vetores em <span class="nw">\(A\).</span> <b>Núcleo</b>: nas colunas de \(U\) <b>sem</b> pivot.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="associados-exemplo" data-title="Exemplo completo" data-sec="Espaços associados a uma matriz">
+<div class="wrap">
+  <h2>Exemplo completo</h2>
+<div class="cols">
+<div class="box ex"><span class="k">1. Gauss–Jordan</span>
+<p>\(\begin{bmatrix}1&3&2&7\\2&6&1&2\\-2&-6&1&6\end{bmatrix}\) \(\xrightarrow{\substack{L_2-2L_1\\L_3+2L_1}}\begin{bmatrix}1&3&2&7\\0&0&-3&-12\\0&0&5&20\end{bmatrix}\)</p>
+<p class="step">\(\xrightarrow{\substack{-\frac13L_2\\\frac15L_3}}\begin{bmatrix}1&3&2&7\\0&0&1&4\\0&0&1&4\end{bmatrix}\) \(\xrightarrow{\substack{L_1-2L_2\\L_3-L_2}}\begin{bmatrix}1&3&0&-1\\0&0&1&4\\0&0&0&0\end{bmatrix}=U\)</p>
+<p class="step">Pivots na 1.ª e na 3.ª colunas.</p>
+</div>
+<div>
+<div class="box ex step"><span class="k">2. Linhas e colunas</span>
+<p class="step"><span class="nw">\(\lin(A)\):</span> \(\{\vd{(1,3,0,-1)},\ \vd{(0,0,1,4)}\}\) <span class="small muted">de \(U\)</span></p>
+<p class="step"><span class="nw">\(\col(A)\):</span> \(\{\az{(1,2,-2)},\ \az{(2,1,1)}\}\) <span class="small muted">1.ª e 3.ª colunas de \(A\)</span></p>
+</div>
+<div class="box ex step"><span class="k">3. Núcleo</span>
+<p class="step">\(x_1=-3x_2+x_4\) e <span class="nw">\(x_3=-4x_4\),</span> com \(x_2\) e \(x_4\) livres.</p>
+<p class="step">\(\begin{bmatrix}x_1\\x_2\\x_3\\x_4\end{bmatrix}=\begin{bmatrix}-3x_2+x_4\\x_2\\-4x_4\\x_4\end{bmatrix}=x_2\begin{bmatrix}-3\\1\\0\\0\end{bmatrix}+x_4\begin{bmatrix}1\\0\\-4\\1\end{bmatrix}\)</p>
+<p class="step"><span class="nw">\(\mathcal N(A)\):</span> \(\{(-3,1,0,0),\ (1,0,-4,1)\}\)</p>
+</div>
+</div>
+</div>
+<div class="box nota step"><span class="k">Confirmar</span>Multiplique \(A\) por cada vetor da base do núcleo: tem de dar <span class="nw">\(\mathbf 0\).</span> Por exemplo, na 1.ª linha, <span class="nw">\(1\cdot1+3\cdot0+2\cdot(-4)+7\cdot1=0\).</span></div>
+</div>
+</section>
+
+<section class="slide" data-id="teorema-dimensao" data-title="Teorema da dimensão" data-sec="Espaços associados a uma matriz">
+<div class="wrap">
+  <h2>Teorema da dimensão</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Proposição</span>As linhas e as colunas geram espaços com a <b>mesma dimensão</b>, que é o número de pivots:
+\[\dim(\lin(A))=\dim(\col(A))=\car(A).\]</div>
+<div class="box teo step"><span class="k">Teorema da dimensão</span>Se \(A\) é uma matriz <span class="nw">\(n\times m\),</span>
+\[\car(A)+\nul(A)=m.\]</div>
+<div class="box ideia step"><span class="k">Porquê</span>Cada uma das \(m\) incógnitas ou tem pivot (e conta para <span class="nw">\(\car(A)\))</span> ou é livre (e conta para <span class="nw">\(\nul(A)\)).</span> Não há mais nenhum caso.</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">No exemplo anterior</span>A matriz é <span class="nw">\(3\times4\),</span> \(\car(A)=2\) e <span class="nw">\(\nul(A)=2\):</span> <span class="nw">\(2+2=4\).</span></div>
+<div class="box ex step"><span class="k">2.º Exame ALG 2024/25</span>Uma matriz com \(6\) linhas tem \(\nul(A)=3\) e <span class="nw">\(\dim(\col(A))=5\).</span> Quantas colunas tem?
+<p class="step"><span class="nw">\(\car(A)=5\),</span> logo <span class="nw">\(m=5+3=8\).</span> O número de linhas não entra na conta.</p>
+</div>
+<div class="box ex step"><span class="k">Teste Modelo 2, 2026/27, ex. 7.c)</span>Se \(A\) é <span class="nw">\(3\times5\),</span> então <span class="nw">\(\dim(\mathcal N(A))\geq2\).</span> Verdadeiro?
+<p class="step">Há \(3\) linhas, logo \(\car(A)\leq3\) e <span class="nw">\(\nul(A)=5-\car(A)\geq2\).</span> É <b>verdadeiro</b>.</p>
+</div>
+<div class="box erro step"><span class="k">\(m\) é o número de colunas</span>É o erro mais frequente: somar e comparar com o número de linhas.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-associados" data-title="Exercício aleatório: linhas, colunas e núcleo" data-sec="Espaços associados a uma matriz" data-w="exassoc">
+<div class="wrap">
+  <h2>Exercício aleatório: linhas, colunas e núcleo</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="tiny muted">Confirme sempre que \(A\) vezes cada vetor da base do núcleo dá zero.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exame-associados" data-title="Exercício de avaliação: bases e teorema da dimensão" data-sec="Espaços associados a uma matriz">
+<div class="wrap">
+  <h2>Exercício de avaliação: bases e teorema da dimensão</h2>
+<div class="box erro"><span class="k">Teste Modelo 1, 2026/27, ex. 4</span>a) Determine uma base para o espaço das linhas, para o espaço das colunas e para o núcleo de <span class="nw">\(A\).</span> b) Indique a característica e a nulidade de \(A\) e verifique o teorema da dimensão. O vetor \(u=(1,3,0)\) pertence ao espaço das colunas de <span class="nw">\(A\)?</span>
+\[A=\begin{bmatrix}1&-2&0&3\\2&-4&1&4\\-1&2&1&-5\end{bmatrix}\]</div>
+<div class="cols">
+<div class="box ex"><span class="k">a)</span>
+<p>\(\begin{bmatrix}1&-2&0&3\\2&-4&1&4\\-1&2&1&-5\end{bmatrix}\) \(\xrightarrow{\substack{L_2-2L_1\\L_3+L_1}}\begin{bmatrix}1&-2&0&3\\0&0&1&-2\\0&0&1&-2\end{bmatrix}\) \(\xrightarrow{L_3-L_2}\begin{bmatrix}1&-2&0&3\\0&0&1&-2\\0&0&0&0\end{bmatrix}\)</p>
+<p class="step">Linhas: <span class="nw">\(\{(1,-2,0,3),(0,0,1,-2)\}\).</span></p>
+<p class="step">Colunas (1.ª e 3.ª de <span class="nw">\(A\)):</span> <span class="nw">\(\{(1,2,-1),(0,1,1)\}\).</span></p>
+<p class="step"><span class="nw">\(x_1=2x_2-3x_4\),</span> <span class="nw">\(x_3=2x_4\).</span> Núcleo: <span class="nw">\(\{(2,1,0,0),(-3,0,2,1)\}\).</span></p>
+</div>
+<div>
+<div class="box ex step"><span class="k">b)</span>
+<p class="step"><span class="nw">\(\car(A)=2\),</span> \(\nul(A)=2\) e <span class="nw">\(2+2=4\),</span> o número de colunas.</p>
+<p class="step">\(u\in\col(A)\) se for combinação linear de \((1,2,-1)\) e <span class="nw">\((0,1,1)\).</span></p>
+<p class="step">\(\alpha=1\) (1.ª entrada) e <span class="nw">\(2+\beta=3\),</span> logo <span class="nw">\(\beta=1\).</span> Na 3.ª: <span class="nw">\(-1+1=0\).</span> Confirma.</p>
+<p class="step"><b>Sim</b>: <span class="nw">\(u=(1,2,-1)+(0,1,1)\).</span></p>
+</div>
+<div class="box ideia step"><span class="k">Usar a base, e não as quatro colunas</span>Para ver se \(u\in\col(A)\) bastam os vetores da base: o sistema fica com duas incógnitas, em vez de quatro.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exame-associados-2" data-title="Exercício de exame: qual é a opção falsa?" data-sec="Espaços associados a uma matriz">
+<div class="wrap">
+  <h2>Exercício de exame: qual é a opção falsa?</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1.º Exame ALG 2024/25</span>Seja <span class="nw">\(A=\begin{bmatrix}-1&0&1&1\\0&1&0&1\\1&1&-1&0\end{bmatrix}\).</span> Qual das opções é <b>falsa</b>?
+<ol style="list-style:upper-alpha"><li>\((1,0,1,0)\) pertence ao núcleo de <span class="nw">\(A\).</span></li><li>\((2,2,1)\) pertence ao espaço das colunas de <span class="nw">\(A\).</span></li><li>O espaço das linhas de \(A\) tem dimensão <span class="nw">\(2\).</span></li><li>\((1,2,-1,1)\) pertence ao espaço das linhas de <span class="nw">\(A\).</span></li></ol></div>
+<div class="box ideia step"><span class="k">Por onde começar</span>Pelas mais baratas. A opção A é só uma multiplicação. A C precisa da eliminação, que depois ajuda na B e na D.</div>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step"><b>A.</b> <span class="nw">\(A\begin{bmatrix}1\\0\\1\\0\end{bmatrix}=\begin{bmatrix}-1+1\\0\\1-1\end{bmatrix}=\mathbf 0\).</span> Verdadeira.</p>
+<p class="step"><b>C.</b> \(\begin{bmatrix}-1&0&1&1\\0&1&0&1\\1&1&-1&0\end{bmatrix}\) <span class="nw">\(\xrightarrow{\substack{L_3+L_1\\L_3-L_2}}\begin{bmatrix}-1&0&1&1\\0&1&0&1\\0&0&0&0\end{bmatrix}\):</span> dois pivots. Verdadeira.</p>
+<p class="step"><b>D.</b> <span class="nw">\((1,2,-1,1)=-(-1,0,1,1)+2(0,1,0,1)\).</span> Verdadeira.</p>
+<p class="step"><b>B.</b> Base das colunas: \((-1,0,1)\) e <span class="nw">\((0,1,1)\).</span> Para dar \((2,2,\cdot)\) é preciso \(\alpha=-2\) e <span class="nw">\(\beta=2\),</span> e a 3.ª entrada fica <span class="nw">\(-2+2=0\neq1\).</span> <b>Falsa.</b></p>
+<p class="step">A resposta é a <b>B</b>.</p>
+</div>
+</div>
+<div class="box nota step"><span class="k">Do mesmo tipo, no Teste Modelo 2, 2026/27, ex. 5</span>Está em <a data-go="para-casa" href="#para-casa">Para casa</a>, com a solução.</div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-assoc" data-title="Perguntas rápidas: linhas, colunas e núcleo" data-sec="Espaços associados a uma matriz" data-w="mcq" data-set="ass">
+<div class="wrap">
+  <h2>Perguntas rápidas: linhas, colunas e núcleo</h2>
+  <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="equivalencias" data-title="Uma lista que continua a crescer" data-sec="Espaços associados a uma matriz">
+<div class="wrap">
+  <h2>Uma lista que continua a crescer</h2>
+<div class="cols">
+<div class="box prop"><span class="k">Para uma matriz <span class="nw">\(A\),</span> <span class="nw">\(n\times n\),</span> é tudo a mesma coisa</span>
+<ul><li>\(A\) é <a href="../matrizes/index.html#sec-inversa">invertível</a></li><li>\(\det(A)\neq0\)</li><li>\(\car(A)=n\)</li><li>\(AX=b\) é possível determinado, para qualquer \(b\)</li><li class="step"><b>\(\mathcal N(A)=\{\mathbf 0\}\)</b>, ou seja, \(\nul(A)=0\)</li><li class="step"><b>as colunas de \(A\) são linearmente independentes</b></li><li class="step"><b>as colunas de \(A\) são uma base de \(\R^n\)</b></li><li class="step"><b>as linhas de \(A\) são uma base de \(\R^n\)</b></li></ul>
+<p class="small">As quatro primeiras vêm da <a href="../determinantes/index.html#det-invertivel">lista do Tema 3</a>.</p></div>
+<div>
+<div class="box ideia step"><span class="k">Porque é que são todas iguais</span>Todas dizem que a matriz tem <b>\(n\) pivots</b>, um em cada linha e um em cada coluna.</div>
+<div class="box ex step"><span class="k">Aproveitar a lista</span><span class="nw">\(\det\begin{bmatrix}1&2\\3&5\end{bmatrix}=-1\neq0\).</span> Sem mais contas, ficamos a saber que:
+<ul><li>\(\{(1,2),(3,5)\}\) e \(\{(1,3),(2,5)\}\) são bases de <span class="nw">\(\R^2\);</span></li><li>só \(X=\mathbf 0\) verifica <span class="nw">\(AX=\mathbf 0\);</span></li><li>qualquer vetor de \(\R^2\) está em <span class="nw">\(\col(A)\).</span></li></ul></div>
+<div class="box nota step"><span class="k">E ainda falta</span>No <a href="../transformacoes-lineares/index.html#invertibilidade">Tema 5</a> junta-se mais uma linha a esta lista, e no <a href="../valores-vetores-proprios/index.html">Tema 6</a> outra.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.8: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.8</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 8 de 9</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quais são as três condições para \(W\) ser um subespaço?</div></div><div class="fc-b"><div><span class="nw">\(\mathbf 0\in W\),</span> fecho para a soma e fecho para o produto por escalares.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que retas e planos são subespaços?</div></div><div class="fc-b"><div>Só os que passam na origem.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é <span class="nw">\(L(S)\)?</span></div></div><div class="fc-b"><div>O conjunto de todas as combinações lineares dos elementos de <span class="nw">\(S\).</span> É um subespaço.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se sabe se <span class="nw">\(u\in L(S)\)?</span></div></div><div class="fc-b"><div>O sistema \(\alpha_1v_1+\cdots+\alpha_kv_k=u\) tem de ser possível.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que \(\{v_1,\dots,v_k\}\) é linearmente independente?</div></div><div class="fc-b"><div>Quando \(\alpha_1v_1+\cdots+\alpha_kv_k=\mathbf 0\) só com todos os coeficientes iguais a zero.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é uma base?</div></div><div class="fc-b"><div>Um conjunto linearmente independente que gera o espaço.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Dimensões de <span class="nw">\(\R^n\),</span> \(M_{n\times m}\) e <span class="nw">\(P_n\)?</span></div></div><div class="fc-b"><div><span class="nw">\(n\),</span> \(nm\) e <span class="nw">\(n+1\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Tenho \(n\) vetores num espaço de dimensão <span class="nw">\(n\).</span> O que falta para serem uma base?</div></div><div class="fc-b"><div>Basta serem independentes (ou gerarem o espaço).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quais são as colunas de <span class="nw">\(P_{CB}\)?</span></div></div><div class="fc-b"><div>As coordenadas, na base <span class="nw">\(C\),</span> dos vetores da base <span class="nw">\(B\).</span> <span class="nw">\((u)_C=P_{CB}(u)_B\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula \(P_{CB}\) em <span class="nw">\(\R^n\)?</span></div></div><div class="fc-b"><div>\([\,P_C\mid P_B\,]\to[\,\Id\mid P_{CB}\,]\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que vetores formam uma base de <span class="nw">\(\col(A)\)?</span></div></div><div class="fc-b"><div>As colunas de \(A\) nas posições dos pivots.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que diz o teorema da dimensão?</div></div><div class="fc-b"><div><span class="nw">\(\car(A)+\nul(A)=m\),</span> o número de colunas de <span class="nw">\(A\).</span></div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Subespaços</h3><p class="small"><span class="nw">\(\mathbf 0\in W\),</span> fecho para a soma e para o produto por escalares. Em <span class="nw">\(\R^n\):</span> soluções de sistemas homogéneos.</p></div>
+<div class="card" style="--c:var(--blue)"><h3>Combinações lineares</h3><p class="small">\(u\in L(S)\) se o sistema for <b>possível</b>. Vetores de \(S\) nas colunas, \(u\) à direita.</p></div>
+<div class="card" style="--c:var(--green)"><h3>Independência</h3><p class="small">Um pivot em <b>cada</b> coluna. Com \(n\) vetores em <span class="nw">\(\R^n\),</span> <span class="nw">\(\det\neq0\).</span> Mais de \(n\) vetores: dependentes.</p></div>
+<div class="card" style="--c:var(--green)"><h3>Base e dimensão</h3><p class="small">Base: independente e gera. <span class="nw">\(\dim(\R^n)=n\),</span> <span class="nw">\(\dim(M_{n\times m})=nm\),</span> <span class="nw">\(\dim(P_n)=n+1\).</span> Num subespaço: número de variáveis livres.</p></div>
+<div class="card" style="--c:var(--accent)"><h3>Mudança de base</h3><p class="small"><span class="nw">\((u)_C=P_{CB}(u)_B\),</span> <span class="nw">\(P_{BC}=P_{CB}^{-1}\),</span> <span class="nw">\([\,P_C\mid P_B\,]\to[\,\Id\mid P_{CB}\,]\).</span></p></div>
+<div class="card" style="--c:var(--purple)"><h3>Linhas, colunas e núcleo</h3><p class="small">Linhas não nulas de <span class="nw">\(U\);</span> colunas de \(A\) com pivot; um vetor por variável livre. <span class="nw">\(\car(A)+\nul(A)=m\).</span></p></div>
+</div>
+<div class="box nota step"><span class="k">O que vem a seguir</span>No <a href="../transformacoes-lineares/index.html">Tema 5</a> as matrizes passam a representar <b>transformações</b> do espaço, e o núcleo e o espaço das colunas ganham um significado geométrico.</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Mudança de base</span>Em <span class="nw">\(\R^2\),</span> <span class="nw">\(B=\{(1,0),(1,1)\}\),</span> \(C=\{(1,2),(0,1)\}\) e <span class="nw">\(D=\{(1,-1),(2,-1)\}\).</span> Calcule <span class="nw">\(P_{DB}\),</span> \(P_{CD}\) e <span class="nw">\(P_{CB}\),</span> e confirme que <span class="nw">\(P_{CB}=P_{CD}P_{DB}\).</span></div>
+<div class="box erro"><span class="k">Linhas, colunas e núcleo</span>Determine as três bases para
+\[\begin{bmatrix}1&-1&2\\2&1&1\\3&0&3\end{bmatrix}\qquad\begin{bmatrix}1&0&-2&0&3\\1&1&3&0&1\\2&1&1&-1&0\end{bmatrix}\]</div>
+<div class="box erro"><span class="k">Teste Modelo 2, 2026/27, ex. 5</span>Para <span class="nw">\(A=\begin{bmatrix}1&2&-1\\2&4&1\\-1&-2&2\\3&6&0\end{bmatrix}\),</span> determine as três bases e veja se \((0,3,1,3)\) e \((1,0,0,1)\) pertencem a <span class="nw">\(\col(A)\).</span></div>
+</div>
+<div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<p class="small"><span class="nw">\(P_{DB}=\begin{bmatrix}-1&-3\\1&2\end{bmatrix}\),</span> <span class="nw">\(P_{CD}=\begin{bmatrix}1&2\\-3&-5\end{bmatrix}\),</span> <span class="nw">\(P_{CB}=\begin{bmatrix}1&1\\-2&-1\end{bmatrix}\).</span></p>
+<p class="small">1.ª: linhas <span class="nw">\(\{(1,0,1),(0,1,-1)\}\),</span> colunas <span class="nw">\(\{(1,2,3),(-1,1,0)\}\),</span> núcleo <span class="nw">\(\{(-1,1,1)\}\).</span></p>
+<p class="small">2.ª: linhas <span class="nw">\(\{(1,0,-2,0,3),(0,1,5,0,-2),(0,0,0,1,4)\}\),</span> colunas 1, 2 e 4, núcleo <span class="nw">\(\{(2,-5,1,0,0),(-3,2,0,-4,1)\}\).</span></p>
+<p class="small">3.ª: linhas <span class="nw">\(\{(1,2,0),(0,0,1)\}\),</span> colunas <span class="nw">\(\{(1,2,-1,3),(-1,1,2,0)\}\),</span> núcleo <span class="nw">\(\{(-2,1,0)\}\).</span> O primeiro vetor pertence, o segundo não.</p></div>
+<div class="box ideia"><span class="k">Treinar</span><a data-go="aleatorio-combinacao" href="#aleatorio-combinacao">Pertence a <span class="nw">\(L(S)\)?</span></a>, <a data-go="aleatorio-independencia" href="#aleatorio-independencia">independência</a>, <a data-go="aleatorio-base" href="#aleatorio-base">bases</a>, <a data-go="aleatorio-mudanca" href="#aleatorio-mudanca">mudança de base</a> e <a data-go="aleatorio-associados" href="#aleatorio-associados">linhas, colunas e núcleo</a>.</div>
+<div class="box ex"><span class="k">Mais exercícios</span>Apontamentos de L. Cruz-Filipe e P. Engrácia, secções 2.1 a 2.5.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.9: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.9</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 9 de 9</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: as cores do ecrã, a forma de todas as soluções de um sistema e porque é que linhas e colunas têm a mesma dimensão.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="cores" data-title="As cores do ecrã" data-sec="Explorar em casa" data-w="rgb">
+<div class="wrap">
+  <h2>As cores do ecrã</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box ex"><span class="k">Cada cor é uma combinação linear</span>Um ponto do ecrã tem três luzes: vermelha, verde e azul. A cor é
+\[r\,(1,0,0)+g\,(0,1,0)+b\,(0,0,1),\]
+com <span class="nw">\(r\),</span> \(g\) e \(b\) entre \(0\) (apagada) e \(1\) (no máximo).</div>
+<div class="readout" data-out="ro" style="min-height:6em"></div>
+<div class="box ideia step"><span class="k">Outra base para as mesmas cores</span><span class="nw">\(\{(0,1,1),(1,0,1),(1,1,0)\}\),</span> isto é, ciano, magenta e amarelo, também é uma base de <span class="nw">\(\R^3\).</span> As coordenadas mudam, a cor não.</div>
+<div class="box nota step"><span class="k">As cores formam um subespaço?</span>Não. O preto é o vetor zero, mas o dobro de \((0{,}8;0;0)\) já não é uma cor possível: falha o fecho para o produto por escalares.</div>
+</div>
+<div class="panel nosw">
+<div data-out="cor" style="height:26vh;border-radius:14px;border:1px solid var(--line)"></div>
+<div class="ctrl" style="flex-direction:column;align-items:stretch"><label>vermelho \(r\) <input type="range" min="0" max="1" step="0.05" value="0.9" data-in="r" aria-label="Vermelho"></label><label>verde \(g\) <input type="range" min="0" max="1" step="0.05" value="0.6" data-in="g" aria-label="Verde"></label><label>azul \(b\) <input type="range" min="0" max="1" step="0.05" value="0.2" data-in="b" aria-label="Azul"></label></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="todas-solucoes" data-title="A forma de todas as soluções" data-sec="Explorar em casa" data-w="afim">
+<div class="wrap">
+  <h2>A forma de todas as soluções de \(AX=b\)</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box teo"><span class="k">Proposição</span>Se \(X_0\) é <b>uma</b> solução de <span class="nw">\(AX=b\),</span> então <b>todas</b> as soluções são
+\[X=X_0+N,\qquad\text{com }N\in\mathcal N(A).\]</div>
+<div class="box ideia step"><span class="k">Porquê</span>Se \(AX=b\) e <span class="nw">\(AX_0=b\),</span> então <span class="nw">\(A(X-X_0)=b-b=\mathbf 0\):</span> a diferença está no núcleo. E somar um vetor do núcleo não altera nada: <span class="nw">\(A(X_0+N)=b+\mathbf 0\).</span></div>
+<div class="readout" data-out="ro" style="min-height:6em"></div>
+<div class="box ideia step"><span class="k">A imagem a reter</span>As soluções de \(AX=b\) são o núcleo <b>deslocado</b>: uma reta ou um plano paralelos a um subespaço. Só passam na origem quando <span class="nw">\(b=\mathbf 0\).</span></div>
+</div>
+<div class="panel nosw">
+<svg class="pl" style="--plw:50vh" viewBox="0 0 400 400" aria-label="Reta de soluções paralela ao núcleo"></svg>
+<div class="ctrl"><label>\(t\) <input type="range" min="-2.5" max="2.5" step="0.25" value="1" data-in="t" aria-label="Parâmetro t"></label><span class="tiny muted">\(t\) escolhe o vetor \(N=t(-2,1)\) do núcleo.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-dimensoes" data-title="Porque é que linhas e colunas têm a mesma dimensão" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Porque é que linhas e colunas têm a mesma dimensão</h2>
+<div class="cols">
+<div>
+<div class="box ideia"><span class="k">Parece uma coincidência</span>Numa matriz <span class="nw">\(3\times100\),</span> as linhas são três vetores de \(\R^{100}\) e as colunas são cem vetores de <span class="nw">\(\R^3\).</span> No entanto, <span class="nw">\(\dim(\lin(A))=\dim(\col(A))\).</span></div>
+<div class="box teo step"><span class="k">Linhas</span>Numa matriz em escada <span class="nw">\(U\),</span> as linhas não nulas são independentes: cada pivot tem zeros por baixo, por isso nenhuma linha é combinação linear das seguintes. Como <span class="nw">\(\lin(A)=\lin(U)\),</span>
+\[\dim(\lin(A))=\text{número de pivots}.\]</div>
+</div>
+<div>
+<div class="box teo step"><span class="k">Colunas</span>Uma relação \(x_1C_1+\cdots+x_mC_m=\mathbf 0\) entre as colunas de \(A\) é uma solução de <span class="nw">\(AX=\mathbf 0\).</span> As operações não mudam as soluções, logo as colunas de \(A\) e as de \(U\) têm <b>exatamente as mesmas relações</b>.</div>
+<div class="box ideia step"><span class="k">E em \(U\) é fácil</span>As colunas com pivot são independentes, e cada uma das outras é combinação linear das que têm pivot e estão antes dela. Em \(A\) acontece o mesmo, nas mesmas posições:
+\[\dim(\col(A))=\text{número de pivots}.\]</div>
+<div class="box nota step"><span class="k">Consequência</span><span class="nw">\(\car(A)=\car(A^T)\),</span> porque transpor troca as linhas com as colunas.</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* perguntas rápidas: [enunciado, opções, índice da certa, explicação] */
+Object.assign(MCQS,{
+ ind:[
+  ["\\((3,1)\\) é combinação linear de \\((1,0)\\) e \\((1,1)\\) com que coeficientes?", ["\\(2\\) e \\(1\\)", "\\(3\\) e \\(1\\)", "\\(1\\) e \\(2\\)", "não é combinação linear"], 0, "\\(2(1,0)+1(1,1)=(3,1)\\)."],
+  ["\\(L(\\{(1,2,-1),(-2,-4,2)\\})\\) é…", ["um plano de \\(\\R^3\\)", "uma reta de \\(\\R^3\\)", "só a origem", "\\(\\R^3\\)"], 1, "O segundo vetor é \\(-2\\) vezes o primeiro: não acrescenta nada."],
+  ["Para saber se \\(u\\) pertence a \\(L(\\{v_1,v_2\\})\\) escreve-se o sistema \\(\\alpha v_1+\\beta v_2=u\\). A resposta é «sim» quando o sistema é…", ["determinado", "indeterminado", "homogéneo", "possível"], 3, "Tanto faz haver uma ou várias maneiras: o que é preciso é haver alguma."],
+  ["Um conjunto com \\(5\\) vetores de \\(\\R^4\\)…", ["é sempre linearmente dependente", "é sempre linearmente independente", "gera sempre \\(\\R^4\\)", "pode ser independente ou dependente"], 0, "Uma matriz \\(4\\times5\\) tem no máximo \\(4\\) pivots. E não tem de gerar \\(\\R^4\\): podem estar todos na mesma reta."],
+  ["\\(\\{(1,0,0),(0,1,0),(1,1,k)\\}\\) é linearmente independente…", ["para todo o \\(k\\)", "só para \\(k=1\\)", "se e só se \\(k\\neq0\\)", "para nenhum \\(k\\)"], 2, "O determinante é \\(k\\)."],
+  ["Com três vetores de \\(\\R^3\\) nas colunas, a eliminação de Gauss deu dois pivots, na 1.ª e na 2.ª colunas. Então…", ["os três vetores são independentes", "o terceiro é combinação linear dos dois primeiros", "os dois primeiros são múltiplos um do outro", "os três geram \\(\\R^3\\)"], 1, "A coluna sem pivot corresponde a um vetor que se escreve à custa dos anteriores."],
+  ["Se \\(\\{v_1,v_2,v_3\\}\\) é linearmente independente, então \\(\\{v_1,v_2\\}\\)…", ["também é linearmente independente", "é linearmente dependente", "pode ser uma coisa ou outra", "gera o mesmo que os três"], 0, "Uma relação entre \\(v_1\\) e \\(v_2\\) seria também uma relação entre os três, com coeficiente \\(0\\) em \\(v_3\\)."],
+  ["\\(\\{1+x,\\ 1-x,\\ 2\\}\\), em \\(P_2\\), é…", ["linearmente independente", "linearmente dependente", "um subespaço", "um conjunto que gera \\(P_2\\)"], 1, "\\((1+x)+(1-x)=2\\)."]],
+ bas:[
+  ["Qual é a dimensão de \\(M_{3\\times2}\\)?", ["\\(5\\)", "\\(6\\)", "\\(3\\)", "\\(9\\)"], 1, "São \\(3\\cdot2=6\\) entradas."],
+  ["Qual é a dimensão de \\(P_6\\)?", ["\\(6\\)", "\\(7\\)", "\\(5\\)", "infinita"], 1, "\\(1,x,x^2,\\dots,x^6\\) são \\(7\\) polinómios."],
+  ["Na base \\(B=\\{(1,1),(1,-1)\\}\\), as coordenadas de \\((4,2)\\) são…", ["\\((4,2)\\)", "\\((2,4)\\)", "\\((3,1)\\)", "\\((1,3)\\)"], 2, "\\(3(1,1)+1(1,-1)=(4,2)\\)."],
+  ["Se \\((u)_B=(2,-3)\\) e \\(B=\\{(1,2),(0,1)\\}\\), então \\(u\\) é…", ["\\((2,1)\\)", "\\((2,-3)\\)", "\\((2,7)\\)", "\\((-1,2)\\)"], 0, "\\(2(1,2)-3(0,1)=(2,4-3)=(2,1)\\)."],
+  ["Três vetores independentes de \\(\\R^4\\)…", ["formam uma base de \\(\\R^4\\)", "geram \\(\\R^4\\)", "formam uma base do subespaço que geram", "são impossíveis"], 2, "São independentes e geram \\(L(\\{v_1,v_2,v_3\\})\\), que tem dimensão \\(3\\). Para gerar \\(\\R^4\\) eram precisos quatro."],
+  ["O subespaço \\(\\{(x,y,z)\\colon x=0\\}\\) de \\(\\R^3\\) tem dimensão…", ["\\(0\\)", "\\(1\\)", "\\(2\\)", "\\(3\\)"], 2, "Há uma equação e duas variáveis livres, \\(y\\) e \\(z\\). Uma base é \\(\\{(0,1,0),(0,0,1)\\}\\)."],
+  ["Para mostrar que três polinómios de \\(P_2\\) formam uma base, basta…", ["mostrar que são diferentes", "mostrar que são independentes", "mostrar que têm graus diferentes de zero", "calcular as suas raízes"], 1, "\\(\\dim(P_2)=3\\): com três elementos, a independência chega."],
+  ["O subespaço de \\(\\R^3\\) gerado por \\((1,1,0)\\), \\((1,0,1)\\) e \\((2,1,1)\\) tem dimensão…", ["\\(1\\)", "\\(2\\)", "\\(3\\)", "\\(0\\)"], 1, "O terceiro é a soma dos outros dois. Os dois primeiros são independentes."]],
+ ass:[
+  ["\\(A\\) é uma matriz \\(4\\times6\\). O núcleo de \\(A\\) é um subespaço de…", ["\\(\\R^4\\)", "\\(\\R^6\\)", "\\(\\R^{24}\\)", "\\(M_{4\\times6}\\)"], 1, "O núcleo é formado por vetores \\(X\\) que se podem multiplicar por \\(A\\): têm \\(6\\) entradas."],
+  ["\\(A\\) é \\(5\\times7\\) e tem \\(4\\) pivots. Então \\(\\nul(A)\\) é…", ["\\(1\\)", "\\(3\\)", "\\(4\\)", "\\(2\\)"], 1, "\\(7-4=3\\). O que conta é o número de colunas."],
+  ["\\(A\\) é \\(5\\times7\\) e tem \\(4\\) pivots. O espaço das colunas é…", ["um subespaço de \\(\\R^5\\) com dimensão \\(4\\)", "um subespaço de \\(\\R^7\\) com dimensão \\(4\\)", "um subespaço de \\(\\R^5\\) com dimensão \\(5\\)", "igual ao espaço das linhas"], 0, "As colunas têm \\(5\\) entradas, e a dimensão é o número de pivots."],
+  ["A eliminação de \\(A\\) deu \\(U\\), com pivots na 1.ª e na 2.ª colunas. Uma base de \\(\\col(A)\\) é formada…", ["pela 1.ª e pela 2.ª colunas de \\(U\\)", "pela 1.ª e pela 2.ª colunas de \\(A\\)", "pelas linhas não nulas de \\(U\\)", "pelas duas primeiras linhas de \\(A\\)"], 1, "A posição vem de \\(U\\), mas os vetores são os de \\(A\\)."],
+  ["\\(AX=b\\) é possível exatamente quando…", ["\\(b\\) pertence ao núcleo de \\(A\\)", "\\(b\\) pertence ao espaço das linhas de \\(A\\)", "\\(b\\) pertence ao espaço das colunas de \\(A\\)", "\\(b=\\mathbf 0\\)"], 2, "\\(AX\\) é uma combinação linear das colunas de \\(A\\)."],
+  ["Se \\(A\\) é \\(n\\times n\\) e \\(\\mathcal N(A)=\\{\\mathbf 0\\}\\), então…", ["\\(A\\) é invertível", "\\(A\\) não é invertível", "\\(A=\\Id\\)", "\\(\\det(A)=0\\)"], 0, "Sem variáveis livres há \\(n\\) pivots, logo \\(A\\) é invertível."],
+  ["Qual destes vetores pertence ao núcleo de \\(\\begin{bmatrix}1&-1&2\\\\0&1&1\\end{bmatrix}\\)?", ["\\((1,1,0)\\)", "\\((3,1,1)\\)", "\\((-3,-1,1)\\)", "\\((0,0,1)\\)"], 2, "\\(-3+1+2=0\\) e \\(-1+1=0\\)."],
+  ["Pode uma matriz \\(3\\times5\\) ter nulidade \\(1\\)?", ["Sim, sempre", "Sim, se tiver três pivots", "Não", "Só se tiver uma linha nula"], 2, "Obrigava a \\(\\car(A)=4\\), e só há três linhas."]]});
+
+/* treinos de classificação */
+Object.assign(BANCOS,{
+ sub:{ops:["é subespaço", "falta o zero", "falha a soma", "falha o produto por escalares"],it:[
+  ["\\(\\{(x,y)\\in\\R^2\\colon 2x-y=0\\}\\)", 0, "É uma reta que passa na origem, ou seja, o conjunto das soluções de um sistema homogéneo. (Exercício de avaliação 4, 2026/27, ex. 2)"],
+  ["\\(\\{(x,y)\\in\\R^2\\colon y=x+1\\}\\)", 1, "\\((0,0)\\) não verifica \\(0=0+1\\). É uma reta que não passa na origem."],
+  ["\\(\\{(x,y)\\in\\R^2\\colon y\\geq0\\}\\)", 3, "\\((0,1)\\) está no conjunto, mas \\(-1\\cdot(0,1)=(0,-1)\\) não. (A soma não falha: somar dois números não negativos dá um número não negativo.)"],
+  ["\\(\\{(x,y)\\in\\R^2\\colon xy=0\\}\\)", 2, "É a união dos dois eixos. \\((1,0)\\) e \\((0,1)\\) estão lá, mas a soma \\((1,1)\\) não."],
+  ["\\(\\{(x,y,z)\\in\\R^3\\colon x+y-2z=0\\}\\)", 0, "É um plano que passa na origem."],
+  ["\\(\\{(x,y,z)\\in\\R^3\\colon x+y+z=1\\}\\)", 1, "\\(0+0+0\\neq1\\). É um plano que não passa na origem."],
+  ["\\(\\{(x,y,z)\\in\\R^3\\colon x=2z\\ \\text{ e }\\ y=0\\}\\)", 0, "São as soluções do sistema homogéneo \\(x-2z=0\\), \\(y=0\\): uma reta que passa na origem."],
+  ["\\(\\{(a,b,a+b)\\colon a,b\\in\\R\\}\\)", 0, "É o mesmo que dizer \\(z=x+y\\), ou seja, \\(x+y-z=0\\): um plano que passa na origem."],
+  ["\\(\\{(x,y)\\in\\R^2\\colon x \\text{ e } y \\text{ são inteiros}\\}\\)", 3, "\\((1,1)\\) está no conjunto, mas \\(\\frac12(1,1)\\) não. A soma de inteiros é sempre inteira, por isso a soma não falha."],
+  ["\\(\\{(x,y)\\in\\R^2\\colon |x|=|y|\\}\\)", 2, "São as retas \\(y=x\\) e \\(y=-x\\) juntas. \\((1,1)\\) e \\((1,-1)\\) estão lá, mas a soma \\((2,0)\\) não."],
+  ["\\(\\{p\\in P_2\\colon p(1)=0\\}\\)", 0, "Se \\(p(1)=q(1)=0\\), então \\((p+q)(1)=0\\) e \\((\\alpha p)(1)=0\\). O polinómio \\(0\\) também verifica. (Teste Modelo 1, 2026/27, ex. 3)"],
+  ["\\(\\{p\\in P_2\\colon p(0)=1\\}\\)", 1, "O polinómio \\(0\\) vale \\(0\\) em \\(x=0\\), e não \\(1\\)."],
+  ["As matrizes \\(2\\times2\\) com <a href=\"../matrizes/index.html#traco\">traço</a> igual a \\(0\\)", 0, "\\(\\operatorname{tr}(A+B)=\\operatorname{tr}(A)+\\operatorname{tr}(B)=0\\) e \\(\\operatorname{tr}(\\alpha A)=\\alpha\\operatorname{tr}(A)=0\\)."],
+  ["As matrizes \\(2\\times2\\) com \\(\\det(A)=0\\)", 2, "\\(\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}\\) e \\(\\begin{bmatrix}0&0\\\\0&1\\end{bmatrix}\\) têm determinante \\(0\\), mas a soma é a identidade."],
+  ["As matrizes \\(2\\times2\\) invertíveis", 1, "A matriz nula não é invertível."],
+  ["As matrizes \\(2\\times2\\) triangulares superiores", 0, "Somando ou multiplicando por um número, o zero no canto inferior esquerdo mantém-se."],
+  ["As funções \\(f\\colon\\R\\to\\R\\) com \\(f(0)=2\\)", 1, "A função nula vale \\(0\\) em \\(x=0\\)."],
+  ["As funções \\(f\\colon\\R\\to\\R\\) com \\(f(3)=0\\)", 0, "Se \\(f(3)=g(3)=0\\), então \\((f+g)(3)=0\\) e \\((\\alpha f)(3)=0\\)."],
+  ["As funções \\(f\\colon\\R\\to\\R\\) com \\(f(x)\\geq0\\) para todo o \\(x\\)", 3, "\\(f(x)=x^2\\) está no conjunto, mas \\(-f\\) não."]]}});
+
+const nz=m=>{let x=0;while(!x)x=rnd(2*m+1)-m;return x};
+const GR=['\\alpha','\\beta','\\gamma','\\delta'];
+/* mistura as linhas de uma matriz em escada com operações elementares inteiras */
+function mistura(R,lim){for(let t=0;t<200;t++){let M=R.map(r=>r.slice());const n=M.length;for(let i=1;i<n;i++)for(let j=0;j<i;j++){const f=rnd(5)-2;M[i]=M[i].map((x,k)=>x+f*R[j][k])}
+    const f=rnd(3)-1;if(n>2&&f)M[0]=M[0].map((x,k)=>x+f*R[1][k]);if(Math.random()<.5)M=shuf(M);
+    if(maxAbs(M)<=lim&&M.every(r=>r.some(x=>x))&&M.every((r,i)=>M.every((q,j)=>j<=i||(r.some((x,k)=>x!==q[k])&&r.some((x,k)=>x!==-q[k])))))return M}return null}
+const simples=(e,lim)=>e.ch.every(c=>c.M.every(r=>r.every(x=>{x=toQ(x);return Math.abs(x.n)<=lim&&x.d<=3})));
+const trM=M=>M[0].map((_,j)=>M.map(r=>r[j]));
+const comBarra=(M,b)=>M.map((r,i)=>r.concat([b[i]]));
+const INT=v=>v.every(x=>toQ(x).d===1);
+/* quadrícula de uma base do plano */
+function malha(P,a,b,cor,op){const st='stroke:'+cor+';stroke-width:1;opacity:'+(op||.4);for(let k=-14;k<=14;k++){P.line(a,st,null,[k*b[0],k*b[1]]);P.line(b,st,null,[k*a[0],k*a[1]])}}
+/* α v1 seguido de β v2, e a soma */
+const mais=(p,q)=>[p[0]+q[0],p[1]+q[1]],vez=(k,p)=>[k*p[0],k*p[1]];
+const coefT=(c,v,pri)=>{const t=lcT([c],[v]);return t==='0'?(pri?'0\\,'+v:'+0\\,'+v):(pri||t[0]==='-'?t:'+'+t)};
+const dt=x=>dT(Math.round(x*100)/100,2).replace(/(\{,\}\d*?)0+$/,'$1').replace(/\{,\}$/,'').replace(/^-0$/,'0');
+const coefD=(c,v,pri)=>(c<0?'-':pri?'':'+')+(Math.abs(c)===1?'':dt(Math.abs(c))+'\\,')+v;
+const ptT=p=>p.every(x=>Math.abs(x-Math.round(x))<1e-9)?'('+p.map(x=>dt(x)).join(',')+')':'('+dt(p[0])+';\\,'+dt(p[1])+(p.length>2?';\\,'+dt(p[2]):'')+')';
+/* afasta a etiqueta de uma seta com puxador */
+const LO=q=>{const L=Math.hypot(...q)||1;return[q[0]/L*11,-q[1]/L*11]};
+
+/* capa: combinações lineares de dois vetores */
+W.capa={init(s){const P=PlaneB($('svg',s),[-5,6,-5,6]),cap=$('[data-out=cap]',s),a=[2,1],b=[-1,1],F=[[1,2],[2,-1],[-1,1],[1,1]];let k=0,stop=null,tm=0;
+  const TX=['\\(u=v_1+2v_2=(0,3)\\): um passo igual a \\(v_1\\) e dois iguais a \\(v_2\\).','\\(u=2v_1-v_2=(5,1)\\): com um coeficiente negativo anda-se para trás.','\\(u=-v_1+v_2=(-3,0)\\).','\\(u=v_1+v_2=(1,2)\\). Com só dois vetores chega-se a qualquer ponto do plano.'];
+  function dr(x,y){P.clear();malha(P,a,b,'var(--muted)',.28);const p=vez(x,a),q=vez(y,b),u=mais(p,q);P.arrow([0,0],a,'var(--blue)',3.4,'v₁',null,[0,16]);P.arrow([0,0],b,'var(--accent)',3.4,'v₂',null,[-14,0]);
+    P.seg([0,0],p,'stroke:var(--blue);stroke-width:2.2;stroke-dasharray:6 5');P.seg(p,u,'stroke:var(--accent);stroke-width:2.2;stroke-dasharray:6 5');P.arrow([0,0],u,'var(--ink)',3,'u')}
+  function passo(){const n=(k+1)%4,p=F[k],q=F[n];stop=animate(1500,x=>{const e=ease(x);dr(p[0]+(q[0]-p[0])*e,p[1]+(q[1]-p[1])*e)},()=>{k=n;setTeX(cap,TX[k]);tm=setTimeout(passo,3800)})}
+  dr(...F[0]);setTeX(cap,TX[0]);s._enter=()=>{clearTimeout(tm);if(!RM)tm=setTimeout(passo,3400)};s._leave=()=>{clearTimeout(tm);stop&&stop();k=0;dr(...F[0]);setTeX(cap,TX[0])}}};
+
+/* soma e produto por escalares */
+W.soma={init(s){const P=PlaneB($('svg',s),[-6,8,-6,8]),I=$('[data-in=a]',s),lb=$('[data-out=lb]',s),ro=$('[data-out=ro]',s);let u=[3,1],v=[1,3],op='s';
+  function dr(){P.clear();const a=+I.value;if(op==='s'){const w=mais(u,v);P.path([[0,0],u,w,v],'fill:var(--teal);fill-opacity:.1;stroke:var(--muted);stroke-width:1.3;stroke-dasharray:5 4',null,true);P.arrow([0,0],w,'var(--ink)',3.4,'u+v')}
+    else{P.line(u,'stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 5');P.arrow([0,0],vez(a,u),'var(--ink)',3.4,Math.abs(a)>.1&&Math.abs(a-1)>.1?'αu':'',null,[0,18])}
+    P.arrow([0,0],u,'var(--blue)',3.2,'u',null,LO(u));P.handle(u);if(op==='s'){P.arrow([0,0],v,'var(--accent)',3.2,'v',null,LO(v));P.handle(v)}
+    setTeX(ro,op==='s'?'\\(u='+ptT(u)+'\\), \\(\\ v='+ptT(v)+'\\)<br>\\(u+v='+ptT(mais(u,v))+'\\)':'\\(u='+ptT(u)+'\\), \\(\\ \\alpha='+dt(a)+'\\)<br>\\(\\alpha u='+ptT(vez(a,u))+'\\)'+(a===0?'<br>Com \\(\\alpha=0\\) fica o vetor zero.':a<0?'<br>\\(\\alpha\\) negativo: sentido contrário.':''))}
+  dragPts(P,[{get:()=>u,set:p=>{u=p}},{get:()=>v,set:p=>{v=p},off:()=>op!=='s'}],dr,.5);segBtns($('[data-out=pre]',s),[['s','\\(u+v\\)'],['m','\\(\\alpha u\\)']],k=>{op=k;lb.style.visibility=k==='s'?'hidden':'';dr()});lb.style.visibility='hidden';I.addEventListener('input',dr);dr()}};
+
+/* fechos em conjuntos do plano */
+W.subesp={init(s){const P=PlaneB($('svg',s),[-6,6,-6,6]),I=$('[data-in=a]',s),ro=$('[data-out=ro]',s),AZ='var(--blue)',ar=(d,p)=>P.line(d,'stroke:'+AZ+';stroke-width:5;opacity:.45',null,p),reg=pts=>P.path(pts,'fill:'+AZ+';fill-opacity:.16;stroke:none',null,true);const r2=x=>Math.round(x*100)/100;
+  const C={a:{l:'\\(x+y=0\\)',pr:p=>{const t=r2((p[0]-p[1])/2);return[t,-t]},in:p=>Math.abs(p[0]+p[1])<1e-6,d:()=>ar([1,-1]),u:[2,-2],v:[-1,1],f:'<b class="good">É subespaço</b>: uma reta que passa na origem.'},
+    b:{l:'\\(-x+y=3\\)',pr:p=>{const t=r2((p[0]+p[1]-3)/2);return[t,r2(t+3)]},in:p=>Math.abs(p[1]-p[0]-3)<1e-6,d:()=>ar([1,1],[0,3]),u:[-1,2],v:[-2,1],c:[[-1,2],[-2,1],-1],f:'<b class="bad">Não é subespaço</b>: nem sequer tem o zero.'},
+    c:{l:'\\(xy\\geq0\\)',pr:p=>p[0]*p[1]>=0?p:Math.abs(p[0])>Math.abs(p[1])?[p[0],0]:[0,p[1]],in:p=>p[0]*p[1]>=-1e-6,d:()=>{reg([[0,0],[9,0],[9,9],[0,9]]);reg([[0,0],[-9,0],[-9,-9],[0,-9]])},u:[1,2],v:[2,1],c:[[1,3],[-3,-1],-1],f:'<b class="bad">Não é subespaço</b>: falha a soma.'},
+    d:{l:'\\(y\\geq0\\)',pr:p=>[p[0],Math.max(0,p[1])],in:p=>p[1]>=-1e-6,d:()=>reg([[-9,0],[9,0],[9,9],[-9,9]]),u:[2,1],v:[-1,2],c:[[2,1],[-1,2],-1],f:'<b class="bad">Não é subespaço</b>: falha o produto por números negativos.'},
+    e:{l:'\\(x^2+y^2\\leq9\\)',pr:p=>{const L=Math.hypot(p[0],p[1]);return L<=3?p:[r2(p[0]*2.99/L),r2(p[1]*2.99/L)]},in:p=>p[0]*p[0]+p[1]*p[1]<=9+1e-6,d:()=>S('circle',{cx:P.X(0),cy:P.Y(0),r:3*P.U,style:'fill:'+AZ+';fill-opacity:.16;stroke:'+AZ+';stroke-width:1.5'},P.dyn),u:[1,1],v:[1,-.5],c:[[2,1],[1,2],2],f:'<b class="bad">Não é subespaço</b>: falham os dois fechos.'}};
+  let c=C.a,u=c.u,v=c.v;const sn=o=>o?'<span class="good">está em W</span>':'<span class="bad">não está em W</span>';
+  function dr(){P.clear();c.d();const a=+I.value,w=mais(u,v),z=vez(a,u),o1=c.in(w),o2=c.in(z);P.path([u,w,v],'stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4');P.arrow([0,0],w,o1?'var(--green)':'var(--red)',3.2,'u+v',null,c.d&&(c===C.a)?[14,-14]:[0,-4]);P.arrow([0,0],z,o2?'var(--green)':'var(--red)',2.4,Math.abs(a-1)<.1||Math.abs(a)<.1?'':'αu',null,c===C.a?[-16,20]:[0,14]);P.arrow([0,0],u,'var(--blue)',3.2,'u',null,LO(u));P.arrow([0,0],v,'var(--accent)',3.2,'v',null,LO(v));P.handle(u);P.handle(v);
+    setTeX(ro,'Zero: '+sn(c.in([0,0]))+'<br>\\(u+v='+ptT(w)+'\\): '+sn(o1)+'<br>\\(\\alpha u='+dt(a)+'\\cdot'+ptT(u)+'='+ptT(z)+'\\): '+sn(o2)+'<br>'+c.f)}
+  segBtns($('[data-out=pre]',s),Object.keys(C).map(k=>[k,C[k].l]),k=>{c=C[k];u=c.u;v=c.v;dr();$('[data-act=contra]',s).disabled=!c.c});
+  dragPts(P,[{get:()=>u,set:p=>{u=c.pr(p)}},{get:()=>v,set:p=>{v=c.pr(p)}}],dr,.5);I.addEventListener('input',dr);const bc=$('[data-act=contra]',s);bc.disabled=true;bc.addEventListener('click',()=>{if(!c.c)return;u=c.c[0];v=c.c[1];I.value=c.c[2];dr()});dr()}};
+
+/* cubo de arestas [-r,r]³ */
+function cubo(V,r,cor){const K=[-r,r],st='stroke:'+cor+';stroke-width:1.4;opacity:.55';for(const a of K)for(const b of K){V.ln([-r,a,b],[r,a,b],st);V.ln([a,-r,b],[a,r,b],st);V.ln([a,b,-r],[a,b,r],st)}
+  V.poly([[-r,-r,-r],[r,-r,-r],[r,r,-r],[-r,r,-r]],'fill:'+cor+';fill-opacity:.07')}
+/* reta pela origem recortada pelo cubo */
+const reta3=(V,d,r,cor,w,p)=>{const m=Math.max(...d.map(Math.abs)),k=r/m;p=p||[0,0,0];V.ln(add3(p,mul3(-k,d)),add3(p,mul3(k,d)),'stroke:'+cor+';stroke-width:'+(w||4)+';stroke-linecap:round;opacity:.55')};
+
+W.sub3={init(s){const V=View3D($('svg',s),62,{btn:$('[data-act=spin]',s),az:-.9,el:.35}),ro=$('[data-out=ro]',s),AZ='var(--blue)';let k='p';
+  const TX={o:['\\{(0,0,0)\\}','Só o vetor zero. Qualquer soma e qualquer múltiplo voltam a dar zero.',1],r:['\\{t(2,1,1)\\colon t\\in\\R\\}','Todos os múltiplos de \\((2,1,1)\\): uma reta que passa na origem.',1],p:['\\{(x,y,z)\\colon x-y-z=0\\}','\\(u=(1,1,0)\\) e \\(v=(1,0,1)\\) estão no plano, e a soma \\((2,1,1)\\) também: \\(2-1-1=0\\).',1],e:['\\R^3','O espaço todo: não há por onde sair.',1],f:['\\{(x,y,z)\\colon x-y-z=1\\}','Este plano não passa na origem. \\(u=(1,0,0)\\) e \\(v=(1,\\frac12,-\\frac12)\\) estão no plano, mas \\(u+v=(2,\\frac12,-\\frac12)\\) não: \\(2-\\frac12+\\frac12=2\\).',0]};
+  V.draw=()=>{V.clear();V.axes(2.4);const O=[0,0,0];if(k==='o')V.dot(O,AZ,8);if(k==='r'){reta3(V,[2,1,1],2,AZ,5);V.arr([1.4,.7,.7],AZ,3,'u')}
+    if(k==='p'||k==='f'){plano3(V,[1,-1,-1,k==='p'?0:1],2,AZ,.2);const u=k==='p'?[1,1,0]:[1,0,0],v=k==='p'?[1,0,1]:[1,.5,-.5],w=add3(u,v);V.path([u,w,v],'stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4');V.arr(u,AZ,3,'u');V.arr(v,'var(--accent)',3,'v');V.arr(w,k==='p'?'var(--green)':'var(--red)',3,'u+v')}
+    if(k==='e')cubo(V,1.7,AZ);V.dot(O,'var(--ink)',4)};
+  function txt(){const t=TX[k];setTeX(ro,'\\(W='+t[0]+'\\)<br>'+t[1]+'<br>'+(t[2]?'<b class="good">É subespaço.</b>':'<b class="bad">Não é subespaço.</b>'))}
+  segBtns($('[data-out=pre]',s),[['o','Origem'],['r','Reta'],['p','Plano'],['e','\\(\\R^3\\)'],['f','Plano fora da origem']],q=>{k=q;V.draw();txt()},'p');V.draw();txt();s._enter=()=>V.start();s._leave=()=>V.stop()}};
+
+/* chegar a um alvo com α v1 + β v2 */
+W.comb={init(s){const P=PlaneB($('svg',s),[-6,6,-6,6]),A=$('[data-in=a]',s),B=$('[data-in=b]',s),ro=$('[data-out=ro]',s),v1=[2,1];let v2=[-1,1],t=[1,2],md='d';
+  function alvo(){let n;for(let i=0;i<99;i++){if(md==='d')n=mais(vez(rnd(5)-2,v1),vez(rnd(5)-2,v2));else n=Math.random()<.4?vez(pick([-2,2,1,-1]),v1):[rnd(9)-4,rnd(9)-4];if(maxAbs([n])<=5&&(n[0]||n[1])&&(n[0]!==t[0]||n[1]!==t[1]))break}t=n}
+  function dr(){const a=+A.value,b=+B.value,p=vez(a,v1),q=mais(p,vez(b,v2)),ok=Math.hypot(q[0]-t[0],q[1]-t[1])<1e-6;P.clear();if(md==='d')malha(P,v1,v2,'var(--muted)',.25);else P.line(v1,'stroke:var(--blue);stroke-width:5;opacity:.25');
+    S('circle',{cx:P.X(t[0]),cy:P.Y(t[1]),r:13,style:'fill:none;stroke:'+(ok?'var(--green)':'var(--red)')+';stroke-width:3'},P.dyn);P.dot(t,ok?'var(--green)':'var(--red)',4.5);
+    P.arrow([0,0],v1,'var(--blue)',3.4,'v₁',null,[0,18]);P.arrow([0,0],v2,'var(--accent)',3.4,'v₂',null,[-14,0]);P.seg([0,0],p,'stroke:var(--blue);stroke-width:2.4;stroke-dasharray:6 5');P.seg(p,q,'stroke:var(--accent);stroke-width:2.4;stroke-dasharray:6 5');P.arrow([0,0],q,'var(--ink)',3);
+    const im=md==='m'&&t[0]!==2*t[1];setTeX(ro,'\\(v_1=(2,1)\\), \\(\\ v_2='+vecT(v2)+'\\). Alvo: \\('+vecT(t)+'\\)<br>\\('+(a===0?'0\\,v_1':coefD(a,'v_1',true))+(b===0?'+0\\,v_2':coefD(b,'v_2'))+'='+ptT(q)+'\\)<br>'+(ok?'<b class="good">Chegou ao alvo.</b>':im?'O alvo não está na reta: por mais que se mude \\(\\alpha\\) e \\(\\beta\\), <b>é impossível</b>.':'Ainda não.'))}
+  segBtns($('[data-out=pre]',s),[['d','Direções diferentes'],['m','Na mesma reta']],k=>{md=k;v2=k==='d'?[-1,1]:[-2,-1];t=k==='d'?[1,2]:[-2,3];A.value=1;B.value=-1;dr()});[A,B].forEach(i=>i.addEventListener('input',dr));$('[data-act=new]',s).addEventListener('click',()=>{alvo();dr()});dr()}};
+
+/* o que geram 1, 2 ou 3 vetores de R³ */
+W.gerado={init(s){const V=View3D($('svg',s),46,{btn:$('[data-act=spin]',s),az:-.9,el:.32}),A=$('[data-in=a]',s),B=$('[data-in=b]',s),C=$('[data-in=c]',s),lb=$('[data-out=lb]',s),lc=$('[data-out=lc]',s),ro=$('[data-out=ro]',s),v1=[1,1,0],v2=[1,0,1];let k='2';
+  const v3=()=>k==='q'?[2,1,1]:[0,1,1];const TX={'1':['L(\\{v_1\\})','Só se obtêm múltiplos de \\(v_1\\): uma <b>reta</b>.'],'2':['L(\\{v_1,v_2\\})','\\(v_2\\) não é múltiplo de \\(v_1\\): obtém-se um <b>plano</b>, \\(x-y-z=0\\).'],q:['L(\\{v_1,v_2,v_3\\})','\\(v_3=(2,1,1)=v_1+v_2\\) já estava no plano: continua a ser o mesmo <b>plano</b>.'],'3':['L(\\{v_1,v_2,v_3\\})','\\(v_3=(0,1,1)\\) não está no plano: com ele obtém-se <b>todo o \\(\\R^3\\)</b>.']};
+  V.draw=()=>{V.clear();V.axes(2.7);const AZ='var(--blue)',a=+A.value,b=k==='1'?0:+B.value,c=k==='q'||k==='3'?+C.value:0;if(k==='1')reta3(V,v1,2.4,AZ,5);else if(k==='3')cubo(V,2,AZ);if(k!=='1')plano3(V,[1,-1,-1,0],2.4,AZ,k==='3'?.08:.18);
+    const p=mul3(a,v1),q=add3(p,mul3(b,v2)),r=add3(q,mul3(c,v3()));V.ln([0,0,0],p,'stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4');V.ln(p,q,'stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4');V.ln(q,r,'stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4');
+    V.arr(v1,AZ,3.2,'v₁');if(k!=='1')V.arr(v2,'var(--accent)',3.2,'v₂');if(k==='q'||k==='3')V.arr(v3(),'var(--purple)',3.2,'v₃');V.arr(r,'var(--ink)',2.6);V.dot(r,'var(--ink)',4.5)};
+  function txt(){const a=+A.value,b=k==='1'?0:+B.value,c=k==='q'||k==='3'?+C.value:0,r=add3(add3(mul3(a,v1),mul3(b,v2)),mul3(c,v3()));lb.style.visibility=k==='1'?'hidden':'';lc.style.visibility=k==='1'||k==='2'?'hidden':'';
+    const t=(x,v,f)=>x===0?(f?'0\\,':'+0\\,')+v:coefD(x,v,f);setTeX(ro,'\\(v_1=(1,1,0)\\)'+(k==='1'?'':', \\(\\ v_2=(1,0,1)\\)')+(k==='q'||k==='3'?', \\(\\ v_3='+vecT(v3())+'\\)':'')+'<br>\\('+t(a,'v_1',true)+(k==='1'?'':t(b,'v_2'))+(k==='q'||k==='3'?t(c,'v_3'):'')+'='+ptT(r)+'\\)<br><span style="color:var(--ink)">\\('+TX[k][0]+'\\): '+TX[k][1]+'</span>')}
+  segBtns($('[data-out=pre]',s),[['1','Um vetor'],['2','Dois'],['q','Três, no plano'],['3','Três, fora do plano']],q=>{k=q;V.draw();txt()},'2');[A,B,C].forEach(i=>i.addEventListener('input',()=>{V.draw();txt()}));V.draw();txt();s._enter=()=>V.start();s._leave=()=>V.stop()}};
+
+/* independência com um parâmetro */
+W.indep={init(s){const V=View3D($('svg',s),62,{btn:$('[data-act=spin]',s),az:1,el:.3}),K=$('[data-in=k]',s),ro=$('[data-out=ro]',s),v1=[1,-1,0],v2=[1,1,1];
+  V.draw=()=>{V.clear();V.axes(2.5);const k=+K.value,w=[0,2,k],on=k===1;plano3(V,[-1,-1,2,0],2.2,'var(--blue)',.18);V.ln([0,2,1],w,'stroke:var(--red);stroke-width:1.8;stroke-dasharray:4 4');V.dot([0,2,1],'var(--blue)',3.5);V.arr(v1,'var(--blue)',3.2,'v₁');V.arr(v2,'var(--teal)',3.2,'v₂');V.arr(w,on?'var(--red)':'var(--accent)',3.4,'v₃')};
+  function txt(){const k=+K.value,d=2*k-2;setTeX(ro,'\\(k='+dt(k)+'\\): \\(\\ \\det='+dt(d)+'\\)<br>'+(k===1?'\\(v_3=(0,2,1)\\) está no plano: \\(v_3=-v_1+v_2\\).<br><b class="bad">Linearmente dependentes.</b>':'\\(v_3\\) está '+(k>1?'acima':'abaixo')+' do plano: não é combinação linear de \\(v_1\\) e \\(v_2\\).<br><b class="good">Linearmente independentes.</b>'))}
+  K.addEventListener('input',()=>{V.draw();txt()});V.draw();txt();s._enter=()=>V.start();s._leave=()=>V.stop()}};
+
+/* coordenadas numa base do plano */
+const coord2=(B,u)=>{const D=B[0][0]*B[1][1]-B[0][1]*B[1][0];return[Q(u[0]*B[1][1]-u[1]*B[1][0],D),Q(B[0][0]*u[1]-B[0][1]*u[0],D)]};
+const int2=p=>[Math.round(p[0]),Math.round(p[1])];
+function base2(P,B,u,cor,n1,n2){const c=coord2(B,u).map(qv);malha(P,B[0],B[1],cor,.45);const p=vez(c[0],B[0]);P.seg([0,0],p,'stroke:'+cor+';stroke-width:2.6;stroke-dasharray:7 5');P.seg(p,u,'stroke:'+cor+';stroke-width:2.6;stroke-dasharray:7 5');P.arrow([0,0],B[0],cor,3.4,n1,null,[2,16]);P.arrow([0,0],B[1],cor,3.4,n2,null,[-14,-2])}
+const somaBT=(c,B)=>combT(c,B);
+W.coord={init(s){const P=PlaneB($('svg',s),[-6,6,-6,6],{noGrid:true}),ro=$('[data-out=ro]',s),BS={a:[[2,1],[-1,1]],b:[[1,1],[-1,1]],e:[[1,0],[0,1]],c:[[1,2],[1,-1]]};let B=BS.a,u=[3,3];
+  function dr(){P.clear();base2(P,B,u,'var(--green)','v₁','v₂');P.arrow([0,0],u,'var(--blue)',3.4,'u',null,LO(u));P.handle(u);const c=coord2(B,u);setTeX(ro,'\\(B=\\{'+vecT(B[0])+','+vecT(B[1])+'\\}\\), \\(\\ u='+vecT(u)+'\\)<br>\\(u='+somaBT(c,B)+'\\)<br><span style="color:var(--ink)">\\((u)_B='+vecT(c)+'\\)</span>')}
+  segBtns($('[data-out=pre]',s),[['a','\\(\\{(2,1),(-1,1)\\}\\)'],['b','\\(\\{(1,1),(-1,1)\\}\\)'],['c','\\(\\{(1,2),(1,-1)\\}\\)'],['e','Canónica']],k=>{B=BS[k];dr()});dragPts(P,[{get:()=>u,set:p=>{u=int2(p)}}],dr,1);dr()}};
+
+/* o mesmo vetor em duas bases */
+W.mudanca={init(s){const P=PlaneB($('svg',s),[-6,6,-6,6],{noGrid:true}),ro=$('[data-out=ro]',s),B=[[2,1],[-1,1]],C=[[1,0],[1,1]];let u=[1,2],k='B';
+  function dr(){P.clear();if(k==='B')base2(P,B,u,'var(--green)','v₁','v₂');else base2(P,C,u,'var(--purple)','w₁','w₂');P.arrow([0,0],u,'var(--blue)',3.6,'u',null,LO(u));P.handle(u);const b=coord2(B,u),c=coord2(C,u);
+    setTeX(ro,'\\(u='+vecT(u)+'\\)<br><span style="color:var(--green)">Em \\(B\\): \\(\\ u='+somaBT(b,B)+'\\), \\(\\ (u)_B='+vecT(b)+'\\)</span><br><span style="color:var(--purple)">Em \\(C\\): \\(\\ u='+somaBT(c,C)+'\\), \\(\\ (u)_C='+vecT(c)+'\\)</span>')}
+  segBtns($('[data-out=pre]',s),[['B','Quadrícula da base \\(B\\)'],['C','Quadrícula da base \\(C\\)']],q=>{k=q;dr()});dragPts(P,[{get:()=>u,set:p=>{u=int2(p)}}],dr,1);dr()}};
+
+/* matriz em escada com posições de pivot dadas, depois baralhada */
+function gerCar(n,m,r,lim){for(let t=0;t<3000;t++){let p=shuf([...Array(m).keys()]).slice(0,r).sort((a,b)=>a-b);if(p[0]!==0&&Math.random()<.9)continue;
+    const R=[...Array(n)].map((_,i)=>{const l=Array(m).fill(0);if(i<r){l[p[i]]=pick([1,1,-1,2]);for(let j=p[i]+1;j<m;j++)l[j]=rnd(7)-3}return l});const A=mistura(R,lim||7);if(!A)continue;const e=elim(A,{jordan:true});if(!simples(e,30)||e.ch.length<3)continue;
+    if(!e.R.every(INT)||trM(A).some(c=>c.every(x=>!x)))continue;return{A:A,e:e}}return null}
+const colsT=(A,piv)=>'\\{'+piv.map(c=>vecT(A.map(r=>r[c]))).join(',\\,')+'\\}',linsT=(R,r)=>'\\{'+R.slice(0,r).map(vecT).join(',\\,')+'\\}';
+/* resolução do núcleo a partir da escada reduzida */
+function nucH(e,m,i){const v=[...Array(m)].map((_,j)=>'x_'+(j+1)),g=solGer(e.R,e.piv,m,v);if(!g.free.length)return{h:XS(i+'. Núcleo','Todas as colunas têm pivot: \\(AX=\\mathbf 0\\) só tem a solução nula.'),b:null,g:g};
+  const b='\\{'+g.dirs.map(vecT).join(',\\,')+'\\}';return{h:XS(i+'. Núcleo','Variáve'+(g.free.length>1?'is livres: ':'l livre: ')+listaT(g.free.map(f=>'\\('+v[f]+'\\)'))+'.\\['+g.eqs.join('\\qquad ')+'\\]\\['+'('+v.join(',')+')='+g.free.map((f,q)=>v[f]+vecT(g.dirs[q])).join('+')+'\\]'),b:b,g:g}}
+W.assoc={init(s){const PR={a:[[1,3,2,7],[2,6,1,2],[-2,-6,1,6]],b:[[1,1,-3,3],[-1,0,2,-3],[0,1,-1,0]],c:[[1,2,-1],[2,4,1],[-1,-2,2],[3,6,0]]},ro=$('[data-out=ro]',s);let A,e,a,u,q='l';
+  function dr(){const r=e.piv.length,m=A[0].length;a.flat().concat(u.flat()).forEach(x=>{x.className='';x.style.textDecoration=''});e.piv.forEach((c,i)=>{u[i][c].style.textDecoration='underline'});let h;
+    if(q==='l'){for(let i=0;i<r;i++)u[i].forEach(x=>x.className='h3');h='<b>Linhas não nulas de \\(U\\).</b><br>Base de \\(\\lin(A)\\):<br>\\('+linsT(e.R,r)+'\\)<br>\\(\\dim(\\lin(A))='+r+'\\), dentro de \\(\\R^'+m+'\\).'}
+    else if(q==='c'){e.piv.forEach((c,i)=>{a.forEach(l=>l[c].className='h1');u[i][c].className='h1'});h='<b>Pivots na'+(r>1?'s colunas ':' coluna ')+listaT(e.piv.map(c=>String(c+1)))+'</b>: escolhem-se essas colunas em \\(A\\).<br>Base de \\(\\col(A)\\):<br>\\('+colsT(A,e.piv)+'\\)<br>\\(\\dim(\\col(A))='+r+'\\), dentro de \\(\\R^'+A.length+'\\).'}
+    else{const g=nucH(e,m,1).g,v=g.vars;g.free.forEach(f=>u.forEach(l=>l[f].className='h2'));h=g.free.length?'<b>Variáve'+(g.free.length>1?'is livres: ':'l livre: ')+listaT(g.free.map(f=>'\\('+v[f]+'\\)'))+'.</b><br>'+g.eqs.map(x=>'\\('+x+'\\)').join(', &nbsp;')+'<br>Base de \\(\\mathcal N(A)\\):<br>\\(\\{'+g.dirs.map(vecT).join(',\\,')+'\\}\\)<br>\\(\\nul(A)='+g.free.length+'\\), dentro de \\(\\R^'+m+'\\).':'<b>Não há variáveis livres.</b><br>\\(\\mathcal N(A)=\\{\\mathbf 0\\}\\)'}
+    setTeX(ro,h+'<br><span class="muted">'+r+' + '+(m-r)+' = '+m+' colunas</span>')}
+  function nova(M){A=M;e=elim(M,{jordan:true});a=hMat($('[data-out=A]',s),A);u=hMat($('[data-out=U]',s),e.R);dr()}
+  const seg=$('[data-out=pre]',s);segBtns(seg,[['a','Exemplo do texto'],['b','Exercício de avaliação 6'],['c','Teste Modelo 2']],k=>nova(PR[k]));const b=document.createElement('button');b.type='button';b.textContent='↻ Aleatória';b.addEventListener('click',()=>{const f=pick([[3,4,2],[3,4,3],[3,3,2],[4,3,2]]),g=gerCar(...f);if(!g)return;$$('button',seg).forEach(x=>x.setAttribute('aria-pressed','false'));nova(g.A)});seg.appendChild(b);
+  segBtns($('[data-out=q]',s),[['l','Linhas'],['c','Colunas'],['n','Núcleo']],k=>{q=k;dr()});nova(PR.a)}};
+
+/* cores do ecrã */
+W.rgb={init(s){const I=['r','g','b'].map(k=>$('[data-in='+k+']',s)),c=$('[data-out=cor]',s),ro=$('[data-out=ro]',s);
+  function dr(){const[r,g,b]=I.map(i=>+i.value);c.style.background='rgb('+[r,g,b].map(x=>Math.round(255*x)).join(',')+')';setTeX(ro,'Na base canónica (luzes vermelha, verde e azul):<br>\\('+ptT([r,g,b])+'\\)<br>Na base ciano, magenta e amarelo:<br>\\('+ptT([(g+b-r)/2,(r+b-g)/2,(r+g-b)/2])+'\\)')}
+  I.forEach(i=>i.addEventListener('input',dr));dr()}};
+
+/* soluções = particular + núcleo */
+W.afim={init(s){const P=PlaneB($('svg',s),[-5,7,-5,7]),I=$('[data-in=t]',s),ro=$('[data-out=ro]',s),x0=[2,1],d=[-2,1];
+  function dr(){const t=+I.value,n=vez(t,d),x=mais(x0,n);P.clear();P.line(d,'stroke:var(--accent);stroke-width:4;opacity:.45');P.line(d,'stroke:var(--blue);stroke-width:4;opacity:.45',null,x0);P.txt([-4.8,3.1],'N(A)','var(--accent)',0,0,null,'');P.txt([4.4,.9],'soluções','var(--blue)',0,-6,null,'');
+    P.seg(x0,x,'stroke:var(--accent);stroke-width:2.2;stroke-dasharray:6 5');P.arrow([0,0],x0,'var(--blue)',3.2,'X₀',null,[2,-4]);P.arrow([0,0],n,'var(--accent)',3.2,Math.abs(t)>.3?'N':'');P.arrow([0,0],x,'var(--ink)',3,Math.abs(t)>.3?'X':'');
+    setTeX(ro,'Equação \\(x+2y=4\\), com \\(X_0=(2,1)\\).<br>\\(X=(2,1)'+(t===0?'+0':coefD(t,'').replace('\\,',''))+'(-2,1)='+ptT(x)+'\\)<br>Verificar: \\(\\ '+dt(x[0])+'+2\\cdot'+(x[1]<0?'('+dt(x[1])+')':dt(x[1]))+'=4\\)')}
+  I.addEventListener('input',dr);dr()}};
+
+/* ---------- exercícios aleatórios ---------- */
+/* um elemento de R^n, P₂ ou M₂ₓ₂ a partir da lista das coordenadas */
+const POL=['','x','x^2'];
+const eT=(v,tp)=>tp==='p'?lcT(v,POL):tp==='m'?matT([[v[0],v[1]],[v[2],v[3]]]):vecT(v);
+const conjT=(vs,tp)=>(tp==='m'?'\\left\\{':'\\{')+vs.map(v=>eT(v,tp)).join(tp==='m'?',\\ ':',\\ ')+(tp==='m'?'\\right\\}':'\\}');
+/* c1·v1 + c2·v2 + … com sinais, em TeX */
+function clT(cs,vs,tp){let t='';cs.forEach((c,i)=>{c=toQ(c);if(qz(c))return;const a=qabs(c),co=qeq(a,Q(1))?'':qT(a);t+=(c.n<0?'-':t?'+':'')+co+(tp==='p'?(co===''&&c.n>0&&!t?'('+eT(vs[i],tp)+')':'('+eT(vs[i],tp)+')'):eT(vs[i],tp))});return t||'0'}
+const letrasT=(vs,tp)=>vs.map((v,i)=>GR[i]+(tp==='p'?'('+eT(v,tp)+')':eT(v,tp))).join('+');
+const igual={v:'Entrada a entrada',p:'Coeficiente a coeficiente (termo constante, \\(x\\), \\(x^2\\))',m:'Entrada a entrada'};
+const zeros=vs=>vs.flat().filter(x=>!x).length;
+function gerLI(k,n,lim){for(let t=0;t<2000;t++){const vs=[...Array(k)].map(()=>randV(n,lim));if(vs.some(v=>v.every(x=>!x)||v.filter(x=>x).length<2)||zeros(vs)>k*n/2.4)continue;if(elim(trM(vs)).piv.length===k)return vs}return null}
+
+W.excomb={init(s){exAleat(s,[['v','Vetores'],['p','Polinómios'],['m','Matrizes']],tp=>{for(let t=0;t<800;t++){const n=tp==='v'?pick([3,3,4]):tp==='p'?3:4,k=n===3?2:pick([2,3]),vs=gerLI(k,n,3);if(!vs)continue;const c=[...Array(k)].map(()=>rnd(7)-3);if(c.filter(x=>x).length<2)continue;let u=vs[0].map((_,i)=>vs.reduce((q,v,j)=>q+c[j]*v[i],0));const sim=Math.random()<.55;if(!sim)u[rnd(n)]+=nz(3);if(maxAbs([u])>12||u.every(x=>!x))continue;
+    const M=comBarra(trM(vs),u),e=elim(M,{cols:k,jordan:true}),G=e.ch.slice(0,e.esc+1);if(!simples({ch:G},40)||e.piv.length<k)continue;const imp=e.R.some((r,i)=>i>=k&&!qz(r[k]));if(imp===sim||e.ch.length<3)continue;
+    let h=XS('1. Escrever o sistema','\\['+letrasT(vs,tp)+'='+eT(u,tp)+'\\]'+igual[tp]+':\\['+sisT(M,GR)+'\\]');h+=XS('2. Eliminação de Gauss',cadH(G,1,imp?null:e.piv));
+    if(imp){const g=G[G.length-1].M,l=g.find(r=>r.slice(0,k).every(qz)&&!qz(r[k]));h+=XS('3. Sistema impossível','Há uma linha que diz \\(0='+qT(l[k])+'\\).')+XS('Conclusão','\\('+eT(u,tp)+'\\) <b>não pertence</b> a \\(L(S)\\).',true)}
+    else h+=XS('3. Resolver','De baixo para cima: \\(\\ '+c.map((x,i)=>GR[i]+'='+x).reverse().join(',\\ ')+'\\).')+XS('Conclusão','<b>Pertence</b> a \\(L(S)\\):\\['+eT(u,tp)+'='+clT(c,vs,tp)+'\\]',true);
+    return{en:'<p>Verifique se \\('+eT(u,tp)+'\\) pertence a \\(L(S)\\) e, em caso afirmativo, escreva-'+(tp==='m'?'a':'o')+' como combinação linear dos elementos de \\(S\\).</p>\\[S='+conjT(vs,tp)+'\\]',h:h}}return null})}};
+
+/* relação de dependência entre as colunas: coeficientes inteiros */
+const relac=e=>primV(solGer(e.R,e.piv,e.R[0].length,GR).dirs[0]);
+W.exind={init(s){exAleat(s,[['v','Vetores'],['p','Polinómios e matrizes'],['k','Com parâmetro']],tp=>{
+  if(tp==='k'){for(let t=0;t<600;t++){const vs=[...Array(3)].map(()=>randV(3,3)),i=rnd(3),j=rnd(3);const D=x=>{const M=vs.map(v=>v.slice());M[i][j]=x;return idet(M)};const d0=D(0),m=D(1)-d0;if(!m||Math.abs(m)>6||d0%m||Math.abs(d0/m)>5||zeros(vs)>3)continue;if(vs.some((v,a)=>v.every((x,b)=>!x||(a===i&&b===j))))continue;const k0=-d0/m,vt=vs.map((v,a)=>'('+v.map((x,b)=>a===i&&b===j?'k':x).join(',')+')'),C=[0,1,2].map(b=>vs.map((v,a)=>a===i&&b===j?'k':v[b]));
+      const ex=lcT([Q(m),Q(d0)],['k','']);let h=XS('1. Três vetores de \\(\\R^3\\)','Põem-se em colunas e calcula-se o determinante:\\[\\begin{vmatrix}'+C.map(r=>r.join('&')).join('\\\\')+'\\end{vmatrix}='+ex+'\\]');h+=XS('2. Quando é zero?','\\['+ex+'=0\\ \\Leftrightarrow\\ k='+k0+'\\]');h+=XS('Conclusão','São linearmente independentes se e só se \\(k\\neq'+k0+'\\).<br><span class="small">Para \\(k='+k0+'\\), um deles é combinação linear dos outros.</span>',true);
+      return{en:'<p>Para que valores de \\(k\\) é que o conjunto é linearmente independente?</p>\\[\\{'+vt.join(',\\ ')+'\\}\\]',h:h}}return null}
+  for(let t=0;t<800;t++){let ty,n,k;if(tp==='v'){ty='v';[k,n]=pick([[3,3],[3,3],[3,3],[4,3],[3,4],[2,3]])}else{ty=pick(['p','m']);n=ty==='p'?3:4;k=3}
+    const dep=k>n||Math.random()<.5;let vs;if(k>n){vs=[...Array(k)].map(()=>randV(n,4));if(vs.some(v=>v.every(x=>!x)))continue}
+    else if(!dep){vs=gerLI(k,n,3);if(!vs)continue}
+    else if(k===2){const b=randV(n,3);if(b.filter(x=>x).length<2)continue;const p=pick([[1,-2],[2,-3],[1,3],[-1,2],[2,3]]);vs=[b.map(x=>x*p[0]),b.map(x=>x*p[1])]}
+    else{const q=gerLI(2,n,3);if(!q)continue;const a=nz(2),b=nz(2);vs=shuf(q.concat([q[0].map((x,i)=>a*x+b*q[1][i])]));if(vs.some(v=>v.every(x=>!x)))continue}
+    if(maxAbs(vs)>9)continue;const en='<p>O conjunto é linearmente independente?</p>\\['+conjT(vs,ty)+'\\]';
+    if(k>n)return{en:en,h:XS('1. Contar','São \\('+k+'\\) vetores de \\(\\R^'+n+'\\): mais vetores do que entradas.')+XS('2. Porquê','A matriz tem \\('+n+'\\) linhas e \\('+k+'\\) colunas, logo no máximo \\('+n+'\\) pivots. Há sempre uma variável livre.')+XS('Conclusão','É linearmente <b>dependente</b>. Não é preciso fazer contas.',true)};
+    if(k===2){const pr=isPar(vs[0],vs[1]);const i=vs[0].findIndex(x=>x),f=pr?Q(vs[1][i],vs[0][i]):null;return{en:en,h:XS('1. São só dois','Basta ver se um é múltiplo do outro.')+XS('2. Comparar',pr?'\\('+vecT(vs[1])+'='+qT(f)+vecT(vs[0])+'\\)':(()=>{const j=vs[0].findIndex((x,q)=>vs[0][i]*vs[1][q]!==vs[0][q]*vs[1][i]);const a=vs[0][i],b=vs[1][i],c=vs[0][j],d=vs[1][j];return'Para o 2.º ser \\(k\\) vezes o 1.º, a entrada '+(i+1)+' obriga a \\(k='+qT(Q(b,a))+'\\), mas na entrada '+(j+1)+' isso daria \\('+qT(qmul(Q(b,a),Q(c)))+'\\), e não \\('+d+'\\).'})())+XS('Conclusão','É linearmente <b>'+(pr?'dependente':'independente')+'</b>.',true)}}
+    const C=trM(vs),e=elim(C),li=e.piv.length===k;if(!simples(e,40)||li===dep)continue;let h='',i=1;
+    if(ty!=='v')h+=XS(i++ +'. Passar a colunas',ty==='p'?'Coeficientes pela ordem \\(1\\), \\(x\\), \\(x^2\\): '+vs.map(v=>'\\('+vecT(v)+'\\)').join(', ')+'.':'Entradas pela ordem \\((1,1)\\), \\((1,2)\\), \\((2,1)\\), \\((2,2)\\): '+vs.map(v=>'\\('+vecT(v)+'\\)').join(', ')+'.');
+    if(n===3){const d=idet(C);h+=XS(i++ +'. Determinante','\\['+detT(C)+'='+d+'\\]'+(d?'':'<span class="small">É zero: há uma relação. Para a encontrar, faz-se a eliminação.</span>'));if(!d)h+=XS(i++ +'. Eliminação de Gauss',cadH(e.ch,0,e.piv))}
+    else h+=XS(i++ +'. Eliminação de Gauss',cadH(e.ch,0,e.piv));
+    if(li)h+=XS('Conclusão',(n===3?'O determinante não é zero':'Há um pivot em cada coluna')+': é linearmente <b>independente</b>.',true);
+    else{const J=elim(C,{jordan:true}),c=relac(J),q=J.piv.length,g=solGer(J.R,J.piv,k,GR);h+=XS(i++ +'. A relação','Coluna'+(k-q>1?'s':'')+' sem pivot: '+listaT(g.free.map(f=>String(f+1)))+'. Solução do sistema: \\('+g.eqs.join(',\\ ')+'\\).');h+=XS('Conclusão','É linearmente <b>dependente</b>. Por exemplo,\\['+clT(c,vs,ty)+'='+(ty==='m'?matT([[0,0],[0,0]]):ty==='p'?'0':'\\mathbf 0')+'\\]',true)}
+    return{en:en,h:h}}return null})}};
+
+/* bases, coordenadas e subespaços */
+W.exbase={init(s){exAleat(s,[['v','Base de ℝ³'],['p','Base de P₂'],['w','Base de um subespaço']],tp=>{
+  if(tp==='w'){const q=pick(['r3','r3','r4','p2']);for(let t=0;t<900;t++){
+      if(q==='p2'){const r=pick([1,-1,2,-2,3]);const a=[1,r,r*r];/* a+br+cr²=0 */const g=[[-r,1,0],[-r*r,0,1]],nm=['a','b','c'];let h=XS('1. A condição','Com \\(p(x)=a+bx+cx^2\\), \\(\\ p('+r+')=0\\) quer dizer \\('+lcT(a,nm)+'=0\\).');h+=XS('2. Resolver','\\(a='+lcT([-r,-r*r],['b','c'])+'\\), com \\(b\\) e \\(c\\) livres.');h+=XS('3. Separar as letras','\\[p(x)='+lcT([-r,-r*r],['b','c'])+'+bx+cx^2=b('+lcT([1,-r],['x',''])+')+c('+lcT([1,-r*r],['x^2',''])+')\\]');h+=XS('Resultado','Base: \\(\\{'+lcT([1,-r],['x',''])+',\\ '+lcT([1,-r*r],['x^2',''])+'\\}\\). Dimensão \\(2\\).<br><span class="small">Não são múltiplos um do outro: são independentes.</span>',true);
+        return{en:'<p>Determine uma base e a dimensão do subespaço de \\(P_2\\)</p>\\[W=\\{p\\in P_2\\colon p('+r+')=0\\}\\]',h:h}}
+      const m=q==='r3'?3:4,ne=q==='r3'?pick([1,1,2]):2,v=varsN(m);const M=[...Array(ne)].map(()=>randV(m,3));if(zeros(M)>ne||M.some(r=>r.every(x=>!x)))continue;const e=elim(M,{jordan:true});if(e.piv.length!==ne||!e.R.every(INT)||maxAbs(e.R.map(r=>r.map(x=>x.n)))>7)continue;if(ne===2&&Math.abs(M[0].filter(x=>x).length)<2)continue;
+      const g=solGer(e.R,e.piv,m,v);let h=ne===1?XS('1. Resolver','\\('+g.eqs[0]+'\\), com '+listaT(g.free.map(f=>'\\('+v[f]+'\\)'))+(g.free.length>1?' livres.':' livre.')):XS('1. Gauss–Jordan',e.ch.length>1?cadH(e.ch,0,e.piv):'A matriz já está na forma reduzida.')+XS('2. Resolver','\\('+g.eqs.join('\\), \\(\\ ')+'\\), com '+listaT(g.free.map(f=>'\\('+v[f]+'\\)'))+(g.free.length>1?' livres.':' livre.'));
+      h+=XS((ne===1?2:3)+'. Separar as letras','\\[('+g.comp.join(',\\,')+')='+g.free.map((f,i)=>v[f]+vecT(g.dirs[i])).join('+')+'\\]');h+=XS('Resultado','Base: \\(\\{'+g.dirs.map(vecT).join(',\\ ')+'\\}\\). Dimensão \\('+g.free.length+'\\).<br><span class="small">É o número de variáveis livres: \\('+m+'-'+ne+'='+g.free.length+'\\).</span>',true);
+      return{en:'<p>Determine uma base e a dimensão do subespaço de \\(\\R^'+m+'\\)</p>\\[W=\\{('+v.join(',')+')\\colon '+M.map(r=>lcT(r,v)+'=0').join('\\ \\text{ e }\\ ')+'\\}\\]',h:h}}return null}
+  for(let t=0;t<900;t++){const dep=Math.random()<.2;let vs;if(dep){const q=gerLI(2,3,3);if(!q)continue;const a=nz(2),b=nz(2);vs=shuf(q.concat([q[0].map((x,i)=>a*x+b*q[1][i])]))}else vs=gerLI(3,3,3);if(!vs||maxAbs(vs)>6||zeros(vs)>4||zeros(vs)<1||vs.some(v=>v.every(x=>!x)))continue;const C=trM(vs),d=idet(C);if((d===0)!==dep||Math.abs(d)>9)continue;
+    const c=[...Array(3)].map(()=>rnd(7)-3);if(c.filter(x=>x).length<2)continue;const u=C.map(r=>r.reduce((q,x,j)=>q+x*c[j],0));if(maxAbs([u])>12||u.every(x=>!x))continue;const M=comBarra(C,u),e=elim(M,{cols:3,jordan:true}),G=e.ch.slice(0,e.esc+1);if(!dep&&!simples({ch:G},45))continue;
+    const sp=tp==='v'?'\\R^3':'P_2';let h=XS('1. Contar','São \\(3\\) elementos e \\(\\dim('+sp+')=3\\): basta ver se são independentes.');h+=XS('2. Determinante',(tp==='p'?'Coeficientes pela ordem \\(1,x,x^2\\), em colunas:':'Os vetores em colunas:')+'\\['+detT(C)+'='+d+'\\]');
+    if(dep)h+=XS('Conclusão','O determinante é zero: são dependentes, logo \\(S\\) <b>não é base</b> de \\('+sp+'\\), e não faz sentido falar em coordenadas.',true);
+    else{h+=XS('3. É base. Coordenadas','\\['+letrasT(vs,tp)+'='+eT(u,tp)+'\\]'+cadH(G,1,e.piv));h+=XS('4. Resolver','De baixo para cima: \\(\\ '+c.map((x,i)=>GR[i]+'='+x).reverse().join(',\\ ')+'\\).');h+=XS('Resultado','\\['+(tp==='v'?'(u)_S':'(p)_S')+'='+vecT(c)+'\\]',true)}
+    return{en:'<p>Verifique se \\(S\\) é uma base de \\('+sp+'\\). Se for, determine as coordenadas de \\('+(tp==='v'?'u':'p(x)')+'='+eT(u,tp)+'\\) nessa base.</p>\\[S='+conjT(vs,tp)+'\\]',h:h}}return null})}};
+
+/* mudança de base */
+const Bset=vs=>'\\{'+vs.map(vecT).join(',\\ ')+'\\}';
+W.exmud={init(s){exAleat(s,[['2','Em ℝ²'],['3','Em ℝ³'],['c','Usar a matriz']],tp=>{
+  if(tp==='c'){for(let t=0;t<500;t++){const P=[randV(2,4),randV(2,4)],d=idet(P);if(Math.abs(d)!==1||zeros(P)>1)continue;const b=[nz(4),nz(4)],c=imv(P,b);if(maxAbs([c])>15)continue;const inv=[[P[1][1]/d,-P[0][1]/d],[-P[1][0]/d,P[0][0]/d]].map(r=>r.map(x=>x===0?0:x)),dir=rnd(2);
+      if(dir)return{en:'<p>\\(B\\) e \\(C\\) são bases de um espaço com dimensão \\(2\\), com</p>\\[P_{CB}='+matT(P)+'\\qquad (u)_B='+vecT(b)+'.\\]<p>Determine \\((u)_C\\).</p>',h:XS('1. Que matriz?','\\(P_{CB}\\) recebe coordenadas em \\(B\\) e devolve coordenadas em \\(C\\): é mesmo esta.')+XS('Resultado','\\[(u)_C='+matT(P)+colT(b)+'='+colT(c)+'\\]',true)};
+      return{en:'<p>\\(B\\) e \\(C\\) são bases de um espaço com dimensão \\(2\\), com</p>\\[P_{CB}='+matT(P)+'\\qquad (u)_C='+vecT(c)+'.\\]<p>Determine \\((u)_B\\).</p>',h:XS('1. Que matriz?','Agora parte-se de \\(C\\) para chegar a \\(B\\): é preciso \\(P_{BC}=P_{CB}^{-1}\\).')+XS('2. Inversa','\\(\\det(P_{CB})='+d+'\\), logo \\[P_{BC}='+(d===1?'':'-')+matT([[P[1][1],-P[0][1]],[-P[1][0],P[0][0]]].map(r=>r.map(x=>x===0?0:x)))+(d===1?'':'='+matT(inv))+'\\]')+XS('Resultado','\\[(u)_B='+matT(inv)+colT(c)+'='+colT(b)+'\\]',true)}}return null}
+  const n=+tp;for(let t=0;t<3000;t++){const C=[...Array(n)].map(()=>randV(n,n===2?3:2)),B=[...Array(n)].map(()=>randV(n,n===2?4:3));const dc=idet(C),db=idet(B);if(!dc||!db||Math.abs(dc)>(n===2?3:1)||zeros(C)>(n===2?1:4)||zeros(B)>(n===2?1:3))continue;const M=trM(C).map((r,i)=>r.concat(B.map(b=>b[i]))),e=elim(M,{cols:n,jordan:true});const P=e.R.map(r=>r.slice(n));if(!P.every(INT)||maxAbs(P.map(r=>r.map(x=>x.n)))>9||!simples(e,40)||e.ch.length<3||e.ch.length>7)continue;
+    const p=P.map(r=>r.map(x=>x.n)),b=[...Array(n)].map(()=>rnd(5)-2);if(b.filter(x=>x).length<2)continue;const c=imv(p,b),u=imv(trM(B),b);if(maxAbs([c])>25)continue;
+    let h=XS('1. Preparar','A base de chegada, \\(C\\), fica à esquerda: \\([\\,P_C\\mid P_B\\,]\\), com os vetores em colunas.');h+=XS('2. Gauss–Jordan',cadH(e.ch,n));h+=XS('3. Ler a matriz','\\[P_{CB}='+matT(P)+'\\]');h+=XS('4. Coordenadas em \\(C\\)','\\[(u)_C=P_{CB}(u)_B='+matT(P)+colT(b)+'='+colT(c)+'\\]');
+    h+=XS('Confirmar','Em \\(B\\): \\(u='+combT(b,B)+'='+vecT(u)+'\\).<br>Em \\(C\\): \\(u='+combT(c,C)+'='+vecT(u)+'\\).',true);return{en:'<p>Determine \\(P_{CB}\\) e, sabendo que \\((u)_B='+vecT(b)+'\\), as coordenadas de \\(u\\) na base \\(C\\).</p>\\[B='+Bset(B)+'\\]\\[C='+Bset(C)+'\\]',h:h}}return null})}};
+
+/* linhas, colunas e núcleo */
+W.exassoc={init(s){exAleat(s,[['t','As três bases'],['n','Só o núcleo'],['d','Só dimensões']],tp=>{
+  if(tp==='d'){const n=3+rnd(5),m=3+rnd(6),r=1+rnd(Math.min(n,m)),q=rnd(4),dim=n+'\\times'+m;if(n===m)return null;
+    if(q===0)return{en:'<p>\\(A\\) é uma matriz \\('+dim+'\\) e a eliminação de Gauss dá \\('+r+'\\) pivot'+(r>1?'s':'')+'. Quanto valem \\(\\nul(A)\\) e as dimensões de \\(\\lin(A)\\) e \\(\\col(A)\\)?</p>',h:XS('1. Característica','\\(\\car(A)='+r+'\\), e é também a dimensão de \\(\\lin(A)\\) e de \\(\\col(A)\\).')+XS('2. Teorema da dimensão','\\(\\car(A)+\\nul(A)='+m+'\\), o número de colunas.')+XS('Resultado','\\(\\nul(A)='+(m-r)+'\\), \\(\\ \\dim(\\lin(A))=\\dim(\\col(A))='+r+'\\).<br><span class="small">\\(\\lin(A)\\) e \\(\\mathcal N(A)\\) estão em \\(\\R^'+m+'\\), \\(\\col(A)\\) está em \\(\\R^'+n+'\\).</span>',true)};
+    if(q===1)return{en:'<p>\\(A\\) tem \\('+n+'\\) linhas, \\(\\dim(\\col(A))='+r+'\\) e \\(\\nul(A)='+(m-r)+'\\). Quantas colunas tem \\(A\\)?</p>',h:XS('1. Característica','\\(\\car(A)=\\dim(\\col(A))='+r+'\\).')+XS('2. Teorema da dimensão','O número de colunas é \\(\\car(A)+\\nul(A)\\).')+XS('Resultado','\\('+r+'+'+(m-r)+'='+m+'\\) colunas. O número de linhas não é preciso.',true)};
+    if(q===2)return{en:'<p>\\(A\\) é uma matriz \\('+dim+'\\) com \\(\\nul(A)='+(m-r)+'\\). Qual é a nulidade de \\(A^T\\)?</p>',h:XS('1. Característica de \\(A\\)','\\(\\car(A)='+m+'-'+(m-r)+'='+r+'\\).')+XS('2. E a de \\(A^T\\)?','As linhas de \\(A^T\\) são as colunas de \\(A\\), por isso \\(\\car(A^T)=\\car(A)='+r+'\\).')+XS('3. Teorema da dimensão em \\(A^T\\)','\\(A^T\\) é \\('+m+'\\times'+n+'\\): tem \\('+n+'\\) colunas.')+XS('Resultado','\\(\\nul(A^T)='+n+'-'+r+'='+(n-r)+'\\).',true)};
+    const mx=Math.min(n,m),mn=m-mx;return{en:'<p>\\(A\\) é uma matriz \\('+dim+'\\). Qual é o menor valor possível para \\(\\nul(A)\\)? As colunas de \\(A\\) podem ser linearmente independentes?</p>',h:XS('1. Máximo de pivots','Não pode haver mais pivots do que linhas nem do que colunas: \\(\\car(A)\\leq'+mx+'\\).')+XS('2. Teorema da dimensão','\\(\\nul(A)='+m+'-\\car(A)\\geq'+mn+'\\).')+XS('Conclusão','O menor valor é \\('+mn+'\\). As colunas '+(mn>0?'<b>não podem</b> ser independentes: são \\('+m+'\\) vetores de \\(\\R^'+n+'\\).':'<b>podem</b> ser independentes: são-no quando \\(\\nul(A)=0\\).'),true)}}
+  const f=pick([[3,4,2],[3,4,2],[3,4,3],[3,3,2],[4,3,2],[3,5,2],[2,4,2]]),g=gerCar(...f);if(!g)return null;const A=g.A,e=g.e,m=f[1],r=e.piv.length;let h=XS('1. Gauss–Jordan',cadH(e.ch,0,e.piv));if(tp==='n'){const N=nucH(e,m,2);h+=N.h;h+=XS('Resultado','\\[\\mathcal N(A)=L('+N.b+')\\]Nulidade: \\(\\nul(A)='+(m-r)+'\\).',true);return{en:'<p>Determine uma base e a dimensão do núcleo de</p>\\[A='+matT(A)+'\\]',h:h}}
+  h+=XS('2. Espaço das linhas','Linhas não nulas da matriz em escada: \\('+linsT(e.R,r)+'\\).');h+=XS('3. Espaço das colunas','Colunas '+listaT(e.piv.map(c=>String(c+1)))+' <b>de \\(A\\)</b>: \\('+colsT(A,e.piv)+'\\).');const N=nucH(e,m,4);h+=N.h;h+=XS('Resultado','Base do núcleo: \\('+N.b+'\\).<br>\\(\\car(A)+\\nul(A)='+r+'+'+(m-r)+'='+m+'\\), o número de colunas.',true);
+  return{en:'<p>Determine uma base para o espaço das linhas, para o espaço das colunas e para o núcleo de</p>\\[A='+matT(A)+'\\]',h:h}})}};
+
+start();
+</script>
+</body>
+</html>
