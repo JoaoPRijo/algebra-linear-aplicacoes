@@ -70,7 +70,19 @@ function arrowAt(el,x,y,deg){el.setAttribute('transform','translate('+x.toFixed(
 /* ---------- MathJax ---------- */
 let mjQ=Promise.resolve();
 function mjReady(){return new Promise(res=>{let n=0;(function poll(){const M=window.MathJax;if(M&&M.startup&&M.startup.promise&&M.typesetPromise){M.startup.promise.then(res,res)}else if(n++<500)setTimeout(poll,50);else res()})()})}
-function fixWide(root){$$('mjx-container:not([display="true"])',root).forEach(m=>{const sv=m.firstElementChild,p=m.parentElement&&m.parentElement.classList.contains('nw')?m.parentElement.parentElement:m.parentElement;if(!sv||!p)return;const w=sv.getBoundingClientRect().width,pw=p.clientWidth;if(pw>0)m.classList.toggle('wide',w>pw+1)})}
+/* o visto ✓ fica na mesma linha da igualdade que confirma */
+function juntarVisto(root){$$('mjx-container:not([display="true"])',root).forEach(m=>{const n=m.nextSibling;if(!n||n.nodeType!==3||m.parentElement.classList.contains('nw'))return;const r=/^\s*✓/.exec(n.data);if(!r)return;
+  n.data=n.data.slice(r[0].length);const s=document.createElement('span');s.className='nw';m.replaceWith(s);s.append(m,' ✓')})}
+/* fórmulas mais largas do que o espaço (telemóvel): encolhem até 70 %; se ainda assim não couberem, deslizam dentro da caixa */
+function encolher(m,pw){const sv=m.firstElementChild;if(m._fs===undefined)m._fs=m.style.fontSize;m.style.fontSize=m._fs;if(!sv||!(pw>0))return false;
+  const w=sv.getBoundingClientRect().width;if(w<=pw+1)return false;const r=pw/w;if(r<.7)return true;
+  m.style.fontSize=(.985*r*parseFloat(getComputedStyle(m).fontSize)/parseFloat(getComputedStyle(m.parentElement).fontSize)).toFixed(3)+'em';return false}
+function fixWide(root){juntarVisto(root);
+  $$('mjx-container',root).forEach(m=>{if(m.getAttribute('display')==='true'){encolher(m,m.clientWidth);return}
+    let p=m.parentElement;while(p&&getComputedStyle(p).display==='inline')p=p.parentElement;if(!p)return;const c=getComputedStyle(p);
+    m.classList.remove('wide');m.classList.toggle('wide',encolher(m,p.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)))});
+  /* grupos sem quebra que não cabem na linha: deixam de estar presos */
+  $$('.nw',root).forEach(n=>{n.style.whiteSpace='';let p=n.parentElement;while(p&&getComputedStyle(p).display==='inline')p=p.parentElement;if(p&&p.clientWidth&&n.getBoundingClientRect().right>p.getBoundingClientRect().right+1)n.style.whiteSpace='normal'})}
 function typeset(els){mjQ=mjQ.then(mjReady).then(()=>{if(window.MathJax&&MathJax.typesetPromise)return MathJax.typesetPromise(els)}).then(()=>{(els||[document]).forEach(e=>fixWide(e))}).catch(e=>console.warn('MathJax',e));return mjQ}
 function setTeX(el,html){try{if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear([el])}catch(e){}el.innerHTML=html;return typeset([el])}
 
@@ -91,12 +103,17 @@ let cur=-1, study=false;
 {const v=store('ala-study');study=v===null?window.innerWidth<760:v==='1'}
 function setStudy(v){study=v;document.body.classList.toggle('study',v);$('#bStudy').setAttribute('aria-pressed',String(v));store('ala-study',v?'1':'0')}
 const steps=s=>$$('.step',s);
+/* em ecrãs baixos, reduz um pouco a letra quando o diapositivo quase cabe; se faltar muito, fica com deslocamento vertical */
+function ajustar(s){s.style.fontSize='';if(window.innerWidth<900)return;const H=s.clientHeight,falta=()=>s.scrollHeight-H;
+  if(!H||falta()<=2||falta()>.25*H)return;const f=parseFloat(getComputedStyle(s).fontSize);
+  for(const k of [.97,.94,.91,.88,.85,.82]){const px=f*k;if(px<13.5)break;s.style.fontSize=px.toFixed(2)+'px';if(falta()<=2)return}
+  s.style.fontSize=''}
 function restartDraw(s){$$('.draw',s).forEach(p=>{p.classList.remove('run');void p.getBoundingClientRect();p.classList.add('run')})}
 function go(n,mode){n=clamp(n,0,slides.length-1);if(n===cur)return;
   const old=slides[cur];if(old){old.classList.remove('active');if(old._leave)old._leave()}
   slides.forEach((s,i)=>s.classList.toggle('past',i<n));
   const s=slides[n];cur=n;steps(s).forEach(e=>e.classList.toggle('on',mode==='end'));
-  s.classList.add('active');s.scrollTop=0;restartDraw(s);
+  ajustar(s);s.classList.add('active');s.scrollTop=0;restartDraw(s);
   secLbl.textContent=rotSec(s.dataset.sec||'');ttlLbl.textContent=s.dataset.title||'';
   counter.textContent=(n+1)+' / '+slides.length;progBar.style.width=(100*(n+1)/slides.length)+'%';
   const id=s.dataset.id;if(location.hash.slice(1)!==id){try{history.replaceState(null,'','#'+id)}catch(e){try{location.hash=id}catch(_){}}}
@@ -591,5 +608,5 @@ function start(){buildIdx();buildSecs();bindSegs();
   slides.forEach(s=>{const k=s.dataset.w;if(k&&W[k]){try{W[k].init(s)}catch(e){console.error('widget '+k,e)}}else if(k)console.error('widget em falta: '+k)});
   setStudy(study);const i0=idxOf(location.hash.slice(1));go(i0>=0?i0:0,'start');
   setTimeout(()=>{const l=$('#loading');if(l)l.classList.add('off')},9000);
-  mjReady().then(()=>fixWide(document));
-  let rzT=0;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>fixWide(document),200)})}
+  mjReady().then(()=>{fixWide(document);if(slides[cur])ajustar(slides[cur])});
+  let rzT=0;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{fixWide(document);if(slides[cur])ajustar(slides[cur])},200)})}

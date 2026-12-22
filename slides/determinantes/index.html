@@ -644,9 +644,9 @@
 </div>
 </section>
 
-<section class="slide" data-id="exame-det" data-title="Exercício de exame: determinante 4×4" data-sec="Como se calcula">
+<section class="slide" data-id="exame-det" data-title="Exercício de avaliação: determinante 4×4" data-sec="Como se calcula">
 <div class="wrap">
-  <h2>Exercício de exame: determinante 4×4</h2>
+  <h2>Exercício de avaliação: determinante 4×4</h2>
 <div class="box erro"><span class="k">Teste Modelo 2, 2026/27, ex. 6</span>a) Calcule o determinante de \(D\) pela eliminação de Gauss. b) Use a alínea anterior para calcular <span class="nw">\(\det(2D^{-1})\).</span> \(\qquad D=\begin{bmatrix}1&2&0&-1\\2&3&1&0\\-1&0&2&3\\0&1&1&2\end{bmatrix}\)</div>
 <div class="cols c64">
 <div class="box ex"><span class="k">a) Só com operações \(L_i+\alpha L_j\)</span>
@@ -859,9 +859,9 @@ E <span class="nw">\(\det(B)\),</span> que é o produto da diagonal, só não é
 </div>
 </section>
 
-<section class="slide" data-id="exame-adjunta" data-title="Exercício de exame: parâmetro e adjunta" data-sec="Determinante e matriz inversa">
+<section class="slide" data-id="exame-adjunta" data-title="Exercício de avaliação: parâmetro e adjunta" data-sec="Determinante e matriz inversa">
 <div class="wrap">
-  <h2>Exercício de exame: parâmetro e adjunta</h2>
+  <h2>Exercício de avaliação: parâmetro e adjunta</h2>
 <div class="box erro"><span class="k">Teste Modelo 2, 2026/27, ex. 1</span>a) Para que valores de \(k\) é \(A\) invertível? b) Com <span class="nw">\(k=0\),</span> calcule \(\adj(A)\) e <span class="nw">\(A^{-1}\).</span> c) Ainda com <span class="nw">\(k=0\),</span> resolva <span class="nw">\(AX=b\),</span> com <span class="nw">\(b=(-1,2,1)\).</span> \(\quad A=\begin{bmatrix}1&-1&k\\2&1&2\\k&1&1\end{bmatrix}\)</div>
 <div class="cols">
 <div>
@@ -1147,18 +1147,18 @@ em que \(A_i\) é a matriz \(A\) com a <b class="cm">coluna \(i\) substituída p
   <h2>Para casa</h2>
 <div class="cols">
 <div>
-<div class="box erro"><span class="k">Determinantes</span>Calcule, escolhendo o método mais rápido:
+<div class="box erro"><span class="k">1. Calcular determinantes</span>Calcule, escolhendo o método mais rápido:
 \[\begin{vmatrix}3&-1&2\\2&0&1\\1&4&-2\end{vmatrix}\qquad\begin{vmatrix}2&-1&0&7&0\\0&1&0&0&-1\\0&2&0&1&3\\2&5&3&-6&-1\\0&-3&0&0&-2\end{vmatrix}\]</div>
-<div class="box erro"><span class="k">Propriedades</span>\(A\) e \(B\) são <span class="nw">\(4\times4\),</span> com \(\det(A)=-2\) e <span class="nw">\(\det(B)=3\).</span> Calcule <span class="nw">\(\det(AB^{-1})\),</span> \(\det(2A^T)\) e <span class="nw">\(\det(A^2B)\).</span></div>
-<div class="box erro"><span class="k">Sistema</span>
+<div class="box erro"><span class="k">2. Propriedades</span>\(A\) e \(B\) são <span class="nw">\(4\times4\),</span> com \(\det(A)=-2\) e <span class="nw">\(\det(B)=3\).</span> Calcule <span class="nw">\(\det(AB^{-1})\),</span> \(\det(2A^T)\) e <span class="nw">\(\det(A^2B)\).</span></div>
+<div class="box erro"><span class="k">3. Regra de Cramer (Teste Modelo 1, 2026/27, ex. 1)</span>
 \[\begin{cases}x+2y-z=-1\\2x+y+z=4\\-x+y+2z=-1\end{cases}\]
-<p class="small">Calcule o determinante da matriz e, pela regra de Cramer, o valor de <span class="nw">\(y\).</span> (Teste Modelo 1, 2026/27, ex. 1)</p></div>
+<p class="small">Calcule o determinante da matriz e, pela regra de Cramer, o valor de <span class="nw">\(y\).</span></p></div>
 </div>
 <div>
 <div class="box nota step"><span class="k">Soluções (para confirmar)</span>
-<p class="small">\(-1\) e <span class="nw">\(30\).</span></p>
-<p class="small"><span class="nw">\(-\frac23\),</span> \(2^4\cdot(-2)=-32\) e <span class="nw">\(4\cdot3=12\).</span></p>
-<p class="small"><span class="nw">\(\det(A)=-12\),</span> \(\det(A_2)=12\) e <span class="nw">\(y=-1\).</span> A solução completa é <span class="nw">\((2,-1,1)\).</span></p></div>
+<p class="small">1. \(-1\) e <span class="nw">\(30\).</span></p>
+<p class="small">2. <span class="nw">\(-\frac23\),</span> \(2^4\cdot(-2)=-32\) e <span class="nw">\(4\cdot3=12\).</span></p>
+<p class="small">3. <span class="nw">\(\det(A)=-12\),</span> \(\det(A_2)=12\) e <span class="nw">\(y=-1\).</span> A solução completa é <span class="nw">\((2,-1,1)\).</span></p></div>
 <div class="box ideia"><span class="k">Treinar</span><a data-go="aleatorio-det" href="#aleatorio-det">Calcular determinantes</a>, <a data-go="aleatorio-props" href="#aleatorio-props">propriedades</a>, <a data-go="aleatorio-parametro" href="#aleatorio-parametro">parâmetros</a> e <a data-go="aleatorio-cramer" href="#aleatorio-cramer">Cramer</a> geram sempre exemplos novos.</div>
 <div class="box ex"><span class="k">Mais exercícios</span>Apontamentos de L. Cruz-Filipe e P. Engrácia, secção 1.5.</div>
 </div>

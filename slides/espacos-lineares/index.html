@@ -281,7 +281,7 @@ Também é um subespaço de <span class="nw">\(\R^3\):</span> os vetores que est
 <div>
 <div class="box ex step"><span class="k">As matrizes diagonais: sim</span>
 \[\begin{bmatrix}a&0\\0&d\end{bmatrix}+\begin{bmatrix}a'&0\\0&d'\end{bmatrix}=\begin{bmatrix}a+a'&0\\0&d+d'\end{bmatrix}\]
-\[\alpha\begin{bmatrix}a&0\\0&d\end{bmatrix}=\begin{bmatrix}\alpha&a&0\\0&\alpha&d\end{bmatrix}\]
+\[\alpha\begin{bmatrix}a&0\\0&d\end{bmatrix}=\begin{bmatrix}\alpha a&0\\0&\alpha d\end{bmatrix}\]
 <p class="small">A matriz nula também é diagonal.</p></div>
 <div class="box ex step"><span class="k">As matrizes com <span class="nw">\(\det(A)=0\):</span> não</span>
 \[\begin{bmatrix}1&0\\0&0\end{bmatrix}+\begin{bmatrix}0&0\\0&1\end{bmatrix}=\begin{bmatrix}1&0\\0&1\end{bmatrix}\]
@@ -1476,17 +1476,17 @@ Isto é o produto de uma matriz, com colunas \((\vd{v_1})_C\) e <span class="nw"
   <h2>Para casa</h2>
 <div class="cols">
 <div>
-<div class="box erro"><span class="k">Mudança de base</span>Em <span class="nw">\(\R^2\),</span> <span class="nw">\(B=\{(1,0),(1,1)\}\),</span> \(C=\{(1,2),(0,1)\}\) e <span class="nw">\(D=\{(1,-1),(2,-1)\}\).</span> Calcule <span class="nw">\(P_{DB}\),</span> \(P_{CD}\) e <span class="nw">\(P_{CB}\),</span> e confirme que <span class="nw">\(P_{CB}=P_{CD}P_{DB}\).</span></div>
-<div class="box erro"><span class="k">Linhas, colunas e núcleo</span>Determine as três bases para
+<div class="box erro"><span class="k">1. Mudança de base</span>Em <span class="nw">\(\R^2\),</span> <span class="nw">\(B=\{(1,0),(1,1)\}\),</span> \(C=\{(1,2),(0,1)\}\) e <span class="nw">\(D=\{(1,-1),(2,-1)\}\).</span> Calcule <span class="nw">\(P_{DB}\),</span> \(P_{CD}\) e <span class="nw">\(P_{CB}\),</span> e confirme que <span class="nw">\(P_{CB}=P_{CD}P_{DB}\).</span></div>
+<div class="box erro"><span class="k">2. Linhas, colunas e núcleo</span>Determine as três bases para
 \[\begin{bmatrix}1&-1&2\\2&1&1\\3&0&3\end{bmatrix}\qquad\begin{bmatrix}1&0&-2&0&3\\1&1&3&0&1\\2&1&1&-1&0\end{bmatrix}\]</div>
-<div class="box erro"><span class="k">Teste Modelo 2, 2026/27, ex. 5</span>Para <span class="nw">\(A=\begin{bmatrix}1&2&-1\\2&4&1\\-1&-2&2\\3&6&0\end{bmatrix}\),</span> determine as três bases e veja se \((0,3,1,3)\) e \((1,0,0,1)\) pertencem a <span class="nw">\(\col(A)\).</span></div>
+<div class="box erro"><span class="k">3. Pertence a \(\col(A)\)? (Teste Modelo 2, 2026/27, ex. 5)</span>Para <span class="nw">\(A=\begin{bmatrix}1&2&-1\\2&4&1\\-1&-2&2\\3&6&0\end{bmatrix}\),</span> determine as três bases e veja se \((0,3,1,3)\) e \((1,0,0,1)\) pertencem a <span class="nw">\(\col(A)\).</span></div>
 </div>
 <div>
 <div class="box nota step"><span class="k">Soluções (para confirmar)</span>
-<p class="small"><span class="nw">\(P_{DB}=\begin{bmatrix}-1&-3\\1&2\end{bmatrix}\),</span> <span class="nw">\(P_{CD}=\begin{bmatrix}1&2\\-3&-5\end{bmatrix}\),</span> <span class="nw">\(P_{CB}=\begin{bmatrix}1&1\\-2&-1\end{bmatrix}\).</span></p>
-<p class="small">1.ª: linhas <span class="nw">\(\{(1,0,1),(0,1,-1)\}\),</span> colunas <span class="nw">\(\{(1,2,3),(-1,1,0)\}\),</span> núcleo <span class="nw">\(\{(-1,1,1)\}\).</span></p>
-<p class="small">2.ª: linhas <span class="nw">\(\{(1,0,-2,0,3),(0,1,5,0,-2),(0,0,0,1,4)\}\),</span> colunas 1, 2 e 4, núcleo <span class="nw">\(\{(2,-5,1,0,0),(-3,2,0,-4,1)\}\).</span></p>
-<p class="small">3.ª: linhas <span class="nw">\(\{(1,2,0),(0,0,1)\}\),</span> colunas <span class="nw">\(\{(1,2,-1,3),(-1,1,2,0)\}\),</span> núcleo <span class="nw">\(\{(-2,1,0)\}\).</span> O primeiro vetor pertence, o segundo não.</p></div>
+<p class="small">1. <span class="nw">\(P_{DB}=\begin{bmatrix}-1&-3\\1&2\end{bmatrix}\),</span> <span class="nw">\(P_{CD}=\begin{bmatrix}1&2\\-3&-5\end{bmatrix}\),</span> <span class="nw">\(P_{CB}=\begin{bmatrix}1&1\\-2&-1\end{bmatrix}\).</span></p>
+<p class="small">2. Primeira matriz: linhas <span class="nw">\(\{(1,0,1),(0,1,-1)\}\),</span> colunas <span class="nw">\(\{(1,2,3),(-1,1,0)\}\),</span> núcleo <span class="nw">\(\{(-1,1,1)\}\).</span></p>
+<p class="small">Segunda matriz: linhas <span class="nw">\(\{(1,0,-2,0,3),(0,1,5,0,-2),(0,0,0,1,4)\}\),</span> colunas 1, 2 e 4, núcleo <span class="nw">\(\{(2,-5,1,0,0),(-3,2,0,-4,1)\}\).</span></p>
+<p class="small">3. Linhas <span class="nw">\(\{(1,2,0),(0,0,1)\}\),</span> colunas <span class="nw">\(\{(1,2,-1,3),(-1,1,2,0)\}\),</span> núcleo <span class="nw">\(\{(-2,1,0)\}\).</span> O primeiro vetor pertence, o segundo não.</p></div>
 <div class="box ideia"><span class="k">Treinar</span><a data-go="aleatorio-combinacao" href="#aleatorio-combinacao">Pertence a <span class="nw">\(L(S)\)?</span></a>, <a data-go="aleatorio-independencia" href="#aleatorio-independencia">independência</a>, <a data-go="aleatorio-base" href="#aleatorio-base">bases</a>, <a data-go="aleatorio-mudanca" href="#aleatorio-mudanca">mudança de base</a> e <a data-go="aleatorio-associados" href="#aleatorio-associados">linhas, colunas e núcleo</a>.</div>
 <div class="box ex"><span class="k">Mais exercícios</span>Apontamentos de L. Cruz-Filipe e P. Engrácia, secções 2.1 a 2.5.</div>
 </div>

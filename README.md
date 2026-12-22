@@ -30,7 +30,10 @@ Uma alteração em `assets/` aplica-se a todos os temas.
 - **Ordem.** Capa, Plano (com «Antes de começar», que liga aos temas necessários), secções da matéria,
   «Resumo e treino» (`#flashcards`, `#resumo`, `#para-casa`) e «Explorar em casa» (`#explorar`).
 - **Títulos.** «Exercício de exame: …», «Exercício de avaliação: …», «Exercício aleatório: …», «Treino: …» e
-  «Perguntas rápidas: …» recebem uma etiqueta no índice.
+  «Perguntas rápidas: …» recebem uma etiqueta no índice. «Exame» é para testes e exames; «avaliação» é para os
+  exercícios de avaliação das aulas e os testes modelo.
+- **Tamanho.** Num ecrã baixo, a letra de um diapositivo que quase cabe diminui um pouco. No telemóvel, as fórmulas
+  largas encolhem até 70 %.
 - **Diapositivo.** `<section class="slide" data-id="…" data-title="…" data-sec="…">`. O que tem a classe `step`
   aparece passo a passo.
 - **Ligações.** Dentro do tema, `<a data-go="id" href="#id">`. Para outro tema, `../matrizes/index.html#produto-def`.
