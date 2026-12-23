@@ -9,7 +9,8 @@ window.MathJax={
     macros:{' ':'\\;',R:'\\mathbb{R}',N:'\\mathbb{N}',Id:'\\mathrm{I}',tr:'\\operatorname{tr}',nul:'\\operatorname{nul}',car:'\\operatorname{car}',
       nn:'\\class{cn}{n}',mm:'\\class{cm}{m}',lin:'\\operatorname{lin}',col:'\\operatorname{col}',adj:'\\operatorname{adj}',CS:'\\mathrm{C.S.}',im:'\\operatorname{Im}',
       norm:['\\lVert #1\\rVert',1],ip:['\\langle #1,#2\\rangle',2],vv:['\\class{kv}{v_{#1}}',1],ww:['\\class{kw}{w_{#1}}',1],
-      vd:['\\class{cn}{#1}',1],az:['\\class{cm}{#1}',1],rx:['\\class{kw}{#1}',1]}},
+      vd:['\\class{gr}{#1}',1],az:['\\class{bl}{#1}',1],rx:['\\class{kw}{#1}',1],
+      vn:['\\class{cn}{#1}',1],vm:['\\class{cm}{#1}',1],pv:['\\class{kp}{#1}',1],op:['\\class{op}{#1}',1]}},
   svg:{fontCache:'global'},
   options:{enableMenu:false},
   startup:{typeset:true,pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){document.documentElement.classList.add('mj-ok');var l=document.getElementById('loading');if(l)l.classList.add('off')})}}
@@ -203,7 +204,6 @@ const toQ=x=>typeof x==='object'?x:Q(x);
 const qn=a=>Q(-a.n,a.d), qz=a=>a.n===0, qeq=(a,b)=>a.n===b.n&&a.d===b.d, qv=a=>a.n/a.d;
 function qT(a){a=toQ(a);if(a.d===1)return String(a.n);return(a.n<0?'-':'')+'\\frac{'+Math.abs(a.n)+'}{'+a.d+'}'}
 const matT=M=>'\\begin{bmatrix}'+M.map(r=>r.map(qT).join('&')).join('\\\\')+'\\end{bmatrix}';
-const augT=M=>'\\left[\\begin{array}{'+'r'.repeat(M[0].length)+'|r}'+M.map(r=>r.map(qT).join('&')+'&0').join('\\\\')+'\\end{array}\\right]';
 const vecT=v=>'('+v.map(qT).join(',')+')';
 const colT=v=>'\\begin{bmatrix}'+v.map(qT).join('\\\\')+'\\end{bmatrix}';
 const VARS=['x','y','z'];
@@ -232,32 +232,15 @@ const parT=t=>/^-?\d+$/.test(t)&&!t.startsWith('-')?t:'('+t+')';
 /* eliminação de Gauss (racional) com registo das operações */
 function opT(i,s,f,r){/* s·L_i - f·L_r */const fn=qv(f);let t=(s===1?'':s)+'L_'+(i+1);const af=f.n<0?qn(f):f;
   const co=qeq(af,Q(1))?'':(af.d===1?String(af.n):'\\tfrac{'+af.n+'}{'+af.d+'}');return t+(fn>0?'-':'+')+co+'L_'+(r+1)}
-function scT(k,pv){if(pv.d===1)return pv.n===-1?'-L_'+(k+1):'L_'+(k+1)+'/'+(pv.n<0?'('+pv.n+')':pv.n);const iv=qdiv(Q(1),pv);return qT(iv)+'L_'+(k+1)}
-function gauss(M0){let M=M0.map(r=>r.map(toQ));const n=M.length,m=M[0].length,cl=()=>M.map(r=>r.slice());const chain=[{M:cl(),ops:[]}],piv=[];let r=0;
-  for(let c=0;c<m&&r<n;c++){let p=-1;for(let i=r;i<n;i++)if(!qz(M[i][c])){if(p<0||(Math.abs(qv(M[i][c]))===1&&Math.abs(qv(M[p][c]))!==1))p=i}
-    if(p<0)continue;const ops=[];
-    if(p!==r){const t=M[p];M[p]=M[r];M[r]=t;ops.push('L_'+(r+1)+'\\leftrightarrow L_'+(p+1))}
-    const pv=M[r][c];
-    for(let i=r+1;i<n;i++){if(qz(M[i][c]))continue;const f=qdiv(M[i][c],pv);
-      if(f.d===1){M[i]=M[i].map((x,j)=>qsub(x,qmul(f,M[r][j])));ops.push(opT(i,1,f,r))}
-      else{M[i]=M[i].map((x,j)=>qsub(qmul(Q(f.d),x),qmul(Q(f.n),M[r][j])));ops.push(opT(i,f.d,Q(f.n),r))}}
-    if(ops.length)chain.push({M:cl(),ops:ops});piv.push(c);r++}
-  const ops2=[];for(let k=piv.length-1;k>=0;k--){const c=piv[k],pv=M[k][c];if(!qeq(pv,Q(1))){M[k]=M[k].map(x=>qdiv(x,pv));ops2.push(scT(k,pv))}
-    for(let i=0;i<k;i++){if(qz(M[i][c]))continue;const f=M[i][c];M[i]=M[i].map((x,j)=>qsub(x,qmul(f,M[k][j])));ops2.push(opT(i,1,f,k))}}
-  if(ops2.length)chain.push({M:cl(),ops:ops2});
-  return{chain:chain,R:M,piv:piv}}
-function chainT(ch){/* duas matrizes por linha */let parts=[],line='&'+augT(ch[0].M);let cnt=1;
-  for(let k=1;k<ch.length;k++){const arr='\\xrightarrow{'+(ch[k].ops.length>1?'\\substack{'+ch[k].ops.join('\\\\')+'}':ch[k].ops[0])+'}';
-    if(cnt>=2){parts.push(line);line='&';cnt=0}line+=arr+augT(ch[k].M);cnt++}
-  parts.push(line);return'\\begin{aligned}'+parts.join('\\\\[4pt]')+'\\end{aligned}'}
+function scT(k,pv){const iv=qdiv(Q(1),pv);return(qeq(iv,Q(-1))?'-':qT(iv).replace('\\frac','\\tfrac'))+'L_'+(k+1)}
 function nullSol(R,piv,n){const vars=VARS.slice(0,n),free=[...Array(n).keys()].filter(j=>piv.indexOf(j)<0);
   const eqs=piv.map((c,k)=>{let s='';free.forEach(f=>{const a=qn(R[k][f]);if(qz(a))return;const ab=a.n<0?qn(a):a;const co=qeq(ab,Q(1))?'':qT(ab);s+=(a.n<0?'-':(s?'+':''))+co+vars[f]});return vars[c]+'='+(s||'0')});
   const basis=free.map(f=>{const b=[...Array(n)].map(()=>Q(0));b[f]=Q(1);piv.forEach((c,k)=>{b[c]=qn(R[k][f])});return b});
   const ib=basis.map(b=>{const L=b.reduce((l,x)=>lcm(l,x.d),1);return b.map(x=>x.n*(L/x.d))});
   const scaled=basis.map((b,i)=>b.some(x=>x.d!==1));
   return{free:free,eqs:eqs,basis:basis,ib:ib,scaled:scaled,vars:vars}}
-function eigStep(A,lam,n,noMg){/* devolve HTML do passo E_λ */const B=A.map((r,i)=>r.map((x,j)=>i===j?x-lam:x));const g=gauss(B);const s=nullSol(g.R,g.piv,n);
-  let h='\\('+mI(lam)+'='+matT(B)+'\\). Resolver \\('+mIv(lam)+'=\\mathbf 0\\):\\[\\small '+chainT(g.chain)+'\\]';
+function eigStep(A,lam,n,noMg){/* devolve HTML do passo E_λ */const B=A.map((r,i)=>r.map((x,j)=>i===j?x-lam:x));const g=elim(B.map(r=>r.concat(0)),{cols:n,jordan:true}),s=nullSol(g.R,g.piv,n);
+  let h='\\('+mI(lam)+'='+matT(B)+'\\). Resolver \\('+mIv(lam)+'=\\mathbf 0\\):'+cadH(g.ch,1,g.piv);
   if(s.free.length===n)h+='Todas as variáveis são livres: \\(E_{'+lam+'}=\\R^'+n+'\\).';
   else{h+='\\('+s.eqs.join(',\\ ')+'\\)'+(s.free.length?', com '+s.free.map(f=>'\\('+s.vars[f]+'\\)').join(' e ')+(s.free.length>1?' livres':' livre'):'')+'. ';
     h+='\\(('+s.vars.join(',')+')='+s.free.map((f,i)=>s.vars[f]+vecT(s.basis[i])).join('+')+'\\)';
@@ -545,17 +528,15 @@ function elim(M0,o){o=o||{};let M=M0.map(r=>r.map(toQ));const n=M.length,m=M[0].
   if(o.jordan){const norm=forca=>{const ops=[];piv.forEach((c,k)=>{const pv=M[k][c];if(qeq(pv,Q(1))||(!forca&&!M[k].every(x=>div(x,pv))))return;M[k]=M[k].map(x=>qdiv(x,pv));ops.push(scT(k,pv))});if(ops.length)ch.push({M:cl(),ops:ops})};
     norm(false);for(let k=piv.length-1;k>0;k--){const ops=[];for(let i=k-1;i>=0;i--)abate(i,piv[k],k,ops);if(ops.length){ch.push({M:cl(),ops:ops.reverse()});norm(false)}}norm(true)}
   return{ch:ch,R:M,piv:piv,trocas:trocas,esc:esc}}
-/* matriz com barra antes das últimas k colunas (k=0: sem barra); piv = colunas dos pivots, a destacar */
-const barT=(M,k,piv)=>'\\left[\\begin{array}{'+'r'.repeat(M[0].length-(k||0))+(k?'|'+'r'.repeat(k):'')+'}'+M.map((r,i)=>r.map((x,j)=>piv&&piv[i]===j?'\\boxed{'+qT(x)+'}':qT(x)).join('&')).join('\\\\')+'\\end{array}\\right]';
+/* matriz com barra antes das últimas k colunas (k=0: sem barra); piv = colunas dos pivots, a vermelho */
+const barT=(M,k,piv,alt)=>'\\left[\\begin{array}{'+'r'.repeat(M[0].length-(k||0))+(k?'|'+'r'.repeat(k):'')+'}'+M.map((r,i)=>r.map((x,j)=>piv&&piv[i]===j?'\\pv{'+qT(x)+'}':qT(x)).join('&')+(alt&&alt[i]?'\\vphantom{\\tfrac12}':'')).join('\\\\')+'\\end{array}\\right]';
 const detT=M=>'\\begin{vmatrix}'+M.map(r=>r.map(qT).join('&')).join('\\\\')+'\\end{vmatrix}';
-const setaT=ops=>'\\xrightarrow{'+(ops.length>1?'\\substack{'+ops.join('\\\\')+'}':ops[0])+'}';
-/* cadeia de matrizes; pl = matrizes por linha; piv = pivots a destacar na última */
-function cadT(ch,k,pl,piv){pl=pl||2;const ls=[],mt=i=>barT(ch[i].M,k,i===ch.length-1?piv:null);let l='&'+mt(0),c=1;
-  for(let i=1;i<ch.length;i++){if(c>=pl){ls.push(l);l='&';c=0}l+=setaT(ch[i].ops)+mt(i);c++}
-  ls.push(l);return'\\begin{aligned}'+ls.join('\\\\[4pt]')+'\\end{aligned}'}
-
-/* a mesma cadeia em HTML: muda de linha antes de cada seta, conforme a largura (bom para telemóvel) */
-const cadH=(ch,k,piv)=>'<div class="cad">'+ch.map((c,i)=>'<span>\\('+(i?setaT(c.ops):'')+barT(c.M,k,i===ch.length-1?piv:null)+'\\)</span>').join('')+'</div>';
+/* operações escritas à direita das linhas que mudam, numa matriz com n linhas; alt[i]: linha com frações, que é mais alta */
+const VP='\\vphantom{\\tfrac12}';
+const opsT=(n,ops,alt)=>{const l=Array(n).fill('\\phantom{(L_1)}');ops.forEach(o=>{l[+/L_(\d)/.exec(o)[1]-1]='('+o+')'});return'\\;\\op{\\begin{array}{l}'+l.map((x,i)=>x+(alt&&alt[i]?VP:'')).join('\\\\')+'\\end{array}}'};
+/* cadeia de matrizes em HTML, cada uma com as operações que lhe vão ser aplicadas: muda de linha antes de cada seta, conforme a largura */
+const cadH=(ch,k,piv)=>'<div class="cad">'+ch.map((c,i)=>{const fim=i===ch.length-1,ops=fim?[]:ch[i+1].ops,alt=c.M.map((r,j)=>r.some(x=>toQ(x).d!==1)||ops.some(o=>/frac/.test(o)&&+/L_(\d)/.exec(o)[1]===j+1));
+  return'<span>\\('+(i?'\\longrightarrow':'')+barT(c.M,k,fim?piv:null,alt)+(fim?'':opsT(c.M.length,ops,alt))+'\\)</span>'}).join('')+'</div>';
 
 /* ---------- sistemas em TeX ---------- */
 const varsN=m=>m<=4?['x','y','z','w'].slice(0,m):[...Array(m)].map((_,i)=>'x_{'+(i+1)+'}');

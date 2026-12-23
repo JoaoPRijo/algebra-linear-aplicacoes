@@ -28,7 +28,14 @@ Uma alteração em `assets/` aplica-se a todos os temas.
 - **Numeração.** O número do tema está em `<body data-tema="6">`. As secções (6.1, 6.2, …) são numeradas
   automaticamente, tal como a lista de diapositivos na abertura de cada secção.
 - **Ordem.** Capa, Plano (com «Antes de começar», que liga aos temas necessários), secções da matéria,
-  «Resumo e treino» (`#flashcards`, `#resumo`, `#para-casa`) e «Explorar em casa» (`#explorar`).
+  «Resumo e treino» (`#flashcards`, `#resumo`, `#para-casa`, `#mais-exercicios`, `#mais-solucoes`) e «Explorar em
+  casa» (`#explorar`).
+- **Progressão.** Os slides servem para dar aulas e para estudar. Um conceito só aparece depois de definido (ou logo
+  antes, para o motivar), há um exemplo de cada vez e um exemplo pode ocupar vários diapositivos. Demonstrações e
+  curiosidades ficam em «Explorar em casa».
+- **Exercícios.** Todos os exercícios estão escritos nos slides, com solução. Não há referências a livros.
+- **Eliminação de Gauss.** As operações escrevem-se à direita da linha que muda, com os pivots a vermelho; o número de
+  linhas $n$ aparece a azul e o de colunas $m$ a verde.
 - **Títulos.** «Exercício de exame: …», «Exercício de avaliação: …», «Exercício aleatório: …», «Treino: …» e
   «Perguntas rápidas: …» recebem uma etiqueta no índice. «Exame» é para testes e exames; «avaliação» é para os
   exercícios de avaliação das aulas e os testes modelo.

@@ -179,17 +179,29 @@
 <div class="box def"><span class="k">Transformação matricial</span>Se \(A\) é uma matriz <span class="nw">\(n\times m\),</span> a função
 \[T\colon\R^m\to\R^n,\qquad T(X)=AX\]
 é linear, porque \(A(X+Y)=AX+AY\) e <span class="nw">\(A(\alpha X)=\alpha AX\).</span> Daqui a pouco veremos que de \(\R^m\) em \(\R^n\) não há outras.</div>
+</div>
+<div>
 <div class="box def step"><span class="k">Multiplicar por um número \(c\)</span>\(T(u)=c\,u\) é linear em qualquer espaço.
 <table class="vals"><tr><th>\(c\)</th><th>Nome</th></tr><tr><td>\(0\)</td><td>transformação <b>nula</b></td></tr><tr><td>\(1\)</td><td><b>identidade</b></td></tr><tr><td>\(-1\)</td><td><b>simetria</b></td></tr><tr><td>\(|c|\gt1\)</td><td><b>dilatação</b></td></tr><tr><td>\(0\lt|c|\lt1\)</td><td><b>contração</b></td></tr></table></div>
 </div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplos-lineares-2" data-title="Exemplos com polinómios e com matrizes" data-sec="O que é uma transformação linear">
+<div class="wrap">
+  <h2>Exemplos com polinómios e com matrizes</h2>
+<div class="cols">
 <div>
-<div class="box ex step"><span class="k">Com polinómios</span>
+<div class="box ex"><span class="k">Com polinómios</span>
 <ul><li><span class="nw">\(T\colon P_2\to P_1\),</span> <span class="nw">\(T(p)=p'\ \):</span> a derivada da soma é a soma das derivadas.</li><li><span class="nw">\(T\colon P_1\to P_2\),</span> <span class="nw">\(T(p)=(x+2)\,p(x)\).</span></li><li><span class="nw">\(T\colon P_2\to\R\),</span> <span class="nw">\(T(p)=p(1)\).</span></li></ul></div>
+</div>
+<div>
 <div class="box ex step"><span class="k">Com matrizes</span>
 <ul><li><span class="nw">\(T(A)=A^T\),</span> porque <span class="nw">\((A+B)^T=A^T+B^T\).</span></li><li><span class="nw">\(T(A)=\tr(A)\),</span> o <a href="../matrizes/index.html#traco">traço</a>.</li><li>\(T(A)=\det(A)\) <b>não</b> é linear: \(\det(2A)=4\det(A)\) se \(A\) é <span class="nw">\(2\times2\).</span></li></ul></div>
+</div>
+</div>
 <div class="box ideia step"><span class="k">Coordenadas</span>Fixada uma base \(B\) de <span class="nw">\(V\),</span> com \(n\) vetores, a função que a cada \(u\) associa as <a href="../espacos-lineares/index.html#coordenadas">coordenadas</a> \((u)_B\) é linear de \(V\) em <span class="nw">\(\R^n\).</span> É por isso que as contas em \(P_2\) se podem fazer em <span class="nw">\(\R^3\).</span></div>
-</div>
-</div>
 </div>
 </section>
 
@@ -274,17 +286,29 @@
 <div>
 <div class="box teo"><span class="k">Teorema</span>Toda a transformação linear \(T\colon\R^{\mm}\to\R^{\nn}\) é da forma <span class="nw">\(T(X)=AX\),</span> em que \(A\) é a matriz \(\nn\times\mm\) cujas <b class="cm">colunas</b> são as imagens dos vetores da base canónica:
 \[A=\begin{bmatrix}\vdots&&\vdots\\\az{T(e_1)}&\cdots&\az{T(e_m)}\\\vdots&&\vdots\end{bmatrix}.\]</div>
+</div>
+<div>
 <div class="box ideia step"><span class="k">Porquê</span><span class="nw">\(T(x_1,\dots,x_m)=x_1T(e_1)+\cdots+x_mT(e_m)\),</span> e <a href="../espacos-lineares/index.html#linhas-colunas">combinar as colunas</a> de \(A\) com os coeficientes \(x_1,\dots,x_m\) é calcular <span class="nw">\(AX\).</span></div>
 <div class="box nota step"><span class="k">O nome</span>\(A\) é a <b>representação matricial</b> de \(T\) em relação às bases canónicas.</div>
 </div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="matriz-canonica-exemplos" data-title="A matriz de uma transformação: exemplos" data-sec="Representação matricial">
+<div class="wrap">
+  <h2>A matriz de uma transformação: exemplos</h2>
+<div class="cols">
 <div>
-<div class="box ex step"><span class="k">O nosso exemplo</span><span class="nw">\(T(x,y)=(2x+y,\,-x+y)\),</span> com \(\az{T(1,0)=(2,-1)}\) e <span class="nw">\(\az{T(0,1)=(1,1)}\):</span>
+<div class="box ex"><span class="k">O nosso exemplo</span><span class="nw">\(T(x,y)=(2x+y,\,-x+y)\),</span> com \(\az{T(1,0)=(2,-1)}\) e <span class="nw">\(\az{T(0,1)=(1,1)}\):</span>
 \[A=\begin{bmatrix}2&1\\-1&1\end{bmatrix}\qquad\begin{bmatrix}2&1\\-1&1\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}2x+y\\-x+y\end{bmatrix}\]</div>
+</div>
+<div>
 <div class="box ex step"><span class="k">De \(\R^3\) em \(\R^4\)</span>\(T(x,y,z)=(-2y+z,\ 5x-z,\ -x+4y+3z,\ x+y)\)
 \[A=\begin{bmatrix}0&-2&1\\5&0&-1\\-1&4&3\\1&1&0\end{bmatrix}\quad\text{é }4\times3.\]</div>
+</div>
+</div>
 <div class="box ideia step"><span class="k">A maneira rápida</span>Cada <b class="cn">linha</b> de \(A\) tem os coeficientes de uma entrada de <span class="nw">\(T(x,y,z)\).</span> Se faltar uma variável, o coeficiente é <span class="nw">\(0\).</span></div>
-</div>
-</div>
 </div>
 </section>
 
@@ -350,13 +374,25 @@
 <div>
 <div class="box def"><span class="k">Definição</span>Sejam \(B=\{\vd{v_1},\dots,\vd{v_n}\}\) uma base de <span class="nw">\(V\),</span> \(C\) uma base de <span class="nw">\(W\),</span> com \(m\) vetores, e \(T\colon V\to W\) linear. A <b>representação matricial</b> de \(T\) em relação a \(B\) e \(C\) é a matriz \(m\times n\) cujas <b class="cm">colunas</b> são as coordenadas, <b class="kw">na base \(C\)</b>, das imagens dos vetores de <span class="nw">\(B\):</span>
 \[T_{CB}=\begin{bmatrix}\vdots&&\vdots\\{}(T(\vd{v_1}))_{\rx C}&\cdots&(T(\vd{v_n}))_{\rx C}\\\vdots&&\vdots\end{bmatrix}.\]</div>
-<div class="box teo step"><span class="k">Proposição</span>Para qualquer <span class="nw">\(u\in V\),</span>
-\[(T(u))_{\rx C}=T_{\rx C\vd B}\,(u)_{\vd B}.\]</div>
 </div>
 <div>
+<div class="box teo step"><span class="k">Proposição</span>Para qualquer <span class="nw">\(u\in V\),</span>
+\[(T(u))_{\rx C}=T_{\rx C\vd B}\,(u)_{\vd B}.\]</div>
 <div class="box ideia step"><span class="k">Como ler \(T_{CB}\)</span>Da direita para a esquerda, tal como na <a href="../espacos-lineares/index.html#mudanca-matriz">matriz mudança de base</a>: <b>entram</b> coordenadas em <span class="nw">\(B\),</span> <b>saem</b> coordenadas em <span class="nw">\(C\).</span></div>
-<div class="box ex step"><span class="k">Receita</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="outras-bases-receita" data-title="Como se calcula a matriz noutras bases" data-sec="Representação matricial">
+<div class="wrap">
+  <h2>Como se calcula a matriz noutras bases</h2>
+<div class="cols">
+<div>
+<div class="box ex"><span class="k">Receita</span>
 <ol><li>Calcular <span class="nw">\(T(v_1),\dots,T(v_n)\).</span></li><li>Escrever cada um como combinação linear dos vetores de <span class="nw">\(C\).</span></li><li>Pôr os coeficientes em colunas, pela ordem.</li></ol></div>
+</div>
+<div>
 <div class="box nota step"><span class="k">Casos particulares</span>
 <ul><li>Com as bases canónicas de \(\R^m\) e \(\R^n\) obtém-se a matriz \(A\) do costume.</li><li>Se \(V=W\) e <span class="nw">\(C=B\),</span> escreve-se <span class="nw">\(T_{BB}\).</span></li><li>Se \(T\) é a identidade, \(T_{CB}\) é a matriz mudança de base <span class="nw">\(P_{CB}\).</span></li></ul></div>
 </div>
@@ -372,7 +408,7 @@
 <div class="box ex"><span class="k">Construir a matriz</span>
 <p><span class="nw">\(T(\vd{1})=x+2=2\cdot\rx1+1\cdot\rx x+0\cdot\rx{x^2}\),</span> com coordenadas <span class="nw">\((2,1,0)\).</span></p>
 <p class="step"><span class="nw">\(T(\vd{x})=x^2+2x=0\cdot\rx1+2\cdot\rx x+1\cdot\rx{x^2}\),</span> com coordenadas <span class="nw">\((0,2,1)\).</span></p>
-<p class="step">\[T_{CB}=\begin{bmatrix}2&0\\1&2\\0&1\end{bmatrix}\]</p>
+<p class="alto step">\[T_{CB}=\begin{bmatrix}2&0\\1&2\\0&1\end{bmatrix}\]</p>
 </div>
 <div>
 <div class="box ex step"><span class="k">Usar a matriz</span>Para <span class="nw">\(p(x)=3-x\),</span> \((p)_B=(3,-1)\) e
@@ -632,7 +668,7 @@ A matriz da composição é o <b>produto das matrizes</b>.</div>
 <div class="box prop"><span class="k">Tudo se lê na matriz</span>Se <span class="nw">\(T(X)=AX\),</span> então \(\mathcal N(T)=\mathcal N(A)\) e <span class="nw">\(\im(T)=\col(A)\).</span> Uma só <a href="../espacos-lineares/index.html#bases-associados">eliminação de Gauss</a> dá as duas bases.</div>
 <div class="cols c64">
 <div class="box ex step"><span class="k">\(T(x,y,z)=(x+y,\ y+z,\ x+2y+z)\)</span>
-<p class="step">\(A=\begin{bmatrix}1&1&0\\0&1&1\\1&2&1\end{bmatrix}\) \(\xrightarrow{L_3-L_1}\begin{bmatrix}1&1&0\\0&1&1\\0&1&1\end{bmatrix}\) \(\xrightarrow{L_3-L_2}\begin{bmatrix}1&1&0\\0&1&1\\0&0&0\end{bmatrix}\) \(\xrightarrow{L_1-L_2}\begin{bmatrix}1&0&-1\\0&1&1\\0&0&0\end{bmatrix}\)</p>
+<p class="alto step">\(A=\begin{bmatrix}1&1&0\\0&1&1\\1&2&1\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3-L_1)\end{array}}\) \(\longrightarrow\begin{bmatrix}1&1&0\\0&1&1\\0&1&1\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3-L_2)\end{array}}\) \(\longrightarrow\begin{bmatrix}1&1&0\\0&1&1\\0&0&0\end{bmatrix}\;\op{\begin{array}{l}(L_1-L_2)\\\phantom{(L_1)}\\\phantom{(L_1)}\end{array}}\) \(\longrightarrow\begin{bmatrix}1&0&-1\\0&1&1\\0&0&0\end{bmatrix}\)</p>
 <p class="step"><b>Núcleo:</b> \(x=z\) e <span class="nw">\(y=-z\),</span> com \(z\) livre: <span class="nw">\((x,y,z)=z(1,-1,1)\).</span></p>
 <p>\(\mathcal N(T)=L(\{(1,-1,1)\})\) e <span class="nw">\(\nul(T)=1\).</span></p>
 <p class="step"><b>Imagem:</b> pivots nas colunas 1 e 2, logo servem essas colunas <b>de \(A\)</b>.</p>
@@ -792,15 +828,25 @@ A matriz da composição é o <b>produto das matrizes</b>.</div>
 <div class="wrap">
   <h2>Exercício de avaliação: matriz, núcleo e imagem</h2>
 <div class="box erro"><span class="k">Exercício de avaliação 7, 2026/27, a) e b)</span>Seja \(T\colon\R^3\to\R^3\) dada por <span class="nw">\(T(x,y,z)=(-x-3z,\ 3x+y+7z,\ 2x+y+4z)\).</span> a) Determine a matriz de \(T\) em relação à base canónica. b) Determine uma base para o núcleo e uma base para a imagem de <span class="nw">\(T\).</span> Indique a nulidade e a característica.</div>
-<div class="cols c64">
-<div class="box ex step"><span class="k">Resolução</span>
-<p class="step"><b>a) e b)</b> \(A=\begin{bmatrix}-1&0&-3\\3&1&7\\2&1&4\end{bmatrix}\) \(\xrightarrow{\substack{L_2+3L_1\\L_3+2L_1}}\begin{bmatrix}-1&0&-3\\0&1&-2\\0&1&-2\end{bmatrix}\) \(\xrightarrow{L_3-L_2}\begin{bmatrix}-1&0&-3\\0&1&-2\\0&0&0\end{bmatrix}\) \(\xrightarrow{-L_1}\begin{bmatrix}1&0&3\\0&1&-2\\0&0&0\end{bmatrix}\)</p>
+<div class="box ex step"><span class="k">a) A matriz, e a eliminação</span>
+<p class="alto step">\(A=\begin{bmatrix}-1&0&-3\\3&1&7\\2&1&4\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2+3L_1)\\(L_3+2L_1)\end{array}}\) \(\longrightarrow\begin{bmatrix}-1&0&-3\\0&1&-2\\0&1&-2\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3-L_2)\end{array}}\) \(\longrightarrow\begin{bmatrix}-1&0&-3\\0&1&-2\\0&0&0\end{bmatrix}\;\op{\begin{array}{l}(-L_1)\\\phantom{(L_1)}\\\phantom{(L_1)}\end{array}}\) \(\longrightarrow\begin{bmatrix}1&0&3\\0&1&-2\\0&0&0\end{bmatrix}\)</p>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="avaliacao-nucleo-b" data-title="Exercício de avaliação: ler o núcleo e a imagem" data-sec="Núcleo e imagem">
+<div class="wrap">
+  <h2>Exercício de avaliação: ler o núcleo e a imagem</h2>
+<div class="box ex"><span class="k">b) Núcleo e imagem</span>
 <p class="step"><b>Núcleo:</b> \(x=-3z\) e <span class="nw">\(y=2z\),</span> com \(z\) livre. Base: \(\{(-3,2,1)\}\) e <span class="nw">\(\nul(T)=1\).</span></p>
 <p class="step"><b>Imagem:</b> colunas 1 e 2 de <span class="nw">\(A\).</span> Base: \(\{(-1,3,2),(0,1,1)\}\) e <span class="nw">\(\car(T)=2\).</span></p>
 </div>
+<div class="cols">
 <div>
 <div class="box nota step"><span class="k">Confirmar</span>\(T(-3,2,1)\) tem de ser zero: <span class="nw">\(3-3=0\),</span> \(-9+2+7=0\) e <span class="nw">\(-6+2+4=0\).</span> E <span class="nw">\(1+2=3=\dim(\R^3)\).</span></div>
-<div class="box nota step"><span class="k">A alínea c)</span>«A transformação \(T\) é invertível?» Fica para a <a data-go="exame-invertivel" href="#exame-invertivel">secção seguinte</a>.</div>
+</div>
+<div>
+<div class="box nota step"><span class="k">A alínea c)</span>Precisa de um conceito que ainda não vimos. Fica para a <a data-go="exame-invertivel" href="#exame-invertivel">secção seguinte</a>.</div>
 </div>
 </div>
 </div>
@@ -973,7 +1019,7 @@ Três cadernos e duas canetas.</div>
 <div>
 <div class="box erro step"><span class="k">2.º Exame ALG 2024/25</span>O mesmo para <span class="nw">\(T(x,y,z)=(-x-2z,\ x+y+z,\ z)\).</span></div>
 <div class="box ex step"><span class="k">Resolução</span>
-<p>\(A=\begin{bmatrix}-1&0&-2\\1&1&1\\0&0&1\end{bmatrix}\)</p>
+<p class="alto">\(A=\begin{bmatrix}-1&0&-2\\1&1&1\\0&0&1\end{bmatrix}\)</p>
 <p>\(\begin{cases}-x-2z=0\\x+y+z=0\\z=0\end{cases}\)</p>
 <p>Dá <span class="nw">\(z=0\),</span> \(x=0\) e <span class="nw">\(y=0\).</span></p>
 <p><span class="nw">\(\mathcal N(T)=\{\mathbf 0\}\):</span> <b>é</b> invertível. <span class="nw">(\(\det(A)=-1\).)</span></p></div>
@@ -1067,7 +1113,6 @@ Três cadernos e duas canetas.</div>
 <div class="card" style="--c:var(--accent)"><h3>Dimensões</h3><p class="small"><span class="nw">\(\dim(V)=\nul(T)+\car(T)\).</span> Injetiva: <span class="nw">\(\nul(T)=0\).</span> Sobrejetiva: <span class="nw">\(\car(T)=\dim(W)\).</span></p></div>
 <div class="card" style="--c:var(--purple)"><h3>Invertível</h3><p class="small"><span class="nw">\(\mathcal N(T)=\{\mathbf 0\}\).</span> Se \(A\) é quadrada, <span class="nw">\(\det(A)\neq0\).</span> A matriz de \(T^{-1}\) é <span class="nw">\(A^{-1}\).</span></p></div>
 </div>
-<div class="box nota step"><span class="k">O que vem a seguir</span>No <a href="../valores-vetores-proprios/index.html">Tema 6</a> procuram-se os vetores que \(T\) apenas estica ou encolhe, sem mudar de direção. Com eles constrói-se uma base em que a matriz de \(T\) é muito mais simples.</div>
 </div>
 </section>
 
@@ -1083,14 +1128,36 @@ Três cadernos e duas canetas.</div>
 </div>
 <div>
 <div class="box nota step"><span class="k">Soluções (para confirmar)</span>
-<p class="small">1. <span class="nw">\(\begin{bmatrix}1&3&1\\2&0&-4\\-1&2&4\\0&1&1\end{bmatrix}\).</span> Núcleo: <span class="nw">\(\{(2,-1,1)\}\).</span> Imagem: <span class="nw">\(\{(1,2,-1,0),(3,0,2,1)\}\).</span></p>
+<p class="alto small">1. <span class="nw">\(\begin{bmatrix}1&3&1\\2&0&-4\\-1&2&4\\0&1&1\end{bmatrix}\).</span> Núcleo: <span class="nw">\(\{(2,-1,1)\}\).</span> Imagem: <span class="nw">\(\{(1,2,-1,0),(3,0,2,1)\}\).</span></p>
 <p class="small">2. \(T_{BB}=\begin{bmatrix}2&3\\1&2\end{bmatrix}\) e <span class="nw">\(T^{-1}(x,y)=(x-2y,\ -x+3y)\).</span></p>
-<p class="small">3. <span class="nw">\(\begin{bmatrix}1&-1&0\\0&1&-2\\0&0&1\end{bmatrix}\).</span> O determinante é <span class="nw">\(1\):</span> é invertível.</p>
+<p class="alto small">3. <span class="nw">\(\begin{bmatrix}1&-1&0\\0&1&-2\\0&0&1\end{bmatrix}\).</span> O determinante é <span class="nw">\(1\):</span> é invertível.</p>
 <p class="small">4. <span class="nw">\(\begin{bmatrix}0&-1\\1&0\end{bmatrix}\begin{bmatrix}0&1\\1&0\end{bmatrix}=\begin{bmatrix}-1&0\\0&1\end{bmatrix}\):</span> a reflexão no eixo <span class="nw">\(y\).</span></p></div>
 <div class="box ideia"><span class="k">Treinar</span><a data-go="treino-linear" href="#treino-linear">É linear?</a>, <a data-go="aleatorio-matriz" href="#aleatorio-matriz">a matriz de \(T\)</a>, <a data-go="aleatorio-bases" href="#aleatorio-bases">outras bases</a>, <a data-go="aleatorio-composicao" href="#aleatorio-composicao">composição</a>, <a data-go="aleatorio-nucleo" href="#aleatorio-nucleo">núcleo e imagem</a> e <a data-go="aleatorio-invertivel" href="#aleatorio-invertivel">inversa</a>.</div>
-<div class="box ex"><span class="k">Mais exercícios</span>Apontamentos de L. Cruz-Filipe e P. Engrácia, secções 3.1 a 3.5.</div>
 </div>
 </div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Linear ou não?</span>a) <span class="nw">\(T(x,y)=(x-2y,\,0,\,3x)\)</span> &nbsp; b) <span class="nw">\(T(x,y)=(x^2,y)\)</span> &nbsp; c) <span class="nw">\(T\colon P_2\to\R\),</span> <span class="nw">\(T(p)=p(0)+p'(1)\)</span></div>
+<div class="box erro"><span class="k">6. Descobrir a transformação</span>\(T\colon\R^2\to\R^2\) é linear, \(T(1,0)=(1,2)\) e <span class="nw">\(T(1,1)=(0,3)\).</span> Determine \(T(x,y)\) e <span class="nw">\(T^{-1}(x,y)\).</span></div>
+</div>
+<div>
+<div class="box erro"><span class="k">7. Núcleo e imagem</span>Seja <span class="nw">\(T(x,y,z,w)=(x+y-z,\,2z+w)\).</span> Determine uma base do núcleo, a nulidade e a característica. \(T\) é injetiva? E sobrejetiva?</div>
+<div class="box erro"><span class="k">8. Composição</span>Escreva a matriz da transformação que primeiro roda \(90^\circ\) (sentido anti-horário) e depois projeta no eixo dos <span class="nw">\(xx\).</span> É invertível?</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span><ol start="5"><li>a) Linear. b) Não: <span class="nw">\(T(2,0)=(4,0)\)</span> e <span class="nw">\(2\,T(1,0)=(2,0)\).</span> c) Linear.</li><li><span class="nw">\(T(x,y)=(x-y,\,2x+y)\)</span> e <span class="nw">\(T^{-1}(x,y)=\left(\frac{x+y}3,\ \frac{-2x+y}3\right)\).</span></li><li>Base do núcleo: <span class="nw">\(\{(-1,1,0,0),(1,0,1,-2)\}\).</span> Nulidade \(2\) e característica <span class="nw">\(2\).</span> Não é injetiva, é sobrejetiva.</li><li><span class="nw">\(\begin{bmatrix}1&0\\0&0\end{bmatrix}\begin{bmatrix}0&-1\\1&0\end{bmatrix}=\begin{bmatrix}0&-1\\0&0\end{bmatrix}\).</span> O determinante é <span class="nw">\(0\),</span> logo não é invertível.</li></ol></div>
 </div>
 </section>
 
@@ -1117,13 +1184,25 @@ Três cadernos e duas canetas.</div>
 <div>
 <div class="box prop"><span class="k">Mudar de base</span>Seja \(A\) a matriz de \(T\colon\R^n\to\R^n\) na base canónica e \(P\) a matriz com os vetores de uma base \(B\) nas colunas. Então
 \[T_{BB}=P^{-1}AP.\]</div>
+</div>
+<div>
 <div class="box ideia step"><span class="k">Ler da direita para a esquerda</span>Entram coordenadas em <span class="nw">\(B\).</span> \(P\) <a href="../espacos-lineares/index.html#mudanca-matriz">traduz</a> para a base canónica, \(A\) aplica <span class="nw">\(T\),</span> e \(P^{-1}\) traduz de volta para <span class="nw">\(B\).</span></div>
 <div class="box nota step"><span class="k">Confirmar com o exercício de exame</span>Com <span class="nw">\(B=\{(1,1),(-1,1)\}\),</span>
 \[\frac12\begin{bmatrix}1&1\\-1&1\end{bmatrix}\begin{bmatrix}-2&1\\1&0\end{bmatrix}\begin{bmatrix}1&-1\\1&1\end{bmatrix}=\begin{bmatrix}0&1\\1&-2\end{bmatrix}.\]</div>
 </div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="base-escolhida" data-title="Uma base bem escolhida" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Uma base bem escolhida</h2>
+<div class="cols">
 <div>
-<div class="box ex step"><span class="k">Uma base bem escolhida</span>\(T(x,y)=(x+y,\ -2x+4y)\) e <span class="nw">\(B=\{(1,1),(1,2)\}\):</span>
+<div class="box ex"><span class="k">Uma base bem escolhida</span>\(T(x,y)=(x+y,\ -2x+4y)\) e <span class="nw">\(B=\{(1,1),(1,2)\}\):</span>
 \[\begin{bmatrix}2&-1\\-1&1\end{bmatrix}\begin{bmatrix}1&1\\-2&4\end{bmatrix}\begin{bmatrix}1&1\\1&2\end{bmatrix}=\begin{bmatrix}2&0\\0&3\end{bmatrix}.\]</div>
+</div>
+<div>
 <div class="box ideia step"><span class="k">O que se ganhou</span>Nesta base \(T\) limita-se a multiplicar a 1.ª coordenada por \(2\) e a 2.ª por <span class="nw">\(3\).</span> De facto, \(T(1,1)=(2,2)\) e <span class="nw">\(T(1,2)=(3,6)\).</span></div>
 <div class="box nota step"><span class="k">Como se encontra uma base assim?</span>É essa a pergunta do <a href="../valores-vetores-proprios/index.html">Tema 6</a>. (Repare nos números \(2\) e \(3\) e no exercício da matriz <a data-go="invertibilidade" href="#invertibilidade">\(B_k\)</a>.)</div>
 </div>

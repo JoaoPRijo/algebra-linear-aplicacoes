@@ -139,9 +139,9 @@
 <section class="slide" data-id="pi-def" data-title="Produto interno num espaço linear" data-sec="Produto interno num espaço linear">
 <div class="wrap">
   <h2>Produto interno num espaço linear qualquer</h2>
-  <div class="cols">
-    <div>
-      <div class="box def"><span class="k">Definição</span>Seja \(V\) um espaço linear. Uma operação \(\langle\cdot,\cdot\rangle\colon V\times V\to\R\) é um <b>produto interno</b> se, para quaisquer \(u,v,w\in V\) e <span class="nw">\(\alpha\in\R\):</span>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>Seja \(V\) um espaço linear. Uma operação \(\langle\cdot,\cdot\rangle\colon V\times V\to\R\) é um <b>produto interno</b> se, para quaisquer \(u,v,w\in V\) e <span class="nw">\(\alpha\in\R\):</span>
         <ol>
           <li><b>Simetria:</b> \(\ip{u}{v}=\ip{v}{u}\)</li>
           <li><b>Positividade:</b> <span class="nw">\(\ip{u}{u}\ge0\),</span> e \(\ip{u}{u}=0\) só para \(u=\mathbf 0\)</li>
@@ -149,17 +149,29 @@
           <li><b>Distributividade:</b> \(\ip{u}{v+w}=\ip{u}{v}+\ip{u}{w}\)</li>
         </ol>
         Um espaço linear com um produto interno chama-se <b>espaço euclidiano</b>.</div>
-    </div>
-    <div>
-      <div class="box ideia step"><span class="k">A ideia</span>As quatro propriedades do produto interno usual passam a ser a definição. O que se deduzir só a partir delas (normas, distâncias, ângulos, projeções) vale em qualquer espaço euclidiano.</div>
-      <div class="box nota step"><span class="k">Como verificar</span>
+</div>
+<div>
+<div class="box ideia step"><span class="k">A ideia</span>As quatro propriedades do produto interno usual passam a ser a definição. O que se deduzir só a partir delas vale em qualquer espaço euclidiano.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="pi-verificar" data-title="Como verificar se é um produto interno" data-sec="Produto interno num espaço linear">
+<div class="wrap">
+  <h2>Como verificar se é um produto interno</h2>
+<div class="cols">
+<div>
+<div class="box nota"><span class="k">Como verificar</span>
         <ul>
           <li>Para mostrar que uma operação <b>é</b> um produto interno, verificam-se as quatro propriedades para vetores quaisquer.</li>
           <li>Para mostrar que <b>não é</b>, basta um exemplo concreto em que uma das propriedades falhe.</li>
         </ul></div>
-      <div class="box ex step"><span class="k">Exemplos</span>O produto interno usual é um produto interno em <span class="nw">\(\R^n\).</span> A seguir, dois exemplos em \(\R^2\) (um é produto interno, o outro não) e um no espaço das funções contínuas.</div>
-    </div>
-  </div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Exemplos</span>O produto interno usual é um produto interno em <span class="nw">\(\R^n\).</span> A seguir, dois exemplos em \(\R^2\) (um é produto interno, o outro não) e um no espaço das funções contínuas.</div>
+</div>
+</div>
 </div>
 </section>
 
@@ -740,7 +752,7 @@
 <section class="slide" data-id="projecao-ex" data-title="Exemplo: distância de um ponto a uma reta" data-sec="Projeção num subespaço">
 <div class="wrap">
   <h2>Exemplo em <span class="nw">\(\R^3\):</span> distância de um ponto a uma reta</h2>
-  <div class="box erro"><span class="k">Exemplo (Engrácia e Cruz-Filipe)</span>Determine a distância de \(u=(2,1,-2)\) à reta definida por \(y=2x\) e <span class="nw">\(z=x\).</span></div>
+  <div class="box erro"><span class="k">Exemplo</span>Determine a distância de \(u=(2,1,-2)\) à reta definida por \(y=2x\) e <span class="nw">\(z=x\).</span></div>
   <div class="cols">
     <div>
       <div class="box ex step"><span class="k">1. A reta como subespaço</span>Os pontos da reta são <span class="nw">\((x,2x,x)=x(1,2,1)\),</span> logo a reta é \(W=L(\{v\})\) com <span class="nw">\(v=(1,2,1)\).</span> Com um só vetor, \(\{v\}\) é uma base ortogonal de <span class="nw">\(W\).</span></div>
@@ -896,9 +908,31 @@
         <p class="small">3. <span class="nw">\(\cos\theta=\frac12\),</span> logo <span class="nw">\(\theta=60^\circ\).</span> A distância é <span class="nw">\(\sqrt2\).</span></p>
         <p class="small">4. <span class="nw">\((5,1)=3(1,1)+2(1,-1)\).</span></p></div>
       <div class="box ideia"><span class="k">Treinar</span><a data-go="exn" href="#exn">Norma, distância e ângulo</a>, <a data-go="treino-orto" href="#treino-orto">agudo, reto ou obtuso</a>, <a data-go="exn-proj" href="#exn-proj">projeção sobre um vetor</a>, <a data-go="aleatorio-gs" href="#aleatorio-gs">Gram–Schmidt</a> e <a data-go="aleatorio-proj" href="#aleatorio-proj">projeção num subespaço</a>.</div>
-      <div class="box ex"><span class="k">Mais exercícios</span>Apontamentos de L. Cruz-Filipe e P. Engrácia, secção 2.6: exercícios 38, 40 a 42, 46, 47, 49 a 51, 53 e 54; problemas 96 e 97.</div>
-    </div>
+          </div>
   </div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Vetor unitário</span>Determine o vetor de norma \(1\) com a direção e o sentido de <span class="nw">\((2,-1,2)\).</span></div>
+<div class="box erro"><span class="k">6. Projeção sobre um vetor</span>Escreva \(u=(4,1)\) como soma de um vetor com a direção de \(v=(1,1)\) e de um vetor ortogonal a <span class="nw">\(v\).</span></div>
+</div>
+<div>
+<div class="box erro"><span class="k">7. Projeção num plano</span>Seja <span class="nw">\(W=L(\{(1,1,1),(0,1,2)\})\).</span> Determine uma base ortogonal de <span class="nw">\(W\),</span> a projeção de \(u=(3,0,0)\) sobre \(W\) e a distância de \(u\) a <span class="nw">\(W\).</span></div>
+<div class="box erro"><span class="k">8. É um produto interno em \(\R^2\)?</span>a) <span class="nw">\(\langle(a,b),(c,d)\rangle=2ac+3bd\)</span> &nbsp; b) <span class="nw">\(\langle(a,b),(c,d)\rangle=ad+bc\)</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span><ol start="5"><li>A norma é <span class="nw">\(3\):</span> <span class="nw">\(\left(\frac23,-\frac13,\frac23\right)\).</span></li><li><span class="nw">\(P_v(u)=\left(\frac52,\frac52\right)\)</span> e <span class="nw">\(u-P_v(u)=\left(\frac32,-\frac32\right)\).</span></li><li><span class="nw">\(w_1=(1,1,1)\),</span> <span class="nw">\(w_2=(-1,0,1)\),</span> <span class="nw">\(P_W(u)=\left(\frac52,1,-\frac12\right)\)</span> e <span class="nw">\(d(u,W)=\frac{\sqrt6}2\).</span></li><li>a) Sim. b) Não: com \(u=(1,-1)\) dá <span class="nw">\(\langle u,u\rangle=-2\lt0\).</span></li></ol></div>
 </div>
 </section>
 
@@ -1218,11 +1252,11 @@ W.leg={init(s){const svg=$('svg.fig',s),res=$('[data-out=res]',s),lgd=$('[data-o
 /* ---------- perguntas rápidas ---------- */
 Object.assign(MCQS,{
  pi:[
- ['Qual é o produto interno usual de \\((1,-2,3)\\) e \\((2,1,0)\\)?',['\\(0\\)','\\(4\\)','\\(-1\\)','\\(1\\)'],0,'\\(1\\cdot2+(-2)\\cdot1+3\\cdot0=0\\): os vetores são ortogonais.'],
+ ['Qual é o produto interno usual de \\((1,-2,3)\\) e \\((2,1,0)\\)?',['\\(0\\)','\\(4\\)','\\(-1\\)','\\(1\\)'],0,'\\(1\\cdot2+(-2)\\cdot1+3\\cdot0=0\\).'],
  ['Qual destas operações é um produto interno em \\(\\R^2\\)?',['\\(\\ip{(a,b)}{(c,d)}=ac-bd\\)','\\(\\ip{(a,b)}{(c,d)}=ad+bc\\)','\\(\\ip{(a,b)}{(c,d)}=3ac+bd\\)','\\(\\ip{(a,b)}{(c,d)}=ac+bd+1\\)'],2,'\\(3ac+bd\\) é simétrica, linear e distributiva, e \\(\\ip{(a,b)}{(a,b)}=3a^2+b^2\\gt0\\) se \\((a,b)\\neq(0,0)\\). As outras falham: \\(ac-bd\\) e \\(ad+bc\\) dão valores negativos em \\((0,1)\\) e em \\((1,-1)\\); \\(ac+bd+1\\) não é linear.'],
  ['Com o produto interno \\(\\ip{(a,b)}{(c,d)}=ac+2bd\\), quanto vale \\(\\norm{(1,1)}\\)?',['\\(\\sqrt2\\)','\\(3\\)','\\(2\\)','\\(\\sqrt3\\)'],3,'\\(\\ip{(1,1)}{(1,1)}=1+2=3\\), logo \\(\\norm{(1,1)}=\\sqrt3\\). Com o produto interno usual seria \\(\\sqrt2\\).'],
  ['Se \\(\\norm{u}=3\\), \\(\\norm{v}=2\\) e \\(\\ip{u}{v}=1\\), quanto vale \\(\\norm{u+v}^2\\)?',['\\(13\\)','\\(15\\)','\\(14\\)','\\(25\\)'],1,'\\(\\norm{u+v}^2=\\norm{u}^2+2\\ip{u}{v}+\\norm{v}^2=9+2+4=15\\).'],
- ['Podem existir \\(u\\) e \\(v\\) com \\(\\norm{u}=1\\), \\(\\norm{v}=2\\) e \\(\\ip{u}{v}=3\\)?',['Sim','Não, por Cauchy–Schwarz','Só se \\(u\\perp v\\)','Só em \\(\\R^3\\)'],1,'Cauchy–Schwarz obriga a \\(|\\ip{u}{v}|\\le\\norm{u}\\norm{v}=2\\), e \\(3\\gt2\\).'],
+ ['Podem existir \\(u\\) e \\(v\\) com \\(\\norm{u}=1\\), \\(\\norm{v}=2\\) e \\(\\ip{u}{v}=3\\)?',['Sim','Não, por Cauchy–Schwarz','Só se \\(u=v\\)','Só em \\(\\R^3\\)'],1,'Cauchy–Schwarz obriga a \\(|\\ip{u}{v}|\\le\\norm{u}\\norm{v}=2\\), e \\(3\\gt2\\).'],
  ['Qual é o ângulo entre \\((1,0)\\) e \\((-1,1)\\)?',['\\(45^\\circ\\)','\\(90^\\circ\\)','\\(180^\\circ\\)','\\(135^\\circ\\)'],3,'\\(\\cos\\theta=\\frac{-1}{1\\cdot\\sqrt2}=-\\frac{\\sqrt2}{2}\\), logo \\(\\theta=135^\\circ\\).'],
  ['Qual é a distância entre \\((1,2,3)\\) e \\((3,2,1)\\)?',['\\(2\\sqrt2\\)','\\(2\\)','\\(4\\)','\\(8\\)'],0,'\\((3,2,1)-(1,2,3)=(2,0,-2)\\) e \\(\\norm{(2,0,-2)}=\\sqrt8=2\\sqrt2\\).']],
  orto:[

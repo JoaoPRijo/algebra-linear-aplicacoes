@@ -75,6 +75,21 @@
   <h2>Um número que decide</h2>
 <div class="cols">
 <div>
+<div class="box ex"><span class="k">De volta à papelaria</span><div class="linha-m" style="margin:.2em 0"><span>No <a href="../sistemas-equacoes-lineares/index.html#papelaria">Tema 1</a> resolvemos</span><span>\(\begin{cases}x+3y=10\\2x+5y=18\end{cases}\)</span></div><p class="step">Eliminar <span class="nw">\(y\),</span> com <span class="nw">\(5L_1-3L_2\):</span> <span class="nw">\((1\cdot5-3\cdot2)\,x=-4\).</span></p><p class="step">Eliminar <span class="nw">\(x\),</span> com <span class="nw">\(L_2-2L_1\):</span> <span class="nw">\((1\cdot5-3\cdot2)\,y=-2\).</span></p></div>
+</div>
+<div>
+<div class="box ideia step"><span class="k">O mesmo número nas duas equações</span>É <span class="nw">\(1\cdot5-3\cdot2=-1\).</span> Como não é zero, podemos dividir por ele: <span class="nw">\(x=4\)</span> e <span class="nw">\(y=2\).</span></div>
+<div class="box nota step"><span class="k">De onde vem este número?</span>Só dos coeficientes. Os termos independentes, \(10\) e <span class="nw">\(18\),</span> não entram nele.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="motivo-letras" data-title="Com um sistema 2×2 qualquer" data-sec="O que é o determinante">
+<div class="wrap">
+  <h2>Com um sistema 2×2 qualquer</h2>
+<div class="cols">
+<div>
 <div class="box ex"><span class="k">Resolver todos os sistemas 2×2 de uma vez</span>
 \[\begin{cases}ax+by=e\\cx+dy=f\end{cases}\]
 <p class="step">Eliminar <span class="nw">\(y\),</span> com <span class="nw">\(d\,L_1-b\,L_2\):</span> <span class="nw">\((ad-bc)\,x=ed-bf\).</span></p>
@@ -83,8 +98,6 @@
 <div class="box ideia step"><span class="k">O mesmo número nas duas equações</span>Se <span class="nw">\(ad-bc\neq0\),</span> pode-se dividir e há <b>uma só solução</b>, sejam quais forem \(e\) e <span class="nw">\(f\).</span> Se <span class="nw">\(ad-bc=0\),</span> já não se pode dividir, e o sistema é impossível ou indeterminado.</div>
 </div>
 <div>
-<div class="box ex step"><span class="k">Na papelaria</span>No <a href="../sistemas-equacoes-lineares/index.html#papelaria">Tema 1</a>, \(x+3y=10\) e <span class="nw">\(2x+5y=18\).</span> Aqui <span class="nw">\(ad-bc=1\cdot5-3\cdot2=-1\),</span> logo
-\[x=\frac{10\cdot5-3\cdot18}{-1}=4\qquad y=\frac{1\cdot18-10\cdot2}{-1}=2.\]</div>
 <div class="box def step"><span class="k">O determinante</span>O número \(ad-bc\) só depende da matriz dos coeficientes. Chama-se <b>determinante</b> dessa matriz.</div>
 <div class="box nota step"><span class="k">O que vamos ver</span>Todas as matrizes <b>quadradas</b> têm determinante. Se for diferente de zero, a matriz é invertível. Se for zero, não é.</div>
 </div>
@@ -144,20 +157,32 @@
 <div>
 <div class="box ex"><span class="k">Uma conta que resolve tudo</span>
 \[\begin{bmatrix}a&b\\c&d\end{bmatrix}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}=\begin{bmatrix}ad-bc&0\\0&ad-bc\end{bmatrix}=\det(A)\,\Id\]</div>
+</div>
+<div>
 <div class="box teo step"><span class="k">Fórmula da inversa 2×2</span>Se <span class="nw">\(\det(A)\neq0\),</span> a matriz \(A=\begin{bmatrix}a&b\\c&d\end{bmatrix}\) é invertível e
 \[A^{-1}=\frac1{\det(A)}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}.\]</div>
 <div class="box ideia step"><span class="k">Como decorar</span><b>Troca-se</b> a diagonal principal, <b>muda-se o sinal</b> à outra e divide-se pelo determinante.</div>
-<div class="box nota step"><span class="k">E se <span class="nw">\(\det(A)=0\)?</span></span>As linhas são múltiplas uma da outra, logo \(\car(A)\lt2\) e <a href="../matrizes/index.html#gauss-jordan-inversa">não há inversa</a>.</div>
 </div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="inversa-2x2-exemplos" data-title="Inversa de uma matriz 2×2: exemplos" data-sec="O que é o determinante">
+<div class="wrap">
+  <h2>Inversa de uma matriz 2×2: exemplos</h2>
+<div class="cols">
 <div>
-<div class="box ex step"><span class="k">A matriz da papelaria</span>
+<div class="box ex"><span class="k">A matriz da papelaria</span>
 \[\begin{bmatrix}1&3\\2&5\end{bmatrix}^{-1}=\frac1{-1}\begin{bmatrix}5&-3\\-2&1\end{bmatrix}=\begin{bmatrix}-5&3\\2&-1\end{bmatrix}\]</div>
 <div class="box ex step"><span class="k">Mais três exemplos</span>
 <p class="step">\(\begin{bmatrix}3&5\\0&-2\end{bmatrix}^{-1}=\dfrac1{-6}\begin{bmatrix}-2&-5\\0&3\end{bmatrix}=\begin{bmatrix}\frac13&\frac56\\0&-\frac12\end{bmatrix}\)</p>
 <p class="step">\(\begin{bmatrix}4&2\\-4&0\end{bmatrix}^{-1}=\dfrac18\begin{bmatrix}0&-2\\4&4\end{bmatrix}=\begin{bmatrix}0&-\frac14\\\frac12&\frac12\end{bmatrix}\)</p>
 <p class="step">\(\begin{bmatrix}2&-5\\3&-7\end{bmatrix}^{-1}=\dfrac11\begin{bmatrix}-7&5\\-3&2\end{bmatrix}=\begin{bmatrix}-7&5\\-3&2\end{bmatrix}\)</p>
 </div>
-<div class="box erro step"><span class="k">Só para 2×2</span>Esta fórmula não se aplica a matrizes maiores. Para essas, usa-se Gauss–Jordan ou a <a data-go="adjunta-inversa" href="#adjunta-inversa">matriz adjunta</a>.</div>
+</div>
+<div>
+<div class="box nota step"><span class="k">E se <span class="nw">\(\det(A)=0\)?</span></span>As linhas são múltiplas uma da outra, logo \(\car(A)\lt2\) e <a href="../matrizes/index.html#nao-singular">não há inversa</a>.</div>
+<div class="box erro step"><span class="k">Só para 2×2</span>Esta fórmula não se aplica a matrizes maiores. Para essas usa-se, por agora, <a href="../matrizes/index.html#gauss-jordan-inversa">Gauss–Jordan</a>.</div>
 </div>
 </div>
 </div>
@@ -245,15 +270,27 @@
 <div>
 <div class="box prop"><span class="k">A regra 1, por extenso</span>Se só uma linha muda e as outras ficam <b>iguais</b>,
 \[\det\begin{bmatrix}v_1\\\vdots\\{\alpha u+\beta w}\\\vdots\\v_n\end{bmatrix}=\alpha\det\begin{bmatrix}v_1\\\vdots\\u\\\vdots\\v_n\end{bmatrix}+\beta\det\begin{bmatrix}v_1\\\vdots\\w\\\vdots\\v_n\end{bmatrix}.\]</div>
+</div>
+<div>
 <div class="box erro step"><span class="k">O que não é verdade</span>\(\det(A+B)\) <b>não</b> é <span class="nw">\(\det(A)+\det(B)\).</span> A regra vale para <b>uma linha de cada vez</b>. Por exemplo, <span class="nw">\(\det(\Id_2+\Id_2)=4\),</span> e não <span class="nw">\(1+1\).</span></div>
 </div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="linear-linha-exemplo" data-title="Linear em cada linha: exemplo" data-sec="Propriedades">
+<div class="wrap">
+  <h2>Linear em cada linha: exemplo</h2>
+<div class="cols">
 <div>
 <div class="box ex"><span class="k">Exemplo</span>Sabe-se que
 \[\begin{vmatrix}-1&5&0\\0&3&3\\\mathbf{1}&\mathbf{-2}&\mathbf{4}\end{vmatrix}=-3\qquad\begin{vmatrix}-1&5&0\\0&3&3\\\mathbf{-1}&\mathbf{3}&\mathbf{-5}\end{vmatrix}=9.\]</div>
+</div>
+<div>
 <div class="box ex step"><span class="k">Sem fazer mais contas</span>
-<p class="step"><span class="nw">\(\begin{vmatrix}-1&5&0\\0&3&3\\2&-4&8\end{vmatrix}=2\cdot(-3)=-6\ \),</span> porque <span class="nw">\((2,-4,8)=2(1,-2,4)\).</span></p>
-<p class="step"><span class="nw">\(\begin{vmatrix}-1&5&0\\0&3&3\\0&1&-1\end{vmatrix}=-3+9=6\ \),</span> porque é a soma das duas.</p>
-<p class="step"><span class="nw">\(\begin{vmatrix}-1&5&0\\0&3&3\\2&-3&7\end{vmatrix}=3\cdot(-3)+1\cdot9=0\ \),</span> porque <span class="nw">\((2,-3,7)=3(1,-2,4)+(-1,3,-5)\).</span></p>
+<p class="alto step"><span class="nw">\(\begin{vmatrix}-1&5&0\\0&3&3\\2&-4&8\end{vmatrix}=2\cdot(-3)=-6\ \),</span> porque <span class="nw">\((2,-4,8)=2(1,-2,4)\).</span></p>
+<p class="alto step"><span class="nw">\(\begin{vmatrix}-1&5&0\\0&3&3\\0&1&-1\end{vmatrix}=-3+9=6\ \),</span> porque é a soma das duas.</p>
+<p class="alto step"><span class="nw">\(\begin{vmatrix}-1&5&0\\0&3&3\\2&-3&7\end{vmatrix}=3\cdot(-3)+1\cdot9=0\ \),</span> porque <span class="nw">\((2,-3,7)=3(1,-2,4)+(-1,3,-5)\).</span></p>
 </div>
 </div>
 </div>
@@ -290,10 +327,10 @@
 </div>
 <div>
 <div class="box ex step"><span class="k">Porque são zero?</span>
-<p class="step"><span class="nw">\(\begin{vmatrix}1&4&-2\\0&0&0\\3&5&7\end{vmatrix}=0\ \):</span> linha nula.</p>
-<p class="step"><span class="nw">\(\begin{vmatrix}2&-1&3\\5&0&1\\2&-1&3\end{vmatrix}=0\ \):</span> <span class="nw">\(L_1=L_3\).</span></p>
-<p class="step"><span class="nw">\(\begin{vmatrix}1&-2&3\\4&1&0\\-2&4&-6\end{vmatrix}=0\ \):</span> <span class="nw">\(L_3=-2L_1\).</span></p>
-<p class="step"><span class="nw">\(\begin{vmatrix}1&0&2\\0&1&5\\2&1&9\end{vmatrix}=0\ \):</span> <span class="nw">\(L_3=2L_1+L_2\).</span></p>
+<p class="alto step"><span class="nw">\(\begin{vmatrix}1&4&-2\\0&0&0\\3&5&7\end{vmatrix}=0\ \):</span> linha nula.</p>
+<p class="alto step"><span class="nw">\(\begin{vmatrix}2&-1&3\\5&0&1\\2&-1&3\end{vmatrix}=0\ \):</span> <span class="nw">\(L_1=L_3\).</span></p>
+<p class="alto step"><span class="nw">\(\begin{vmatrix}1&-2&3\\4&1&0\\-2&4&-6\end{vmatrix}=0\ \):</span> <span class="nw">\(L_3=-2L_1\).</span></p>
+<p class="alto step"><span class="nw">\(\begin{vmatrix}1&0&2\\0&1&5\\2&1&9\end{vmatrix}=0\ \):</span> <span class="nw">\(L_3=2L_1+L_2\).</span></p>
 </div>
 <div class="box nota step"><span class="k">Cuidado com o contrário</span>Ter zeros não chega: <span class="nw">\(\begin{vmatrix}0&1\\1&0\end{vmatrix}=-1\).</span></div>
 </div>
@@ -309,18 +346,24 @@
 <div class="box teo"><span class="k">Determinante da transposta</span>
 \[\det(A^T)=\det(A)\]</div>
 <div class="box ideia step"><span class="k">Consequência</span>Tudo o que se disse sobre <b class="cn">linhas</b> vale também para <b class="cm">colunas</b>: trocar duas colunas troca o sinal, uma coluna nula dá determinante zero, somar a uma coluna um múltiplo de outra não muda nada, e assim por diante.</div>
+</div>
+<div>
 <div class="box ex step"><span class="k">Verificar em 2×2</span>
 \[\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc\qquad\begin{vmatrix}a&c\\b&d\end{vmatrix}=ad-cb\]</div>
 </div>
-<div>
-<div class="box ex"><span class="k">Exemplo</span>Sabendo que <span class="nw">\(\begin{vmatrix}a&b&c\\d&e&f\\g&h&i\end{vmatrix}=-4\),</span> calcule:
-<p class="step">\(\begin{vmatrix}a&b&c\\g&h&i\\d&e&f\end{vmatrix}=4\) <span class="small muted">trocaram-se duas linhas</span></p>
-<p class="step">\(\begin{vmatrix}c&a&b\\f&d&e\\i&g&h\end{vmatrix}=-4\) <span class="small muted">duas trocas de colunas</span></p>
-<p class="step">\(\begin{vmatrix}a&b&c\\d+a&e+b&f+c\\g&h&i\end{vmatrix}=-4\) <span class="small muted">\(L_2+L_1\)</span></p>
-<p class="step">\(\begin{vmatrix}a&3b&2c\\d&3e&2f\\g&3h&2i\end{vmatrix}=3\cdot2\cdot(-4)=-24\) <span class="small muted">colunas</span></p>
-<p class="step">\(\begin{vmatrix}a&c&b\\d&f&e\\2g&2i&2h\end{vmatrix}=-2\cdot(-4)=8\) <span class="small muted">uma troca e \(2L_3\)</span></p>
 </div>
 </div>
+</section>
+
+<section class="slide" data-id="transposta-exemplo" data-title="Linhas ou colunas: exemplo" data-sec="Propriedades">
+<div class="wrap">
+  <h2>Linhas ou colunas: exemplo</h2>
+<div class="box ex par"><span class="k">Exemplo</span><p class="alto linha">Sabendo que <span class="nw">\(\begin{vmatrix}a&b&c\\d&e&f\\g&h&i\end{vmatrix}=-4\),</span> calcule:</p>
+<p class="alto step">\(\begin{vmatrix}a&b&c\\g&h&i\\d&e&f\end{vmatrix}=4\) <span class="small muted">trocaram-se duas linhas</span></p>
+<p class="alto step">\(\begin{vmatrix}c&a&b\\f&d&e\\i&g&h\end{vmatrix}=-4\) <span class="small muted">duas trocas de colunas</span></p>
+<p class="alto step">\(\begin{vmatrix}a&b&c\\d+a&e+b&f+c\\g&h&i\end{vmatrix}=-4\) <span class="small muted">\(L_2+L_1\)</span></p>
+<p class="alto step">\(\begin{vmatrix}a&3b&2c\\d&3e&2f\\g&3h&2i\end{vmatrix}=3\cdot2\cdot(-4)=-24\) <span class="small muted">colunas</span></p>
+<p class="alto step">\(\begin{vmatrix}a&c&b\\d&f&e\\2g&2i&2h\end{vmatrix}=-2\cdot(-4)=8\) <span class="small muted">uma troca e \(2L_3\)</span></p>
 </div>
 </div>
 </section>
@@ -352,13 +395,25 @@
 <div class="box ex"><span class="k">Exemplo 2×2</span>
 \[\det\left(2\begin{bmatrix}1&3\\2&5\end{bmatrix}\right)=\begin{vmatrix}2&6\\4&10\end{vmatrix}=20-24=-4\]
 <p class="small">O determinante de \(\begin{bmatrix}1&3\\2&5\end{bmatrix}\) é <span class="nw">\(-1\).</span> Foi multiplicado por <span class="nw">\(4=2^2\),</span> e não por <span class="nw">\(2\).</span></p></div>
+</div>
+<div>
 <div class="box prop step"><span class="k">Regra</span>Se \(A\) é <span class="nw">\(n\times n\),</span>
 \[\det(\alpha A)=\alpha^n\det(A).\]</div>
 <div class="box ideia step"><span class="k">Porquê</span>Multiplicar a matriz por \(\alpha\) é multiplicar por \(\alpha\) <b>cada uma das \(n\) linhas</b>. Cada linha contribui com um fator <span class="nw">\(\alpha\).</span></div>
 </div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="det-multiplo-desafios" data-title="Três desafios" data-sec="Propriedades">
+<div class="wrap">
+  <h2>Três desafios</h2>
+<div class="cols">
 <div>
-<div class="box ex step"><span class="k">Desafio 1</span>\(A\) é \(5\times5\) e <span class="nw">\(\det(A)=3\).</span> Quanto vale <span class="nw">\(\det(2A)\)?</span> <span class="step"><span class="nw">\(2^5\cdot3=96\).</span></span></div>
+<div class="box ex"><span class="k">Desafio 1</span>\(A\) é \(5\times5\) e <span class="nw">\(\det(A)=3\).</span> Quanto vale <span class="nw">\(\det(2A)\)?</span> <span class="step"><span class="nw">\(2^5\cdot3=96\).</span></span></div>
 <div class="box ex step"><span class="k">Desafio 2</span>\(\det(A)=3\) e <span class="nw">\(\det(2A)=24\,576\).</span> Qual é a dimensão de <span class="nw">\(A\)?</span> <span class="step"><span class="nw">\(2^n=24\,576:3=8192=2^{13}\),</span> logo \(A\) é <span class="nw">\(13\times13\).</span></span></div>
+</div>
+<div>
 <div class="box ex step"><span class="k">Desafio 3</span>\(A\) é <span class="nw">\(n\times n\).</span> Quanto vale <span class="nw">\(\det(-A)\)?</span> <span class="step"><span class="nw">\((-1)^n\det(A)\):</span> igual a \(\det(A)\) se \(n\) for par, simétrico se \(n\) for ímpar.</span></div>
 <div class="box erro step"><span class="k">O erro mais frequente deste tema</span>Escrever <span class="nw">\(\det(2A)=2\det(A)\).</span> Só é verdade se \(A\) for <span class="nw">\(1\times1\).</span></div>
 </div>
@@ -487,20 +542,26 @@
 <div class="cols">
 <div>
 <div class="box ex"><span class="k">Matriz diagonal: tirar os números para fora</span>
-<p>\(\begin{vmatrix}2&0&0\\0&5&0\\0&0&-3\end{vmatrix}=2\begin{vmatrix}1&0&0\\0&5&0\\0&0&-3\end{vmatrix}\)</p>
-<p class="step">\(=2\cdot5\begin{vmatrix}1&0&0\\0&1&0\\0&0&-3\end{vmatrix}\)</p>
-<p class="step">\(=2\cdot5\cdot(-3)\begin{vmatrix}1&0&0\\0&1&0\\0&0&1\end{vmatrix}=-30\)</p>
+<p class="alto">\(\begin{vmatrix}2&0&0\\0&5&0\\0&0&-3\end{vmatrix}=2\begin{vmatrix}1&0&0\\0&5&0\\0&0&-3\end{vmatrix}\)</p>
+<p class="alto step">\(=2\cdot5\begin{vmatrix}1&0&0\\0&1&0\\0&0&-3\end{vmatrix}\)</p>
+<p class="alto step">\(=2\cdot5\cdot(-3)\begin{vmatrix}1&0&0\\0&1&0\\0&0&1\end{vmatrix}=-30\)</p>
 </div>
-<div class="box prop step"><span class="k">Regra</span>O determinante de uma matriz <b>triangular</b> (superior ou inferior) é o <b>produto das entradas da diagonal principal</b>.</div>
 </div>
 <div>
+<div class="box prop step"><span class="k">Regra</span>O determinante de uma matriz <b>triangular</b> (superior ou inferior) é o <b>produto das entradas da diagonal principal</b>.</div>
 <div class="box ideia step"><span class="k">Porquê, se há números fora da diagonal?</span>Se a diagonal não tem zeros, as operações \(L_i+\alpha L_j\) anulam os números fora da diagonal sem mudar o determinante nem a diagonal. Se tem um zero, dá para criar uma linha nula, e o determinante é <span class="nw">\(0\).</span></div>
-<div class="box ex step"><span class="k">Exemplos</span>
-<p class="step">\(\begin{vmatrix}2&-3&0&1\\0&5&2&-9\\0&0&-1&6\\0&0&0&4\end{vmatrix}=2\cdot5\cdot(-1)\cdot4=-40\)</p>
-<p class="step">\(\begin{vmatrix}2&0&0&0\\-6&0&0&0\\-3&4&-5&0\\1&-7&0&3\end{vmatrix}=2\cdot0\cdot(-5)\cdot3=0\)</p>
-<p class="step">\(\begin{vmatrix}3&0&0&0\\0&-4&0&0\\0&0&\frac12&0\\0&0&0&-3\end{vmatrix}=3\cdot(-4)\cdot\frac12\cdot(-3)=18\)</p>
 </div>
 </div>
+</div>
+</section>
+
+<section class="slide" data-id="triangular-exemplos" data-title="Matrizes triangulares: exemplos" data-sec="Como se calcula">
+<div class="wrap">
+  <h2>Matrizes triangulares: exemplos</h2>
+<div class="box ex par"><span class="k">Exemplos</span>
+<p class="alto step">\(\begin{vmatrix}2&-3&0&1\\0&5&2&-9\\0&0&-1&6\\0&0&0&4\end{vmatrix}=2\cdot5\cdot(-1)\cdot4=-40\)</p>
+<p class="alto step">\(\begin{vmatrix}2&0&0&0\\-6&0&0&0\\-3&4&-5&0\\1&-7&0&3\end{vmatrix}=2\cdot0\cdot(-5)\cdot3=0\)</p>
+<p class="alto step">\(\begin{vmatrix}3&0&0&0\\0&-4&0&0\\0&0&\frac12&0\\0&0&0&-3\end{vmatrix}=3\cdot(-4)\cdot\frac12\cdot(-3)=18\)</p>
 </div>
 </div>
 </section>
@@ -521,7 +582,7 @@
 \[\begin{bmatrix}+&-&+&-\\-&+&-&+\\+&-&+&-\\-&+&-&+\end{bmatrix}\]
 <p class="small">Começa com \(+\) no canto superior esquerdo e alterna.</p></div>
 <div class="box ex step"><span class="k">Exemplo, pela 1.ª linha</span>
-<p>\(A=\begin{bmatrix}5&8&0\\3&5&-1\\-1&-3&5\end{bmatrix}\)</p>
+<p class="alto">\(A=\begin{bmatrix}5&8&0\\3&5&-1\\-1&-3&5\end{bmatrix}\)</p>
 <p class="step">\(\det(A)=5\begin{vmatrix}5&-1\\-3&5\end{vmatrix}-8\begin{vmatrix}3&-1\\-1&5\end{vmatrix}+0\begin{vmatrix}3&5\\-1&-3\end{vmatrix}\)</p>
 <p class="step">\(=5\cdot(25-3)-8\cdot(15-1)+0=110-112=-2\)</p>
 </div>
@@ -555,20 +616,20 @@
 <div class="cols">
 <div>
 <div class="box ex"><span class="k">3×3: pela 3.ª linha</span>
-<p>\(\begin{vmatrix}1&-1&2\\2&2&3\\0&4&0\end{vmatrix}\)</p>
+<p class="alto">\(\begin{vmatrix}1&-1&2\\2&2&3\\0&4&0\end{vmatrix}\)</p>
 <p class="step">Só a entrada \((3,2)\) não é zero, e o seu sinal é <span class="nw">\(-\).</span></p>
 <p class="step">\(=-4\begin{vmatrix}1&2\\2&3\end{vmatrix}=-4\cdot(3-4)=4\)</p>
 </div>
 <div class="box ex step"><span class="k">3×3: pela 3.ª coluna</span>
-<p>\(\begin{vmatrix}-7&8&0\\-9&-4&2\\5&-4&0\end{vmatrix}\)</p>
+<p class="alto">\(\begin{vmatrix}-7&8&0\\-9&-4&2\\5&-4&0\end{vmatrix}\)</p>
 <p class="step">Só a entrada \((2,3)\) não é zero, e o seu sinal é <span class="nw">\(-\).</span></p>
 <p class="step">\(=-2\begin{vmatrix}-7&8\\5&-4\end{vmatrix}=-2\cdot(28-40)=24\)</p>
 </div>
 </div>
 <div>
 <div class="box ex step"><span class="k">4×4: repetir a ideia</span>
-<p>\(\begin{vmatrix}1&2&-3&5\\0&2&0&3\\0&0&0&-2\\2&1&4&-1\end{vmatrix}\)</p>
-<p class="step">Pela 3.ª linha, entrada <span class="nw">\((3,4)\),</span> sinal <span class="nw">\(-\):</span> \(=-(-2)\begin{vmatrix}1&2&-3\\0&2&0\\2&1&4\end{vmatrix}\)</p>
+<p class="alto">\(\begin{vmatrix}1&2&-3&5\\0&2&0&3\\0&0&0&-2\\2&1&4&-1\end{vmatrix}\)</p>
+<p class="alto step">Pela 3.ª linha, entrada <span class="nw">\((3,4)\),</span> sinal <span class="nw">\(-\):</span> \(=-(-2)\begin{vmatrix}1&2&-3\\0&2&0\\2&1&4\end{vmatrix}\)</p>
 <p class="step">Agora pela 2.ª linha, entrada <span class="nw">\((2,2)\),</span> sinal <span class="nw">\(+\):</span> \(=2\cdot2\begin{vmatrix}1&-3\\2&4\end{vmatrix}\)</p>
 <p class="step">\(=4\cdot(4+6)=40\)</p>
 </div>
@@ -590,9 +651,9 @@
 <div class="box erro step"><span class="k">Cuidado</span>Aqui não se pode dividir uma linha por um número «para simplificar» sem registar o fator: o determinante também fica dividido.</div>
 </div>
 <div class="box ex"><span class="k">Exemplo</span>
-<p>\(A=\begin{bmatrix}-2&4&1\\1&-2&1\\2&-2&8\end{bmatrix}\)</p>
-<p class="step">\(\begin{bmatrix}-2&4&1\\1&-2&1\\2&-2&8\end{bmatrix}\) \(\xrightarrow{\substack{\mathbf{2}L_2+L_1\\L_3+L_1}}\begin{bmatrix}-2&4&1\\0&0&3\\0&2&9\end{bmatrix}\) &ensp;<span class="small">fator \(\mathbf2\)</span></p>
-<p class="step">\(\xrightarrow{L_2\leftrightarrow L_3}\begin{bmatrix}-2&4&1\\0&2&9\\0&0&3\end{bmatrix}=B\) &ensp;<span class="small">fator \(\mathbf{-1}\)</span></p>
+<p class="alto">\(A=\begin{bmatrix}-2&4&1\\1&-2&1\\2&-2&8\end{bmatrix}\)</p>
+<p class="alto step">\(\begin{bmatrix}-2&4&1\\1&-2&1\\2&-2&8\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\(\mathbf{2}L_2+L_1)\\(L_3+L_1)\end{array}}\) <span class="small">fator \(\mathbf2\)</span> \(\longrightarrow\begin{bmatrix}-2&4&1\\0&0&3\\0&2&9\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2\leftrightarrow L_3)\\\phantom{(L_1)}\end{array}}\) <span class="small">fator \(\mathbf{-1}\)</span></p>
+<p class="alto step">\(\longrightarrow\begin{bmatrix}-2&4&1\\0&2&9\\0&0&3\end{bmatrix}=B\)</p>
 <p class="step">\(B\) é triangular: <span class="nw">\(\det(B)=-2\cdot2\cdot3=-12\).</span></p>
 <p class="step"><span class="nw">\(\det(B)=\mathbf2\cdot(\mathbf{-1})\cdot\det(A)\),</span> logo <span class="nw">\(\det(A)=\dfrac{-12}{-2}=6\).</span></p>
 <p class="step"><span class="small">É o valor que se obteve com a <a data-go="sarrus" href="#sarrus">regra de Sarrus</a>.</span></p>
@@ -608,17 +669,17 @@
 <div>
 <div class="box ideia"><span class="k">O melhor dos dois métodos</span>Usam-se operações \(L_i+\alpha L_j\) para deixar uma coluna (ou linha) com <b>um só</b> número diferente de zero. Depois aplica-se a regra de Laplace a essa coluna.</div>
 <div class="box ex step"><span class="k">A matriz de há pouco</span>
-<p>\(\begin{vmatrix}5&8&0\\3&5&-1\\-1&-3&5\end{vmatrix}\)</p>
+<p class="alto">\(\begin{vmatrix}5&8&0\\3&5&-1\\-1&-3&5\end{vmatrix}\)</p>
 <p class="step">A 3.ª coluna já tem um zero. Com \(L_3+5L_2\) faz-se outro:</p>
-<p class="step">\(=\begin{vmatrix}5&8&0\\3&5&-1\\14&22&0\end{vmatrix}\)</p>
+<p class="alto step">\(=\begin{vmatrix}5&8&0\\3&5&-1\\14&22&0\end{vmatrix}\)</p>
 <p class="step">Pela 3.ª coluna, entrada <span class="nw">\((2,3)\),</span> sinal <span class="nw">\(-\):</span></p>
 <p class="step">\(=-(-1)\begin{vmatrix}5&8\\14&22\end{vmatrix}=110-112=-2\)</p>
 </div>
 </div>
 <div>
 <div class="box ex step"><span class="k">Com letras compensa ainda mais</span>
-<p>\(\begin{vmatrix}k&2&1\\0&k&3\\0&k&1\end{vmatrix}\)</p>
-<p class="step"><span class="nw">\(L_2-L_3\):</span> \(=\begin{vmatrix}k&2&1\\0&0&2\\0&k&1\end{vmatrix}\)</p>
+<p class="alto">\(\begin{vmatrix}k&2&1\\0&k&3\\0&k&1\end{vmatrix}\)</p>
+<p class="alto step"><span class="nw">\(L_2-L_3\):</span> \(=\begin{vmatrix}k&2&1\\0&0&2\\0&k&1\end{vmatrix}\)</p>
 <p class="step">Pela 1.ª coluna: \(=k\begin{vmatrix}0&2\\k&1\end{vmatrix}=k\cdot(0-2k)=-2k^2\)</p>
 </div>
 <div class="box nota step"><span class="k">Também em colunas</span>Como <span class="nw">\(\det(A^T)=\det(A)\),</span> pode fazer-se o mesmo com colunas: \(C_i+\alpha C_j\) não muda o determinante.</div>
@@ -648,17 +709,25 @@
 <div class="wrap">
   <h2>Exercício de avaliação: determinante 4×4</h2>
 <div class="box erro"><span class="k">Teste Modelo 2, 2026/27, ex. 6</span>a) Calcule o determinante de \(D\) pela eliminação de Gauss. b) Use a alínea anterior para calcular <span class="nw">\(\det(2D^{-1})\).</span> \(\qquad D=\begin{bmatrix}1&2&0&-1\\2&3&1&0\\-1&0&2&3\\0&1&1&2\end{bmatrix}\)</div>
-<div class="cols c64">
 <div class="box ex"><span class="k">a) Só com operações \(L_i+\alpha L_j\)</span>
-<p class="step">\(\begin{bmatrix}1&2&0&-1\\2&3&1&0\\-1&0&2&3\\0&1&1&2\end{bmatrix}\) \(\xrightarrow{\substack{L_2-2L_1\\L_3+L_1}}\begin{bmatrix}1&2&0&-1\\0&-1&1&2\\0&2&2&2\\0&1&1&2\end{bmatrix}\)</p>
-<p class="step">\(\xrightarrow{\substack{L_3+2L_2\\L_4+L_2}}\begin{bmatrix}1&2&0&-1\\0&-1&1&2\\0&0&4&6\\0&0&2&4\end{bmatrix}\) \(\xrightarrow{L_4-\frac12L_3}\begin{bmatrix}1&2&0&-1\\0&-1&1&2\\0&0&4&6\\0&0&0&1\end{bmatrix}\)</p>
+<p class="alto step">\(\begin{bmatrix}1&2&0&-1\\2&3&1&0\\-1&0&2&3\\0&1&1&2\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-2L_1)\\(L_3+L_1)\\\phantom{(L_1)}\end{array}}\) \(\longrightarrow\begin{bmatrix}1&2&0&-1\\0&-1&1&2\\0&2&2&2\\0&1&1&2\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3+2L_2)\\(L_4+L_2)\end{array}}\)</p>
+<p class="alto step">\(\longrightarrow\begin{bmatrix}1&2&0&-1\\0&-1&1&2\\0&0&4&6\\0&0&2&4\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\\phantom{(L_1)}\\(L_4-\tfrac12L_3)\end{array}}\) \(\longrightarrow\begin{bmatrix}1&2&0&-1\\0&-1&1&2\\0&0&4&6\\0&0&0&1\end{bmatrix}\)</p>
 <p class="step">\(\det(D)=1\cdot(-1)\cdot4\cdot1=-4\)</p>
 </div>
+</div>
+</section>
+
+<section class="slide" data-id="exame-det-b" data-title="Exercício de avaliação: usar as propriedades" data-sec="Como se calcula">
+<div class="wrap">
+  <h2>Exercício de avaliação: usar as propriedades</h2>
+<div class="cols">
 <div>
-<div class="box ex step"><span class="k">b) Propriedades</span>
+<div class="box ex"><span class="k">b) Propriedades</span>
 <p class="step">\(D\) é <span class="nw">\(4\times4\),</span> logo <span class="nw">\(\det(2D^{-1})=2^4\det(D^{-1})\).</span></p>
 <p class="step">\(=\dfrac{16}{\det(D)}=\dfrac{16}{-4}=-4\)</p>
 </div>
+</div>
+<div>
 <div class="box ideia step"><span class="k">Porque é que se usou <span class="nw">\(L_4-\frac12L_3\)?</span></span>Com \(2L_4-L_3\) evitavam-se as frações, mas era preciso dividir o resultado final por <span class="nw">\(2\).</span> Aqui a fração era fácil.</div>
 </div>
 </div>
@@ -746,7 +815,7 @@ E <span class="nw">\(\det(B)\),</span> que é o produto da diagonal, só não é
 <p class="step"><span class="nw">\(\begin{vmatrix}k-1&k\\0&k+3\end{vmatrix}=(k-1)(k+3)\).</span> Invertível se \(k\neq1\) <b>e</b> <span class="nw">\(k\neq-3\).</span></p>
 </div>
 <div class="box ex step"><span class="k">Exemplo 3</span>
-<p class="step">\(\begin{vmatrix}k&2&1\\0&k&3\\0&k&1\end{vmatrix}=-2k^2\) (<a data-go="criar-zeros" href="#criar-zeros">já calculado</a>). Invertível se <span class="nw">\(k\neq0\).</span></p>
+<p class="alto step">\(\begin{vmatrix}k&2&1\\0&k&3\\0&k&1\end{vmatrix}=-2k^2\) (<a data-go="criar-zeros" href="#criar-zeros">já calculado</a>). Invertível se <span class="nw">\(k\neq0\).</span></p>
 </div>
 </div>
 <div>
@@ -792,9 +861,9 @@ E <span class="nw">\(\det(B)\),</span> que é o produto da diagonal, só não é
 <div class="box erro step"><span class="k">Dois esquecimentos clássicos</span>Os <b>sinais</b> do tabuleiro e a <b>transposição</b> no fim.</div>
 </div>
 <div class="box ex"><span class="k">Exemplo: \(A=\begin{bmatrix}5&8&0\\3&5&-1\\-1&-3&5\end{bmatrix}\)</span>
-<p class="step">1. Determinantes dos nove menores: \(\begin{bmatrix}22&14&-4\\40&25&-7\\-8&-5&1\end{bmatrix}\)</p>
-<p class="step">2. Sinais do tabuleiro: \(C=\begin{bmatrix}22&-14&-4\\-40&25&7\\-8&5&1\end{bmatrix}\)</p>
-<p class="step">3. Transpor: \(\adj(A)=C^T=\begin{bmatrix}22&-40&-8\\-14&25&5\\-4&7&1\end{bmatrix}\)</p>
+<p class="alto step">1. Determinantes dos nove menores: \(\begin{bmatrix}22&14&-4\\40&25&-7\\-8&-5&1\end{bmatrix}\)</p>
+<p class="alto step">2. Sinais do tabuleiro: \(C=\begin{bmatrix}22&-14&-4\\-40&25&7\\-8&5&1\end{bmatrix}\)</p>
+<p class="alto step">3. Transpor: \(\adj(A)=C^T=\begin{bmatrix}22&-40&-8\\-14&25&5\\-4&7&1\end{bmatrix}\)</p>
 <p class="step"><span class="small">Por exemplo, \(\det(A_{12})=\begin{vmatrix}3&-1\\-1&5\end{vmatrix}=14\) e <span class="nw">\(C_{12}=-14\),</span> que vai para a posição \((2,1)\) da adjunta.</span></p>
 </div>
 </div>
@@ -817,23 +886,35 @@ E <span class="nw">\(\det(B)\),</span> que é o produto da diagonal, só não é
 </div>
 </section>
 
-<section class="slide" data-id="adjunta-inversa" data-title="A fórmula da inversa" data-sec="Determinante e matriz inversa">
+<section class="slide" data-id="adjunta-produto" data-title="Multiplicar uma matriz pela adjunta" data-sec="Determinante e matriz inversa">
 <div class="wrap">
-  <h2>A fórmula da inversa</h2>
+  <h2>Multiplicar uma matriz pela adjunta</h2>
 <div class="cols">
 <div>
 <div class="box ex"><span class="k">O que acontece quando se multiplica</span>
 \[\begin{bmatrix}5&8&0\\3&5&-1\\-1&-3&5\end{bmatrix}\begin{bmatrix}22&-40&-8\\-14&25&5\\-4&7&1\end{bmatrix}=\begin{bmatrix}-2&0&0\\0&-2&0\\0&0&-2\end{bmatrix}\]
 <p class="small">E <span class="nw">\(\det(A)=-2\).</span> Não é coincidência.</p></div>
-<div class="box teo step"><span class="k">Teorema</span>Para qualquer matriz quadrada,
-\[A\cdot\adj(A)=\adj(A)\cdot A=\det(A)\,\Id.\]</div>
-<div class="box prop step"><span class="k">Fórmula</span>Se <span class="nw">\(\det(A)\neq0\),</span>
-\[A^{-1}=\frac1{\det(A)}\adj(A).\]</div>
 </div>
 <div>
+<div class="box teo step"><span class="k">Teorema</span>Para qualquer matriz quadrada,
+\[A\cdot\adj(A)=\adj(A)\cdot A=\det(A)\,\Id.\]</div>
+<div class="box ideia step"><span class="k">Porque é que funciona</span>Na diagonal do produto está a regra de Laplace. Fora da diagonal está a regra de Laplace de uma matriz com duas linhas iguais, que dá <span class="nw">\(0\).</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="adjunta-inversa" data-title="A fórmula da inversa" data-sec="Determinante e matriz inversa">
+<div class="wrap">
+  <h2>A fórmula da inversa</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Fórmula</span>Se <span class="nw">\(\det(A)\neq0\),</span>
+\[A^{-1}=\frac1{\det(A)}\adj(A).\]</div>
 <div class="box ex step"><span class="k">No exemplo</span>
 \[A^{-1}=-\frac12\begin{bmatrix}22&-40&-8\\-14&25&5\\-4&7&1\end{bmatrix}=\begin{bmatrix}-11&20&4\\7&-\frac{25}2&-\frac52\\2&-\frac72&-\frac12\end{bmatrix}\]</div>
-<div class="box ideia step"><span class="k">Porque é que funciona</span>Na diagonal do produto está a regra de Laplace. Fora da diagonal está a regra de Laplace de uma matriz com duas linhas iguais, que dá <span class="nw">\(0\).</span></div>
+</div>
+<div>
 <div class="box nota step"><span class="k">2×2 é um caso particular</span>Os menores de \(\begin{bmatrix}a&b\\c&d\end{bmatrix}\) são <span class="nw">\(1\times1\).</span> Obtém-se <span class="nw">\(\adj(A)=\begin{bmatrix}d&-b\\-c&a\end{bmatrix}\),</span> e a fórmula é a que <a data-go="inversa-2x2" href="#inversa-2x2">já conhecíamos</a>.</div>
 <div class="box nota step"><span class="k">Quando usar</span>Em \(3\times3\) é uma alternativa a Gauss–Jordan. A partir de \(4\times4\) dá muito mais trabalho.</div>
 </div>
@@ -845,17 +926,21 @@ E <span class="nw">\(\det(B)\),</span> que é o produto da diagonal, só não é
 <div class="wrap">
   <h2>Exercício de avaliação: Laplace e inversa</h2>
 <div class="box erro"><span class="k">Exercício de avaliação 3, 2026/27</span>a) Calcule \(\det(A)\) pela regra de Laplace. b) Justifique se \(A\) é invertível e, em caso afirmativo, determine \(A^{-1}\) por Gauss–Jordan. \(\quad A=\begin{bmatrix}-2&-2&3\\4&5&-6\\0&1&-2\end{bmatrix}\)</div>
-<div class="cols">
 <div class="box ex"><span class="k">a) Pela 3.ª linha, que tem um zero</span>
 <p class="step">\(\det(A)=-1\begin{vmatrix}-2&3\\4&-6\end{vmatrix}+(-2)\begin{vmatrix}-2&-2\\4&5\end{vmatrix}\)</p>
 <p class="step">\(=-(12-12)-2\cdot(-10+8)=0+4=4\)</p>
 </div>
+</div>
+</section>
+
+<section class="slide" data-id="avaliacao-det-b" data-title="Exercício de avaliação: calcular a inversa" data-sec="Determinante e matriz inversa">
+<div class="wrap">
+  <h2>Exercício de avaliação: calcular a inversa</h2>
+<div class="box ex"><span class="k">b) <span class="nw">\(\det(A)=4\neq0\),</span> logo \(A\) é invertível</span>
+<p class="alto">\(\left[\begin{array}{rrr|rrr}-2&-2&3&1&0&0\\4&5&-6&0&1&0\\0&1&-2&0&0&1\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2+2L_1)\\\phantom{(L_1)}\end{array}}\) \(\longrightarrow\left[\begin{array}{rrr|rrr}-2&-2&3&1&0&0\\0&1&0&2&1&0\\0&1&-2&0&0&1\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3-L_2)\end{array}}\) \(\longrightarrow\left[\begin{array}{rrr|rrr}-2&-2&3&1&0&0\\0&1&0&2&1&0\\0&0&-2&-2&-1&1\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(-\tfrac12L_3)\end{array}}\) \(\longrightarrow\left[\begin{array}{rrr|rrr}-2&-2&3&1&0&0\\0&1&0&2&1&0\\0&0&1&1&\frac12&-\frac12\end{array}\right]\;\op{\begin{array}{l}(L_1+2L_2-3L_3)\\\phantom{(L_1)}\\\phantom{(L_1)}\vphantom{\tfrac12}\end{array}}\)</p>
+<p class="alto step">\(\longrightarrow\left[\begin{array}{rrr|rrr}-2&0&0&2&\frac12&\frac32\\0&1&0&2&1&0\\0&0&1&1&\frac12&-\frac12\end{array}\right]\;\op{\begin{array}{l}(-\tfrac12L_1)\vphantom{\tfrac12}\\\phantom{(L_1)}\\\phantom{(L_1)}\vphantom{\tfrac12}\end{array}}\) \(\longrightarrow\left[\begin{array}{rrr|rrr}1&0&0&-1&-\frac14&-\frac34\\0&1&0&2&1&0\\0&0&1&1&\frac12&-\frac12\end{array}\right]\)</p>
+</div>
 <div class="box nota step"><span class="k">Confirmar a alínea b) pela adjunta</span><span class="nw">\(A^{-1}=\frac14\begin{bmatrix}-4&-1&-3\\8&4&0\\4&2&-2\end{bmatrix}\).</span> E \(\det(A^{-1})\) tem de ser <span class="nw">\(\frac14\).</span></div>
-</div>
-<div class="box ex step"><span class="k">b) <span class="nw">\(\det(A)=4\neq0\),</span> logo \(A\) é invertível</span>
-<p>\(\left[\begin{array}{rrr|rrr}-2&-2&3&1&0&0\\4&5&-6&0&1&0\\0&1&-2&0&0&1\end{array}\right]\) \(\xrightarrow{L_2+2L_1}\left[\begin{array}{rrr|rrr}-2&-2&3&1&0&0\\0&1&0&2&1&0\\0&1&-2&0&0&1\end{array}\right]\) \(\xrightarrow{\substack{L_3-L_2\\-\frac12L_3}}\left[\begin{array}{rrr|rrr}-2&-2&3&1&0&0\\0&1&0&2&1&0\\0&0&1&1&\frac12&-\frac12\end{array}\right]\)</p>
-<p class="step">\(\xrightarrow{\substack{L_1-3L_3\\L_1+2L_2}}\left[\begin{array}{rrr|rrr}-2&0&0&2&\frac12&\frac32\\0&1&0&2&1&0\\0&0&1&1&\frac12&-\frac12\end{array}\right]\) \(\xrightarrow{-\frac12L_1}\left[\begin{array}{rrr|rrr}1&0&0&-1&-\frac14&-\frac34\\0&1&0&2&1&0\\0&0&1&1&\frac12&-\frac12\end{array}\right]\)</p>
-</div>
 </div>
 </section>
 
@@ -874,8 +959,8 @@ E <span class="nw">\(\det(B)\),</span> que é o produto da diagonal, só não é
 <p class="small">Verificação: \(1-2+0=-1\) ✓, \(2+2-2=2\) ✓, \(0+2-1=1\) ✓</p></div>
 </div>
 <div class="box ex step"><span class="k">b) Para <span class="nw">\(k=0\),</span> \(\det(A)=1\)</span>
-<p class="step">\(A=\begin{bmatrix}1&-1&0\\2&1&2\\0&1&1\end{bmatrix},\qquad C=\begin{bmatrix}-1&-2&2\\1&1&-1\\-2&-2&3\end{bmatrix}\)</p>
-<p class="step">\(\adj(A)=C^T=\begin{bmatrix}-1&1&-2\\-2&1&-2\\2&-1&3\end{bmatrix}\)</p>
+<p class="alto step">\(A=\begin{bmatrix}1&-1&0\\2&1&2\\0&1&1\end{bmatrix},\qquad C=\begin{bmatrix}-1&-2&2\\1&1&-1\\-2&-2&3\end{bmatrix}\)</p>
+<p class="alto step">\(\adj(A)=C^T=\begin{bmatrix}-1&1&-2\\-2&1&-2\\2&-1&3\end{bmatrix}\)</p>
 <p class="step">\(A^{-1}=\dfrac11\adj(A)=\adj(A)\)</p>
 </div>
 </div>
@@ -940,10 +1025,10 @@ em que \(A_i\) é a matriz \(A\) com a <b class="cm">coluna \(i\) substituída p
 \[x=\frac{ed-bf}{ad-bc}=\frac{\begin{vmatrix}e&b\\f&d\end{vmatrix}}{\begin{vmatrix}a&b\\c&d\end{vmatrix}},\qquad y=\frac{\begin{vmatrix}a&e\\c&f\end{vmatrix}}{\begin{vmatrix}a&b\\c&d\end{vmatrix}}.\]</div>
 </div>
 <div class="box ex"><span class="k">Exemplo</span>
-<p>\(\begin{cases}3x+2y-z=5\\5x+3y=9\\-x-3y+4z=3\end{cases}\qquad\begin{vmatrix}3&2&-1\\5&3&0\\-1&-3&4\end{vmatrix}=8\neq0\)</p>
-<p class="step">\(x=\dfrac18\begin{vmatrix}\mathbf5&2&-1\\\mathbf9&3&0\\\mathbf3&-3&4\end{vmatrix}=\dfrac{24}8=3\)</p>
-<p class="step">\(y=\dfrac18\begin{vmatrix}3&\mathbf5&-1\\5&\mathbf9&0\\-1&\mathbf3&4\end{vmatrix}=\dfrac{-16}8=-2\)</p>
-<p class="step">\(z=\dfrac18\begin{vmatrix}3&2&\mathbf5\\5&3&\mathbf9\\-1&-3&\mathbf3\end{vmatrix}=\dfrac08=0\)</p>
+<p class="alto">\(\begin{cases}3x+2y-z=5\\5x+3y=9\\-x-3y+4z=3\end{cases}\qquad\begin{vmatrix}3&2&-1\\5&3&0\\-1&-3&4\end{vmatrix}=8\neq0\)</p>
+<p class="alto step">\(x=\dfrac18\begin{vmatrix}\mathbf5&2&-1\\\mathbf9&3&0\\\mathbf3&-3&4\end{vmatrix}=\dfrac{24}8=3\)</p>
+<p class="alto step">\(y=\dfrac18\begin{vmatrix}3&\mathbf5&-1\\5&\mathbf9&0\\-1&\mathbf3&4\end{vmatrix}=\dfrac{-16}8=-2\)</p>
+<p class="alto step">\(z=\dfrac18\begin{vmatrix}3&2&\mathbf5\\5&3&\mathbf9\\-1&-3&\mathbf3\end{vmatrix}=\dfrac08=0\)</p>
 <p class="step">A solução é <span class="nw">\((x,y,z)=(3,-2,0)\).</span></p>
 </div>
 </div>
@@ -980,9 +1065,9 @@ em que \(A_i\) é a matriz \(A\) com a <b class="cm">coluna \(i\) substituída p
 <div class="box nota step"><span class="k">Verificar</span>\(2\cdot(-4)+4\cdot(-1)+13=1\) ✓, \(-4+3=-1\) ✓, \(-12+2+13=3\) ✓</div>
 </div>
 <div class="box ex step"><span class="k">b) Cramer</span>
-<p class="step">\(x=\dfrac1{-3}\begin{vmatrix}\mathbf1&4&1\\\mathbf{-1}&-3&0\\\mathbf3&-2&1\end{vmatrix}=\dfrac{12}{-3}=-4\)</p>
-<p class="step">\(y=\dfrac1{-3}\begin{vmatrix}2&\mathbf1&1\\1&\mathbf{-1}&0\\3&\mathbf3&1\end{vmatrix}=\dfrac3{-3}=-1\)</p>
-<p class="step">\(z=\dfrac1{-3}\begin{vmatrix}2&4&\mathbf1\\1&-3&\mathbf{-1}\\3&-2&\mathbf3\end{vmatrix}=\dfrac{-39}{-3}=13\)</p>
+<p class="alto step">\(x=\dfrac1{-3}\begin{vmatrix}\mathbf1&4&1\\\mathbf{-1}&-3&0\\\mathbf3&-2&1\end{vmatrix}=\dfrac{12}{-3}=-4\)</p>
+<p class="alto step">\(y=\dfrac1{-3}\begin{vmatrix}2&\mathbf1&1\\1&\mathbf{-1}&0\\3&\mathbf3&1\end{vmatrix}=\dfrac3{-3}=-1\)</p>
+<p class="alto step">\(z=\dfrac1{-3}\begin{vmatrix}2&4&\mathbf1\\1&-3&\mathbf{-1}\\3&-2&\mathbf3\end{vmatrix}=\dfrac{-39}{-3}=13\)</p>
 <p class="step">\((x,y,z)=(-4,-1,13)\)</p>
 </div>
 </div>
@@ -996,21 +1081,33 @@ em que \(A_i\) é a matriz \(A\) com a <b class="cm">coluna \(i\) substituída p
 <div>
 <div class="box erro"><span class="k">1.º Teste 2025/26, ex. 1, a) e c) (e 1.º Exame ALG 2024/25)</span>Calcule o determinante da matriz do sistema e use a regra de Cramer para determinar o valor de <span class="nw">\(y\).</span>
 \[\begin{cases}x-2y-4z=-1\\2x+7z=-5\\-2x+2y+z=3\end{cases}\]</div>
+</div>
+<div>
 <div class="box ex step"><span class="k">Resolução</span>
 <p class="step">Sarrus: <span class="nw">\(\det(A)=(0+28-16)-(0+14-4)=12-10=2\).</span></p>
-<p class="step">\(\begin{vmatrix}1&\mathbf{-1}&-4\\2&\mathbf{-5}&7\\-2&\mathbf3&1\end{vmatrix}=(-5+14-24)-(-40+21-2)\)</p>
+<p class="alto step">\(\begin{vmatrix}1&\mathbf{-1}&-4\\2&\mathbf{-5}&7\\-2&\mathbf3&1\end{vmatrix}=(-5+14-24)-(-40+21-2)\)</p>
 <p class="step">\(=-15-(-21)=6\)</p>
 <p class="step">\(y=\dfrac62=3\)</p>
 </div>
 </div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exame-cramer-2" data-title="Exercício de exame: Cramer com três incógnitas" data-sec="Regra de Cramer">
+<div class="wrap">
+  <h2>Exercício de exame: Cramer com três incógnitas</h2>
+<div class="cols">
 <div>
 <div class="box erro"><span class="k">2.º Exame 2025/26, ex. 2.b) (caso <span class="nw">\(a=b=0\))</span></span>Use a regra de Cramer para resolver
 \[\begin{bmatrix}1&2&1\\3&0&0\\1&1&0\end{bmatrix}\begin{bmatrix}x\\y\\z\end{bmatrix}=\begin{bmatrix}1\\0\\-1\end{bmatrix}.\]</div>
+</div>
+<div>
 <div class="box ex step"><span class="k">Resolução</span>
 <p class="step">Pela 2.ª linha: <span class="nw">\(\det(A)=-3\begin{vmatrix}2&1\\1&0\end{vmatrix}=-3\cdot(-1)=3\).</span></p>
-<p class="step">\(x=\dfrac13\begin{vmatrix}\mathbf1&2&1\\\mathbf0&0&0\\\mathbf{-1}&1&0\end{vmatrix}=0\) (linha nula)</p>
-<p class="step">\(y=\dfrac13\begin{vmatrix}1&\mathbf1&1\\3&\mathbf0&0\\1&\mathbf{-1}&0\end{vmatrix}=\dfrac{-3}3=-1\)</p>
-<p class="step">\(z=\dfrac13\begin{vmatrix}1&2&\mathbf1\\3&0&\mathbf0\\1&1&\mathbf{-1}\end{vmatrix}=\dfrac93=3\)</p>
+<p class="alto step">\(x=\dfrac13\begin{vmatrix}\mathbf1&2&1\\\mathbf0&0&0\\\mathbf{-1}&1&0\end{vmatrix}=0\) (linha nula)</p>
+<p class="alto step">\(y=\dfrac13\begin{vmatrix}1&\mathbf1&1\\3&\mathbf0&0\\1&\mathbf{-1}&0\end{vmatrix}=\dfrac{-3}3=-1\)</p>
+<p class="alto step">\(z=\dfrac13\begin{vmatrix}1&2&\mathbf1\\3&0&\mathbf0\\1&1&\mathbf{-1}\end{vmatrix}=\dfrac93=3\)</p>
 </div>
 </div>
 </div>
@@ -1025,7 +1122,7 @@ em que \(A_i\) é a matriz \(A\) com a <b class="cm">coluna \(i\) substituída p
 <div class="box erro"><span class="k">2.º Exame ALG 2024/25, ex. 7.b)</span>Pode usar-se a regra de Cramer para resolver este sistema? Justifique.
 \[\begin{cases}x+y-z=3\\-x-2z=1\\2x+y+z=2\end{cases}\]</div>
 <div class="box ex step"><span class="k">Resolução</span>
-<p class="step">\(\begin{vmatrix}1&1&-1\\-1&0&-2\\2&1&1\end{vmatrix}=(0-4+1)-(0-2-1)\)</p>
+<p class="alto step">\(\begin{vmatrix}1&1&-1\\-1&0&-2\\2&1&1\end{vmatrix}=(0-4+1)-(0-2-1)\)</p>
 <p class="step">\(=-3-(-3)=0\)</p>
 <p class="step"><b>Não se pode usar</b>: seria preciso dividir por <span class="nw">\(0\).</span></p>
 </div>
@@ -1033,8 +1130,8 @@ em que \(A_i\) é a matriz \(A\) com a <b class="cm">coluna \(i\) substituída p
 </div>
 <div>
 <div class="box ex step"><span class="k">Continuar por Gauss</span>
-<p class="step">\(\left[\begin{array}{rrr|r}1&1&-1&3\\-1&0&-2&1\\2&1&1&2\end{array}\right]\) \(\xrightarrow{\substack{L_2+L_1\\L_3-2L_1}}\left[\begin{array}{rrr|r}1&1&-1&3\\0&1&-3&4\\0&-1&3&-4\end{array}\right]\)</p>
-<p class="step">\(\xrightarrow{L_3+L_2}\left[\begin{array}{rrr|r}1&1&-1&3\\0&1&-3&4\\0&0&0&0\end{array}\right]\)</p>
+<p class="alto step">\(\left[\begin{array}{rrr|r}1&1&-1&3\\-1&0&-2&1\\2&1&1&2\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2+L_1)\\(L_3-2L_1)\end{array}}\) \(\longrightarrow\left[\begin{array}{rrr|r}1&1&-1&3\\0&1&-3&4\\0&-1&3&-4\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3+L_2)\end{array}}\)</p>
+<p class="alto step">\(\longrightarrow\left[\begin{array}{rrr|r}1&1&-1&3\\0&1&-3&4\\0&0&0&0\end{array}\right]\)</p>
 <p class="step">Dois pivots para três incógnitas: <b>possível indeterminado</b>.</p>
 </div>
 <div class="box erro step"><span class="k">Também não serve</span>Quando o número de equações é diferente do número de incógnitas: a matriz não é quadrada e nem sequer tem determinante.</div>
@@ -1138,7 +1235,6 @@ em que \(A_i\) é a matriz \(A\) com a <b class="cm">coluna \(i\) substituída p
 <div class="card" style="--c:var(--accent)"><h3>Inversa</h3><p class="small">\(A\) é invertível <span class="nw">\(\Leftrightarrow\det(A)\neq0\).</span> <span class="nw">\(A^{-1}=\frac1{\det(A)}\adj(A)\),</span> com \(\adj(A)=C^T\) e <span class="nw">\(C_{ij}=(-1)^{i+j}\det(A_{ij})\).</span></p></div>
 <div class="card" style="--c:var(--purple)"><h3>Cramer</h3><p class="small">Se <span class="nw">\(\det(A)\neq0\),</span> <span class="nw">\(x_i=\frac{\det(A_i)}{\det(A)}\).</span> Se <span class="nw">\(\det(A)=0\),</span> usa-se Gauss.</p></div>
 </div>
-<div class="box nota step"><span class="k">O que vem a seguir</span>No <a href="../espacos-lineares/index.html">Tema 4</a> o determinante vai servir para ver depressa se três vetores de \(\R^3\) são «independentes», e no <a href="../valores-vetores-proprios/index.html">Tema 6</a> é a ferramenta principal para encontrar valores próprios.</div>
 </div>
 </section>
 
@@ -1160,9 +1256,32 @@ em que \(A_i\) é a matriz \(A\) com a <b class="cm">coluna \(i\) substituída p
 <p class="small">2. <span class="nw">\(-\frac23\),</span> \(2^4\cdot(-2)=-32\) e <span class="nw">\(4\cdot3=12\).</span></p>
 <p class="small">3. <span class="nw">\(\det(A)=-12\),</span> \(\det(A_2)=12\) e <span class="nw">\(y=-1\).</span> A solução completa é <span class="nw">\((2,-1,1)\).</span></p></div>
 <div class="box ideia"><span class="k">Treinar</span><a data-go="aleatorio-det" href="#aleatorio-det">Calcular determinantes</a>, <a data-go="aleatorio-props" href="#aleatorio-props">propriedades</a>, <a data-go="aleatorio-parametro" href="#aleatorio-parametro">parâmetros</a> e <a data-go="aleatorio-cramer" href="#aleatorio-cramer">Cramer</a> geram sempre exemplos novos.</div>
-<div class="box ex"><span class="k">Mais exercícios</span>Apontamentos de L. Cruz-Filipe e P. Engrácia, secção 1.5.</div>
 </div>
 </div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">4. Operações nas linhas</span>Sabe-se que <span class="nw">\(\begin{vmatrix}a&b&c\\d&e&f\\g&h&i\end{vmatrix}=5\).</span> Calcule <p style="margin:.3em 0 0" class="alto">a) <span class="nw">\(\begin{vmatrix}2a&2b&2c\\g&h&i\\d&e&f\end{vmatrix}\)</span> &nbsp; b) <span class="nw">\(\begin{vmatrix}a&b&c\\d+3a&e+3b&f+3c\\-g&-h&-i\end{vmatrix}\)</span></p></div>
+<div class="box erro"><span class="k">5. Parâmetro</span>Para que valores de \(k\) é invertível a matriz <span class="nw">\(\begin{bmatrix}1&k&0\\k&1&1\\0&1&1\end{bmatrix}\)?</span></div>
+<div class="box erro"><span class="k">6. Inversa pela adjunta</span>Calcule \(\det(A)\) e <span class="nw">\(A^{-1}\),</span> com <span class="nw">\(A=\begin{bmatrix}1&2&0\\0&1&1\\1&0&1\end{bmatrix}\).</span></div>
+</div>
+<div>
+<div class="box erro"><span class="k">7. Regra de Cramer</span>Resolva \(\begin{cases}kx+y=1\\x+ky=1\end{cases}\) para os valores de \(k\) em que o sistema é possível determinado.</div>
+<div class="box erro"><span class="k">8. Área</span>Calcule a área do paralelogramo de lados \((3,1)\) e <span class="nw">\((1,2)\).</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span><ol start="4"><li>a) <span class="nw">\(-10\):</span> um fator \(2\) e uma troca de linhas. b) <span class="nw">\(-5\):</span> somar \(3L_1\) a \(L_2\) não muda o determinante, e a 3.ª linha tem um fator <span class="nw">\(-1\).</span></li><li>O determinante é <span class="nw">\(-k^2\):</span> é invertível para <span class="nw">\(k\neq0\).</span></li><li>\(\det(A)=3\) e <span class="nw">\(A^{-1}=\dfrac13\begin{bmatrix}1&-2&2\\1&1&-1\\-1&2&1\end{bmatrix}\).</span></li><li>O determinante é <span class="nw">\(k^2-1\).</span> Para \(k\neq1\) e <span class="nw">\(k\neq-1\),</span> <span class="nw">\(x=y=\dfrac{k-1}{k^2-1}=\dfrac1{k+1}\).</span></li><li><span class="nw">\(|3\cdot2-1\cdot1|=5\)</span></li></ol></div>
 </div>
 </section>
 

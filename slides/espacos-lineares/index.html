@@ -51,7 +51,7 @@
       <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
       <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Cores, soluções de um sistema e uma demonstração.</span></span></li>
     </ol>
-    <p class="antes"><b>Antes de começar:</b> quase todas as contas deste tema são sistemas. Convém dominar a <a href="../sistemas-equacoes-lineares/index.html#sec-gauss">eliminação de Gauss</a> e a <a href="../sistemas-equacoes-lineares/index.html#ler-solucao">leitura da solução</a> (Tema 1), a <a href="../matrizes/index.html#sec-inversa">matriz inversa</a> (Tema 2) e saber quando é que um <a href="../determinantes/index.html#det-invertivel">determinante é zero</a> (Tema 3).</p>
+    <p class="antes"><b>Antes de começar:</b> quase todas as contas deste tema são sistemas. Convém dominar a <a href="../sistemas-equacoes-lineares/index.html#sec-gauss">eliminação de Gauss</a> e a <a href="../sistemas-equacoes-lineares/index.html#sec-resolver">forma de escrever a solução</a> (Tema 1), a <a href="../matrizes/index.html#sec-inversa">matriz inversa</a> (Tema 2) e saber quando é que um <a href="../determinantes/index.html#det-invertivel">determinante é zero</a> (Tema 3).</p>
   </div>
 </div>
 </section>
@@ -283,19 +283,31 @@ Também é um subespaço de <span class="nw">\(\R^3\):</span> os vetores que est
 \[\begin{bmatrix}a&0\\0&d\end{bmatrix}+\begin{bmatrix}a'&0\\0&d'\end{bmatrix}=\begin{bmatrix}a+a'&0\\0&d+d'\end{bmatrix}\]
 \[\alpha\begin{bmatrix}a&0\\0&d\end{bmatrix}=\begin{bmatrix}\alpha a&0\\0&\alpha d\end{bmatrix}\]
 <p class="small">A matriz nula também é diagonal.</p></div>
+</div>
+<div>
 <div class="box ex step"><span class="k">As matrizes com <span class="nw">\(\det(A)=0\):</span> não</span>
 \[\begin{bmatrix}1&0\\0&0\end{bmatrix}+\begin{bmatrix}0&0\\0&1\end{bmatrix}=\begin{bmatrix}1&0\\0&1\end{bmatrix}\]
 <p class="small">As duas primeiras têm determinante <span class="nw">\(0\),</span> a soma tem determinante <span class="nw">\(1\).</span> Falha a soma.</p></div>
 <div class="box ex step"><span class="k">As matrizes invertíveis: não</span><p class="small">A matriz nula não é invertível. (Teste Modelo 2, 2026/27, ex. 7.b)</p></div>
 </div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exame-simetricas" data-title="Exercício de exame: as matrizes simétricas" data-sec="Subespaços">
+<div class="wrap">
+  <h2>Exercício de exame: as matrizes simétricas</h2>
+<div class="box erro"><span class="k">1.º Teste 2025/26, ex. 3.a)</span>Justifique se as matrizes <b>simétricas</b>, isto é, com <span class="nw">\(A^T=A\),</span> formam ou não um subespaço de <span class="nw">\(M_{2\times2}\).</span></div>
+<div class="cols">
 <div>
-<div class="box erro step"><span class="k">1.º Teste 2025/26, ex. 3.a)</span>Justifique se as matrizes <b>simétricas</b>, isto é, com <span class="nw">\(A^T=A\),</span> formam ou não um subespaço de <span class="nw">\(M_{2\times2}\).</span></div>
 <div class="box ex step"><span class="k">Resolução: sim</span>
 <p class="step"><b>Zero:</b> a transposta da matriz nula é a matriz nula.</p>
 <p class="step"><b>Soma:</b> se \(A^T=A\) e <span class="nw">\(B^T=B\),</span> então <span class="nw">\((A+B)^T=A^T+B^T=A+B\).</span></p>
 <p class="step"><b>Escalares:</b> se <span class="nw">\(A^T=A\),</span> então <span class="nw">\((\alpha A)^T=\alpha A^T=\alpha A\).</span></p>
 <p class="step">Verificam-se as três condições: é um subespaço.</p>
 </div>
+</div>
+<div>
 <div class="box nota step"><span class="k">Repare</span>Usaram-se só as <a href="../matrizes/index.html#transposta">propriedades da transposta</a>. A mesma prova serve para matrizes <span class="nw">\(n\times n\).</span></div>
 </div>
 </div>
@@ -415,21 +427,26 @@ de grau menor ou igual a <span class="nw">\(n\).</span> \(P\) é o conjunto de t
 <section class="slide" data-id="pertence" data-title="Resolver um sistema para saber se é combinação linear" data-sec="Combinações lineares">
 <div class="wrap">
   <h2>Resolver um sistema para saber se é combinação linear</h2>
-<p class="lead"><span class="nw">\(S=\{(2,-1,0),(1,3,-1)\}\).</span> Quais destes vetores são combinações lineares dos elementos de <span class="nw">\(S\)?</span></p>
-<div class="cols">
-<div class="box ex"><span class="k">\(u=(5,1,-1)\)</span>
+<p class="lead"><span class="nw">\(S=\{(2,-1,0),(1,3,-1)\}\).</span> O vetor \(u=(5,1,-1)\) é combinação linear dos elementos de <span class="nw">\(S\)?</span></p>
+<div class="box ex"><span class="k">Escrever e resolver o sistema</span>
 <p>\(\alpha(2,-1,0)+\beta(1,3,-1)=(5,1,-1)\) é o sistema</p>
 \[\begin{cases}2\alpha+\beta=5\\-\alpha+3\beta=1\\-\beta=-1\end{cases}\]
-<p class="step">\(\left[\begin{array}{rr|r}2&1&5\\-1&3&1\\0&-1&-1\end{array}\right]\) \(\xrightarrow{2L_2+L_1}\left[\begin{array}{rr|r}2&1&5\\0&7&7\\0&-1&-1\end{array}\right]\) \(\xrightarrow{7L_3+L_2}\left[\begin{array}{rr|r}2&1&5\\0&7&7\\0&0&0\end{array}\right]\)</p>
+<p class="alto step">\(\left[\begin{array}{rr|r}2&1&5\\-1&3&1\\0&-1&-1\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(2L_2+L_1)\\\phantom{(L_1)}\end{array}}\) \(\longrightarrow\left[\begin{array}{rr|r}2&1&5\\0&7&7\\0&-1&-1\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(7L_3+L_2)\end{array}}\) \(\longrightarrow\left[\begin{array}{rr|r}2&1&5\\0&7&7\\0&0&0\end{array}\right]\)</p>
 <p class="step">É possível: \(\beta=1\) e <span class="nw">\(\alpha=2\).</span></p>
 <p class="step"><b>É</b> combinação linear: <span class="nw">\((5,1,-1)=2(2,-1,0)+(1,3,-1)\).</span></p>
 </div>
-<div class="box ex step"><span class="k">\(w=(-1,2,3)\)</span>
+</div>
+</section>
+
+<section class="slide" data-id="pertence-2" data-title="E quando não é combinação linear?" data-sec="Combinações lineares">
+<div class="wrap">
+  <h2>E quando não é combinação linear?</h2>
+<p class="lead"><span class="nw">\(S=\{(2,-1,0),(1,3,-1)\}\).</span> O vetor \(w=(-1,2,3)\) é combinação linear dos elementos de <span class="nw">\(S\)?</span></p>
+<div class="box ex step"><span class="k">Outro vetor, os mesmos cálculos</span>
 <p>Os coeficientes são os mesmos, só mudam os termos independentes:</p>
-<p class="step">\(\left[\begin{array}{rr|r}2&1&-1\\-1&3&2\\0&-1&3\end{array}\right]\) \(\xrightarrow{2L_2+L_1}\left[\begin{array}{rr|r}2&1&-1\\0&7&3\\0&-1&3\end{array}\right]\) \(\xrightarrow{7L_3+L_2}\left[\begin{array}{rr|r}2&1&-1\\0&7&3\\0&0&24\end{array}\right]\)</p>
+<p class="alto step">\(\left[\begin{array}{rr|r}2&1&-1\\-1&3&2\\0&-1&3\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(2L_2+L_1)\\\phantom{(L_1)}\end{array}}\) \(\longrightarrow\left[\begin{array}{rr|r}2&1&-1\\0&7&3\\0&-1&3\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(7L_3+L_2)\end{array}}\) \(\longrightarrow\left[\begin{array}{rr|r}2&1&-1\\0&7&3\\0&0&24\end{array}\right]\)</p>
 <p class="step">A última linha diz <span class="nw">\(0=24\):</span> o sistema é impossível.</p>
 <p class="step"><b>Não é</b> combinação linear dos elementos de <span class="nw">\(S\).</span></p>
-</div>
 </div>
 <div class="box prop step"><span class="k">Regra</span>Na matriz do sistema, os vetores de \(S\) são as <b class="cm">colunas</b> e o vetor que se quer obter fica à direita da barra. Sistema <b>possível</b>: é combinação linear. Sistema <b>impossível</b>: não é.</div>
 </div>
@@ -443,22 +460,34 @@ de grau menor ou igual a <span class="nw">\(n\).</span> \(P\) é o conjunto de t
 <div class="box def"><span class="k">Expansão linear</span>Se \(S=\{v_1,\dots,v_k\}\) é um conjunto de vetores de <span class="nw">\(V\),</span> a <b>expansão linear</b> de \(S\) é o conjunto de <b>todas</b> as combinações lineares dos seus elementos:
 \[L(S)=\{\alpha_1v_1+\cdots+\alpha_kv_k\colon\alpha_1,\dots,\alpha_k\in\R\}.\]
 <p class="small">Também se diz <b>subespaço gerado</b> por <span class="nw">\(S\),</span> e que \(S\) <b>gera</b> <span class="nw">\(L(S)\).</span></p></div>
+</div>
+<div>
 <div class="box teo step"><span class="k">Proposição</span>\(L(S)\) é um subespaço de <span class="nw">\(V\).</span> É o <b>menor</b> subespaço que contém <span class="nw">\(S\).</span></div>
 <div class="box ideia step"><span class="k">Porquê</span>Somar duas combinações lineares, ou multiplicar uma por um número, dá outra combinação linear dos mesmos vetores. E um subespaço que contenha \(S\) tem de conter todas, por causa dos fechos.</div>
 </div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="expansao-exemplos" data-title="A expansão linear: exemplos" data-sec="Combinações lineares">
+<div class="wrap">
+  <h2>A expansão linear: exemplos</h2>
+<div class="cols">
 <div>
-<div class="box ex step"><span class="k">Já vimos dois</span>
+<div class="box ex"><span class="k">Já vimos dois</span>
 <p class="step">\((5,1,-1)\in L(\{(2,-1,0),(1,3,-1)\})\)</p>
 <p class="step">\((-1,2,3)\notin L(\{(2,-1,0),(1,3,-1)\})\)</p>
 </div>
+</div>
+<div>
 <div class="box ex step"><span class="k">Gerar o espaço todo</span>
 <p class="step"><span class="nw">\(\R^2=L(\{(1,0),(0,1)\})\),</span> porque <span class="nw">\((x,y)=x(1,0)+y(0,1)\).</span></p>
 <p class="step"><span class="nw">\(P_2=L(\{1,x,x^2\})\),</span> porque \(a+bx+cx^2\) já é uma combinação linear de <span class="nw">\(1\),</span> \(x\) e <span class="nw">\(x^2\).</span></p>
 <p class="step">\(M_{2\times2}=L\left(\left\{\begin{bmatrix}1&0\\0&0\end{bmatrix},\begin{bmatrix}0&1\\0&0\end{bmatrix},\begin{bmatrix}0&0\\1&0\end{bmatrix},\begin{bmatrix}0&0\\0&1\end{bmatrix}\right\}\right)\)</p>
 </div>
+</div>
+</div>
 <div class="box nota step"><span class="k">Três maneiras de dizer o mesmo</span><span class="nw">«\(u\)</span> é combinação linear de <span class="nw">\(S\)»,</span> <span class="nw">«\(u\in L(S)\)»</span> e <span class="nw">«\(u\)</span> pertence ao subespaço gerado por <span class="nw">\(S\)».</span></div>
-</div>
-</div>
 </div>
 </section>
 
@@ -480,10 +509,9 @@ de grau menor ou igual a <span class="nw">\(n\).</span> \(P\) é o conjunto de t
 </div>
 </section>
 
-<section class="slide" data-id="comb-outros" data-title="O mesmo com polinómios e matrizes" data-sec="Combinações lineares">
+<section class="slide" data-id="comb-outros" data-title="O mesmo com polinómios" data-sec="Combinações lineares">
 <div class="wrap">
-  <h2>O mesmo com polinómios e matrizes</h2>
-<div class="cols">
+  <h2>O mesmo com polinómios</h2>
 <div class="box ex"><span class="k">Polinómios: \(S=\{1-x,\ x+2x^2\}\)</span>
 <p><span class="nw">\(2+x+6x^2\in L(S)\)?</span></p>
 <p class="step">\(\alpha(1-x)+\beta(x+2x^2)=\alpha+(-\alpha+\beta)x+2\beta x^2\)</p>
@@ -493,14 +521,19 @@ de grau menor ou igual a <span class="nw">\(n\).</span> \(P\) é o conjunto de t
 <p class="step"><b>Sim</b>: <span class="nw">\(2+x+6x^2=2(1-x)+3(x+2x^2)\).</span></p>
 <p class="step">E <span class="nw">\(1+x+x^2\)?</span> Obrigaria a <span class="nw">\(\alpha=1\),</span> \(\beta=2\) e <span class="nw">\(2\beta=1\).</span> Impossível: <b>não</b> pertence.</p>
 </div>
-<div class="box ex step"><span class="k">Matrizes: \(S=\left\{\begin{bmatrix}0&-3\\2&1\end{bmatrix},\begin{bmatrix}2&2\\-1&0\end{bmatrix},\begin{bmatrix}-2&1\\0&-1\end{bmatrix}\right\}\)</span>
+</div>
+</section>
+
+<section class="slide" data-id="comb-outros-2" data-title="O mesmo com matrizes" data-sec="Combinações lineares">
+<div class="wrap">
+  <h2>O mesmo com matrizes</h2>
+<div class="box ex"><span class="k">Matrizes: \(S=\left\{\begin{bmatrix}0&-3\\2&1\end{bmatrix},\begin{bmatrix}2&2\\-1&0\end{bmatrix},\begin{bmatrix}-2&1\\0&-1\end{bmatrix}\right\}\)</span>
 <p><span class="nw">\(\begin{bmatrix}0&-3\\3&1\end{bmatrix}\in L(S)\)?</span></p>
 <p class="step">Iguala-se entrada a entrada:</p>
 \[\begin{cases}2\beta-2\gamma=0\\-3\alpha+2\beta+\gamma=-3\\2\alpha-\beta=3\\\alpha-\gamma=1\end{cases}\]
 <p class="step">Da 1.ª, <span class="nw">\(\beta=\gamma\).</span> Da 4.ª, <span class="nw">\(\alpha=1+\gamma\).</span> Na 3.ª, <span class="nw">\(2+2\gamma-\gamma=3\),</span> logo <span class="nw">\(\gamma=1\).</span></p>
 <p class="step"><span class="nw">\(\alpha=2\),</span> <span class="nw">\(\beta=1\),</span> <span class="nw">\(\gamma=1\).</span> Na 2.ª: <span class="nw">\(-6+2+1=-3\).</span> Confirma.</p>
 <p class="step"><b>Sim</b>: é \(2\) vezes a primeira, mais a segunda, mais a terceira.</p>
-</div>
 </div>
 <div class="box ideia step"><span class="k">O segredo é o mesmo</span>Escreve-se a combinação linear com letras, iguala-se coeficiente a coeficiente (ou entrada a entrada) e sai um sistema. A partir daí é o <a href="../sistemas-equacoes-lineares/index.html#sec-resolver">Tema 1</a>.</div>
 </div>
@@ -510,7 +543,6 @@ de grau menor ou igual a <span class="nw">\(n\).</span> \(P\) é o conjunto de t
 <div class="wrap">
   <h2>Equações ou geradores</h2>
 <p class="lead">Um subespaço pode ser dado por <b>equações</b> (que condição verificam os seus vetores) ou por <b>geradores</b> (de que vetores são combinação linear). Convém saber passar de um lado para o outro.</p>
-<div class="cols">
 <div class="box ex step"><span class="k">Das equações para os geradores</span>
 <p>\(W=\{(x,y,z)\colon x-y-z=0\}\)</p>
 <p class="step">Resolve-se o sistema: <span class="nw">\(x=y+z\),</span> com \(y\) e \(z\) livres.</p>
@@ -519,15 +551,20 @@ de grau menor ou igual a <span class="nw">\(n\).</span> \(P\) é o conjunto de t
 <p class="step">Logo <span class="nw">\(W=L(\{(1,1,0),(1,0,1)\})\).</span></p>
 <p class="step"><span class="small">É o plano do diapositivo <a data-go="gerado" href="#gerado">Reta, plano ou o espaço todo?</a></span></p>
 </div>
-<div class="box ex step"><span class="k">Dos geradores para as equações</span>
+</div>
+</section>
+
+<section class="slide" data-id="geradores-equacoes" data-title="Dos geradores para as equações" data-sec="Combinações lineares">
+<div class="wrap">
+  <h2>Dos geradores para as equações</h2>
+<div class="box ex"><span class="k">Dos geradores para as equações</span>
 <p><span class="nw">\(W=L(\{(2,-1,0),(1,3,-1)\})\).</span> Que \((x,y,z)\) estão em <span class="nw">\(W\)?</span></p>
-<p class="step">\(\left[\begin{array}{rr|r}2&1&x\\-1&3&y\\0&-1&z\end{array}\right]\) \(\xrightarrow{2L_2+L_1}\left[\begin{array}{rr|r}2&1&x\\0&7&x+2y\\0&-1&z\end{array}\right]\)</p>
-<p class="step">\(\xrightarrow{7L_3+L_2}\left[\begin{array}{rr|r}2&1&x\\0&7&x+2y\\0&0&x+2y+7z\end{array}\right]\)</p>
+<p class="alto step">\(\left[\begin{array}{rr|r}2&1&x\\-1&3&y\\0&-1&z\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(2L_2+L_1)\\\phantom{(L_1)}\end{array}}\) \(\longrightarrow\left[\begin{array}{rr|r}2&1&x\\0&7&x+2y\\0&-1&z\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(7L_3+L_2)\end{array}}\)</p>
+<p class="alto step">\(\longrightarrow\left[\begin{array}{rr|r}2&1&x\\0&7&x+2y\\0&0&x+2y+7z\end{array}\right]\)</p>
 <p class="step">É possível só se <span class="nw">\(x+2y+7z=0\).</span> Esta é a equação de <span class="nw">\(W\).</span></p>
 <p class="step"><span class="small">Confirmar: \((5,1,-1)\) dá <span class="nw">\(5+2-7=0\),</span> e \((-1,2,3)\) dá <span class="nw">\(-1+4+21=24\).</span></span></p>
 </div>
-</div>
-<div class="box ideia step"><span class="k">Qual é mais útil?</span>As equações servem para ver depressa se um vetor pertence. Os geradores servem para construir vetores do subespaço e, daqui a pouco, para encontrar uma <a data-go="base-subespaco" href="#base-subespaco">base</a>.</div>
+<div class="box ideia step"><span class="k">Qual é mais útil?</span>As equações servem para ver depressa se um vetor pertence. Os geradores servem para construir vetores do subespaço.</div>
 </div>
 </section>
 
@@ -616,12 +653,24 @@ Por isso <span class="nw">\(L(\{v_1,v_2,v_3\})=L(\{v_1,v_2\})\).</span></div>
 <div class="box def"><span class="k">Definição</span>Um conjunto \(\{v_1,\dots,v_k\}\) é <b>linearmente independente</b> se
 \[\alpha_1v_1+\cdots+\alpha_kv_k=\mathbf 0\ \text{ só com }\ \alpha_1=\cdots=\alpha_k=0.\]
 Caso contrário, é <b>linearmente dependente</b>.</div>
+</div>
+<div>
 <div class="box prop step"><span class="k">O que quer dizer</span>Um conjunto com dois ou mais vetores é linearmente dependente se e só se <b>algum</b> deles é combinação linear dos outros.</div>
 <div class="box ideia step"><span class="k">Porquê</span>Se <span class="nw">\(\alpha_1\neq0\),</span> na igualdade acima pode dividir-se por \(\alpha_1\) e escrever \(v_1\) à custa dos outros. E se \(v_1\) é combinação linear dos outros, passando tudo para o mesmo lado fica uma combinação que dá \(\mathbf 0\) com <span class="nw">\(\alpha_1=1\).</span></div>
 </div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="independencia-decidir" data-title="Como se decide se um conjunto é independente" data-sec="Independência linear">
+<div class="wrap">
+  <h2>Como se decide se um conjunto é independente</h2>
+<div class="cols">
 <div>
-<div class="box prop step"><span class="k">Como se decide</span>Põem-se os vetores como <b class="cm">colunas</b> de uma matriz \(A\) e faz-se eliminação de Gauss. O sistema \(A\,\alpha=\mathbf 0\) é homogéneo, por isso é sempre <a href="../sistemas-equacoes-lineares/index.html#classificacao">possível</a>:
+<div class="box prop"><span class="k">Como se decide</span>Põem-se os vetores como <b class="cm">colunas</b> de uma matriz \(A\) e faz-se eliminação de Gauss. O sistema \(A\,\alpha=\mathbf 0\) é homogéneo, por isso é sempre <a href="../sistemas-equacoes-lineares/index.html#classificacao">possível</a>:
 <table class="vals"><tr><th>Pivots</th><th>Sistema</th><th>Conjunto</th></tr><tr><td>um em <b>cada</b> coluna</td><td>determinado</td><td><b>independente</b></td></tr><tr><td>há colunas sem pivot</td><td>indeterminado</td><td><b>dependente</b></td></tr></table></div>
+</div>
+<div>
 <div class="box erro step"><span class="k">Não troque as perguntas</span>
 <ul><li><span class="nw">«\(u\)</span> é combinação linear de <span class="nw">\(S\)?»</span> O sistema tem de ser <b>possível</b>.</li><li><span class="nw">«\(S\)</span> é independente?» O sistema (com zeros à direita) tem de ser <b>determinado</b>.</li></ul></div>
 </div>
@@ -629,23 +678,27 @@ Caso contrário, é <b>linearmente dependente</b>.</div>
 </div>
 </section>
 
-<section class="slide" data-id="ind-exemplos" data-title="Dois exemplos em R³" data-sec="Independência linear">
+<section class="slide" data-id="ind-exemplos" data-title="Exemplo: um conjunto dependente" data-sec="Independência linear">
 <div class="wrap">
-  <h2>Dois exemplos em \(\R^3\)</h2>
-<div class="cols">
-<div class="box ex"><span class="k">a) \(\{(1,-1,0),(1,1,1),(0,2,1)\}\)</span>
+  <h2>Exemplo: um conjunto dependente</h2>
+<div class="box ex"><span class="k">\(\{(1,-1,0),(1,1,1),(0,2,1)\}\)</span>
 <p>Os vetores são as colunas. Os zeros à direita da barra não mudam, por isso não se escrevem.</p>
-<p class="step">\(\begin{bmatrix}1&1&0\\-1&1&2\\0&1&1\end{bmatrix}\) \(\xrightarrow{L_2+L_1}\begin{bmatrix}1&1&0\\0&2&2\\0&1&1\end{bmatrix}\) \(\xrightarrow{2L_3-L_2}\begin{bmatrix}1&1&0\\0&2&2\\0&0&0\end{bmatrix}\)</p>
+<p class="alto step">\(\begin{bmatrix}1&1&0\\-1&1&2\\0&1&1\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2+L_1)\\\phantom{(L_1)}\end{array}}\) \(\longrightarrow\begin{bmatrix}1&1&0\\0&2&2\\0&1&1\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(2L_3-L_2)\end{array}}\) \(\longrightarrow\begin{bmatrix}1&1&0\\0&2&2\\0&0&0\end{bmatrix}\)</p>
 <p class="step">A 3.ª coluna não tem pivot: é linearmente <b>dependente</b>.</p>
 <p class="step"><b>Que relação há?</b> \(\beta=-\gamma\) e <span class="nw">\(\alpha=-\beta=\gamma\).</span> Com <span class="nw">\(\gamma=1\):</span></p>
 \[(1,-1,0)-(1,1,1)+(0,2,1)=\mathbf 0.\]
 <p class="step">Por exemplo, <span class="nw">\((0,2,1)=-(1,-1,0)+(1,1,1)\).</span></p>
 </div>
-<div class="box ex step"><span class="k">b) \(\{(1,-1,2),(2,-1,3),(0,1,1)\}\)</span>
-<p class="step">\(\begin{bmatrix}1&2&0\\-1&-1&1\\2&3&1\end{bmatrix}\) \(\xrightarrow{\substack{L_2+L_1\\L_3-2L_1}}\begin{bmatrix}1&2&0\\0&1&1\\0&-1&1\end{bmatrix}\) \(\xrightarrow{L_3+L_2}\begin{bmatrix}1&2&0\\0&1&1\\0&0&2\end{bmatrix}\)</p>
+</div>
+</section>
+
+<section class="slide" data-id="ind-exemplos-2" data-title="Exemplo: um conjunto independente" data-sec="Independência linear">
+<div class="wrap">
+  <h2>Exemplo: um conjunto independente</h2>
+<div class="box ex"><span class="k">\(\{(1,-1,2),(2,-1,3),(0,1,1)\}\)</span>
+<p class="alto step">\(\begin{bmatrix}1&2&0\\-1&-1&1\\2&3&1\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2+L_1)\\(L_3-2L_1)\end{array}}\) \(\longrightarrow\begin{bmatrix}1&2&0\\0&1&1\\0&-1&1\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3+L_2)\end{array}}\) \(\longrightarrow\begin{bmatrix}1&2&0\\0&1&1\\0&0&2\end{bmatrix}\)</p>
 <p class="step">Há um pivot em cada coluna: \(\alpha=\beta=\gamma=0\) é a única solução.</p>
 <p class="step">É linearmente <b>independente</b>.</p>
-</div>
 </div>
 <div class="box ideia step"><span class="k">O que a eliminação mostra</span>As colunas <b>com pivot</b> correspondem a vetores que fazem falta. As colunas <b>sem pivot</b> são vetores que se escrevem à custa dos anteriores.</div>
 </div>
@@ -690,10 +743,9 @@ Caso contrário, é <b>linearmente dependente</b>.</div>
 </div>
 </section>
 
-<section class="slide" data-id="ind-outros" data-title="Polinómios e matrizes" data-sec="Independência linear">
+<section class="slide" data-id="ind-outros" data-title="Independência com polinómios" data-sec="Independência linear">
 <div class="wrap">
-  <h2>Polinómios e matrizes</h2>
-<div class="cols">
+  <h2>Independência com polinómios</h2>
 <div class="box ex"><span class="k">\(\{1-x,\ 1+x^2,\ x+x^2\}\) em \(P_2\)</span>
 <p>\(\alpha(1-x)+\beta(1+x^2)+\gamma(x+x^2)=0\)</p>
 <p class="step">Coeficiente a coeficiente: \(\begin{cases}\alpha+\beta=0\\-\alpha+\gamma=0\\\beta+\gamma=0\end{cases}\)</p>
@@ -701,12 +753,17 @@ Caso contrário, é <b>linearmente dependente</b>.</div>
 \[\begin{vmatrix}1&1&0\\-1&0&1\\0&1&1\end{vmatrix}=1\cdot(0-1)-1\cdot(-1-0)=0\]
 <p class="step">É linearmente <b>dependente</b>. E de facto <span class="nw">\((1+x^2)-(1-x)=x+x^2\).</span></p>
 </div>
-<div class="box ex step"><span class="k">\(\left\{\begin{bmatrix}1&0\\0&1\end{bmatrix},\begin{bmatrix}0&1\\1&0\end{bmatrix},\begin{bmatrix}1&1\\0&0\end{bmatrix}\right\}\) em \(M_{2\times2}\)</span>
+</div>
+</section>
+
+<section class="slide" data-id="ind-outros-2" data-title="Independência com matrizes" data-sec="Independência linear">
+<div class="wrap">
+  <h2>Independência com matrizes</h2>
+<div class="box ex"><span class="k">\(\left\{\begin{bmatrix}1&0\\0&1\end{bmatrix},\begin{bmatrix}0&1\\1&0\end{bmatrix},\begin{bmatrix}1&1\\0&0\end{bmatrix}\right\}\) em \(M_{2\times2}\)</span>
 <p>\(\alpha\begin{bmatrix}1&0\\0&1\end{bmatrix}+\beta\begin{bmatrix}0&1\\1&0\end{bmatrix}+\gamma\begin{bmatrix}1&1\\0&0\end{bmatrix}=\begin{bmatrix}0&0\\0&0\end{bmatrix}\)</p>
 <p class="step">Entrada a entrada: \(\begin{cases}\alpha+\gamma=0\\\beta+\gamma=0\\\beta=0\\\alpha=0\end{cases}\)</p>
 <p class="step">\(\alpha=\beta=0\) e, na 1.ª equação, <span class="nw">\(\gamma=0\).</span> É linearmente <b>independente</b>.</p>
 <p class="step"><span class="small">Não há determinante: a matriz do sistema é <span class="nw">\(4\times3\).</span></span></p>
-</div>
 </div>
 <div class="box ideia step"><span class="k">Trabalhar com as listas de coeficientes</span>Em vez dos polinómios \(a+bx+cx^2\) pode-se trabalhar com <span class="nw">\((a,b,c)\),</span> e em vez das matrizes com a lista das quatro entradas. A resposta é a mesma. Só é preciso usar sempre a <b>mesma ordem</b>.</div>
 </div>
@@ -737,7 +794,7 @@ Caso contrário, é <b>linearmente dependente</b>.</div>
 <div class="box erro"><span class="k">Exercício de avaliação 5, 2026/27, ex. 1 (1.ª parte)</span>Verifique se o conjunto \(S=\{(1,3,2),(0,2,-1),(1,1,1)\}\) de \(\R^3\) é linearmente independente.</div>
 <div class="box ex step"><span class="k">Resolução</span>
 <p class="step">São três vetores de <span class="nw">\(\R^3\):</span> basta calcular o determinante.</p>
-<p class="step">\(\begin{vmatrix}1&0&1\\3&2&1\\2&-1&1\end{vmatrix}=1\cdot(2+1)+1\cdot(-3-4)=-4\)</p>
+<p class="alto step">\(\begin{vmatrix}1&0&1\\3&2&1\\2&-1&1\end{vmatrix}=1\cdot(2+1)+1\cdot(-3-4)=-4\)</p>
 <p class="step"><span class="nw">\(-4\neq0\),</span> logo \(S\) é linearmente <b>independente</b>.</p>
 </div>
 <div class="box ideia step"><span class="k">Em linhas ou em colunas?</span>Para o determinante é indiferente, porque <span class="nw">\(\det(A^T)=\det(A)\).</span> Para a eliminação de Gauss, ponha os vetores em colunas.</div>
@@ -831,22 +888,30 @@ Caso contrário, é <b>linearmente dependente</b>.</div>
 <div class="wrap">
   <h2>Calcular as coordenadas: um exemplo em \(\R^3\)</h2>
 <p style="margin:.1em 0 .5em">Quais são as coordenadas de \(u=(-1,4,1)\) na base \(B=\{(-1,3,1),(0,1,2),(1,-2,0)\}\) de <span class="nw">\(\R^3\)?</span></p>
-<div class="cols">
 <div class="box ex"><span class="k">Resolver o sistema</span>
 <p>\(\alpha(-1,3,1)+\beta(0,1,2)+\gamma(1,-2,0)=(-1,4,1)\)</p>
-<p class="step">\(\left[\begin{array}{rrr|r}-1&0&1&-1\\3&1&-2&4\\1&2&0&1\end{array}\right]\) \(\xrightarrow{\substack{L_2+3L_1\\L_3+L_1}}\left[\begin{array}{rrr|r}-1&0&1&-1\\0&1&1&1\\0&2&1&0\end{array}\right]\)</p>
-<p class="step">\(\xrightarrow{L_3-2L_2}\left[\begin{array}{rrr|r}-1&0&1&-1\\0&1&1&1\\0&0&-1&-2\end{array}\right]\)</p>
+<p class="alto step">\(\left[\begin{array}{rrr|r}-1&0&1&-1\\3&1&-2&4\\1&2&0&1\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2+3L_1)\\(L_3+L_1)\end{array}}\) \(\longrightarrow\left[\begin{array}{rrr|r}-1&0&1&-1\\0&1&1&1\\0&2&1&0\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3-2L_2)\end{array}}\)</p>
+<p class="alto step">\(\longrightarrow\left[\begin{array}{rrr|r}-1&0&1&-1\\0&1&1&1\\0&0&-1&-2\end{array}\right]\)</p>
 <p class="step"><span class="nw">\(\gamma=2\),</span> <span class="nw">\(\beta=1-2=-1\),</span> <span class="nw">\(\alpha=1+2=3\).</span></p>
 <p class="step"><span class="nw">\((u)_B=(3,-1,2)\).</span></p>
 <p class="step"><span class="small">Confirmar: <span class="nw">\(3(-1,3,1)-(0,1,2)+2(1,-2,0)=(-1,4,1)\).</span></span></p>
 </div>
+</div>
+</section>
+
+<section class="slide" data-id="coord-matriz" data-title="Coordenadas com a matriz da base" data-sec="Bases, coordenadas e dimensão">
+<div class="wrap">
+  <h2>Coordenadas com a matriz da base</h2>
+<div class="cols">
 <div>
-<div class="box prop step"><span class="k">Com a matriz da base</span>Seja \(P_B\) a matriz que tem os vetores de \(B\) nas <b class="cm">colunas</b>. O sistema é <span class="nw">\(P_B\,(u)_B=u\),</span> logo
+<div class="box prop"><span class="k">Com a matriz da base</span>Seja \(P_B\) a matriz que tem os vetores de \(B\) nas <b class="cm">colunas</b>. O sistema é <span class="nw">\(P_B\,(u)_B=u\),</span> logo
 \[(u)_B=P_B^{-1}u.\]</div>
+<div class="box nota step"><span class="k">Na base canónica</span>As coordenadas de \((-1,4,1)\) na base canónica são os próprios números <span class="nw">\(-1\),</span> \(4\) e <span class="nw">\(1\).</span></div>
+</div>
+<div>
 <div class="box ex step"><span class="k">Vários vetores, a mesma base</span>Quando há muitos vetores, compensa calcular \(P_B^{-1}\) uma só vez. Aqui
 \[P_B^{-1}=\begin{bmatrix}4&2&-1\\-2&-1&1\\5&2&-1\end{bmatrix}.\]
 Por exemplo, se <span class="nw">\(w=(1,2,3)\),</span> <span class="nw">\((w)_B=P_B^{-1}\begin{bmatrix}1\\2\\3\end{bmatrix}=\begin{bmatrix}5\\-1\\6\end{bmatrix}\).</span></div>
-<div class="box nota step"><span class="k">Na base canónica</span>As coordenadas de \((-1,4,1)\) na base canónica são os próprios números <span class="nw">\(-1\),</span> \(4\) e <span class="nw">\(1\).</span></div>
 </div>
 </div>
 </div>
@@ -891,7 +956,7 @@ Por exemplo, se <span class="nw">\(w=(1,2,3)\),</span> <span class="nw">\((w)_B=
 <p>b) \(\{(2,5,0),(0,1,0)\}\)</p>
 <p class="step">São \(2\) vetores: não geram <span class="nw">\(\R^3\).</span> <b>Não é base.</b></p>
 <p>c) \(\{(-1,3,1),(0,1,2),(1,4,0)\}\)</p>
-<p class="step">São \(3\) vetores. \(\begin{vmatrix}-1&0&1\\3&1&4\\1&2&0\end{vmatrix}=-1\cdot(0-8)+1\cdot(6-1)=13\neq0\)</p>
+<p class="alto step">São \(3\) vetores. \(\begin{vmatrix}-1&0&1\\3&1&4\\1&2&0\end{vmatrix}=-1\cdot(0-8)+1\cdot(6-1)=13\neq0\)</p>
 <p class="step">São independentes, logo <b>é base</b>. Não é preciso verificar que geram <span class="nw">\(\R^3\).</span></p>
 </div>
 </div>
@@ -906,25 +971,37 @@ Por exemplo, se <span class="nw">\(w=(1,2,3)\),</span> <span class="nw">\((w)_B=
 <div class="box prop"><span class="k">Receita</span>
 <ol><li>Resolver as equações que definem o subespaço.</li><li>Escrever o vetor geral só com as variáveis livres.</li><li>Separar as letras: sai um gerador por cada variável livre.</li></ol>
 Esses vetores são independentes, logo formam uma base. A dimensão é o <b>número de variáveis livres</b>.</div>
+</div>
+<div>
 <div class="box ex step"><span class="k">\(W=\{(x,y,z)\colon x-y-z=0\}\)</span>
 <p class="step"><span class="nw">\(x=y+z\),</span> logo <span class="nw">\((y+z,y,z)=y(1,1,0)+z(1,0,1)\).</span></p>
 <p class="step">Base: <span class="nw">\(\{(1,1,0),(1,0,1)\}\).</span> <span class="nw">\(\dim(W)=2\).</span></p>
 </div>
 </div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="base-subespaco-exemplos" data-title="Base e dimensão: mais dois exemplos" data-sec="Bases, coordenadas e dimensão">
+<div class="wrap">
+  <h2>Base e dimensão: mais dois exemplos</h2>
+<div class="cols">
 <div>
-<div class="box ex step"><span class="k">Em <span class="nw">\(\R^4\),</span> com duas equações</span>
+<div class="box ex"><span class="k">Em <span class="nw">\(\R^4\),</span> com duas equações</span>
 <p>\(W=\{(x,y,z,w)\colon x+y-z=0,\ y+w=0\}\)</p>
 <p class="step">\(y=-w\) e <span class="nw">\(x=z-y=z+w\).</span></p>
 <p class="step">\((z+w,-w,z,w)=z(1,0,1,0)+w(1,-1,0,1)\)</p>
 <p class="step">Base: <span class="nw">\(\{(1,0,1,0),(1,-1,0,1)\}\).</span> <span class="nw">\(\dim(W)=2\).</span></p>
 </div>
+</div>
+<div>
 <div class="box ex step"><span class="k">As matrizes simétricas \(2\times2\)</span>
 <p class="step">\(\begin{bmatrix}a&b\\b&d\end{bmatrix}=a\begin{bmatrix}1&0\\0&0\end{bmatrix}+b\begin{bmatrix}0&1\\1&0\end{bmatrix}+d\begin{bmatrix}0&0\\0&1\end{bmatrix}\)</p>
 <p class="step">Estas três matrizes são uma base: a dimensão é <span class="nw">\(3\).</span></p>
 </div>
+</div>
+</div>
 <div class="box ideia step"><span class="k">Confirmar com a dimensão</span>Um subespaço de \(\R^3\) definido por <b>uma</b> equação é um plano: dimensão <span class="nw">\(2\).</span> Cada equação que não seja consequência das outras tira \(1\) à dimensão.</div>
-</div>
-</div>
 </div>
 </section>
 
@@ -953,7 +1030,7 @@ Esses vetores são independentes, logo formam uma base. A dimensão é o <b>núm
 <div class="box ex"><span class="k">a) É uma base</span>
 <p>\(\dim(P_2)=3\) e \(S\) tem \(3\) elementos: basta mostrar que é independente.</p>
 <p class="step">Coeficientes pela ordem <span class="nw">\(1\),</span> <span class="nw">\(x\),</span> <span class="nw">\(x^2\),</span> em colunas: <span class="nw">\((1,-1,1)\),</span> <span class="nw">\((1,2,0)\),</span> <span class="nw">\((0,1,1)\).</span></p>
-<p class="step">\(\begin{vmatrix}1&1&0\\-1&2&1\\1&0&1\end{vmatrix}=1\cdot(2-0)-1\cdot(-1-1)=4\neq0\)</p>
+<p class="alto step">\(\begin{vmatrix}1&1&0\\-1&2&1\\1&0&1\end{vmatrix}=1\cdot(2-0)-1\cdot(-1-1)=4\neq0\)</p>
 <p class="step">\(S\) é independente e tem \(3\) elementos, logo é uma base de <span class="nw">\(P_2\).</span></p>
 </div>
 <div class="box ex step"><span class="k">b) As coordenadas</span>
@@ -973,22 +1050,34 @@ Esses vetores são independentes, logo formam uma base. A dimensão é o <b>núm
 <div class="cols">
 <div>
 <div class="box erro"><span class="k">Teste Modelo 1, 2026/27, ex. 3.b) e c)</span>b) Determine uma base e a dimensão de <span class="nw">\(W=\{p\in P_2\colon p(1)=0\}\).</span> c) Mostre que \(S=\{1+x,\ x+x^2,\ 1+x^2\}\) é uma base de \(P_2\) e determine as coordenadas de \(p(x)=5+x+2x^2\) em <span class="nw">\(S\).</span></div>
+</div>
+<div>
 <div class="box ex step"><span class="k">Resolução</span>
 <p class="step"><b>b)</b> \(p=a+bx+cx^2\) e <span class="nw">\(p(1)=a+b+c=0\),</span> logo <span class="nw">\(a=-b-c\).</span></p>
 <p class="step">\(p=-b-c+bx+cx^2=b(x-1)+c(x^2-1)\)</p>
 <p class="step">Base: <span class="nw">\(\{x-1,\ x^2-1\}\).</span> <span class="nw">\(\dim(W)=2\).</span></p>
-<p class="step"><b>c)</b> \(\begin{vmatrix}1&0&1\\1&1&0\\0&1&1\end{vmatrix}=2\neq0\) e são \(3=\dim(P_2)\) elementos: é base.</p>
+<p class="alto step"><b>c)</b> \(\begin{vmatrix}1&0&1\\1&1&0\\0&1&1\end{vmatrix}=2\neq0\) e são \(3=\dim(P_2)\) elementos: é base.</p>
 <p class="step"><span class="nw">\(\alpha+\gamma=5\),</span> <span class="nw">\(\alpha+\beta=1\),</span> \(\beta+\gamma=2\) dá <span class="nw">\((p)_S=(2,-1,3)\).</span></p>
 </div>
 </div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exame-base-3" data-title="Exercício de avaliação: base e coordenadas" data-sec="Bases, coordenadas e dimensão">
+<div class="wrap">
+  <h2>Exercício de avaliação: base e coordenadas</h2>
+<div class="cols">
 <div>
 <div class="box erro"><span class="k">Teste Modelo 2, 2026/27, ex. 3.b) e c)</span>Seja <span class="nw">\(W=\{(x,y,z)\colon x-2y+z=0\}\).</span> b) Determine uma base e a dimensão. c) Verifique que \(u=(3,1,-1)\in W\) e determine as suas coordenadas nessa base.</div>
+<div class="box nota step"><span class="k">Há muitas respostas certas</span>Com outra base as coordenadas são outras. Em <span class="nw">\(\{(1,1,1),(2,1,0)\}\),</span> por exemplo, são <span class="nw">\((-1,2)\).</span></div>
+</div>
+<div>
 <div class="box ex step"><span class="k">Resolução</span>
 <p class="step"><b>b)</b> <span class="nw">\(x=2y-z\),</span> logo <span class="nw">\((2y-z,y,z)=y(2,1,0)+z(-1,0,1)\).</span></p>
 <p class="step">Base: <span class="nw">\(B=\{(2,1,0),(-1,0,1)\}\).</span> <span class="nw">\(\dim(W)=2\).</span></p>
 <p class="step"><b>c)</b> <span class="nw">\(3-2\cdot1-1=0\),</span> logo <span class="nw">\(u\in W\).</span> Com \(y=1\) e <span class="nw">\(z=-1\),</span> <span class="nw">\((u)_B=(1,-1)\).</span></p>
 </div>
-<div class="box nota step"><span class="k">Há muitas respostas certas</span>Com outra base as coordenadas são outras. Em <span class="nw">\(\{(1,1,1),(2,1,0)\}\),</span> por exemplo, são <span class="nw">\((-1,2)\).</span></div>
 <div class="box erro step"><span class="k">1.º Teste 2025/26, ex. 3.c)</span>As três matrizes de <a data-go="exame-combinacao" href="#exame-combinacao">S</a> formam uma base de <span class="nw">\(M_{2\times2}\)?</span> <span class="step">Não: <span class="nw">\(\dim(M_{2\times2})=4\),</span> e três matrizes não chegam para gerar o espaço.</span></div>
 </div>
 </div>
@@ -1052,13 +1141,23 @@ Esses vetores são independentes, logo formam uma base. A dimensão é o <b>núm
 <div class="box ideia"><span class="k">Basta traduzir os vetores da base</span>Se <span class="nw">\((u)_B=(u_1,u_2)\),</span> então <span class="nw">\(u=u_1\vd{v_1}+u_2\vd{v_2}\).</span> Passando para as coordenadas em <span class="nw">\(C\),</span>
 \[(u)_C=u_1(\vd{v_1})_{C}+u_2(\vd{v_2})_{C}.\]
 Isto é o produto de uma matriz, com colunas \((\vd{v_1})_C\) e <span class="nw">\((\vd{v_2})_C\),</span> por <span class="nw">\((u)_B\).</span></div>
+</div>
+<div>
 <div class="box def step"><span class="k">Definição</span>A <b>matriz mudança de base</b> de \(B\) para \(C\) é a matriz cujas <b class="cm">colunas</b> são as coordenadas, <b>na base \(C\)</b>, dos vetores de <span class="nw">\(B\):</span>
 \[P_{CB}=\begin{bmatrix}\vdots&{}&\vdots\\(\vd{v_1})_C&\cdots&(\vd{v_n})_C\\\vdots&{}&\vdots\end{bmatrix}.\]</div>
 <div class="box teo step"><span class="k">Teorema</span>
 \[(u)_C=P_{CB}\,(u)_B\]</div>
 </div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mudanca-matriz-exemplo" data-title="A matriz mudança de base no exemplo" data-sec="Mudança de base">
+<div class="wrap">
+  <h2>A matriz mudança de base no exemplo</h2>
+<div class="cols">
 <div>
-<div class="box ex step"><span class="k">No exemplo</span>
+<div class="box ex"><span class="k">No exemplo</span>
 <p>\(B=\{\vd{(2,1)},\vd{(-1,1)}\}\), \(C=\{\rx{(1,0)},\rx{(1,1)}\}\)</p>
 <p class="step"><span class="nw">\(\vd{(2,1)}=1\,\rx{(1,0)}+1\,\rx{(1,1)}\),</span> logo a 1.ª coluna é <span class="nw">\(\begin{bmatrix}1\\1\end{bmatrix}\).</span></p>
 <p class="step"><span class="nw">\(\vd{(-1,1)}=-2\,\rx{(1,0)}+1\,\rx{(1,1)}\),</span> logo a 2.ª coluna é <span class="nw">\(\begin{bmatrix}-2\\1\end{bmatrix}\).</span></p>
@@ -1066,6 +1165,8 @@ Isto é o produto de uma matriz, com colunas \((\vd{v_1})_C\) e <span class="nw"
 <p class="step">Se <span class="nw">\((u)_B=(1,1)\),</span> então <span class="nw">\((u)_C=\begin{bmatrix}1&-2\\1&1\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}-1\\2\end{bmatrix}\).</span></p>
 <p class="step"><span class="small">Confirmar: \(\vd{(2,1)}+\vd{(-1,1)}=(1,2)\) e <span class="nw">\(-\rx{(1,0)}+2\,\rx{(1,1)}=(1,2)\).</span></span></p>
 </div>
+</div>
+<div>
 <div class="box ideia step"><span class="k">Como ler \(P_{CB}\)</span>Da direita para a esquerda: <b>entra</b> em <span class="nw">\(B\),</span> <b>sai</b> em <span class="nw">\(C\).</span> O \(B\) de \(P_{CB}\) fica encostado ao \(B\) de <span class="nw">\((u)_B\).</span></div>
 </div>
 </div>
@@ -1098,15 +1199,23 @@ Isto é o produto de uma matriz, com colunas \((\vd{v_1})_C\) e <span class="nw"
 <div class="wrap">
   <h2>Exemplo em \(\R^3\)</h2>
 <p class="small" style="margin:.2em 0 .6em">Determinar <span class="nw">\(P_{CB}\),</span> com \(B=\{\vd{(1,-1,2)},\vd{(2,-1,3)},\vd{(0,1,1)}\}\) e <span class="nw">\(C=\{\rx{(-1,3,1)},\rx{(0,1,2)},\rx{(1,-2,0)}\}\).</span></p>
-<div class="cols c64">
 <div class="box ex"><span class="k">Gauss–Jordan, com \(P_C\) à esquerda</span>
-<p>\(\left[\begin{array}{rrr|rrr}-1&0&1&1&2&0\\3&1&-2&-1&-1&1\\1&2&0&2&3&1\end{array}\right]\) \(\xrightarrow{\substack{L_2+3L_1\\L_3+L_1}}\left[\begin{array}{rrr|rrr}-1&0&1&1&2&0\\0&1&1&2&5&1\\0&2&1&3&5&1\end{array}\right]\)</p>
-<p class="step">\(\xrightarrow{L_3-2L_2}\left[\begin{array}{rrr|rrr}-1&0&1&1&2&0\\0&1&1&2&5&1\\0&0&-1&-1&-5&-1\end{array}\right]\) \(\xrightarrow{\substack{L_1+L_3\\L_2+L_3}}\left[\begin{array}{rrr|rrr}-1&0&0&0&-3&-1\\0&1&0&1&0&0\\0&0&-1&-1&-5&-1\end{array}\right]\)</p>
-<p class="step">\(\xrightarrow{\substack{-L_1\\-L_3}}\left[\begin{array}{rrr|rrr}1&0&0&0&3&1\\0&1&0&1&0&0\\0&0&1&1&5&1\end{array}\right]\qquad P_{CB}=\begin{bmatrix}0&3&1\\1&0&0\\1&5&1\end{bmatrix}\)</p>
+<p class="alto">\(\left[\begin{array}{rrr|rrr}-1&0&1&1&2&0\\3&1&-2&-1&-1&1\\1&2&0&2&3&1\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2+3L_1)\\(L_3+L_1)\end{array}}\) \(\longrightarrow\left[\begin{array}{rrr|rrr}-1&0&1&1&2&0\\0&1&1&2&5&1\\0&2&1&3&5&1\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3-2L_2)\end{array}}\)</p>
+<p class="alto step">\(\longrightarrow\left[\begin{array}{rrr|rrr}-1&0&1&1&2&0\\0&1&1&2&5&1\\0&0&-1&-1&-5&-1\end{array}\right]\;\op{\begin{array}{l}(L_1+L_3)\\(L_2+L_3)\\\phantom{(L_1)}\end{array}}\) \(\longrightarrow\left[\begin{array}{rrr|rrr}-1&0&0&0&-3&-1\\0&1&0&1&0&0\\0&0&-1&-1&-5&-1\end{array}\right]\;\op{\begin{array}{l}(-L_1)\\\phantom{(L_1)}\\(-L_3)\end{array}}\)</p>
+<p class="alto step">\(\longrightarrow\left[\begin{array}{rrr|rrr}1&0&0&0&3&1\\0&1&0&1&0&0\\0&0&1&1&5&1\end{array}\right]\qquad P_{CB}=\begin{bmatrix}0&3&1\\1&0&0\\1&5&1\end{bmatrix}\)</p>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mudanca-exemplo-b" data-title="Usar a matriz mudança de base" data-sec="Mudança de base">
+<div class="wrap">
+  <h2>Usar a matriz mudança de base</h2>
+<div class="cols">
+<div>
+<div class="box ex"><span class="k">Usar a matriz</span>Se <span class="nw">\((u)_B=(1,-2,3)\),</span>
+\[(u)_C=\begin{bmatrix}0&3&1\\1&0&0\\1&5&1\end{bmatrix}\begin{bmatrix}1\\-2\\3\end{bmatrix}=\begin{bmatrix}-3\\1\\-6\end{bmatrix}.\]</div>
 </div>
 <div>
-<div class="box ex step"><span class="k">Usar a matriz</span>Se <span class="nw">\((u)_B=(1,-2,3)\),</span>
-\[(u)_C=\begin{bmatrix}0&3&1\\1&0&0\\1&5&1\end{bmatrix}\begin{bmatrix}1\\-2\\3\end{bmatrix}=\begin{bmatrix}-3\\1\\-6\end{bmatrix}.\]</div>
 <div class="box ideia step"><span class="k">Confirmar com o vetor \(u\)</span>
 <p class="small">Em <span class="nw">\(B\):</span> <span class="nw">\((1,-1,2)-2(2,-1,3)+3(0,1,1)=(-3,4,-1)\).</span></p>
 <p class="small">Em <span class="nw">\(C\):</span> <span class="nw">\(-3(-1,3,1)+(0,1,2)-6(1,-2,0)=(-3,4,-1)\).</span></p></div>
@@ -1139,7 +1248,7 @@ Isto é o produto de uma matriz, com colunas \((\vd{v_1})_C\) e <span class="nw"
 <div>
 <div class="box erro"><span class="k">Teste Modelo 2, 2026/27, ex. 4</span>\(B=\{(1,1),(2,1)\}\) e <span class="nw">\(C=\{(1,0),(-1,1)\}\).</span> a) Determine <span class="nw">\(P_{CB}\).</span> b) Sabendo que <span class="nw">\((u)_B=(1,-2)\),</span> determine \((u)_C\) e <span class="nw">\(u\).</span></div>
 <div class="box ex step"><span class="k">Resolução</span>
-<p class="step"><b>a)</b> \(\left[\begin{array}{rr|rr}1&-1&1&2\\0&1&1&1\end{array}\right]\) <span class="nw">\(\xrightarrow{L_1+L_2}\left[\begin{array}{rr|rr}1&0&2&3\\0&1&1&1\end{array}\right]\),</span> logo <span class="nw">\(P_{CB}=\begin{bmatrix}2&3\\1&1\end{bmatrix}\).</span></p>
+<p class="step"><b>a)</b> \(\left[\begin{array}{rr|rr}1&-1&1&2\\0&1&1&1\end{array}\right]\;\op{\begin{array}{l}(L_1+L_2)\\\phantom{(L_1)}\end{array}}\) <span class="nw">\(\longrightarrow\left[\begin{array}{rr|rr}1&0&2&3\\0&1&1&1\end{array}\right]\),</span> logo <span class="nw">\(P_{CB}=\begin{bmatrix}2&3\\1&1\end{bmatrix}\).</span></p>
 <p class="step"><b>b)</b> \((u)_C=\begin{bmatrix}2&3\\1&1\end{bmatrix}\begin{bmatrix}1\\-2\end{bmatrix}=\begin{bmatrix}-4\\-1\end{bmatrix}\)</p>
 <p class="step">\(u=1(1,1)-2(2,1)=(-3,-1)\)</p>
 <p class="step"><span class="small">Confirmar: <span class="nw">\(-4(1,0)-1(-1,1)=(-3,-1)\).</span></span></p>
@@ -1148,7 +1257,7 @@ Isto é o produto de uma matriz, com colunas \((\vd{v_1})_C\) e <span class="nw"
 <div>
 <div class="box erro"><span class="k">Teste Modelo 1, 2026/27, ex. 5</span>\(B=\{(1,1),(1,2)\}\) e <span class="nw">\(C=\{(1,-1),(0,1)\}\).</span> a) Determine <span class="nw">\(P_{CB}\).</span> b) Sabendo que <span class="nw">\((u)_B=(3,-1)\),</span> determine \((u)_C\) e <span class="nw">\(u\).</span></div>
 <div class="box ex step"><span class="k">Resolução</span>
-<p class="step"><b>a)</b> \(\left[\begin{array}{rr|rr}1&0&1&1\\-1&1&1&2\end{array}\right]\) <span class="nw">\(\xrightarrow{L_2+L_1}\left[\begin{array}{rr|rr}1&0&1&1\\0&1&2&3\end{array}\right]\),</span> logo <span class="nw">\(P_{CB}=\begin{bmatrix}1&1\\2&3\end{bmatrix}\).</span></p>
+<p class="step"><b>a)</b> \(\left[\begin{array}{rr|rr}1&0&1&1\\-1&1&1&2\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2+L_1)\end{array}}\) <span class="nw">\(\longrightarrow\left[\begin{array}{rr|rr}1&0&1&1\\0&1&2&3\end{array}\right]\),</span> logo <span class="nw">\(P_{CB}=\begin{bmatrix}1&1\\2&3\end{bmatrix}\).</span></p>
 <p class="step"><b>b)</b> \((u)_C=\begin{bmatrix}1&1\\2&3\end{bmatrix}\begin{bmatrix}3\\-1\end{bmatrix}=\begin{bmatrix}2\\3\end{bmatrix}\)</p>
 <p class="step">\(u=3(1,1)-1(1,2)=(2,1)\)</p>
 <p class="step"><span class="small">Confirmar: <span class="nw">\(2(1,-1)+3(0,1)=(2,1)\).</span></span></p>
@@ -1163,16 +1272,24 @@ Isto é o produto de uma matriz, com colunas \((\vd{v_1})_C\) e <span class="nw"
 <div class="wrap">
   <h2>Exercício de avaliação: mudança de base em \(\R^3\)</h2>
 <div class="box erro"><span class="k">Exercício de avaliação 6, 2026/27, ex. 1</span>Considere as bases de <span class="nw">\(\R^3\),</span> \(B=\{(2,1,0),(1,1,-1),(2,1,1)\}\) e <span class="nw">\(C=\{(1,2,0),(0,1,-3),(0,-1,2)\}\).</span> Determine <span class="nw">\(P_{CB}\).</span></div>
-<div class="cols c64">
 <div class="box ex"><span class="k">Resolução</span>
-<p>\(\left[\begin{array}{rrr|rrr}1&0&0&2&1&2\\2&1&-1&1&1&1\\0&-3&2&0&-1&1\end{array}\right]\) \(\xrightarrow{L_2-2L_1}\left[\begin{array}{rrr|rrr}1&0&0&2&1&2\\0&1&-1&-3&-1&-3\\0&-3&2&0&-1&1\end{array}\right]\)</p>
-<p class="step">\(\xrightarrow{L_3+3L_2}\left[\begin{array}{rrr|rrr}1&0&0&2&1&2\\0&1&-1&-3&-1&-3\\0&0&-1&-9&-4&-8\end{array}\right]\) \(\xrightarrow{L_2-L_3}\left[\begin{array}{rrr|rrr}1&0&0&2&1&2\\0&1&0&6&3&5\\0&0&-1&-9&-4&-8\end{array}\right]\)</p>
-<p class="step">\(\xrightarrow{-L_3}\left[\begin{array}{rrr|rrr}1&0&0&2&1&2\\0&1&0&6&3&5\\0&0&1&9&4&8\end{array}\right]\qquad P_{CB}=\begin{bmatrix}2&1&2\\6&3&5\\9&4&8\end{bmatrix}\)</p>
+<p class="alto">\(\left[\begin{array}{rrr|rrr}1&0&0&2&1&2\\2&1&-1&1&1&1\\0&-3&2&0&-1&1\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-2L_1)\\\phantom{(L_1)}\end{array}}\) \(\longrightarrow\left[\begin{array}{rrr|rrr}1&0&0&2&1&2\\0&1&-1&-3&-1&-3\\0&-3&2&0&-1&1\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3+3L_2)\end{array}}\)</p>
+<p class="alto step">\(\longrightarrow\left[\begin{array}{rrr|rrr}1&0&0&2&1&2\\0&1&-1&-3&-1&-3\\0&0&-1&-9&-4&-8\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-L_3)\\\phantom{(L_1)}\end{array}}\) \(\longrightarrow\left[\begin{array}{rrr|rrr}1&0&0&2&1&2\\0&1&0&6&3&5\\0&0&-1&-9&-4&-8\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(-L_3)\end{array}}\)</p>
+<p class="alto step">\(\longrightarrow\left[\begin{array}{rrr|rrr}1&0&0&2&1&2\\0&1&0&6&3&5\\0&0&1&9&4&8\end{array}\right]\qquad P_{CB}=\begin{bmatrix}2&1&2\\6&3&5\\9&4&8\end{bmatrix}\)</p>
 </div>
+</div>
+</section>
+
+<section class="slide" data-id="avaliacao-mudanca-b" data-title="Exercício de avaliação: verificar a matriz" data-sec="Mudança de base">
+<div class="wrap">
+  <h2>Exercício de avaliação: verificar a matriz</h2>
+<div class="cols">
 <div>
-<div class="box ideia step"><span class="k">Verificar uma coluna</span>A 1.ª coluna diz que
+<div class="box ideia"><span class="k">Verificar uma coluna</span>A 1.ª coluna diz que
 \[(2,1,0)=2(1,2,0)+6(0,1,-3)+9(0,-1,2).\]
 <p class="small">Contas: <span class="nw">\(2\),</span> <span class="nw">\(4+6-9=1\),</span> <span class="nw">\(-18+18=0\).</span> Certo.</p></div>
+</div>
+<div>
 <div class="box nota step"><span class="k">Para treinar</span>Qual é <span class="nw">\(P_{BC}\)?</span> <span class="step">É a inversa: <span class="nw">\(P_{BC}=\begin{bmatrix}-4&0&1\\3&2&-2\\3&-1&0\end{bmatrix}\).</span> Confirme fazendo <span class="nw">\(P_{BC}P_{CB}=\Id\).</span></span></div>
 </div>
 </div>
@@ -1225,18 +1342,24 @@ Isto é o produto de uma matriz, com colunas \((\vd{v_1})_C\) e <span class="nw"
 <div class="box def"><span class="k">Definição</span>O <b>núcleo</b> de uma matriz <span class="nw">\(A\),</span> <span class="nw">\(n\times m\),</span> é o conjunto das soluções do sistema homogéneo:
 \[\mathcal N(A)=\{X\in\R^m\colon AX=\mathbf 0\}.\]
 <a data-go="homogeneo" href="#homogeneo">Já vimos</a> que é um subespaço de <span class="nw">\(\R^m\).</span> A sua dimensão chama-se <b>nulidade</b> de <span class="nw">\(A\),</span> <span class="nw">\(\nul(A)\).</span></div>
+<div class="box nota step"><span class="k">Outra notação</span>Também se escreve <span class="nw">\(\ker(A)\).</span></div>
+</div>
+<div>
 <div class="box ideia step"><span class="k">Duas leituras do núcleo</span>
 <ul><li>São os vetores que \(A\) transforma em zero.</li><li>São os coeficientes das combinações lineares das <b class="cm">colunas</b> que dão <span class="nw">\(\mathbf 0\).</span> Por isso, \(\mathcal N(A)=\{\mathbf 0\}\) quer dizer que as colunas são independentes.</li></ul></div>
 </div>
-<div>
-<div class="box ex step"><span class="k">Pertence ao núcleo?</span><span class="nw">\(A=\begin{bmatrix}1&3&2&7\\2&6&1&2\\-2&-6&1&6\end{bmatrix}\).</span>
-<p class="step"><span class="nw">\(A\begin{bmatrix}-3\\1\\0\\0\end{bmatrix}=\begin{bmatrix}-3+3\\-6+6\\6-6\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix}\):</span> <span class="nw">\((-3,1,0,0)\in\mathcal N(A)\).</span></p>
-<p class="step"><span class="nw">\(A\begin{bmatrix}1\\0\\0\\0\end{bmatrix}=\begin{bmatrix}1\\2\\-2\end{bmatrix}\neq\mathbf 0\):</span> <span class="nw">\((1,0,0,0)\notin\mathcal N(A)\).</span></p>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="nucleo-pertence" data-title="Este vetor está no núcleo?" data-sec="Espaços associados a uma matriz">
+<div class="wrap">
+  <h2>Este vetor está no núcleo?</h2>
+<div class="box ex"><span class="k">Pertence ao núcleo?</span><span class="nw">\(A=\begin{bmatrix}1&3&2&7\\2&6&1&2\\-2&-6&1&6\end{bmatrix}\).</span>
+<p class="alto step"><span class="nw">\(A\begin{bmatrix}-3\\1\\0\\0\end{bmatrix}=\begin{bmatrix}-3+3\\-6+6\\6-6\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix}\):</span> <span class="nw">\((-3,1,0,0)\in\mathcal N(A)\).</span></p>
+<p class="alto step"><span class="nw">\(A\begin{bmatrix}1\\0\\0\\0\end{bmatrix}=\begin{bmatrix}1\\2\\-2\end{bmatrix}\neq\mathbf 0\):</span> <span class="nw">\((1,0,0,0)\notin\mathcal N(A)\).</span></p>
 </div>
 <div class="box nota step"><span class="k">Sem fazer sistemas</span>Para saber se um vetor <b>dado</b> está no núcleo, basta multiplicar. Só para encontrar <b>todos</b> é que é preciso resolver <span class="nw">\(AX=\mathbf 0\).</span></div>
-<div class="box nota step"><span class="k">Outra notação</span>Também se escreve <span class="nw">\(\ker(A)\).</span></div>
-</div>
-</div>
 </div>
 </section>
 
@@ -1249,11 +1372,21 @@ Isto é o produto de uma matriz, com colunas \((\vd{v_1})_C\) e <span class="nw"
 <div class="card" style="--c:var(--blue)"><h3>Colunas</h3><p>As <b>colunas de \(A\)</b> nas posições dos pivots são uma base de <span class="nw">\(\col(A)\).</span></p><p class="small">Atenção: colunas de <span class="nw">\(A\),</span> e <b>não</b> de <span class="nw">\(U\).</span> As operações mudam o espaço das colunas.</p></div>
 <div class="card" style="--c:var(--accent)"><h3>Núcleo</h3><p>Resolve-se <span class="nw">\(UX=\mathbf 0\).</span> Sai <b>um vetor por cada variável livre</b>, e juntos são uma base de <span class="nw">\(\mathcal N(A)\).</span></p><p class="small">As operações não mudam as soluções do sistema: <span class="nw">\(\mathcal N(A)=\mathcal N(U)\).</span></p></div>
 </div>
+</div>
+</section>
+
+<section class="slide" data-id="bases-colunas" data-title="Porque é que não servem as colunas de U?" data-sec="Espaços associados a uma matriz">
+<div class="wrap">
+  <h2>Porque é que não servem as colunas de \(U\)?</h2>
 <div class="cols">
-<div class="box erro step"><span class="k">Porque é que não servem as colunas de <span class="nw">\(U\)?</span></span>
-\[A=\begin{bmatrix}1&1\\2&2\end{bmatrix}\xrightarrow{L_2-2L_1}U=\begin{bmatrix}1&1\\0&0\end{bmatrix}\]
+<div>
+<div class="box erro"><span class="k">Um exemplo pequeno</span>
+\[A=\begin{bmatrix}1&1\\2&2\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-2L_1)\end{array}}\longrightarrow U=\begin{bmatrix}1&1\\0&0\end{bmatrix}\]
 <span class="nw">\(\col(A)=L(\{(1,2)\})\),</span> mas a 1.ª coluna de \(U\) é <span class="nw">\((1,0)\),</span> que não está em <span class="nw">\(\col(A)\).</span></div>
+</div>
+<div>
 <div class="box ideia step"><span class="k">O que se mantém nas colunas</span>As <b>relações</b> entre elas: em \(A\) e em \(U\) a 2.ª coluna é igual à 1.ª. É por isso que a posição dos pivots diz que colunas de \(A\) fazem falta.</div>
+</div>
 </div>
 </div>
 </section>
@@ -1276,23 +1409,31 @@ Isto é o produto de uma matriz, com colunas \((\vd{v_1})_C\) e <span class="nw"
 </div>
 </section>
 
-<section class="slide" data-id="associados-exemplo" data-title="Exemplo completo" data-sec="Espaços associados a uma matriz">
+<section class="slide" data-id="associados-exemplo" data-title="Exemplo completo: a eliminação" data-sec="Espaços associados a uma matriz">
 <div class="wrap">
-  <h2>Exemplo completo</h2>
-<div class="cols">
+  <h2>Exemplo completo: a eliminação</h2>
 <div class="box ex"><span class="k">1. Gauss–Jordan</span>
-<p>\(\begin{bmatrix}1&3&2&7\\2&6&1&2\\-2&-6&1&6\end{bmatrix}\) \(\xrightarrow{\substack{L_2-2L_1\\L_3+2L_1}}\begin{bmatrix}1&3&2&7\\0&0&-3&-12\\0&0&5&20\end{bmatrix}\)</p>
-<p class="step">\(\xrightarrow{\substack{-\frac13L_2\\\frac15L_3}}\begin{bmatrix}1&3&2&7\\0&0&1&4\\0&0&1&4\end{bmatrix}\) \(\xrightarrow{\substack{L_1-2L_2\\L_3-L_2}}\begin{bmatrix}1&3&0&-1\\0&0&1&4\\0&0&0&0\end{bmatrix}=U\)</p>
+<p class="alto">\(\begin{bmatrix}1&3&2&7\\2&6&1&2\\-2&-6&1&6\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-2L_1)\\(L_3+2L_1)\end{array}}\) \(\longrightarrow\begin{bmatrix}1&3&2&7\\0&0&-3&-12\\0&0&5&20\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\(-\tfrac13L_2)\\(\tfrac15L_3)\end{array}}\)</p>
+<p class="alto step">\(\longrightarrow\begin{bmatrix}1&3&2&7\\0&0&1&4\\0&0&1&4\end{bmatrix}\;\op{\begin{array}{l}(L_1-2L_2)\\\phantom{(L_1)}\\(L_3-L_2)\end{array}}\) \(\longrightarrow\begin{bmatrix}1&3&0&-1\\0&0&1&4\\0&0&0&0\end{bmatrix}=U\)</p>
 <p class="step">Pivots na 1.ª e na 3.ª colunas.</p>
 </div>
+</div>
+</section>
+
+<section class="slide" data-id="associados-exemplo-b" data-title="Exemplo completo: ler as três bases" data-sec="Espaços associados a uma matriz">
+<div class="wrap">
+  <h2>Exemplo completo: ler as três bases</h2>
+<div class="cols">
 <div>
-<div class="box ex step"><span class="k">2. Linhas e colunas</span>
+<div class="box ex"><span class="k">2. Linhas e colunas</span>
 <p class="step"><span class="nw">\(\lin(A)\):</span> \(\{\vd{(1,3,0,-1)},\ \vd{(0,0,1,4)}\}\) <span class="small muted">de \(U\)</span></p>
 <p class="step"><span class="nw">\(\col(A)\):</span> \(\{\az{(1,2,-2)},\ \az{(2,1,1)}\}\) <span class="small muted">1.ª e 3.ª colunas de \(A\)</span></p>
 </div>
+</div>
+<div>
 <div class="box ex step"><span class="k">3. Núcleo</span>
 <p class="step">\(x_1=-3x_2+x_4\) e <span class="nw">\(x_3=-4x_4\),</span> com \(x_2\) e \(x_4\) livres.</p>
-<p class="step">\(\begin{bmatrix}x_1\\x_2\\x_3\\x_4\end{bmatrix}=\begin{bmatrix}-3x_2+x_4\\x_2\\-4x_4\\x_4\end{bmatrix}=x_2\begin{bmatrix}-3\\1\\0\\0\end{bmatrix}+x_4\begin{bmatrix}1\\0\\-4\\1\end{bmatrix}\)</p>
+<p class="alto step">\(\begin{bmatrix}x_1\\x_2\\x_3\\x_4\end{bmatrix}=\begin{bmatrix}-3x_2+x_4\\x_2\\-4x_4\\x_4\end{bmatrix}=x_2\begin{bmatrix}-3\\1\\0\\0\end{bmatrix}+x_4\begin{bmatrix}1\\0\\-4\\1\end{bmatrix}\)</p>
 <p class="step"><span class="nw">\(\mathcal N(A)\):</span> \(\{(-3,1,0,0),\ (1,0,-4,1)\}\)</p>
 </div>
 </div>
@@ -1348,20 +1489,36 @@ Isto é o produto de uma matriz, com colunas \((\vd{v_1})_C\) e <span class="nw"
   <h2>Exercício de avaliação: bases e teorema da dimensão</h2>
 <div class="box erro"><span class="k">Teste Modelo 1, 2026/27, ex. 4</span>a) Determine uma base para o espaço das linhas, para o espaço das colunas e para o núcleo de <span class="nw">\(A\).</span> b) Indique a característica e a nulidade de \(A\) e verifique o teorema da dimensão. O vetor \(u=(1,3,0)\) pertence ao espaço das colunas de <span class="nw">\(A\)?</span>
 \[A=\begin{bmatrix}1&-2&0&3\\2&-4&1&4\\-1&2&1&-5\end{bmatrix}\]</div>
-<div class="cols">
+<div class="cols c64">
+<div>
 <div class="box ex"><span class="k">a)</span>
-<p>\(\begin{bmatrix}1&-2&0&3\\2&-4&1&4\\-1&2&1&-5\end{bmatrix}\) \(\xrightarrow{\substack{L_2-2L_1\\L_3+L_1}}\begin{bmatrix}1&-2&0&3\\0&0&1&-2\\0&0&1&-2\end{bmatrix}\) \(\xrightarrow{L_3-L_2}\begin{bmatrix}1&-2&0&3\\0&0&1&-2\\0&0&0&0\end{bmatrix}\)</p>
+<p class="alto">\(\begin{bmatrix}1&-2&0&3\\2&-4&1&4\\-1&2&1&-5\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-2L_1)\\(L_3+L_1)\end{array}}\) \(\longrightarrow\begin{bmatrix}1&-2&0&3\\0&0&1&-2\\0&0&1&-2\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3-L_2)\end{array}}\) \(\longrightarrow\begin{bmatrix}1&-2&0&3\\0&0&1&-2\\0&0&0&0\end{bmatrix}\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">As três bases</span>
 <p class="step">Linhas: <span class="nw">\(\{(1,-2,0,3),(0,0,1,-2)\}\).</span></p>
 <p class="step">Colunas (1.ª e 3.ª de <span class="nw">\(A\)):</span> <span class="nw">\(\{(1,2,-1),(0,1,1)\}\).</span></p>
 <p class="step"><span class="nw">\(x_1=2x_2-3x_4\),</span> <span class="nw">\(x_3=2x_4\).</span> Núcleo: <span class="nw">\(\{(2,1,0,0),(-3,0,2,1)\}\).</span></p>
 </div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exame-associados-b" data-title="Exercício de avaliação: dimensões e espaço das colunas" data-sec="Espaços associados a uma matriz">
+<div class="wrap">
+  <h2>Exercício de avaliação: dimensões e espaço das colunas</h2>
+<div class="cols">
 <div>
-<div class="box ex step"><span class="k">b)</span>
+<div class="box ex"><span class="k">b) Dimensões, e o vetor \(u=(1,3,0)\)</span>
 <p class="step"><span class="nw">\(\car(A)=2\),</span> \(\nul(A)=2\) e <span class="nw">\(2+2=4\),</span> o número de colunas.</p>
 <p class="step">\(u\in\col(A)\) se for combinação linear de \((1,2,-1)\) e <span class="nw">\((0,1,1)\).</span></p>
 <p class="step">\(\alpha=1\) (1.ª entrada) e <span class="nw">\(2+\beta=3\),</span> logo <span class="nw">\(\beta=1\).</span> Na 3.ª: <span class="nw">\(-1+1=0\).</span> Confirma.</p>
 <p class="step"><b>Sim</b>: <span class="nw">\(u=(1,2,-1)+(0,1,1)\).</span></p>
 </div>
+</div>
+<div>
 <div class="box ideia step"><span class="k">Usar a base, e não as quatro colunas</span>Para ver se \(u\in\col(A)\) bastam os vetores da base: o sistema fica com duas incógnitas, em vez de quatro.</div>
 </div>
 </div>
@@ -1375,14 +1532,30 @@ Isto é o produto de uma matriz, com colunas \((\vd{v_1})_C\) e <span class="nw"
 <div>
 <div class="box erro"><span class="k">1.º Exame ALG 2024/25</span>Seja <span class="nw">\(A=\begin{bmatrix}-1&0&1&1\\0&1&0&1\\1&1&-1&0\end{bmatrix}\).</span> Qual das opções é <b>falsa</b>?
 <ol style="list-style:upper-alpha"><li>\((1,0,1,0)\) pertence ao núcleo de <span class="nw">\(A\).</span></li><li>\((2,2,1)\) pertence ao espaço das colunas de <span class="nw">\(A\).</span></li><li>O espaço das linhas de \(A\) tem dimensão <span class="nw">\(2\).</span></li><li>\((1,2,-1,1)\) pertence ao espaço das linhas de <span class="nw">\(A\).</span></li></ol></div>
+</div>
+<div>
 <div class="box ideia step"><span class="k">Por onde começar</span>Pelas mais baratas. A opção A é só uma multiplicação. A C precisa da eliminação, que depois ajuda na B e na D.</div>
 </div>
-<div class="box ex step"><span class="k">Resolução</span>
-<p class="step"><b>A.</b> <span class="nw">\(A\begin{bmatrix}1\\0\\1\\0\end{bmatrix}=\begin{bmatrix}-1+1\\0\\1-1\end{bmatrix}=\mathbf 0\).</span> Verdadeira.</p>
-<p class="step"><b>C.</b> \(\begin{bmatrix}-1&0&1&1\\0&1&0&1\\1&1&-1&0\end{bmatrix}\) <span class="nw">\(\xrightarrow{\substack{L_3+L_1\\L_3-L_2}}\begin{bmatrix}-1&0&1&1\\0&1&0&1\\0&0&0&0\end{bmatrix}\):</span> dois pivots. Verdadeira.</p>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exame-associados-2b" data-title="Exercício de exame: verificar as opções" data-sec="Espaços associados a uma matriz">
+<div class="wrap">
+  <h2>Exercício de exame: verificar as opções</h2>
+<div class="cols">
+<div>
+<div class="box ex"><span class="k">As opções A e C</span>
+<p class="alto step"><b>A.</b> <span class="nw">\(A\begin{bmatrix}1\\0\\1\\0\end{bmatrix}=\begin{bmatrix}-1+1\\0\\1-1\end{bmatrix}=\mathbf 0\).</span> Verdadeira.</p>
+<p class="alto step"><b>C.</b> \(\begin{bmatrix}-1&0&1&1\\0&1&0&1\\1&1&-1&0\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3+L_1-L_2)\end{array}}\) <span class="nw">\(\longrightarrow\begin{bmatrix}-1&0&1&1\\0&1&0&1\\0&0&0&0\end{bmatrix}\):</span> dois pivots. Verdadeira.</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">As opções D e B</span>
 <p class="step"><b>D.</b> <span class="nw">\((1,2,-1,1)=-(-1,0,1,1)+2(0,1,0,1)\).</span> Verdadeira.</p>
 <p class="step"><b>B.</b> Base das colunas: \((-1,0,1)\) e <span class="nw">\((0,1,1)\).</span> Para dar \((2,2,\cdot)\) é preciso \(\alpha=-2\) e <span class="nw">\(\beta=2\),</span> e a 3.ª entrada fica <span class="nw">\(-2+2=0\neq1\).</span> <b>Falsa.</b></p>
 <p class="step">A resposta é a <b>B</b>.</p>
+</div>
 </div>
 </div>
 <div class="box nota step"><span class="k">Do mesmo tipo, no Teste Modelo 2, 2026/27, ex. 5</span>Está em <a data-go="para-casa" href="#para-casa">Para casa</a>, com a solução.</div>
@@ -1467,7 +1640,6 @@ Isto é o produto de uma matriz, com colunas \((\vd{v_1})_C\) e <span class="nw"
 <div class="card" style="--c:var(--accent)"><h3>Mudança de base</h3><p class="small"><span class="nw">\((u)_C=P_{CB}(u)_B\),</span> <span class="nw">\(P_{BC}=P_{CB}^{-1}\),</span> <span class="nw">\([\,P_C\mid P_B\,]\to[\,\Id\mid P_{CB}\,]\).</span></p></div>
 <div class="card" style="--c:var(--purple)"><h3>Linhas, colunas e núcleo</h3><p class="small">Linhas não nulas de <span class="nw">\(U\);</span> colunas de \(A\) com pivot; um vetor por variável livre. <span class="nw">\(\car(A)+\nul(A)=m\).</span></p></div>
 </div>
-<div class="box nota step"><span class="k">O que vem a seguir</span>No <a href="../transformacoes-lineares/index.html">Tema 5</a> as matrizes passam a representar <b>transformações</b> do espaço, e o núcleo e o espaço das colunas ganham um significado geométrico.</div>
 </div>
 </section>
 
@@ -1488,9 +1660,32 @@ Isto é o produto de uma matriz, com colunas \((\vd{v_1})_C\) e <span class="nw"
 <p class="small">Segunda matriz: linhas <span class="nw">\(\{(1,0,-2,0,3),(0,1,5,0,-2),(0,0,0,1,4)\}\),</span> colunas 1, 2 e 4, núcleo <span class="nw">\(\{(2,-5,1,0,0),(-3,2,0,-4,1)\}\).</span></p>
 <p class="small">3. Linhas <span class="nw">\(\{(1,2,0),(0,0,1)\}\),</span> colunas <span class="nw">\(\{(1,2,-1,3),(-1,1,2,0)\}\),</span> núcleo <span class="nw">\(\{(-2,1,0)\}\).</span> O primeiro vetor pertence, o segundo não.</p></div>
 <div class="box ideia"><span class="k">Treinar</span><a data-go="aleatorio-combinacao" href="#aleatorio-combinacao">Pertence a <span class="nw">\(L(S)\)?</span></a>, <a data-go="aleatorio-independencia" href="#aleatorio-independencia">independência</a>, <a data-go="aleatorio-base" href="#aleatorio-base">bases</a>, <a data-go="aleatorio-mudanca" href="#aleatorio-mudanca">mudança de base</a> e <a data-go="aleatorio-associados" href="#aleatorio-associados">linhas, colunas e núcleo</a>.</div>
-<div class="box ex"><span class="k">Mais exercícios</span>Apontamentos de L. Cruz-Filipe e P. Engrácia, secções 2.1 a 2.5.</div>
 </div>
 </div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">4. Subespaço ou não?</span>Diga quais são subespaços: a) <span class="nw">\(\{(x,y,z)\colon x+y=2z\}\);</span> b) <span class="nw">\(\{(x,y)\colon x^2=y^2\}\);</span> c) <span class="nw">\(\{p\in P_2\colon p(0)=1\}\).</span></div>
+<div class="box erro"><span class="k">5. Combinação linear com parâmetro</span>Para que valor de \(k\) está \((1,2,k)\) em <span class="nw">\(L(\{(1,0,1),(0,1,2)\})\)?</span></div>
+<div class="box erro"><span class="k">6. Base e dimensão</span>Determine uma base e a dimensão de <span class="nw">\(W=\{(x,y,z,w)\colon x+y+z+w=0,\ y=z\}\).</span></div>
+</div>
+<div>
+<div class="box erro"><span class="k">7. Coordenadas</span>Quais são as coordenadas de \(2+3x-x^2\) na base <span class="nw">\(\{1,\ 1+x,\ 1+x+x^2\}\)</span> de <span class="nw">\(P_2\)?</span></div>
+<div class="box erro"><span class="k">8. Só com dimensões</span>\(A\) é \(4\times7\) e <span class="nw">\(\car(A)=3\).</span> Qual é a nulidade? E a dimensão do espaço das linhas? Quantas variáveis livres tem <span class="nw">\(AX=\mathbf 0\)?</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span><ol start="4"><li>a) Sim. b) Não: <span class="nw">\((1,1)+(1,-1)=(2,0)\)</span> não pertence. c) Não: não contém o polinómio nulo.</li><li><span class="nw">\(k=5\):</span> <span class="nw">\((1,0,1)+2(0,1,2)=(1,2,5)\).</span></li><li>Base <span class="nw">\(\{(-2,1,1,0),(-1,0,0,1)\}\)</span> e <span class="nw">\(\dim(W)=2\).</span></li><li><span class="nw">\((-1,4,-1)\)</span></li><li>Nulidade <span class="nw">\(7-3=4\),</span> dimensão \(3\) e \(4\) variáveis livres.</li></ol></div>
 </div>
 </section>
 

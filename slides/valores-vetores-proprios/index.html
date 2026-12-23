@@ -110,7 +110,7 @@
           <li>\(A(1,2)=(3,6)=\class{pu}{3}\,(1,2)\): vetor próprio associado a \(\lambda=3\);</li>
           <li>\(A(1,0)=(1,-2)\), que não é múltiplo de \((1,0)\): não é vetor próprio.</li>
         </ul></div>
-      <div class="box nota step"><span class="k">Direção e sentido (Engrácia e Cruz-Filipe)</span>\(T(x,y)=(2y,2x)\): \(T(1,1)=2(1,1)\) e \(T(1,-1)=(-2,2)=-2\,(1,-1)\). Com \(\lambda\lt0\) o vetor mantém a <b>direção</b>, mas troca de <b>sentido</b>.</div>
+      <div class="box nota step"><span class="k">Direção e sentido</span>\(T(x,y)=(2y,2x)\): \(T(1,1)=2(1,1)\) e \(T(1,-1)=(-2,2)=-2\,(1,-1)\). Com \(\lambda\lt0\) o vetor mantém a <b>direção</b>, mas troca de <b>sentido</b>.</div>
     </div>
   </div>
 </div>
@@ -181,7 +181,7 @@
   <div class="box erro"><span class="k">2.º Exame 2025/26, ex. 2.a)</span>Sejam \(a,b\in\R\) e \(A=\begin{bmatrix}1&2&1\\3&a&0\\1&1&b\end{bmatrix}\). Sabendo que \(v=(1,1,-1)\) é vetor próprio de \(A\), determine \(a\) e \(b\).</div>
   <div class="cols">
     <div class="box ex"><span class="k">Resolução</span>
-      <p class="step">\(Av=\begin{bmatrix}1+2-1\\3+a+0\\1+1-b\end{bmatrix}=\begin{bmatrix}2\\3+a\\2-b\end{bmatrix}\)</p>
+      <p class="alto step">\(Av=\begin{bmatrix}1+2-1\\3+a+0\\1+1-b\end{bmatrix}=\begin{bmatrix}2\\3+a\\2-b\end{bmatrix}\)</p>
       <p class="step">\(v\) é vetor próprio: \(Av=\lambda v=(\lambda,\lambda,-\lambda)\).</p>
       <p class="step">1.ª componente: \(\lambda=2\). &nbsp; 2.ª: \(3+a=2\Rightarrow \boxed{a=-1}\). &nbsp; 3.ª: \(2-b=-2\Rightarrow\boxed{b=4}\).</p>
       <p class="step small">Verificação: com \(a=-1,b=4\), \(A(1,1,-1)=(2,2,-2)=2(1,1,-1)\) ✓</p>
@@ -261,9 +261,9 @@
       <p class="step">\(p(\lambda)=0\ \Leftrightarrow\ \boxed{\lambda_1=2}\ \vee\ \boxed{\lambda_2=3}\), ambos com \(m_a=1\).</p>
     </div>
     <div class="box ex"><span class="k">2.º passo: espaços próprios</span>
-      <p class="step">\(E_2\): \(\left[\begin{array}{rr|r}-1&1&0\\-2&2&0\end{array}\right]\xrightarrow{L_2-2L_1}\left[\begin{array}{rr|r}-1&1&0\\0&0&0\end{array}\right]\Rightarrow x=y\)</p>
+      <p class="step">\(E_2\): \(\left[\begin{array}{rr|r}-1&1&0\\-2&2&0\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-2L_1)\end{array}}\longrightarrow\left[\begin{array}{rr|r}-1&1&0\\0&0&0\end{array}\right]\Rightarrow x=y\)</p>
       <p class="step">\((x,y)=y(1,1)\), logo \(E_2=L(\{(1,1)\})\).</p>
-      <p class="step">\(E_3\): \(\left[\begin{array}{rr|r}-2&1&0\\-2&1&0\end{array}\right]\xrightarrow{L_2-L_1}\left[\begin{array}{rr|r}-2&1&0\\0&0&0\end{array}\right]\Rightarrow y=2x\)</p>
+      <p class="step">\(E_3\): \(\left[\begin{array}{rr|r}-2&1&0\\-2&1&0\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-L_1)\end{array}}\longrightarrow\left[\begin{array}{rr|r}-2&1&0\\0&0&0\end{array}\right]\Rightarrow y=2x\)</p>
       <p class="step">\((x,y)=x(1,2)\), logo \(E_3=L(\{(1,2)\})\).</p>
       <p class="step small">Verificação: \(A(1,1)=(2,2)=2\,(1,1)\) ✓ <br>e \(A(1,2)=(3,6)=3\,(1,2)\) ✓</p>
     </div>
@@ -308,9 +308,9 @@
       <div class="box nota step" style="margin:.4em 0 0"><span class="k">Ligação ao núcleo</span>\(\lambda=0\) é valor próprio, logo \(\mathcal N(T)=E_0\neq\{\mathbf 0\}\) e \(T\) <b>não é invertível</b> (de facto \(\det(A)=0\)).</div>
     </div>
     <div class="box ex"><span class="k">2.º passo: espaços próprios</span>
-      <p class="step">\(E_0\): \(\left[\begin{array}{rr|r}3&6&0\\1&2&0\end{array}\right]\xrightarrow{3L_2-L_1}\left[\begin{array}{rr|r}3&6&0\\0&0&0\end{array}\right]\Rightarrow x=-2y\)</p>
+      <p class="step">\(E_0\): \(\left[\begin{array}{rr|r}3&6&0\\1&2&0\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(3L_2-L_1)\end{array}}\longrightarrow\left[\begin{array}{rr|r}3&6&0\\0&0&0\end{array}\right]\Rightarrow x=-2y\)</p>
       <p class="step">\((x,y)=y(-2,1)\), logo \(E_0=L(\{(-2,1)\})\).</p>
-      <p class="step">\(E_5\): \(\left[\begin{array}{rr|r}-2&6&0\\1&-3&0\end{array}\right]\xrightarrow{2L_2+L_1}\left[\begin{array}{rr|r}-2&6&0\\0&0&0\end{array}\right]\Rightarrow x=3y\)</p>
+      <p class="step">\(E_5\): \(\left[\begin{array}{rr|r}-2&6&0\\1&-3&0\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(2L_2+L_1)\end{array}}\longrightarrow\left[\begin{array}{rr|r}-2&6&0\\0&0&0\end{array}\right]\Rightarrow x=3y\)</p>
       <p class="step">\((x,y)=y(3,1)\), logo \(E_5=L(\{(3,1)\})\).</p>
       <p class="step small">Verificação: \(A(-2,1)=(0,0)=0\cdot(-2,1)\) ✓ e \(A(3,1)=(15,5)=5\,(3,1)\) ✓</p>
     </div>
@@ -408,7 +408,7 @@
     <div>
       <p class="kicker">Tema 6 · Secção 3 de 6</p>
       <h1>Diagonalização</h1>
-      <p class="lead">Escrever uma matriz como \(A=PDP^{-1}\): matrizes semelhantes, multiplicidades algébrica e geométrica, e quando é que \(A\) é diagonalizável.</p>
+      <p class="lead">Escrever uma matriz à custa de uma matriz diagonal, que é muito mais fácil de usar, e saber quando é que isso é possível.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
       <div class="sec-track" data-out="sectrack"></div>
     </div>
@@ -429,7 +429,7 @@
     </div>
     <div>
       <p class="step">Juntando as igualdades \(Av_i=\lambda_iv_i\) numa só, coluna a coluna:</p>
-      <p class="step">\[A\underbrace{\begin{bmatrix}|&|\\v_1&v_2\\|&|\end{bmatrix}}_{P}=\begin{bmatrix}|&|\\\lambda_1v_1&\lambda_2v_2\\|&|\end{bmatrix}=\underbrace{\begin{bmatrix}|&|\\v_1&v_2\\|&|\end{bmatrix}}_{P}\underbrace{\begin{bmatrix}\lambda_1&0\\0&\lambda_2\end{bmatrix}}_{D}\]</p>
+      <p class="alto step">\[A\underbrace{\begin{bmatrix}|&|\\v_1&v_2\\|&|\end{bmatrix}}_{P}=\begin{bmatrix}|&|\\\lambda_1v_1&\lambda_2v_2\\|&|\end{bmatrix}=\underbrace{\begin{bmatrix}|&|\\v_1&v_2\\|&|\end{bmatrix}}_{P}\underbrace{\begin{bmatrix}\lambda_1&0\\0&\lambda_2\end{bmatrix}}_{D}\]</p>
       <p class="step" style="text-align:center">\(AP=PD\ \Leftrightarrow\ \) <span class="hlbox">\(A=PDP^{-1}\)</span> \(\ \Leftrightarrow\ P^{-1}AP=D\)</p>
       <p class="step small">\(\begin{bmatrix}1&1\\-2&4\end{bmatrix}=\begin{bmatrix}1&1\\1&2\end{bmatrix}\begin{bmatrix}2&0\\0&3\end{bmatrix}\begin{bmatrix}2&-1\\-1&1\end{bmatrix}\)</p>
     </div>
@@ -458,41 +458,66 @@
 </section>
 
 <!-- SEMELHANÇA -->
-<section class="slide" data-id="semelhantes" data-title="Matrizes semelhantes e diagonalizáveis" data-sec="Diagonalização">
+<section class="slide" data-id="semelhantes" data-title="Matrizes semelhantes" data-sec="Diagonalização">
 <div class="wrap">
-  <h2>Matrizes semelhantes e diagonalizáveis</h2>
-  <div class="cols">
-    <div>
-      <div class="box def"><span class="k">Definição</span>Duas matrizes \(A\) e \(B\) (\(n\times n\)) dizem-se <b>semelhantes</b> se existe uma matriz invertível \(P\) tal que \(A=PBP^{-1}\).</div>
-      <div class="box ideia step"><span class="k">Interpretação</span>Duas matrizes são semelhantes quando <b>representam a mesma transformação linear em bases diferentes</b>; \(P\) é a <a href="../espacos-lineares/index.html#mudanca-matriz">matriz mudança de base</a>.</div>
-      <div class="box def step"><span class="k">Definição</span>\(A\) diz-se <b>diagonalizável</b> se é semelhante a uma matriz diagonal \(D\). A matriz \(P\) diz-se a <b>matriz diagonalizante</b>.</div>
-    </div>
-    <div>
-      <div class="box teo step"><span class="k">Teorema</span>\(A\) (\(n\times n\)) é diagonalizável se e só se existe uma base de \(\R^n\) formada por vetores próprios de \(A\). Nesse caso \(A=PDP^{-1}\), com
+  <h2>Matrizes semelhantes</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>Duas matrizes \(A\) e \(B\) (\(n\times n\)) dizem-se <b>semelhantes</b> se existe uma matriz invertível \(P\) tal que \(A=PBP^{-1}\).</div>
+</div>
+<div>
+<div class="box ideia step"><span class="k">Interpretação</span>Duas matrizes são semelhantes quando <b>representam a mesma transformação linear em bases diferentes</b>; \(P\) é a <a href="../espacos-lineares/index.html#mudanca-matriz">matriz mudança de base</a>.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="diagonalizavel-def" data-title="Matriz diagonalizável" data-sec="Diagonalização">
+<div class="wrap">
+  <h2>Matriz diagonalizável</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>\(A\) diz-se <b>diagonalizável</b> se é semelhante a uma matriz diagonal \(D\). A matriz \(P\) diz-se a <b>matriz diagonalizante</b>.</div>
+<div class="box teo step"><span class="k">Teorema</span>\(A\) (\(n\times n\)) é diagonalizável se e só se existe uma base de \(\R^n\) formada por vetores próprios de \(A\). Nesse caso \(A=PDP^{-1}\), com
         <ul><li>as colunas de \(P\): os vetores próprios da base;</li><li>\(D\): os valores próprios na diagonal, <b>pela mesma ordem</b>.</li></ul></div>
-      <div class="box ex step"><span class="k">No exemplo</span>\(B=\{(1,1),(1,2)\}\) é uma base de \(\R^2\) de vetores próprios, logo \(A\) é diagonalizável e \(P=\begin{bmatrix}1&1\\1&2\end{bmatrix}\) é a matriz mudança da base \(B\) para a base canónica.</div>
-    </div>
-  </div>
+</div>
+<div>
+<div class="box ex step"><span class="k">No exemplo</span>\(B=\{(1,1),(1,2)\}\) é uma base de \(\R^2\) de vetores próprios, logo \(A\) é diagonalizável e \(P=\begin{bmatrix}1&1\\1&2\end{bmatrix}\) é a matriz mudança da base \(B\) para a base canónica.</div>
+</div>
+</div>
 </div>
 </section>
 
 <!-- MULTIPLICIDADES -->
+<section class="slide" data-id="mult-geometrica" data-title="Multiplicidade geométrica" data-sec="Diagonalização">
+<div class="wrap">
+  <h2>Multiplicidade geométrica</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Multiplicidade geométrica</span>A dimensão do espaço próprio é a <b>multiplicidade geométrica</b> de \(\lambda\): \(\ m_g(\lambda)=\dim(E_\lambda)\). (A multiplicidade algébrica \(m_a(\lambda)\) é o expoente de \((\lambda-\lambda_i)\) em \(p(\lambda)\).)</div>
+<div class="box teo step"><span class="k">Proposição</span>Para cada valor próprio, \(\ 1\le m_g(\lambda)\le m_a(\lambda)\).</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Dois exemplos</span><p class="step">\(\Id=\begin{bmatrix}1&0\\0&1\end{bmatrix}\): <span class="nw">\(p(\lambda)=(\lambda-1)^2\),</span> logo <span class="nw">\(m_a(1)=2\).</span> Todos os vetores de \(\R^2\) verificam <span class="nw">\(\Id v=v\),</span> por isso <span class="nw">\(E_1=\R^2\)</span> e <span class="nw">\(m_g(1)=2\).</span></p><p class="step">\(B=\begin{bmatrix}2&1\\0&2\end{bmatrix}\): <span class="nw">\(p(\lambda)=(\lambda-2)^2\),</span> logo <span class="nw">\(m_a(2)=2\).</span> Mas \((B-2\,\Id)v=\mathbf 0\) dá só <span class="nw">\(y=0\),</span> por isso <span class="nw">\(E_2=L(\{(1,0)\})\)</span> e <span class="nw">\(m_g(2)=1\).</span></p></div>
+</div>
+</div>
+</div>
+</section>
+
 <section class="slide" data-id="diagonalizavel" data-title="Quando é que A é diagonalizável?" data-sec="Diagonalização">
 <div class="wrap">
   <h2>Quando é que \(A\) é diagonalizável?</h2>
-  <div class="cols">
-    <div>
-      <div class="box def"><span class="k">Multiplicidade geométrica</span>A dimensão do espaço próprio é a <b>multiplicidade geométrica</b> de \(\lambda\): \(\ m_g(\lambda)=\dim(E_\lambda)\). (A multiplicidade algébrica \(m_a(\lambda)\) é o expoente de \((\lambda-\lambda_i)\) em \(p(\lambda)\).)</div>
-      <div class="box teo step"><span class="k">Proposição</span>Para cada valor próprio, \(\ 1\le m_g(\lambda)\le m_a(\lambda)\).</div>
-      <div class="box teo step"><span class="k">Critério</span>\(A\) é diagonalizável se e só se
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Critério</span>\(A\) é diagonalizável se e só se
         <ol><li>todas as raízes de \(p(\lambda)\) são <b>reais</b>, e</li><li>\(m_g(\lambda)=m_a(\lambda)\) para <b>cada</b> valor próprio.</li></ol></div>
-    </div>
-    <div>
-      <div class="box ex step"><span class="k">Corolário</span>Se \(A\) tem \(n\) valores próprios reais <b>distintos</b>, então é diagonalizável (cada \(m_a=1\) obriga a \(m_g=1\)). É o caso do exemplo (\(\lambda=2\) e \(\lambda=3\)) e do <a data-go="exemplo2" href="#exemplo2">exercício de exame</a> com \(\lambda=0\) e \(\lambda=5\).</div>
-      <div class="box erro step"><span class="k">Não é diagonalizável se…</span>
+<div class="box ex step"><span class="k">Corolário</span>Se \(A\) tem \(n\) valores próprios reais <b>distintos</b>, então é diagonalizável (cada \(m_a=1\) obriga a \(m_g=1\)). É o caso do exemplo (\(\lambda=2\) e \(\lambda=3\)) e do <a data-go="exemplo2" href="#exemplo2">exercício de exame</a> com \(\lambda=0\) e \(\lambda=5\).</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Não é diagonalizável se…</span>
         <ul><li>\(p(\lambda)\) tem raízes complexas: a rotação de \(90^\circ\), \(p(\lambda)=\lambda^2+1\);</li><li>algum \(\lambda\) tem \(m_g(\lambda)\lt m_a(\lambda)\): o cisalhamento \(\begin{bmatrix}1&1\\0&1\end{bmatrix}\) tem \(m_a(1)=2\) e \(m_g(1)=1\).</li></ul></div>
-    </div>
-  </div>
+</div>
+</div>
 </div>
 </section>
 
@@ -503,7 +528,7 @@
   <div class="box erro"><span class="k">2.º Teste 2025/26, ex. 2 (e 2.º Exame ALG 2024/25)</span>\(T\colon\R^3\to\R^3\), \(T(x,y,z)=(-x-2z,\ x+y+z,\ z)\). Determine os valores próprios e a sua multiplicidade algébrica, os espaços próprios, e diga se \(A\) é diagonalizável.</div>
   <div class="cols">
     <div class="box ex"><span class="k">Matriz e polinómio característico</span>
-      <p class="step">\[A=\begin{bmatrix}-1&0&-2\\1&1&1\\0&0&1\end{bmatrix}\]\[\det(A-\lambda\Id)=\begin{vmatrix}-1-\lambda&0&-2\\1&1-\lambda&1\\0&0&1-\lambda\end{vmatrix}\]</p>
+      <p class="alto step">\[A=\begin{bmatrix}-1&0&-2\\1&1&1\\0&0&1\end{bmatrix}\]\[\det(A-\lambda\Id)=\begin{vmatrix}-1-\lambda&0&-2\\1&1-\lambda&1\\0&0&1-\lambda\end{vmatrix}\]</p>
       <p class="step">Laplace na 3.ª linha (só o termo de \(a_{33}\) sobrevive):\[\det(A-\lambda\Id)=(1-\lambda)\begin{vmatrix}-1-\lambda&0\\1&1-\lambda\end{vmatrix}\]</p>
       <p class="step">\(=(1-\lambda)(-1-\lambda)(1-\lambda)=-(\lambda+1)(\lambda-1)^2\)</p>
     </div>
@@ -523,12 +548,12 @@
   <h2>Exercício de exame: os espaços próprios</h2>
   <div class="cols">
     <div class="box ex"><span class="k">\(E_{-1}=\mathcal N(A+\Id)\)</span>
-      <p class="step">\(\left[\begin{array}{rrr|r}0&0&-2&0\\1&2&1&0\\0&0&2&0\end{array}\right]\xrightarrow[L_3+L_2]{L_1\leftrightarrow L_2}\left[\begin{array}{rrr|r}1&2&1&0\\0&0&-2&0\\0&0&0&0\end{array}\right]\)</p>
+      <p class="alto step">\(\left[\begin{array}{rrr|r}0&0&-2&0\\1&2&1&0\\0&0&2&0\end{array}\right]\;\op{\begin{array}{l}(L_1\leftrightarrow L_2)\\\phantom{(L_1)}\\\phantom{(L_1)}\end{array}}\) \(\longrightarrow\left[\begin{array}{rrr|r}1&2&1&0\\0&0&-2&0\\0&0&2&0\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3+L_2)\end{array}}\) \(\longrightarrow\left[\begin{array}{rrr|r}1&2&1&0\\0&0&-2&0\\0&0&0&0\end{array}\right]\)</p>
       <p class="step">\(z=0\) e \(x+2y=0\), com \(y\) livre: \((x,y,z)=y(-2,1,0)\).</p>
       <p class="step">\(E_{-1}=L(\{(-2,1,0)\})\), \(\ m_g(-1)=1\).</p>
     </div>
     <div class="box ex"><span class="k">\(E_{1}=\mathcal N(A-\Id)\)</span>
-      <p class="step">\(\left[\begin{array}{rrr|r}-2&0&-2&0\\1&0&1&0\\0&0&0&0\end{array}\right]\xrightarrow{2L_2+L_1}\left[\begin{array}{rrr|r}-2&0&-2&0\\0&0&0&0\\0&0&0&0\end{array}\right]\)</p>
+      <p class="alto step">\(\left[\begin{array}{rrr|r}-2&0&-2&0\\1&0&1&0\\0&0&0&0\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(2L_2+L_1)\\\phantom{(L_1)}\end{array}}\) \(\longrightarrow\left[\begin{array}{rrr|r}-2&0&-2&0\\0&0&0&0\\0&0&0&0\end{array}\right]\)</p>
       <p class="step">\(x=-z\), com \(y,z\) livres: \((x,y,z)=y(0,1,0)+z(-1,0,1)\).</p>
       <p class="step">\(E_1=L(\{(0,1,0),(-1,0,1)\})\), \(\ m_g(1)=2\).</p>
     </div>
@@ -828,9 +853,31 @@
         <p class="small">2. <span class="nw">\(\lambda=2\)</span> e <span class="nw">\(\lambda=1\),</span> <span class="nw">\(P=\begin{bmatrix}2&1\\1&1\end{bmatrix}\).</span> <span class="nw">\(A^k=\begin{bmatrix}2^{k+1}-1&2-2^{k+1}\\2^k-1&2-2^k\end{bmatrix}\)</span> e <span class="nw">\(A^{10}=\begin{bmatrix}2047&-2046\\1023&-1022\end{bmatrix}\).</span></p>
         <p class="small">3. Não: <span class="nw">\(m_a(2)=2\)</span> mas <span class="nw">\(E_2=L(\{(1,0,0)\})\),</span> logo <span class="nw">\(m_g(2)=1\).</span></p></div>
       <div class="box ideia"><span class="k">Treinar</span><a data-go="treino-vp" href="#treino-vp">É vetor próprio?</a>, <a data-go="aleatorio2" href="#aleatorio2">valores e espaços próprios</a>, <a data-go="traco-det" href="#traco-det">traço e determinante</a>, <a data-go="escolha-multipla" href="#escolha-multipla">escolha múltipla</a>, <a data-go="aleatorio3" href="#aleatorio3">diagonalizar uma matriz \(3\times3\)</a> e <a data-go="aleatorio-pot" href="#aleatorio-pot">potências</a>.</div>
-      <div class="box ex"><span class="k">Mais exercícios</span>Apontamentos de L. Cruz-Filipe e P. Engrácia, secção 3.6 e exercícios 52 e 53 da secção 3.7.</div>
-    </div>
+          </div>
   </div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">4. Traço e determinante</span>Uma matriz \(2\times2\) tem traço \(1\) e determinante <span class="nw">\(-6\).</span> Quais são os valores próprios? É diagonalizável?</div>
+<div class="box erro"><span class="k">5. Diagonalizar</span>Determine os valores próprios e os espaços próprios de <span class="nw">\(A=\begin{bmatrix}4&0&1\\2&3&2\\1&0&4\end{bmatrix}\).</span> É diagonalizável?</div>
+</div>
+<div>
+<div class="box erro"><span class="k">6. Verdadeiro ou falso?</span>Seja \(v\) um vetor próprio de \(A\) associado a <span class="nw">\(\lambda\).</span> a) \(v\) é vetor próprio de <span class="nw">\(A+2\,\Id\),</span> associado a <span class="nw">\(\lambda+2\).</span> b) Se \(A\) é invertível, \(v\) é vetor próprio de <span class="nw">\(A^{-1}\),</span> associado a <span class="nw">\(\frac1\lambda\).</span> c) Se \(A\) tem valores próprios repetidos, não é diagonalizável.</div>
+<div class="box erro"><span class="k">7. Parâmetro</span>Para que valor de \(k\) é \((1,2)\) um vetor próprio de <span class="nw">\(\begin{bmatrix}1&k\\4&3\end{bmatrix}\)?</span> A que valor próprio está associado?</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span><ol start="4"><li>\(3\) e <span class="nw">\(-2\)</span> (soma \(1\) e produto <span class="nw">\(-6\)).</span> São distintos, logo é diagonalizável.</li><li>\(\lambda=3\) (duplo), <span class="nw">\(E_3=L(\{(0,1,0),(-1,0,1)\})\),</span> e <span class="nw">\(\lambda=5\),</span> <span class="nw">\(E_5=L(\{(1,2,1)\})\).</span> É diagonalizável.</li><li>a) Verdadeiro. b) Verdadeiro. c) Falso: a identidade é diagonal.</li><li>A 2.ª entrada de \(Av\) é <span class="nw">\(10=5\cdot2\),</span> logo <span class="nw">\(\lambda=5\).</span> A 1.ª dá <span class="nw">\(1+2k=5\),</span> logo <span class="nw">\(k=2\).</span></li></ol></div>
 </div>
 </section>
 
@@ -1141,7 +1188,7 @@ Object.assign(MCQS,{
  ['Uma matriz \\(3\\times3\\) tem valores próprios \\(1\\), \\(2\\) e \\(4\\). Então…',['\\(A\\) é diagonalizável','\\(A\\) pode não ser diagonalizável','\\(A\\) não é invertível','\\(\\det(A)=7\\)'],0,'Três valores próprios distintos numa matriz \\(3\\times3\\): cada \\(m_a=1\\) obriga a \\(m_g=1\\), logo é diagonalizável. (E \\(A\\) é invertível, porque \\(0\\) não é valor próprio.)'],
  ['Um valor próprio tem \\(m_a(\\lambda)=2\\) e \\(m_g(\\lambda)=1\\). Então…',['\\(A\\) é diagonalizável','depende dos outros valores próprios','\\(A\\) não é diagonalizável','\\(\\lambda\\) não é valor próprio'],2,'Para ser diagonalizável é preciso \\(m_g=m_a\\) em <b>todos</b> os valores próprios. Basta um falhar.'],
  ['Qual destas matrizes <b>não</b> é diagonalizável?',['\\(\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}\\)','\\(\\begin{bmatrix}1&0\\\\0&2\\end{bmatrix}\\)','\\(\\begin{bmatrix}1&1\\\\-2&4\\end{bmatrix}\\)','\\(\\begin{bmatrix}2&0\\\\0&2\\end{bmatrix}\\)'],0,'O cisalhamento tem \\(p(\\lambda)=(1-\\lambda)^2\\), \\(m_a(1)=2\\), mas \\(E_1=L(\\{(1,0)\\})\\), \\(m_g(1)=1\\). A 2.ª e a 4.ª já são diagonais; a 3.ª tem dois valores próprios distintos, \\(2\\) e \\(3\\).'],
- ['\\(A\\) é \\(6\\times6\\) com \\(p(\\lambda)=\\lambda^2(\\lambda-1)(\\lambda-2)^3\\). Quais são as dimensões possíveis de \\(E_2\\)? <span class="src">(Engrácia e Cruz-Filipe, ex. 35)</span>',['só \\(3\\)','\\(1\\), \\(2\\) ou \\(3\\)','\\(0\\), \\(1\\), \\(2\\) ou \\(3\\)','só \\(1\\)'],1,'\\(m_a(2)=3\\) e \\(1\\le m_g(2)\\le m_a(2)\\). (Nunca é \\(0\\): um valor próprio tem sempre pelo menos um vetor próprio.)'],
+ ['\\(A\\) é \\(6\\times6\\) com \\(p(\\lambda)=\\lambda^2(\\lambda-1)(\\lambda-2)^3\\). Quais são as dimensões possíveis de \\(E_2\\)?',['só \\(3\\)','\\(1\\), \\(2\\) ou \\(3\\)','\\(0\\), \\(1\\), \\(2\\) ou \\(3\\)','só \\(1\\)'],1,'\\(m_a(2)=3\\) e \\(1\\le m_g(2)\\le m_a(2)\\). (Nunca é \\(0\\): um valor próprio tem sempre pelo menos um vetor próprio.)'],
  ['\\(A=PDP^{-1}\\) com \\(P=\\begin{bmatrix}1&1\\\\1&2\\end{bmatrix}\\) e \\(D=\\begin{bmatrix}2&0\\\\0&3\\end{bmatrix}\\). Então…',['\\(A(1,1)=2\\,(1,1)\\)','\\(A(1,1)=3\\,(1,1)\\)','\\(A(1,2)=2\\,(1,2)\\)','\\(A(1,0)=2\\,(1,0)\\)'],0,'A 1.ª coluna de \\(P\\), \\((1,1)\\), é vetor próprio associado à 1.ª entrada da diagonal de \\(D\\), que é \\(2\\). Do mesmo modo \\(A(1,2)=3\\,(1,2)\\).'],
  ['Se \\(A=PDP^{-1}\\) com \\(D=\\begin{bmatrix}2&0\\\\0&-1\\end{bmatrix}\\), então \\(A^{10}=\\)…',['\\(P\\begin{bmatrix}1024&0\\\\0&1\\end{bmatrix}P^{-1}\\)','\\(P\\begin{bmatrix}1024&0\\\\0&-1\\end{bmatrix}P^{-1}\\)','\\(\\begin{bmatrix}1024&0\\\\0&1\\end{bmatrix}\\)','\\(P\\begin{bmatrix}20&0\\\\0&-10\\end{bmatrix}P^{-1}\\)'],0,'\\(A^{10}=PD^{10}P^{-1}\\) e \\(D^{10}=\\operatorname{diag}(2^{10},(-1)^{10})=\\operatorname{diag}(1024,1)\\).']]});
 

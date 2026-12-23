@@ -58,7 +58,7 @@
     <div>
       <p class="kicker">Tema 8 · Secção 1 de 5</p>
       <h1>Matrizes simétricas e ortogonais</h1>
-      <p class="lead">Nas matrizes simétricas, os espaços próprios são perpendiculares. Nas matrizes ortogonais, \(P^{-1}=P^T\).</p>
+      <p class="lead">O que têm de especial os vetores próprios de uma matriz simétrica, e as matrizes cuja inversa se obtém sem fazer contas.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
       <div class="sec-track" data-out="sectrack"></div>
     </div>
@@ -114,7 +114,7 @@
     <div>
       <p class="kicker">Tema 8 · Secção 2 de 5</p>
       <h1>Diagonalização ortogonal</h1>
-      <p class="lead">O teorema espetral, \(A=PDP^T\), e como diagonalizar ortogonalmente: exemplos \(2\times2\) e \(3\times3\).</p>
+      <p class="lead">Juntar as duas ideias da secção anterior para diagonalizar matrizes simétricas, com exemplos \(2\times2\) e \(3\times3\).</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
       <div class="sec-track" data-out="sectrack"></div>
     </div>
@@ -323,32 +323,44 @@
 <section class="slide" data-id="fq-classif" data-title="Classificação das formas quadráticas" data-sec="Formas quadráticas">
 <div class="wrap">
   <h2>Classificação das formas quadráticas</h2>
-  <div class="cols">
-    <div>
-      <div class="box def"><span class="k">Classificação</span>Uma forma quadrática \(Q\) (e a sua matriz <span class="nw">\(A\))</span> é:
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Classificação</span>Uma forma quadrática \(Q\) (e a sua matriz <span class="nw">\(A\))</span> é:
         <ul>
           <li><b>definida positiva</b> se \(Q(x)\gt0\) para todo o \(x\neq\mathbf 0\) (taça);</li>
           <li><b>definida negativa</b> se \(Q(x)\lt0\) para todo o \(x\neq\mathbf 0\) (cúpula);</li>
           <li><b>semidefinida positiva / negativa</b> se \(Q(x)\ge0\) / \(Q(x)\le0\) para todo o \(x\) (calha);</li>
           <li><b>indefinida</b> se toma valores positivos e negativos (sela).</li>
         </ul></div>
-      <div class="box teo step"><span class="k">Teorema</span>Classifica-se pelos <b>sinais dos valores próprios</b> de <span class="nw">\(A\):</span> todos <span class="nw">\(\gt0\),</span> definida positiva; todos <span class="nw">\(\lt0\),</span> definida negativa; todos \(\ge0\) ou todos <span class="nw">\(\le0\),</span> semidefinida; de sinais contrários, indefinida.</div>
-    </div>
-    <div>
-      <div class="box ex step"><span class="k">Atalho para \(2\times2\)</span>Como \(\det(A)=\lambda_1\lambda_2\) e <span class="nw">\(\tr(A)=\lambda_1+\lambda_2\):</span>
+</div>
+<div>
+<div class="box teo step"><span class="k">Teorema</span>Classifica-se pelos <b>sinais dos valores próprios</b> de <span class="nw">\(A\):</span> todos <span class="nw">\(\gt0\),</span> definida positiva; todos <span class="nw">\(\lt0\),</span> definida negativa; todos \(\ge0\) ou todos <span class="nw">\(\le0\),</span> semidefinida; de sinais contrários, indefinida.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="fq-atalho" data-title="Atalho para matrizes 2×2" data-sec="Formas quadráticas">
+<div class="wrap">
+  <h2>Atalho para matrizes 2×2</h2>
+<div class="cols">
+<div>
+<div class="box ex"><span class="k">Atalho para \(2\times2\)</span>Como \(\det(A)=\lambda_1\lambda_2\) e <span class="nw">\(\tr(A)=\lambda_1+\lambda_2\):</span>
         <ul>
           <li><span class="nw">\(\det(A)\lt0\):</span> sinais contrários, <b>indefinida</b>;</li>
           <li><span class="nw">\(\det(A)\gt0\):</span> mesmo sinal, <b>definida</b>, positiva se \(\tr(A)\gt0\) e negativa se <span class="nw">\(\tr(A)\lt0\);</span></li>
           <li><span class="nw">\(\det(A)=0\):</span> um valor próprio nulo, <b>semidefinida</b>.</li>
         </ul></div>
-      <div class="box ex step"><span class="k">Exemplos</span>
+</div>
+<div>
+<div class="box ex step"><span class="k">Exemplos</span>
         <ul>
           <li><span class="nw">\(6x^2+4xy+3y^2\):</span> <span class="nw">\(\det(A)=14\),</span> <span class="nw">\(\tr(A)=9\),</span> <b>definida positiva</b>.</li>
           <li><span class="nw">\(x^2-6xy+5y^2\):</span> <span class="nw">\(\det(A)=-4\),</span> <b>indefinida</b>.</li>
           <li><span class="nw">\(x^2+2xy+y^2=(x+y)^2\):</span> <span class="nw">\(\det(A)=0\),</span> <span class="nw">\(\tr(A)=2\),</span> <b>semidefinida positiva</b>.</li>
         </ul></div>
-    </div>
-  </div>
+</div>
+</div>
 </div>
 </section>
 
@@ -472,9 +484,31 @@
         <p class="small">2. \(\lambda=3\) (duplo), com <span class="nw">\(E_3=L(\{(0,1,0),(1,0,1)\})\),</span> e <span class="nw">\(\lambda=-1\),</span> com <span class="nw">\(E_{-1}=L(\{(-1,0,1)\})\).</span> A base já é ortogonal: basta dividir os dois últimos vetores por <span class="nw">\(\sqrt2\).</span></p>
         <p class="small">3. a) \(\det=3\) e <span class="nw">\(\tr=-4\):</span> definida negativa. b) <span class="nw">\(\det=-8\):</span> indefinida. c) \(\det=0\) e <span class="nw">\(\tr=5\):</span> semidefinida positiva, <span class="nw">\((x+2y)^2\).</span></p></div>
       <div class="box ideia"><span class="k">Treinar</span><a data-go="aleatorio-od" href="#aleatorio-od">Diagonalização ortogonal</a>, <a data-go="fq-treino" href="#fq-treino">matriz de uma forma quadrática</a> e <a data-go="aleatorio-fq" href="#aleatorio-fq">classificação</a>.</div>
-      <div class="box ex"><span class="k">Mais exercícios</span>M. Esmeralda Sousa Dias, exercícios do capítulo 7 (pp. 463–464): 3 b) e c), 8 a), 10, 11 b) a d) e 13.</div>
-    </div>
+          </div>
   </div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">4. Diagonalizar ortogonalmente</span>Diagonalize ortogonalmente <span class="nw">\(A=\begin{bmatrix}2&0&0\\0&3&1\\0&1&3\end{bmatrix}\).</span></div>
+<div class="box erro"><span class="k">5. Matriz ortogonal</span>Mostre que \(P=\dfrac13\begin{bmatrix}2&-2&1\\1&2&2\\2&1&-2\end{bmatrix}\) é ortogonal e escreva a sua inversa.</div>
+</div>
+<div>
+<div class="box erro"><span class="k">6. Parâmetro</span>Classifique \(Q(x,y)=x^2+2kxy+4y^2\) conforme os valores de <span class="nw">\(k\).</span></div>
+<div class="box erro"><span class="k">7. Eliminar o termo cruzado</span>Escreva \(3x^2+2xy+3y^2=8\) sem termo cruzado. Que curva é?</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span><ol start="4"><li><span class="nw">\(\lambda=2\)</span> (duplo), com \((1,0,0)\) e <span class="nw">\(\frac1{\sqrt2}(0,-1,1)\),</span> e <span class="nw">\(\lambda=4\),</span> com <span class="nw">\(\frac1{\sqrt2}(0,1,1)\).</span> Estes vetores são as colunas de <span class="nw">\(P\).</span></li><li><span class="nw">\(P^TP=\Id\),</span> logo <span class="nw">\(P^{-1}=P^T=\dfrac13\begin{bmatrix}2&1&2\\-2&2&1\\1&2&-2\end{bmatrix}\).</span></li><li><span class="nw">\(\det(A)=4-k^2\)</span> e <span class="nw">\(\tr(A)=5\):</span> definida positiva se <span class="nw">\(-2\lt k\lt2\),</span> semidefinida positiva se \(k=2\) ou <span class="nw">\(k=-2\),</span> indefinida nos outros casos.</li><li>Os valores próprios são \(4\) e <span class="nw">\(2\):</span> <span class="nw">\(4X^2+2Y^2=8\),</span> ou seja, <span class="nw">\(\frac{X^2}2+\frac{Y^2}4=1\).</span> É uma elipse.</li></ol></div>
 </div>
 </section>
 
