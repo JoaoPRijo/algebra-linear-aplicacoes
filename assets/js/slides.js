@@ -374,7 +374,9 @@ W.diag={init(s){const D=$('[data-diag]',s),sv=$('svg.lig',D),qu=D.classList.cont
   function sync(){const st=document.body.classList.contains('study');L.forEach(l=>l.g.classList.toggle('on',st||!l.b.classList.contains('step')||l.b.classList.contains('on')))}
   function dr(){if(!D.offsetWidth)return;sv.setAttribute('viewBox','0 0 '+D.offsetWidth+' '+D.offsetHeight);L.forEach(({a,b,g})=>{const p=R(a),q=R(b);let d,x=q.c,y=q.y-3,an=90,lx,ly;
       if(!qu){const e=Math.sign(q.c-p.c),x0=p.c+e*p.w*.22,y0=p.y+p.h+4;x=q.c-e*q.w*.18;d='M'+x0+' '+y0+'L'+x+' '+y;an=Math.atan2(y-y0,x-x0)*180/Math.PI}
+      else if(q.y<p.y+p.h&&p.y<q.y+q.h){x=q.x-3;y=(Math.max(p.y,q.y)+Math.min(p.y+p.h,q.y+q.h))/2;an=0;d='M'+(p.x+p.w)+' '+y+'H'+x}
       else if(q.c>p.x&&q.c<p.x+p.w)d='M'+q.c+' '+(p.y+p.h)+'V'+y;
+      else if('baixo' in b.dataset)d='M'+p.c+' '+(p.y+p.h)+'V'+(p.y+p.h+q.y)/2+'H'+q.c+'V'+y;
       else{const e=q.c<p.x,x0=e?p.x:p.x+p.w,y0=p.y+p.h/2;d='M'+x0+' '+y0+'H'+q.c+'V'+y;lx=(x0+q.c)/2;ly=y0-6}
       g.innerHTML='';S('path',{class:'fio',d:d,pathLength:1},g);const h=S('path',{class:'pt',d:AH},g);arrowAt(h,x,y,an);if(b.dataset.r&&lx)T(g,lx,ly,b.dataset.r,'',{'text-anchor':'middle'})})}
   sync();dr();new MutationObserver(sync).observe(D,{attributes:true,subtree:true,attributeFilter:['class']});new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});

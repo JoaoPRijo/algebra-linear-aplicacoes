@@ -478,12 +478,16 @@ table.colp .leg .li{border-radius:0 0 10px 10px;padding-bottom:.4em}
 .diag b{color:var(--blue)}
 .quadro{position:relative;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:1.5em 1.2em;font-size:.9em;margin:.2em 0}
 .quadro [data-n]{--c:var(--blue);border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 6%,var(--surface));border-radius:10px;padding:.5em .8em;text-align:center;justify-self:center;align-self:start;position:relative}
-.quadro b{display:block}.quadro ul{text-align:left;margin:.3em 0 0}
+.quadro b{display:block}.quadro .leg b{display:inline}.quadro ul{text-align:left;margin:.3em 0 0}
 .quadro .perg{background:color-mix(in srgb,var(--c) 15%,var(--surface))}
 .quadro .mau{--c:var(--red)}.quadro .bom{--c:var(--green)}
 .quadro .q1{grid-area:1/1/2/4;max-width:36em}.quadro .q2{grid-area:2/1/3/4}.quadro .q3{grid-area:3/1/4/2}.quadro .q4{grid-area:3/3/4/4}
 .quadro .q5{grid-area:4/1/5/4}.quadro .q6{grid-area:5/1/6/2;justify-self:start}.quadro .q7{grid-area:5/3/6/4;justify-self:end}
 @media (min-width:881px){.quadro{grid-template-columns:1fr .35fr 1fr}}
+@media (min-width:881px){.quadro.fila{grid-template-columns:1fr 1.25fr 1.1fr;gap:2.6em 2.6em;margin:1em 0}
+.quadro.fila [data-n]{width:100%;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.quadro.fila [data-n] mjx-container[display="true"]{margin:.4em 0}
+.quadro.fila .r1{grid-area:1/1}.quadro.fila .r2{grid-area:1/2}.quadro.fila .r3{grid-area:1/3}.quadro.fila .r4{grid-area:2/2}.quadro.fila .r5{grid-area:2/3}.quadro.fila .r6{grid-area:3/2}.quadro.fila .r7{grid-area:3/3}.quadro.fila .leg{grid-area:2/1/4/2;align-self:center}}
 @media (max-width:880px){.quadro{grid-template-columns:minmax(0,1fr);gap:.6em}.quadro .lig{display:none}.quadro [data-n][data-n]{grid-area:auto;justify-self:stretch}.quadro [data-r]::before{content:attr(data-r);position:absolute;left:.5em;top:-.75em;background:var(--blue);color:var(--surface);font-size:.75em;font-weight:600;border-radius:999px;padding:.05em .7em}}
 @media (prefers-reduced-motion: reduce){.lig .on .fio,.lig .on .pt,.lig .on text{transition:none}}
 /* sequência de cinco caixas ligadas por setas */
@@ -492,3 +496,6 @@ table.colp .leg .li{border-radius:0 0 10px 10px;padding-bottom:.4em}
 .linha5 i{position:absolute;top:-.85em;left:50%;transform:translateX(-50%);width:1.7em;height:1.7em;line-height:1.7em;border-radius:50%;background:var(--blue);color:var(--surface);font-style:normal;font-weight:600}
 .linha5>div+div::before{content:"→";position:absolute;left:-1.3em;top:50%;transform:translateY(-50%);color:var(--blue);font-weight:700;font-size:1.1em}
 @media (max-width:880px){.linha5{grid-template-columns:minmax(0,1fr);max-width:22em;margin-inline:auto}.linha5>div+div::before{content:"↓";left:50%;top:-2.1em;transform:translateX(1.1em)}}
+@media (max-width:880px){.quadro.fila .r4{order:1}.quadro.fila .r6{order:2}.quadro.fila .r5{order:3}.quadro.fila .r7{order:4}.quadro.fila .leg{order:5}}
+/* alíneas de um enunciado: cada uma passa inteira para a linha seguinte */
+.alineas{display:flex;flex-wrap:wrap;gap:.25em 2em;margin:.4em 0 0}
