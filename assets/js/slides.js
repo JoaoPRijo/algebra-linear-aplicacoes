@@ -79,9 +79,10 @@ function encolher(m,pw){const sv=m.firstElementChild;if(m._fs===undefined)m._fs=
   const w=sv.getBoundingClientRect().width;if(w<=pw+1)return false;const r=pw/w;if(r<.7)return true;
   m.style.fontSize=(.985*r*parseFloat(getComputedStyle(m).fontSize)/parseFloat(getComputedStyle(m.parentElement).fontSize)).toFixed(3)+'em';return false}
 function fixWide(root){juntarVisto(root);
-  $$('mjx-container',root).forEach(m=>{if(m.getAttribute('display')==='true'){encolher(m,m.clientWidth);return}
+  $$('mjx-container',root).forEach(m=>{if(m.getAttribute('display')==='true'){m.classList.remove('wide');m.classList.toggle('wide',encolher(m,m.clientWidth));return}
     let p=m.parentElement;while(p&&getComputedStyle(p).display==='inline')p=p.parentElement;if(!p)return;const c=getComputedStyle(p);
     m.classList.remove('wide');m.classList.toggle('wide',encolher(m,p.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)))});
+  $$('.cad>span',root).forEach(e=>{e.classList.remove('larga');e.classList.toggle('larga',e.scrollWidth>e.clientWidth+1)});
   /* grupos sem quebra que não cabem na linha: deixam de estar presos */
   $$('.nw',root).forEach(n=>{n.style.whiteSpace='';let p=n.parentElement;while(p&&getComputedStyle(p).display==='inline')p=p.parentElement;if(p&&p.clientWidth&&n.getBoundingClientRect().right>p.getBoundingClientRect().right+1)n.style.whiteSpace='normal'})}
 function typeset(els){mjQ=mjQ.then(mjReady).then(()=>{if(window.MathJax&&MathJax.typesetPromise)return MathJax.typesetPromise(els)}).then(()=>{(els||[document]).forEach(e=>fixWide(e))}).catch(e=>console.warn('MathJax',e));return mjQ}
@@ -129,7 +130,7 @@ const idxOf=id=>slides.findIndex(s=>s.dataset.id===id);
 function buildSecs(){const secs=slides.filter(s=>s.classList.contains('secao'));
   secs.forEach((s,k)=>{const i0=slides.indexOf(s);let h='';
     for(let i=i0+1;i<slides.length&&!slides[i].classList.contains('secao');i++){const t=slides[i],tt=t.dataset.title||'';
-      const mx=/^Exercício de (exame|avaliação)/.exec(tt),tg=mx?'<i class="tg exame">'+mx[1]+'</i>':/^(Exercício aleatório|Treino|Perguntas rápidas|Escolha múltipla)/.test(tt)?'<i class="tg">treino</i>':'';
+      const tg=/^(Exercício (aleatório|interativo)|Perguntas rápidas)/.test(tt)?'<i class="tg">exercício</i>':'';
       h+='<li data-go="'+t.dataset.id+'"><span>'+(i+1)+'</span><b>'+tt+'</b>'+tg+'</li>'}
     const nu=$('.sec-num',s),kk=$('.kicker',s);if(nu)nu.textContent=numSec(k);if(kk)kk.textContent='Tema '+TEMA+' · Secção '+(k+1)+' de '+secs.length;
     const l=$('[data-out=seclist]',s);if(l)l.innerHTML=h;
@@ -543,7 +544,8 @@ const varsN=m=>m<=4?['x','y','z','w'].slice(0,m):[...Array(m)].map((_,i)=>'x_{'+
 /* combinação linear de símbolos: [2,-1,0],[x,y,z] → 2x-y */
 function lcT(c,v){let s='';c.forEach((a,i)=>{a=toQ(a);if(qz(a))return;const b=a.n<0?qn(a):a,co=v[i]===''?qT(b):(qeq(b,Q(1))?'':qT(b));s+=(a.n<0?'-':(s?'+':''))+co+v[i]});return s||'0'}
 const eqT=(r,v)=>lcT(r.slice(0,-1),v)+'='+qT(r[r.length-1]);
-const sisT=(M,v)=>'\\begin{cases}'+M.map(r=>eqT(r,v)).join('\\\\')+'\\end{cases}';
+/* sistema com as incógnitas alinhadas em coluna, sempre pela mesma ordem */
+const sisT=(M,v)=>{const m=v.length;return'\\left\\{\\begin{alignedat}{'+(m+1)+'}'+M.map(r=>{let p=true;const c=r.slice(0,m).map((a,i)=>{a=toQ(a);if(qz(a))return i?'&&':'';const b=a.n<0?qn(a):a,t=(qeq(b,Q(1))?'':qT(b))+v[i],s=a.n<0?'-':p?'':'+';p=false;return i?'&{}'+s+'{}&'+t:s+t});return c.join('')+(p?'0':'')+'&{}={}&'+qT(r[m])}).join('\\\\')+'\\end{alignedat}\\right.'};
 /* solução geral de [R|b] em escada reduzida, com mc incógnitas */
 function solGer(R,piv,mc,v){v=v||varsN(mc);const free=[...Array(mc).keys()].filter(j=>piv.indexOf(j)<0),b=k=>R[k].length>mc?R[k][mc]:Q(0);
   const eqs=piv.map((c,k)=>v[c]+'='+lcT([b(k)].concat(free.map(f=>qn(R[k][f]))),[''].concat(free.map(f=>v[f]))));

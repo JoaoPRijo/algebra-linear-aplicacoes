@@ -112,9 +112,10 @@ input[type=range]{accent-color:var(--teal);width:min(260px,52vw)}
 .reg.on{opacity:1}
 
 /* matemática */
-mjx-container[display="true"]{margin:.45em 0!important;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.1em 0}
+mjx-container[display="true"]{margin:.45em 0!important;max-width:100%;padding:.1em 0}
 mjx-container{color:inherit}
-mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.2em 0;padding:.1em 0}
+/* só as fórmulas que não cabem deslizam; as outras não têm overflow, para nunca aparecerem cortadas em cima */
+mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.1em 0;padding:.5em 0}
 .pp,.pp *{fill:var(--accent);stroke:var(--accent)}
 .tl,.tl *{fill:var(--teal);stroke:var(--teal)}
 .gr,.gr *{fill:var(--green);stroke:var(--green)}
@@ -349,7 +350,8 @@ button.on mjx-container g.kv,button.on mjx-container g.kv *,button.on mjx-contai
 
 /* cadeias de matrizes que mudam de linha antes das setas */
 .cad{display:flex;flex-wrap:wrap;gap:.35em .35em;align-items:center;margin:.2em 0}
-.cad>span{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.12em 0}
+.cad>span{max-width:100%;padding:.12em 0}
+.cad>span.larga{overflow-x:auto;overflow-y:hidden;padding:.5em 0}
 .xsteps .cad{font-size:.94em}
 
 /* ---------- ligações entre temas, numeração das secções e diapositivo final ---------- */
