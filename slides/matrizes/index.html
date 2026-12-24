@@ -186,7 +186,7 @@
 <div class="box def"><span class="k">Soma</span>Só se somam matrizes com a <b>mesma dimensão</b>, entrada a entrada:
 \[\begin{bmatrix}1&2&3\\4&-2&0\end{bmatrix}+\begin{bmatrix}6&1&0\\-2&2&-1\end{bmatrix}=\begin{bmatrix}7&3&3\\2&0&-1\end{bmatrix}\]</div>
 <div class="box prop step"><span class="k">Propriedades</span>
-<ul><li>\(A+B=B+A\)</li><li>\(A+(B+C)=(A+B)+C\)</li><li><span class="nw">\(A+\mathbf 0=A\),</span> em que \(\mathbf 0\) é a <b>matriz nula</b></li><li>\(A+(-A)=\mathbf 0\)</li></ul></div>
+<ul><li>\(A+B=B+A\)</li><li>\(A+(B+C)=(A+B)+C\)</li><li><span class="nw">\(A+\mathbf 0=A\),</span> em que \(\mathbf 0\) é a <b>matriz nula</b>, com todas as entradas iguais a zero</li><li>\(A+(-A)=\mathbf 0\)</li></ul></div>
 </div>
 <div>
 <div class="box def step"><span class="k">Produto por um número (escalar)</span>Multiplicam-se <b>todas</b> as entradas:
@@ -230,7 +230,7 @@
     <div class="panel sticky">
       <div class="seg" data-out="tseg"></div>
       <div class="enun" data-out="enun"></div>
-<p class="tiny muted">Simplifique a expressão antes de fazer contas com números.</p>
+<p class="tiny muted">Simplifique a expressão antes de efetuar as operações com números.</p>
     </div>
     <div>
       <div class="xsteps" data-out="steps"></div>
@@ -417,7 +417,7 @@ O número de colunas de \(A\) tem de ser igual ao número de linhas de <span cla
 </div>
 <div class="cols">
 <div class="box nota step"><span class="k">Ordem dos cálculos</span>Fixa-se uma linha de \(A\) e percorrem-se todas as colunas de <span class="nw">\(B\).</span> Só depois se passa à linha seguinte.</div>
-<div class="box ideia step"><span class="k">Verificar a dimensão primeiro</span>Antes de fazer contas, escreva as dimensões e desenhe a matriz do resultado vazia, com o número certo de linhas e colunas.</div>
+<div class="box ideia step"><span class="k">Verificar a dimensão primeiro</span>Antes de efetuar as operações, escreva as dimensões e desenhe a matriz do resultado vazia, com o número certo de linhas e colunas.</div>
 </div>
 </div>
 </section>
@@ -463,7 +463,7 @@ O número de colunas de \(A\) tem de ser igual ao número de linhas de <span cla
   <h2>O produto de matrizes não é comutativo</h2>
 <div class="cols">
 <div>
-<div class="box prop"><span class="k">Em geral, \(AB\neq BA\)</span>A ordem dos fatores importa. Há três situações em que \(AB\) e \(BA\) não são iguais: escolha uma e siga as contas.</div>
+<div class="box prop"><span class="k">Em geral, \(AB\neq BA\)</span>A ordem dos fatores importa. Há três situações em que \(AB\) e \(BA\) não são iguais: escolha uma e siga os cálculos.</div>
 </div>
 <div>
 <div class="box nota"><span class="k">Exceções</span>Há matrizes que comutam, por exemplo <span class="nw">\(A\,\Id=\Id A=A\),</span> mas são a exceção e não a regra.</div>
@@ -491,7 +491,7 @@ O número de colunas de \(A\) tem de ser igual ao número de linhas de <span cla
 <ul><li>\(A(BC)=(AB)C\)</li><li>\(A(B+C)=AB+AC\)</li><li>\((A+B)C=AC+BC\)</li><li>\(A\,\Id=A\) e \(\Id A=A\)</li><li>\(A\mathbf 0=\mathbf 0\) e \(\mathbf 0A=\mathbf 0\)</li><li>\(\alpha(AB)=(\alpha A)B=A(\alpha B)\)</li></ul></div>
 </div>
 <div>
-<div class="box nota step"><span class="k">A matriz nula</span>O símbolo \(\mathbf 0\) (zero em negrito) representa, normalmente, a matriz cujas entradas são todas iguais a zero. A sua dimensão depende do contexto.</div>
+<div class="box nota step"><span class="k">A matriz nula</span>O símbolo \(\mathbf 0\) (zero em negrito) representa, normalmente, a matriz cujas entradas são todas iguais a zero, que se chama <b>matriz nula</b>. A sua dimensão depende do contexto.</div>
 <div class="box nota step"><span class="k">A matriz identidade</span>No produto de matrizes, \(\Id\) tem o papel que o número 1 tem no produto de números: multiplicar por \(\Id\) não altera a matriz.</div>
 </div>
 </div>
@@ -771,7 +771,7 @@ Nesse caso, dizemos que \(B\) é uma matriz inversa de <span class="nw">\(A\).</
 <p class="alto step">\(\longrightarrow\left[\begin{array}{rrr|rrr}1&5&1&1&0&0\\0&-2&4&1&1&0\\0&3&-6&-1&0&1\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(2L_3+3L_2)\end{array}}\)</p>
 <p class="alto step">\(\longrightarrow\left[\begin{array}{rrr|rrr}1&5&1&1&0&0\\0&-2&4&1&1&0\\0&0&0&1&3&2\end{array}\right]\)</p>
 <p class="step">Do lado esquerdo apareceu uma linha de zeros: <span class="nw">\(\car(A)=2\lt3\).</span> A matriz \(A\) é singular, logo <b>não é invertível</b>.</p></div>
-<div class="box nota step"><span class="k">Só para saber se é invertível</span>Se o enunciado só perguntar se \(A\) é invertível, basta fazer a eliminação de Gauss em <span class="nw">\(A\),</span> sem escrever a identidade ao lado.</div>
+<div class="box nota step"><span class="k">Só para saber se é invertível</span>Se o enunciado só perguntar se \(A\) é invertível, basta fazer a eliminação de Gauss em <span class="nw">\(A\),</span> sem escrever a matriz identidade ao lado.</div>
 </div>
 </section>
 
@@ -826,7 +826,7 @@ Nesse caso, dizemos que \(B\) é uma matriz inversa de <span class="nw">\(A\).</
 <p class="step">\(B^{-1}=\begin{bmatrix}2&-1\\-1&3\end{bmatrix}\begin{bmatrix}-3&1\\4&-2\end{bmatrix}=\begin{bmatrix}-10&4\\15&-7\end{bmatrix}\)</p></div>
 </div>
 <div>
-<div class="box nota step"><span class="k">Primeiro as propriedades, depois as contas</span>Não foi preciso calcular \(A^{-1}\) nem <span class="nw">\(B\).</span> Usar as propriedades antes de fazer contas poupa trabalho e evita erros.</div>
+<div class="box nota step"><span class="k">Primeiro as propriedades, depois os cálculos</span>Não foi preciso calcular \(A^{-1}\) nem <span class="nw">\(B\).</span> Usar as propriedades antes de efetuar os cálculos poupa trabalho e evita erros.</div>
 </div>
 </div>
 </div>

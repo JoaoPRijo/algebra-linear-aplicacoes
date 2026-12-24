@@ -146,7 +146,7 @@
 <div class="wrap">
   <h2>Exemplo: diagonalização ortogonal de uma matriz \(3\times3\)</h2>
 <div class="cols c64 mid">
-<div><div class="box erro"><span class="k">Enunciado</span>Seja \(A=\begin{bmatrix}3&1&1\\1&3&1\\1&1&3\end{bmatrix}\), com valores próprios \(5\) e \(2\), \(m_a(5)=1\) e \(m_a(2)=2\) (<a data-go="espetral-3x3-contas" href="#espetral-3x3-contas">ver as contas</a>). Diagonalize \(A\) ortogonalmente.</div><div class="box ex step"><span class="k">Resolução</span><p><b>Passo 1.</b> \(E_5=L(\{(1,1,1)\})\) e \(E_2=L(\{(-1,1,0),(-1,0,1)\})\).</p><p class="step"><b>Passo 2.</b> Em \(E_2\), \((-1,1,0)\cdot(-1,0,1)=1\neq0\). Aplicamos Gram–Schmidt: \(w_1=(-1,1,0)\) e\[w_2=(-1,0,1)-\tfrac12(-1,1,0)=\big(-\tfrac12,-\tfrac12,1\big).\]Multiplicando por \(2\), \(w_2=(-1,-1,2)\).</p><p class="step"><b>Passo 3.</b> Normalizar: \(\tfrac{1}{\sqrt3}(1,1,1)\), \(\tfrac{1}{\sqrt2}(-1,1,0)\) e \(\tfrac{1}{\sqrt6}(-1,-1,2)\).</p><p class="alto step"><b>Passo 4.</b> \(P=\begin{bmatrix}\frac{1}{\sqrt3}&-\frac{1}{\sqrt2}&-\frac{1}{\sqrt6}\\[2pt]\frac{1}{\sqrt3}&\frac{1}{\sqrt2}&-\frac{1}{\sqrt6}\\[2pt]\frac{1}{\sqrt3}&0&\frac{2}{\sqrt6}\end{bmatrix}\) e \(D=\begin{bmatrix}5&0&0\\0&2&0\\0&0&2\end{bmatrix}\).</p></div></div>
+<div><div class="box erro"><span class="k">Enunciado</span>Seja \(A=\begin{bmatrix}3&1&1\\1&3&1\\1&1&3\end{bmatrix}\), com valores próprios \(5\) e \(2\), \(m_a(5)=1\) e \(m_a(2)=2\) (<a data-go="espetral-3x3-contas" href="#espetral-3x3-contas">ver os cálculos</a>). Diagonalize \(A\) ortogonalmente.</div><div class="box ex step"><span class="k">Resolução</span><p><b>Passo 1.</b> \(E_5=L(\{(1,1,1)\})\) e \(E_2=L(\{(-1,1,0),(-1,0,1)\})\).</p><p class="step"><b>Passo 2.</b> Em \(E_2\), \((-1,1,0)\cdot(-1,0,1)=1\neq0\). Aplicamos Gram–Schmidt: \(w_1=(-1,1,0)\) e\[w_2=(-1,0,1)-\tfrac12(-1,1,0)=\big(-\tfrac12,-\tfrac12,1\big).\]Multiplicando por \(2\), \(w_2=(-1,-1,2)\).</p><p class="step"><b>Passo 3.</b> Normalizar: \(\tfrac{1}{\sqrt3}(1,1,1)\), \(\tfrac{1}{\sqrt2}(-1,1,0)\) e \(\tfrac{1}{\sqrt6}(-1,-1,2)\).</p><p class="alto step"><b>Passo 4.</b> \(P=\begin{bmatrix}\frac{1}{\sqrt3}&-\frac{1}{\sqrt2}&-\frac{1}{\sqrt6}\\[2pt]\frac{1}{\sqrt3}&\frac{1}{\sqrt2}&-\frac{1}{\sqrt6}\\[2pt]\frac{1}{\sqrt3}&0&\frac{2}{\sqrt6}\end{bmatrix}\) e \(D=\begin{bmatrix}5&0&0\\0&2&0\\0&0&2\end{bmatrix}\).</p></div></div>
 <div class="panel nosw">
       <div class="stagebar" data-out="sb"></div>
       <svg class="pl" style="--plw:min(38vh,calc(100vh - 470px))" viewBox="0 0 400 400" aria-label="A reta E5 e o plano E2, perpendiculares, com Gram–Schmidt dentro do plano"></svg>
@@ -445,7 +445,7 @@
     <div>
       <p class="kicker">Tema 8 · Secção 5 de 5</p>
       <h1>Explorar em casa</h1>
-      <p class="lead">Para quem quer saber mais: demonstrações, as contas do exemplo \(3\times3\), curvas de nível, formas quadráticas em \(\R^3\), rotações e reflexões.</p>
+      <p class="lead">Para quem quer saber mais: demonstrações, os cálculos do exemplo \(3\times3\), curvas de nível, formas quadráticas em \(\R^3\), rotações e reflexões.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
       <div class="sec-track" data-out="sectrack"></div>
     </div>

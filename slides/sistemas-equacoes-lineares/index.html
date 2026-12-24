@@ -124,7 +124,7 @@
 <p>O número de equações pode ser <b>diferente</b> do número de incógnitas.</p>
 <div class="cols">
 <div>
-<div class="box ex step"><span class="k">2 equações e 4 incógnitas</span>\[\left\{\begin{alignedat}{5}x&{}+{}&2y&{}+{}&2z&{}-{}&5w&{}={}&{-3}\\2x&{}-{}&7y&{}-{}&3z&{}+{}&w&{}={}&{0}\end{alignedat}\right.\]</div><div class="box nota step"><span class="k">Por agora</span>Ficam só como exemplos, não os vamos resolver. A substituição funciona bem em sistemas pequenos, mas com muitas equações é fácil perdermo-nos. Vamos precisar de um método mais organizado.</div>
+<div class="box ex step"><span class="k">2 equações e 4 incógnitas</span>\[\left\{\begin{alignedat}{5}x&{}+{}&2y&{}+{}&2z&{}-{}&5w&{}={}&{-3}\\2x&{}-{}&7y&{}-{}&3z&{}+{}&w&{}={}&{0}\end{alignedat}\right.\]</div><div class="box nota step"><span class="k">Por agora</span>Ficam só como exemplos, não os vamos resolver. A substituição funciona bem em sistemas pequenos, mas com muitas equações é fácil perdermo-nos. Vamos precisar de um método mais eficiente.</div>
 </div>
 <div>
 <div class="box ex step"><span class="k">7 equações e 6 incógnitas</span>\[\left\{\begin{alignedat}{7}x_1&{}+{}&2x_2&{}-{}&x_3&{}+{}&x_4&{}+{}&x_5&{}-{}&2x_6&{}={}&{4}\\2x_1&{}+{}&7x_2&&&{}+{}&x_4&{}-{}&x_5&{}+{}&x_6&{}={}&{0}\\x_1&{}-{}&x_2&{}+{}&3x_3&&&{}+{}&x_5&{}-{}&x_6&{}={}&{-5}\\&&x_2&{}+{}&2x_3&{}+{}&9x_4&&&{}+{}&x_6&{}={}&{2}\\-x_1&{}+{}&2x_2&&&{}+{}&x_4&{}+{}&x_5&{}+{}&4x_6&{}={}&{-1}\\x_1&&&{}+{}&x_3&{}-{}&x_4&{}+{}&2x_5&{}+{}&x_6&{}={}&{6}\\3x_1&{}-{}&x_2&{}+{}&x_3&{}+{}&x_4&&&&&{}={}&{7}\end{alignedat}\right.\]</div>
@@ -314,7 +314,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <section class="slide" data-id="gauss-2x2" data-title="Exemplo: eliminação com 2 equações e 2 incógnitas" data-sec="Método de eliminação de Gauss">
 <div class="wrap">
   <h2>Exemplo: eliminação com 2 equações e 2 incógnitas</h2>
-<div class="box erro"><span class="k">Enunciado</span>Resolva o sistema \(x+3y=10,\ 2x+5y=18\) pelo método de eliminação de Gauss.</div>
+<div class="box erro"><span class="k">Enunciado</span><div class="linha-m"><span>Resolva o sistema pelo método de eliminação de Gauss.</span><span>\(\left\{\begin{alignedat}{3}x&{}+{}&3y&{}={}&{10}\\2x&{}+{}&5y&{}={}&{18}\end{alignedat}\right.\)</span></div></div>
 <div class="cad ops lg"><span>\(\left\{\begin{alignedat}{3}x&{}+{}&3y&{}={}&{10}\\2x&{}+{}&5y&{}={}&{18}\end{alignedat}\right.\)<span class="step">\(\op{\begin{alignedat}{1}&\phantom{(L_1)}\\&(L_2-2L_1)\end{alignedat}}\)</span></span><span class="step">\(\longrightarrow\left\{\begin{alignedat}{3}x&{}+{}&3y&{}={}&{10}\\&{}-{}&y&{}={}&{-2}\end{alignedat}\right.\)<span class="step">\(\op{\begin{alignedat}{1}&\phantom{(L_1)}\\&(-L_2)\end{alignedat}}\)</span></span><span class="step">\(\longrightarrow\left\{\begin{alignedat}{3}x&{}+{}&3y&{}={}&{10}\\&&y&{}={}&{2}\end{alignedat}\right.\)<span class="step">\(\op{\begin{alignedat}{1}&(L_1-3L_2)\\&\phantom{(L_1)}\end{alignedat}}\)</span></span><span class="step">\(\longrightarrow\left\{\begin{alignedat}{3}x&&&{}={}&{4}\\&&y&{}={}&{2}\end{alignedat}\right.\)</span></div>
 <div class="cols">
 <div class="box nota step"><span class="k">O que fizemos em cada passo</span><ol><li><span class="nw">\(L_2-2L_1\):</span> desaparece o \(x\) da 2.ª equação.</li><li><span class="nw">\(-L_2\):</span> multiplica-se a 2.ª equação por <span class="nw">\(-1\).</span></li><li><span class="nw">\(L_1-3L_2\):</span> desaparece o \(y\) da 1.ª equação.</li></ol></div>
@@ -326,7 +326,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <section class="slide" data-id="gauss-3x3" data-title="Exemplo: eliminação com 3 equações e 3 incógnitas" data-sec="Método de eliminação de Gauss">
 <div class="wrap">
   <h2>Exemplo: eliminação com 3 equações e 3 incógnitas</h2>
-<div class="box erro"><span class="k">Enunciado</span>Resolva o sistema de 3 equações e 3 incógnitas pelo método de eliminação de Gauss.</div>
+<div class="box erro"><span class="k">Enunciado</span><div class="linha-m"><span>Resolva o sistema pelo método de eliminação de Gauss.</span><span>\(\left\{\begin{alignedat}{4}x&{}+{}&y&{}+{}&2z&{}={}&{9}\\2x&{}+{}&4y&{}-{}&3z&{}={}&{1}\\3x&{}+{}&6y&{}-{}&5z&{}={}&{0}\end{alignedat}\right.\)</span></div></div>
 <div class="cad ops lg"><span>\(\left\{\begin{alignedat}{4}x&{}+{}&y&{}+{}&2z&{}={}&{9}\\2x&{}+{}&4y&{}-{}&3z&{}={}&{1}\\3x&{}+{}&6y&{}-{}&5z&{}={}&{0}\end{alignedat}\right.\)<span class="step">\(\op{\begin{alignedat}{1}&\phantom{(L_1)}\\&(L_2-2L_1)\\&(L_3-3L_1)\end{alignedat}}\)</span></span><span class="step">\(\longrightarrow\left\{\begin{alignedat}{4}x&{}+{}&y&{}+{}&2z&{}={}&{9}\\&&2y&{}-{}&7z&{}={}&{-17}\\&&3y&{}-{}&11z&{}={}&{-27}\end{alignedat}\right.\)<span class="step">\(\op{\begin{alignedat}{1}&\phantom{(L_1)}\\&\phantom{(L_1)}\\&(2L_3-3L_2)\end{alignedat}}\)</span></span><span class="step">\(\longrightarrow\left\{\begin{alignedat}{4}x&{}+{}&y&{}+{}&2z&{}={}&{9}\\&&2y&{}-{}&7z&{}={}&{-17}\\&&&{}-{}&z&{}={}&{-3}\end{alignedat}\right.\)</span></div>
 <div class="cols">
 <div class="box nota step"><span class="k">De cima para baixo</span><ol><li>Com a 1.ª equação, fazemos desaparecer o \(x\) da 2.ª e da 3.ª.</li><li>Com a 2.ª equação, fazemos desaparecer o \(y\) da 3.ª.</li></ol></div>
@@ -362,7 +362,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
   <h2>Do sistema para a matriz aumentada</h2>
 <div class="cols">
 <div>
-<div class="box ideia"><span class="k">Só os números mudam</span>Nas contas anteriores, as letras ficaram sempre na mesma posição. Para escrever menos, podemos guardar só os números numa tabela, a que chamamos <b>matriz</b>.</div><div class="box ex step"><span class="k">Exemplo</span>\[\left\{\begin{alignedat}{4}x&{}-{}&y&{}-{}&z&{}={}&{-4}\\-x&{}+{}&y&{}-{}&2z&{}={}&{-2}\\2x&{}+{}&2y&{}+{}&3z&{}={}&{6}\end{alignedat}\right.\]</div>
+<div class="box ideia"><span class="k">Só os números mudam</span>Nas operações anteriores, as letras ficaram sempre na mesma posição. Para escrever menos, podemos guardar só os números numa tabela, a que chamamos <b>matriz</b>.</div><div class="box ex step"><span class="k">Exemplo</span>\[\left\{\begin{alignedat}{4}x&{}-{}&y&{}-{}&z&{}={}&{-4}\\-x&{}+{}&y&{}-{}&2z&{}={}&{-2}\\2x&{}+{}&2y&{}+{}&3z&{}={}&{6}\end{alignedat}\right.\]</div>
 </div>
 <div>
 <div class="box def step"><span class="k">Matriz dos coeficientes</span>\[\left[\begin{array}{rrr}1&-1&-1\\-1&1&-2\\2&2&3\end{array}\right]\]</div><div class="box def step"><span class="k">Matriz aumentada</span>Junta-se a coluna dos termos independentes:\[\left[\begin{array}{rrr|r}1&-1&-1&-4\\-1&1&-2&-2\\2&2&3&6\end{array}\right]\]<span class="small">A barra que separa os coeficientes dos termos independentes é meramente indicativa.</span></div>
@@ -538,7 +538,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 </div>
 <div class="panel">
 <div style="min-height:7.6em;display:flex;align-items:center;justify-content:center"><div data-out="mat" style="font-size:1.25em"></div></div>
-<div class="ctrl"><label>Trocar <span class="nw">\(L_i\leftrightarrow L_j\):</span> <select data-in="t1" aria-label="linha"></select><select data-in="t2" aria-label="com a linha"></select></label><button class="btn" data-act="troca">Aplicar</button></div>
+<div class="ctrl"><label>Trocar: <select data-in="t1" aria-label="linha"></select> \(\leftrightarrow\) <select data-in="t2" aria-label="com a linha"></select></label><button class="btn" data-act="troca">Aplicar</button></div>
 <div class="ctrl"><label>Multiplicar: <input class="num" data-in="m1" value="1/2" aria-label="fator"> \(\times\) <select data-in="m2" aria-label="linha"></select></label><button class="btn" data-act="mult">Aplicar</button></div>
 <div class="ctrl"><label>Combinar: <input class="num" data-in="c1" value="1" aria-label="fator da linha i"> <select data-in="c2" aria-label="linha i"></select> \(+\) <input class="num" data-in="c3" value="-2" aria-label="fator da linha j"> <select data-in="c4" aria-label="linha j"></select></label><button class="btn primary" data-act="comb">Aplicar</button></div>
 <div class="ctrl"><button class="btn" data-act="undo">↶ Desfazer</button><button class="btn" data-act="hint">Dica</button><button class="btn" data-act="reset">Recomeçar</button><button class="btn" data-act="outro">↻ Novo sistema</button></div>
@@ -1340,7 +1340,7 @@ W.lab={init(s){const G=k=>$('[data-in='+k+']',s),mat=$('[data-out=mat]',s),msg=$
   $('[data-act=troca]',s).addEventListener('click',()=>{const i=+G('t1').value,j=+G('t2').value;if(i===j){msg.textContent='Escolha duas linhas diferentes.';return}const N=M.slice();N[i]=M[j];N[j]=M[i];ap('L_'+(Math.min(i,j)+1)+'\\leftrightarrow L_'+(Math.max(i,j)+1),N)});
   const co=(q,pr)=>qeq(q,Q(1))?'':qeq(q,Q(-1))?'-':qT(q);
   $('[data-act=mult]',s).addEventListener('click',()=>{const q=ler(G('m1').value),i=+G('m2').value;if(!q){msg.textContent='Escreva um número, por exemplo 3, -2 ou 1/2.';return}if(qz(q)){msg.textContent='Não se pode multiplicar uma linha por 0: perdia-se uma equação.';return}ap(co(q)+'L_'+(i+1),M.map((r,k)=>k===i?r.map(x=>qmul(q,x)):r))});
-  $('[data-act=comb]',s).addEventListener('click',()=>{const a=ler(G('c1').value),b=ler(G('c3').value),i=+G('c2').value,j=+G('c4').value;if(!a||!b){msg.textContent='Escreva dois números, por exemplo 1 e -2, ou 1/2.';return}if(i===j){msg.textContent='As duas linhas têm de ser diferentes.';return}if(qz(a)){msg.textContent='O fator da linha que muda não pode ser 0.';return}if(qz(b)){msg.textContent='Com fator 0 a outra linha não entra na conta.';return}
+  $('[data-act=comb]',s).addEventListener('click',()=>{const a=ler(G('c1').value),b=ler(G('c3').value),i=+G('c2').value,j=+G('c4').value;if(!a||!b){msg.textContent='Escreva dois números, por exemplo 1 e -2, ou 1/2.';return}if(i===j){msg.textContent='As duas linhas têm de ser diferentes.';return}if(qz(a)){msg.textContent='O fator da linha que muda não pode ser 0.';return}if(qz(b)){msg.textContent='Com o fator 0, a outra linha não é utilizada.';return}
     ap(co(a)+'L_'+(i+1)+(b.n<0?'':'+')+co(b)+'L_'+(j+1),M.map((r,k)=>k===i?r.map((x,c)=>qadd(qmul(a,x),qmul(b,M[j][c]))):r))});
   $('[data-act=undo]',s).addEventListener('click',()=>{if(H.length){M=H.pop()[0];msg.textContent='';ver()}});
   $('[data-act=reset]',s).addEventListener('click',()=>nova(M0));

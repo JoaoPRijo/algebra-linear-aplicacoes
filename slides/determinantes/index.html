@@ -203,16 +203,16 @@
 <section class="slide" data-id="linear-linha" data-title="Multilinearidade do determinante" data-sec="Propriedades">
 <div class="wrap">
   <h2>Multilinearidade do determinante</h2>
+<div class="box prop"><span class="k">Linear em cada linha</span>Escrevemos a matriz por linhas, \(v_1,\dots,v_n\). Se só a linha destacada muda e as outras ficam iguais, então
+<div class="painel-m" style="margin:.5em 0 .2em"><span class="ig">\(\det\)</span><div class="hm lin"><span class="v">\(v_1\)</span><span>\(\vdots\)</span><span class="v uw">\(\alpha\,\vn{u}+\beta\,\vm{w}\)</span><span>\(\vdots\)</span><span class="v">\(v_n\)</span></div><span class="ig">\(=\ \alpha\,\det\)</span><div class="hm lin"><span class="v">\(v_1\)</span><span>\(\vdots\)</span><span class="v u">\(\vn{u}\)</span><span>\(\vdots\)</span><span class="v">\(v_n\)</span></div><span class="ig">\(+\ \beta\,\det\)</span><div class="hm lin"><span class="v">\(v_1\)</span><span>\(\vdots\)</span><span class="v w">\(\vm{w}\)</span><span>\(\vdots\)</span><span class="v">\(v_n\)</span></div></div></div>
 <div class="cols">
-<div>
-<div class="box prop"><span class="k">Linear em cada linha</span>Se só uma linha muda e as outras ficam iguais,
-\[\det\begin{bmatrix}v_1\\\vdots\\\alpha\vn{u}+\beta\vm{w}\\\vdots\\v_n\end{bmatrix}=\alpha\det\begin{bmatrix}v_1\\\vdots\\\vn{u}\\\vdots\\v_n\end{bmatrix}+\beta\det\begin{bmatrix}v_1\\\vdots\\\vm{w}\\\vdots\\v_n\end{bmatrix}\]</div>
-</div>
 <div>
 <div class="box ex step"><span class="k">Dois casos particulares</span><p class="step">Um número que multiplica uma linha pode passar para fora:</p>
 <p class="step">\(\begin{vmatrix}3\cdot\vn{1}&3\cdot\vn{2}\\5&7\end{vmatrix}=3\begin{vmatrix}\vn{1}&\vn{2}\\5&7\end{vmatrix}\)</p>
 <p class="step">Se uma linha é uma soma, o determinante separa-se em dois:</p>
 <p class="step">\(\begin{vmatrix}\vn{1}+\vm{4}&\vn{2}+\vm{0}\\5&7\end{vmatrix}=\begin{vmatrix}\vn{1}&\vn{2}\\5&7\end{vmatrix}+\begin{vmatrix}\vm{4}&\vm{0}\\5&7\end{vmatrix}\)</p></div>
+</div>
+<div>
 <div class="box erro step"><span class="k">Atenção</span>Em geral, <span class="nw">\(\det(A+B)\neq\det(A)+\det(B)\).</span> A propriedade só se aplica a <b>uma linha de cada vez</b>. Por exemplo, \(\det(\Id_2+\Id_2)=4\) e <span class="nw">\(\det(\Id_2)+\det(\Id_2)=2\).</span></div>
 </div>
 </div>
@@ -461,18 +461,21 @@
 </div>
 </section>
 
-<section class="slide" data-id="laplace-exemplo" data-title="Exemplo: regra de Laplace passo a passo" data-sec="Cálculo de determinantes" data-w="lapex">
+<section class="slide" data-id="laplace-exemplo" data-title="Introdução à regra de Laplace" data-sec="Cálculo de determinantes" data-w="lapex">
 <div class="wrap">
-  <h2>Exemplo: regra de Laplace passo a passo</h2>
-<div class="box erro"><span class="k">Enunciado</span>Calcule o determinante da matriz \(A=\begin{bmatrix}5&8&0\\3&5&-1\\-1&-3&5\end{bmatrix}\) usando a regra de Laplace, que transforma um determinante \(3\times3\) em determinantes <span class="nw">\(2\times2\).</span></div>
+  <h2>Introdução à regra de Laplace</h2>
 <div class="cols c46">
+<div class="box def"><span class="k">Regra de Laplace</span>Permite calcular o determinante de <b>qualquer matriz quadrada</b>. Consiste em escrever o determinante de uma matriz através de determinantes de <b>matrizes mais pequenas</b>.</div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule o determinante da matriz \(A\) com a regra de Laplace. Escolha uma linha ou uma coluna:<div class="seg" data-out="lc" style="margin:.4em 0 0"></div></div>
+</div>
+<div class="cols c46 step">
 <div class="panel sticky nosw">
 <div class="painel-m gr"><span class="ig"><i>A</i> =</span><div data-out="A"></div></div>
-<div style="text-align:center"><span class="small muted">Sinais das posições</span>\[\begin{bmatrix}+&\pv{-}&+\\\pv{-}&+&\pv{-}\\+&\pv{-}&+\end{bmatrix}\]</div>
+<div style="text-align:center"><span class="small muted">Sinais das posições</span>\[\begin{bmatrix}\vm{+}&\pv{-}&\vm{+}\\\pv{-}&\vm{+}&\pv{-}\\\vm{+}&\pv{-}&\vm{+}\end{bmatrix}\]</div>
 </div>
 <div class="panel nosw">
 <div class="stagebar" data-out="sb"></div>
-<div data-out="st" style="min-height:13.5em"></div>
+<div data-out="st" style="min-height:12.4em"></div>
 <div class="ctrl"><button class="btn" data-act="prev">← Passo anterior</button><button class="btn primary" data-act="next">Passo seguinte →</button></div>
 </div>
 </div>
@@ -484,7 +487,7 @@
   <h2>Regra de Laplace</h2>
 <div class="cols">
 <div>
-<div class="box def"><span class="k">Menor</span>O <b>menor-\(i,j\)</b> de \(A\) representa-se por \(A_{ij}\) e é a matriz que se obtém de \(A\) eliminando a <b class="cn">linha \(i\)</b> e a <b class="cm">coluna \(j\)</b>.</div>
+<div class="box def"><span class="k">Menor</span>O <b>menor-\(i,j\)</b> de \(A\) representa-se por \(A_{ij}\) e é a matriz que se obtém de \(A\) eliminando a <b>linha \(i\)</b> e a <b>coluna \(j\)</b>.</div>
 <div class="box teo step"><span class="k">Regra de Laplace</span>Seja \(A\) uma matriz <span class="nw">\(n\times n\).</span> Escolhendo a linha <span class="nw">\(i\),</span>
 \[\det(A)=\sum_{j=1}^{n}(-1)^{i+j}\,a_{ij}\det(A_{ij}).\]
 Escolhendo a coluna <span class="nw">\(j\),</span>
@@ -492,7 +495,7 @@ Escolhendo a coluna <span class="nw">\(j\),</span>
 </div>
 <div>
 <div class="box prop step"><span class="k">Os sinais</span>O sinal \((-1)^{i+j}\) só depende da posição da entrada:
-\[\begin{bmatrix}+&\pv{-}&+&\pv{-}\\\pv{-}&+&\pv{-}&+\\+&\pv{-}&+&\pv{-}\\\pv{-}&+&\pv{-}&+\end{bmatrix}\]</div>
+\[\begin{bmatrix}\vm{+}&\pv{-}&\vm{+}&\pv{-}\\\pv{-}&\vm{+}&\pv{-}&\vm{+}\\\vm{+}&\pv{-}&\vm{+}&\pv{-}\\\pv{-}&\vm{+}&\pv{-}&\vm{+}\end{bmatrix}\]</div>
 <div class="box nota step"><span class="k">Escolha da linha ou da coluna</span>O resultado é o mesmo, seja qual for a escolha. Convém escolher a linha ou a coluna com <b>mais zeros</b>, porque esses termos são iguais a zero.</div>
 </div>
 </div>
@@ -507,7 +510,7 @@ Escolhendo a coluna <span class="nw">\(j\),</span>
 <div class="ctrl" style="margin:0"><div class="seg" data-out="pre"></div><button class="btn" data-act="new">↻ Nova matriz</button></div>
 <div class="painel-m gr" style="min-height:9em"><span class="ig"><i>A</i> =</span><div data-out="A"></div></div>
 <div class="seg" data-out="lc"></div>
-<p class="tiny muted">Escolha uma <b class="cn">linha</b> ou uma <b class="cm">coluna</b> e compare os cálculos.</p>
+<p class="tiny muted">Escolha uma linha ou uma coluna e compare os cálculos.</p>
 </div>
 <div>
 <div class="readout" data-out="ro" style="min-height:13em"></div>
@@ -791,7 +794,7 @@ Escolhendo a coluna <span class="nw">\(j\),</span>
 <div data-out="ct" style="min-height:4.6em;text-align:center"></div>
 <div class="ctrl"><button class="btn" data-act="prev">← Passo anterior</button><button class="btn primary" data-act="next">Passo seguinte →</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="reset">Recomeçar</button></div>
 </div>
-<div class="box nota step"><span class="k">O que está destacado</span>Primeiro calcula-se a matriz dos cofatores: em \(A\), destacam-se a <b class="cn">linha</b> e a <b class="cm">coluna</b> que se eliminam. No fim, transpõe-se: cada linha de \(C\) passa a coluna da matriz adjunta.</div>
+<div class="box nota step"><span class="k">O que está destacado</span>Em \(A\), a linha e a coluna que se <b>eliminam</b> ficam sombreadas. O elemento \(a_{ij}\) fica a <b class="gr">verde</b> se o sinal da sua posição é \(\vm{+}\) e a <b style="color:var(--red)">vermelho</b> se é \(\pv{-}\). No fim, transpõe-se: cada linha de \(C\) passa a coluna da matriz adjunta.</div>
 </div>
 </section>
 
@@ -1364,19 +1367,25 @@ W.sarrus={init(s){const svg=$('svg',s),ro=$('[data-out=ro]',s),g=S('g',{},svg);l
 function laplaceT(M,lin,i,z){const n=M.length,ts=[],ct=[];let v=0,nn=0;for(let j=0;j<n;j++){const r=lin?i:j,c=lin?j:i,x=M[r][c],sn=(r+c)%2?'\\pv{-}\\,':'+\\,',m=menor(M,r,c),d=detN(m);
     if(!x&&!z){ts.push(sn+'0');ct.push(sn+'0');continue}if(x)nn++;ts.push(sn+ppT(x)+detT(m));ct.push(sn+ppT(x)+'\\cdot '+ppT(d));v+=((r+c)%2?-1:1)*x*d}
   return{ts:ts,T:ts.join('\\;'),C:ct.join('\\;'),v:v,n:nn}}
-/* exemplo resolvido passo a passo, com a linha e a coluna eliminadas em destaque */
-W.lapex={init(s){const M=[[5,8,0],[3,5,-1],[-1,-3,5]],c=hMat($('[data-out=A]',s),M),st=$('[data-out=st]',s),mt=j=>detT(menor(M,0,j)),sg=['+','\\pv{-}','+'],T=j=>sg[j]+'\\,\\class{pp}{'+M[0][j]+'}'+mt(j),soma=n=>'\\[\\det(A)='+[0,1,2].slice(0,n).map(T).join('\\;')+(n<3?'\\;\\cdots':'')+'\\]';
-  const el=j=>'<p>Na posição \\((1,'+(j+1)+')\\) está o número \\(\\class{pp}{'+M[0][j]+'}\\) e o sinal é \\('+sg[j]+'\\).</p><p>Eliminamos a <b class="cn">1.ª linha</b> e a <b class="cm">'+(j+1)+'.ª coluna</b>. Fica o determinante \\('+mt(j)+'\\).</p>'+soma(j+1);
-  const TX=['<p><b>Escolher uma linha ou uma coluna.</b></p><p>Vamos escolher a <b class="cn">1.ª linha</b>: \\(5\\), \\(8\\) e \\(0\\).</p><p>Cada um destes números vai ser multiplicado por um determinante \\(2\\times2\\), com o sinal da sua posição.</p>',el(0),el(1),el(2),
-    '<p><b>Calcular os determinantes \\(2\\times2\\).</b></p>'+soma(3)+'\\[=5\\cdot22\\;\\pv{-}\\;8\\cdot14\\;+\\;0\\cdot(-4)\\]\\[=110-112+0=-2\\]<p class="small muted">O termo com o \\(0\\) é sempre zero. Bastava calcular dois determinantes.</p>'];
-  let k=0;const bP=$('[data-act=prev]',s),bN=$('[data-act=next]',s),sb=stageBar($('[data-out=sb]',s),['1. Linha','2. Número 5','3. Número 8','4. Número 0','5. Resultado'],i=>{k=i;bP.disabled=!i;bN.disabled=i===4;setTeX(st,TX[i]);const j=i-1;
-    c.forEach((r,p)=>r.forEach((x,q)=>x.className=i===0||i===4?(p===0?'h1':''):p===0&&q===j?'h2':p===0||q===j?'off':'h3'))});
-  bN.addEventListener('click',()=>sb.set(Math.min(4,k+1)));bP.addEventListener('click',()=>sb.set(Math.max(0,k-1)));sb.set(0)}};
+/* exemplo passo a passo pela linha ou coluna escolhida: a linha e a coluna eliminadas ficam a cinzento, a entrada tem a cor do sinal */
+W.lapex={init(s){const M=[[5,8,0],[3,5,-1],[-1,-3,5]],c=hMat($('[data-out=A]',s),M),st=$('[data-out=st]',s),barra=$('[data-out=sb]',s),bP=$('[data-act=prev]',s),bN=$('[data-act=next]',s);let lin=true,n=0,k=0,sb;
+  const pos=j=>lin?[n,j]:[j,n],par=(r,q)=>(r+q)%2===0,cor=(r,q,t)=>(par(r,q)?'\\vm{':'\\pv{')+t+'}',nome=()=>(n+1)+'.ª '+(lin?'linha':'coluna');
+  function termos(f,ate){let t='';for(let j=0;j<ate;j++){const [r,q]=pos(j),x=M[r][q],m=menor(M,r,q);t+=(j||!par(r,q)?cor(r,q,par(r,q)?'+':'-')+'\\,':'')+f(x,m,r,q)}return t}
+  const soma=a=>'\\[\\det(A)='+termos((x,m,r,q)=>cor(r,q,ppT(x))+detT(m),a)+(a<3?'\\;+\\cdots':'')+'\\]';
+  function texto(i){const z=[0,1,2].filter(j=>{const [r,q]=pos(j);return !M[r][q]}).length;
+    if(i===0)return'<p><b>Escolher uma linha ou uma coluna.</b></p><p>Escolhemos a <b>'+nome()+'</b>, com os números '+[0,1,2].map(j=>'\\('+M[pos(j)[0]][pos(j)[1]]+'\\)').join(', ').replace(/, ([^,]*)$/,' e $1')+'.</p><p>Cada um destes números vai ser multiplicado por um determinante \\(2\\times2\\), com o sinal da sua posição.</p>';
+    if(i<4){const [r,q]=pos(i-1);return'<p>Na posição \\(('+(r+1)+','+(q+1)+')\\) está o número \\('+cor(r,q,M[r][q])+'\\) e o sinal é \\('+cor(r,q,par(r,q)?'+':'-')+'\\).</p><p>Eliminamos a '+(r+1)+'.ª linha e a '+(q+1)+'.ª coluna. Fica o determinante \\('+detT(menor(M,r,q))+'\\).</p>'+soma(i)}
+    return'<p><b>Calcular os determinantes \\(2\\times2\\).</b></p>'+soma(3)+'\\[='+termos((x,m)=>ppT(x)+'\\cdot'+ppT(detN(m)),3)+'\\]\\[='+termos((x,m)=>ppT(x*detN(m)),3)+'='+detN(M)+'\\]<p class="small muted">'+(z?'O termo com o \\(0\\) é igual a zero: não era necessário calcular esse determinante.':'Não há zeros: foi necessário calcular os três determinantes.')+' O resultado é o mesmo com qualquer linha ou coluna.</p>'}
+  function ver(i){k=i;bP.disabled=!i;bN.disabled=i===4;setTeX(st,texto(i));const P=i>0&&i<4?pos(i-1):null;
+    c.forEach((r,p)=>r.forEach((x,q)=>x.className=P?(p===P[0]&&q===P[1]?(par(p,q)?'mais':'menos'):p===P[0]||q===P[1]?'el':''):(lin?p===n:q===n)?'h1':''))}
+  function escolhe(t){lin=t[0]==='l';n=+t[1];barra.innerHTML='';sb=stageBar(barra,['1. '+(lin?'Linha':'Coluna')].concat([0,1,2].map(j=>(j+2)+'. Número '+nf(M[pos(j)[0]][pos(j)[1]])),['5. Resultado']),ver);sb.set(0)}
+  bN.addEventListener('click',()=>sb.set(Math.min(4,k+1)));bP.addEventListener('click',()=>sb.set(Math.max(0,k-1)));
+  segBtns($('[data-out=lc]',s),[0,1,2].map(i=>['l'+i,'Linha '+(i+1)]).concat([0,1,2].map(i=>['c'+i,'Coluna '+(i+1)])),escolhe,'l0');escolhe('l0')}};
 /* escolher a linha ou a coluna, com matrizes aleatórias */
 W.laplace={init(s){const ro=$('[data-out=ro]',s),seg=$('[data-out=lc]',s);let M=[[2,0,-1],[3,4,1],[-2,5,3]],sel='l0',tp='3';
   function bt(){seg.innerHTML='';const n=M.length,o=[];for(let i=0;i<n;i++)o.push(['l'+i,'Linha '+(i+1)]);for(let i=0;i<n;i++)o.push(['c'+i,'Coluna '+(i+1)]);segBtns(seg,o,k=>{sel=k;dr()},sel)}
-  function dr(){const lin=sel[0]==='l',i=+sel[1],n=M.length;hMat($('[data-out=A]',s),M).forEach((r,p)=>r.forEach((c,q)=>{c.className=(lin?p===i:q===i)?(lin?'h1':'h3'):''}));
-    const L=laplaceT(M,lin,i,true),z=n-L.n;setTeX(ro,'<p>Pela <b class="'+(lin?'cn">':'cm">')+(i+1)+'.ª '+(lin?'linha':'coluna')+'</b>:</p><div class="cad"><span>\\(\\det(A)='+L.ts.join('\\)</span><span>\\(')+'\\)</span></div><p>\\(\\phantom{\\det(A)}='+L.C+'\\)</p><p><b>\\(\\phantom{\\det(A)}='+L.v+'\\)</b></p><p class="muted">'+(z?(z===1?'Um dos termos é zero: não era preciso calcular esse determinante.':z+' dos termos são zero: não era preciso calcular esses determinantes.'):'Não há zeros: é preciso calcular os '+n+' determinantes.')+'</p>')}
+  function dr(){const lin=sel[0]==='l',i=+sel[1],n=M.length;hMat($('[data-out=A]',s),M).forEach((r,p)=>r.forEach((c,q)=>{c.className=(lin?p===i:q===i)?'h1':''}));
+    const L=laplaceT(M,lin,i,true),z=n-L.n;setTeX(ro,'<p>Pela <b>'+(i+1)+'.ª '+(lin?'linha':'coluna')+'</b>:</p><div class="cad"><span>\\(\\det(A)='+L.ts.join('\\)</span><span>\\(')+'\\)</span></div><p>\\(\\phantom{\\det(A)}='+L.C+'\\)</p><p><b>\\(\\phantom{\\det(A)}='+L.v+'\\)</b></p><p class="muted">'+(z?(z===1?'Um dos termos é zero: não era preciso calcular esse determinante.':z+' dos termos são zero: não era preciso calcular esses determinantes.'):'Não há zeros: é preciso calcular os '+n+' determinantes.')+'</p>')}
   function nova(){const n=+tp;for(;;){M=mAl(n,n,n===3?5:3);const z=M.flat().filter(x=>!x).length,b=melhor(M)[2];if(n===3?z>=1&&z<=3&&b<3:z>=5&&z<=8&&b>=2&&b<4)break}sel='l0';bt();dr()}
   segBtns($('[data-out=pre]',s),[['3','3 × 3'],['4','4 × 4']],k=>{tp=k;nova()});$('[data-act=new]',s).addEventListener('click',nova);bt();dr()}};
 
@@ -1393,14 +1402,14 @@ W.adjex={init(s){const M=[[5,8,0],[3,5,-1],[-1,-3,5]],C=cofM(M),st=$('[data-out=
   let k=0;const bP=$('[data-act=prev]',s),bN=$('[data-act=next]',s),sb=stageBar($('[data-out=sb]',s),['1. Menores','2. Determinantes','3. Cofatores','4. Matriz dos cofatores','5. Matriz adjunta'],i=>{k=i;bP.disabled=!i;bN.disabled=i===4;setTeX(st,TX[i])});
   bN.addEventListener('click',()=>sb.set(Math.min(4,k+1)));bP.addEventListener('click',()=>sb.set(Math.max(0,k-1)));sb.set(0)}};
 /* cofator a cofator; a adjunta só aparece no fim (k = 9) */
-W.adj={init(s){const ct=$('[data-out=ct]',s),D=$('[data-out=D]',s),lD=$('[data-out=lD]',s),fase=$('[data-out=fase]',s);let M=[[1,-1,0],[2,1,2],[0,1,1]],C,a,c,k=-1;
+W.adj={init(s){const ct=$('[data-out=ct]',s),D=$('[data-out=D]',s),lD=$('[data-out=lD]',s),fase=$('[data-out=fase]',s);const sg=(p,q)=>(p+q)%2===0;let M=[[1,-1,0],[2,1,2],[0,1,1]],C,a,c,k=-1;
   function dr(){const i=Math.floor(k/3),j=k%3,m9=k===9;fase.innerHTML=k<0?'':m9?'2.ª parte: transpor a matriz dos cofatores':'1.ª parte: matriz dos cofatores ('+(k+1)+' de 9)';
-    a.forEach((r,p)=>r.forEach((x,q)=>{const on=k>=0&&!m9;x.className=on?(p===i&&q===j?'h2':p===i?'h1':q===j?'h3':''):'';x.style.opacity=on&&(p===i||q===j)?.6:1}));
-    c.forEach((r,p)=>r.forEach((x,q)=>{const v=p*3+q;x.className=m9?['h1','h2','h3'][p]:v===k?'h2':'';x.innerHTML=v<=k?nf(C[p][q]):'·'}));D.style.visibility=lD.style.visibility=m9?'':'hidden';
+    a.forEach((r,p)=>r.forEach((x,q)=>{const on=k>=0&&!m9;x.className=on?(p===i&&q===j?(sg(p,q)?'mais':'menos'):p===i||q===j?'el':''):''}));
+    c.forEach((r,p)=>r.forEach((x,q)=>{const v=p*3+q;x.className=m9?['t1','t2','t3'][p]:v===k?(sg(p,q)?'mais':'menos'):'';x.innerHTML=v<=k?nf(C[p][q]):'·'}));D.style.visibility=lD.style.visibility=m9?'':'hidden';
     $('[data-act=prev]',s).disabled=k<0;$('[data-act=next]',s).disabled=m9;if(k<0)return setTeX(ct,'Carregue em «Passo seguinte» para calcular o primeiro cofator.');
-    if(m9)return setTeX(ct,'\\(\\adj(A)=C^T\\): cada linha de \\(C\\) passa a coluna de \\(\\adj(A)\\).<br><span class="muted">Se \\(\\det(A)\\neq0\\), então \\(A^{-1}=\\frac1{\\det(A)}\\adj(A)\\). Nesta matriz, \\(\\det(A)='+detN(M)+'\\).</span>');
-    const m=menor(M,i,j),dd=detN(m),s1=(i+j)%2;setTeX(ct,'\\(C_{'+(i+1)+(j+1)+'}=(-1)^{'+(i+1)+'+'+(j+1)+'}'+detT(m)+'='+(s1?'\\pv{-}'+ppT(dd)+(dd<=0?'='+C[i][j]:''):C[i][j])+'\\)')}
-  function nova(X){M=X;C=cofM(M);k=-1;a=hMat($('[data-out=A]',s),M);c=hMat($('[data-out=C]',s),C);const e=hMat(D,trM(C));e.forEach(r=>r.forEach((x,q)=>x.className=['h1','h2','h3'][q]));c.concat(e).flat().forEach(x=>x.style.minWidth='2.4em');dr()}
+    if(m9)return setTeX(ct,'\\(\\adj(A)=C^T\\): cada linha de \\(C\\) passa a coluna de \\(\\adj(A)\\).');
+    const m=menor(M,i,j),dd=detN(m),s1=(i+j)%2;setTeX(ct,'\\(C_{'+(i+1)+(j+1)+'}='+(s1?'\\pv{':'\\vm{')+'(-1)^{'+(i+1)+'+'+(j+1)+'}}'+detT(m)+'='+(s1?'\\pv{-}'+ppT(dd)+(dd<=0?'='+C[i][j]:''):C[i][j])+'\\)')}
+  function nova(X){M=X;C=cofM(M);k=-1;a=hMat($('[data-out=A]',s),M);c=hMat($('[data-out=C]',s),C);const e=hMat(D,trM(C));e.forEach(r=>r.forEach((x,q)=>x.className=['t1','t2','t3'][q]));c.concat(e).flat().forEach(x=>x.style.minWidth='2.4em');dr()}
   $('[data-act=new]',s).addEventListener('click',()=>{let X;do X=mAl(3,3,3);while(!detN(X)||X.flat().filter(x=>!x).length>2);nova(X)});
   $('[data-act=next]',s).addEventListener('click',()=>{k=Math.min(9,k+1);dr()});$('[data-act=prev]',s).addEventListener('click',()=>{k=Math.max(-1,k-1);dr()});$('[data-act=all]',s).addEventListener('click',()=>{k=9;dr()});$('[data-act=reset]',s).addEventListener('click',()=>nova(M));nova(M)}};
 

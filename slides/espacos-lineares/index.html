@@ -44,14 +44,14 @@
       <li data-go="sec-espacos"><span><b>Espaços lineares</b><span class="small muted">Somar e multiplicar por números: <span class="nw">\(\R^n\),</span> matrizes, polinómios e funções.</span></span></li>
       <li data-go="sec-subespacos"><span><b>Subespaços</b><span class="small muted">As três condições, exemplos em <span class="nw">\(\R^2\),</span> <span class="nw">\(\R^3\),</span> matrizes, funções e polinómios.</span></span></li>
       <li data-go="sec-combinacoes"><span><b>Combinações lineares</b><span class="small muted">Combinação linear, expansão linear \(L(S)\) e passar de equações a geradores.</span></span></li>
-      <li data-go="sec-independencia"><span><b>Independência linear</b><span class="small muted">Definição, como se decide, atalhos e exemplos em <span class="nw">\(\R^3\),</span> polinómios e matrizes.</span></span></li>
+      <li data-go="sec-independencia"><span><b>Independência linear</b><span class="small muted">Definição, casos imediatos e exemplos em <span class="nw">\(\R^3\),</span> polinómios e matrizes.</span></span></li>
       <li data-go="sec-bases"><span><b>Bases, coordenadas e dimensão</b><span class="small muted">Base, coordenadas, dimensão e bases de subespaços.</span></span></li>
       <li data-go="sec-mudanca"><span><b>Mudança de base</b><span class="small muted">A matriz <span class="nw">\(P_{CB}\),</span> como se calcula e para que serve.</span></span></li>
       <li data-go="sec-associados"><span><b>Espaços associados a uma matriz</b><span class="small muted">Linhas, colunas, núcleo, característica, nulidade e teorema da dimensão.</span></span></li>
       <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
       <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Cores, soluções de um sistema e uma demonstração.</span></span></li>
     </ol>
-    <p class="antes"><b>Antes de começar:</b> quase todas as contas deste tema são sistemas. Convém dominar a <a href="../sistemas-equacoes-lineares/index.html#sec-gauss">eliminação de Gauss</a> e a <a href="../sistemas-equacoes-lineares/index.html#sec-resolver">forma de escrever a solução</a> (Tema 1), a <a href="../matrizes/index.html#sec-inversa">matriz inversa</a> (Tema 2) e saber quando é que um <a href="../determinantes/index.html#det-invertivel">determinante é zero</a> (Tema 3).</p>
+    <p class="antes"><b>Antes de começar:</b> quase todos os exercícios deste tema se resolvem com um sistema. Convém dominar a <a href="../sistemas-equacoes-lineares/index.html#sec-gauss">eliminação de Gauss</a> e a <a href="../sistemas-equacoes-lineares/index.html#sec-resolver">forma de escrever a solução</a> (Tema 1), a <a href="../matrizes/index.html#sec-inversa">matriz inversa</a> (Tema 2) e saber quando é que um <a href="../determinantes/index.html#det-invertivel">determinante é zero</a> (Tema 3).</p>
   </div>
 </div>
 </section>
@@ -86,7 +86,7 @@
 \[\begin{bmatrix}1&0\\2&-1\end{bmatrix}+\begin{bmatrix}0&3\\1&1\end{bmatrix}=\begin{bmatrix}1&3\\3&0\end{bmatrix}\]
 \[2\begin{bmatrix}1&0\\2&-1\end{bmatrix}=\begin{bmatrix}2&0\\4&-2\end{bmatrix}\]</div>
 </div>
-<div class="box ideia step"><span class="k">O que têm em comum</span>Nos três casos sabemos <b>somar</b> dois elementos e <b>multiplicar</b> um elemento por um número, e as regras das contas são as mesmas. Um conjunto com estas duas operações vai chamar-se <b>espaço linear</b>.</div>
+<div class="box ideia step"><span class="k">O que têm em comum</span>Nos três casos sabemos <b>somar</b> dois elementos e <b>multiplicar</b> um elemento por um número, e as regras destas operações são as mesmas. Um conjunto com estas duas operações vai chamar-se <b>espaço linear</b>.</div>
 </div>
 </section>
 
@@ -122,7 +122,7 @@
 <ol start="5"><li>\(\alpha(\beta u)=(\alpha\beta)u\)</li><li>\(1\,u=u\)</li><li>\((\alpha+\beta)u=\alpha u+\beta u\) e \(\alpha(u+v)=\alpha u+\alpha v\)</li></ol></div>
 </div>
 <div class="cols">
-<div class="box ideia step"><span class="k">O que é um vetor</span>As propriedades são as que já usamos nas contas com números. Um vetor é <b>qualquer objeto</b> que se possa somar e multiplicar por números com estas propriedades: uma lista de números, uma matriz, um polinómio ou uma função.</div>
+<div class="box ideia step"><span class="k">O que é um vetor</span>As propriedades são as que já usamos nas operações com números. Um vetor é <b>qualquer objeto</b> que se possa somar e multiplicar por números com estas propriedades: uma lista de números, uma matriz, um polinómio ou uma função.</div>
 <div class="box nota step"><span class="k">Consequências</span><span class="nw">\(0\,u=\mathbf 0\),</span> \(\alpha\,\mathbf 0=\mathbf 0\) e <span class="nw">\((-1)\,u=-u\).</span></div>
 </div>
 </div>
@@ -143,7 +143,7 @@
 <div class="cols">
 <div class="box ideia step"><span class="k">Representar com listas de números</span>Para somar polinómios somam-se os coeficientes, e para somar matrizes somam-se as entradas. Por isso
 \[a+bx+cx^2\ \longleftrightarrow\ (a,b,c)\qquad\begin{bmatrix}a&b\\c&d\end{bmatrix}\ \longleftrightarrow\ (a,b,c,d)\]
-e as contas em \(P_2\) e em \(M_{2\times2}\) são contas em \(\R^3\) e em <span class="nw">\(\R^4\).</span></div>
+e as operações em \(P_2\) e em \(M_{2\times2}\) correspondem às operações em \(\R^3\) e em <span class="nw">\(\R^4\).</span></div>
 <div class="box nota step"><span class="k">Justificação de «menor ou igual»</span>Os polinómios de grau exatamente \(2\) não formam um espaço linear. Por exemplo, \(x^2+1\) e \(-x^2\) têm grau \(2\), mas a sua soma é \(1\), que tem grau \(0\). Por isso, \(P_2\) contém também os polinómios de grau \(0\) e de grau \(1\).</div>
 </div>
 </div>
@@ -172,10 +172,10 @@ e as contas em \(P_2\) e em \(M_{2\times2}\) são contas em \(\R^3\) e em <span 
 <div>
 <div class="box def"><span class="k">Definição</span>Seja \(V\) um espaço linear e \(W\) um subconjunto de <span class="nw">\(V\).</span> \(W\) é um <b>subespaço linear</b> de \(V\) se:
 <ol><li>o vetor zero pertence a <span class="nw">\(W\);</span></li><li><b>fecho para a soma</b>: se <span class="nw">\(u,v\in W\),</span> então <span class="nw">\(u+v\in W\);</span></li><li><b>fecho para o produto por escalares</b>: se \(u\in W\) e <span class="nw">\(\alpha\in\R\),</span> então <span class="nw">\(\alpha u\in W\).</span></li></ol></div>
-<div class="box ideia step"><span class="k">Um subespaço é um espaço linear</span>Se somarmos vetores de \(W\) ou os multiplicarmos por números, o resultado está sempre em \(W\). As regras das contas já se sabe que são válidas, porque são válidas em \(V\). Por isso, \(W\) é também um espaço linear.</div>
+<div class="box ideia step"><span class="k">Um subespaço é um espaço linear</span>Se somarmos vetores de \(W\) ou os multiplicarmos por números, o resultado está sempre em \(W\). As regras das operações já se sabe que são válidas, porque são válidas em \(V\). Por isso, \(W\) é também um espaço linear.</div>
 </div>
 <div>
-<div class="box prop step"><span class="k">Como se verifica</span><ul><li>Verificar <b>primeiro o zero</b>: se \(\mathbf 0\notin W\), então \(W\) não é um subespaço.</li><li>Para mostrar que <b>é</b> um subespaço, verificam-se as três condições para vetores <b>quaisquer</b>, com letras.</li><li>Para mostrar que <b>não é</b>, basta <b>um exemplo</b> com números em que uma das condições falhe.</li></ul></div>
+<div class="box prop step"><span class="k">Como verificar se \(W\) é um subespaço</span><ul><li>Verificar <b>primeiro o zero</b>: se \(\mathbf 0\notin W\), então \(W\) não é um subespaço.</li><li>Para mostrar que <b>é</b> um subespaço, verificam-se as três condições para vetores <b>quaisquer</b>, com letras.</li><li>Para mostrar que <b>não é</b>, basta <b>um exemplo</b> com números em que uma das condições falhe.</li></ul></div>
 <div class="box nota step"><span class="k">Subespaços triviais</span>Qualquer espaço \(V\) tem dois subespaços: \(\{\mathbf 0\}\) e o próprio \(V\).</div>
 <div class="box erro step"><span class="k">Atenção</span>O zero pertencer a \(W\) não é suficiente para \(W\) ser um subespaço: é preciso verificar as três condições.</div>
 </div>
@@ -820,7 +820,7 @@ Com esta matriz calculam-se as coordenadas de qualquer vetor. Por exemplo, se \(
   <h2>Base e dimensão de um subespaço</h2>
 <div class="cols">
 <div>
-<div class="box prop"><span class="k">Como determinar</span><ol><li>Resolver as equações que definem o subespaço.</li><li>Escrever um vetor qualquer do subespaço só com as variáveis livres.</li><li>Separar os termos: obtém-se um vetor por cada variável livre.</li></ol>Estes vetores formam uma base do subespaço. A dimensão é o <b>número de variáveis livres</b>.</div>
+<div class="box prop"><span class="k">Como determinar uma base</span><ol><li>Resolver as equações que definem o subespaço.</li><li>Escrever um vetor qualquer do subespaço só com as variáveis livres.</li><li>Separar os termos: obtém-se um vetor por cada variável livre.</li></ol>Estes vetores formam uma base do subespaço. A dimensão é o <b>número de variáveis livres</b>.</div>
 </div>
 <div>
 <div class="box erro"><span class="k">Enunciado</span>Determine uma base e a dimensão de \(W=\{(x,y,z)\in\R^3\colon x-y-z=0\}\).</div><div class="box ex step"><span class="k">Resolução</span><p class="step"><b>Passo 1.</b> \(x=y+z\), com \(y\) e \(z\) livres.</p><p class="step"><b>Passo 2.</b> \((x,y,z)=(y+z,\ y,\ z)\)</p><p class="step"><b>Passo 3.</b> \((y+z,\ y,\ z)=y\,\vm{(1,1,0)}+z\,\vm{(1,0,1)}\)</p><p class="step">Uma base é \(\{\vm{(1,1,0)},\vm{(1,0,1)}\}\) e \(\dim(W)=2\).</p></div>
@@ -1405,7 +1405,7 @@ Object.assign(MCQS,{
   ["O subespaço de \\(\\R^3\\) gerado por \\((1,1,0)\\), \\((1,0,1)\\) e \\((2,1,1)\\) tem dimensão…", ["\\(1\\)", "\\(2\\)", "\\(3\\)", "\\(0\\)"], 1, "O terceiro é a soma dos outros dois. Os dois primeiros são independentes."]],
  ass:[
   ["\\(A\\) é uma matriz \\(4\\times6\\). O núcleo de \\(A\\) é um subespaço de…", ["\\(\\R^4\\)", "\\(\\R^6\\)", "\\(\\R^{24}\\)", "\\(M_{4\\times6}\\)"], 1, "O núcleo é formado por vetores \\(X\\) que se podem multiplicar por \\(A\\): têm \\(6\\) entradas."],
-  ["\\(A\\) é \\(5\\times7\\) e tem \\(4\\) pivots. Então \\(\\nul(A)\\) é…", ["\\(1\\)", "\\(3\\)", "\\(4\\)", "\\(2\\)"], 1, "\\(7-4=3\\). O que conta é o número de colunas."],
+  ["\\(A\\) é \\(5\\times7\\) e tem \\(4\\) pivots. Então \\(\\nul(A)\\) é…", ["\\(1\\)", "\\(3\\)", "\\(4\\)", "\\(2\\)"], 1, "\\(7-4=3\\). O que interessa é o número de colunas."],
   ["\\(A\\) é \\(5\\times7\\) e tem \\(4\\) pivots. O espaço das colunas é…", ["um subespaço de \\(\\R^5\\) com dimensão \\(4\\)", "um subespaço de \\(\\R^7\\) com dimensão \\(4\\)", "um subespaço de \\(\\R^5\\) com dimensão \\(5\\)", "igual ao espaço das linhas"], 0, "As colunas têm \\(5\\) entradas, e a dimensão é o número de pivots."],
   ["A eliminação de \\(A\\) deu \\(U\\), com pivots na 1.ª e na 2.ª colunas. Uma base de \\(\\col(A)\\) é formada…", ["pela 1.ª e pela 2.ª colunas de \\(U\\)", "pela 1.ª e pela 2.ª colunas de \\(A\\)", "pelas linhas não nulas de \\(U\\)", "pelas duas primeiras linhas de \\(A\\)"], 1, "A posição vem de \\(U\\), mas os vetores são os de \\(A\\)."],
   ["\\(AX=b\\) é possível exatamente quando…", ["\\(b\\) pertence ao núcleo de \\(A\\)", "\\(b\\) pertence ao espaço das linhas de \\(A\\)", "\\(b\\) pertence ao espaço das colunas de \\(A\\)", "\\(b=\\mathbf 0\\)"], 2, "\\(AX\\) é uma combinação linear das colunas de \\(A\\)."],
