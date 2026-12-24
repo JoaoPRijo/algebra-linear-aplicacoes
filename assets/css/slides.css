@@ -486,3 +486,9 @@ table.colp .leg .li{border-radius:0 0 10px 10px;padding-bottom:.4em}
 @media (min-width:881px){.quadro{grid-template-columns:1fr .35fr 1fr}}
 @media (max-width:880px){.quadro{grid-template-columns:minmax(0,1fr);gap:.6em}.quadro .lig{display:none}.quadro [data-n][data-n]{grid-area:auto;justify-self:stretch}.quadro [data-r]::before{content:attr(data-r);position:absolute;left:.5em;top:-.75em;background:var(--blue);color:var(--surface);font-size:.75em;font-weight:600;border-radius:999px;padding:.05em .7em}}
 @media (prefers-reduced-motion: reduce){.lig .on .fio,.lig .on .pt,.lig .on text{transition:none}}
+/* sequência de cinco caixas ligadas por setas */
+.linha5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.6em;margin:1.2em 0 .8em;font-size:.86em}
+.linha5>div{position:relative;border:1.5px solid var(--blue);background:color-mix(in srgb,var(--blue) 6%,var(--surface));border-radius:10px;padding:1em .5em .7em;text-align:center}
+.linha5 i{position:absolute;top:-.85em;left:50%;transform:translateX(-50%);width:1.7em;height:1.7em;line-height:1.7em;border-radius:50%;background:var(--blue);color:var(--surface);font-style:normal;font-weight:600}
+.linha5>div+div::before{content:"→";position:absolute;left:-1.3em;top:50%;transform:translateY(-50%);color:var(--blue);font-weight:700;font-size:1.1em}
+@media (max-width:880px){.linha5{grid-template-columns:minmax(0,1fr);max-width:22em;margin-inline:auto}.linha5>div+div::before{content:"↓";left:50%;top:-2.1em;transform:translateX(1.1em)}}
