@@ -23,7 +23,7 @@
     <div>
       <p class="kicker">Tema 6 · Licenciatura em MATD</p>
       <h1>Valores e vetores próprios</h1>
-      <p class="lead">Que direções ficam inalteradas numa transformação linear?</p>
+      <p class="lead">Que vetores não mudam de direção quando se aplica uma transformação linear?</p>
       <p class="date">João Rijo · Iscte Sintra</p>
       <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span><span><kbd>B</kbd> ecrã preto</span></p>
     </div>
@@ -42,11 +42,11 @@
   <div style="max-width:44em">
     <ol class="plan">
       <li data-go="sec-vp"><span><b>Valores e vetores próprios</b><span class="small muted">Motivação, definição, exemplos e espaços próprios.</span></span></li>
-      <li data-go="sec-pc"><span><b>Polinómio característico</b><span class="small muted">Como os encontrar: um método em dois passos, e como confirmar com o traço e o determinante.</span></span></li>
-      <li data-go="sec-diag"><span><b>Diagonalização</b><span class="small muted">Escrever uma matriz como produto de três matrizes simples.</span></span></li>
-      <li data-go="sec-aplic"><span><b>Aplicações</b><span class="small muted">Potências de matrizes, um sistema que evolui no tempo e a sucessão de Fibonacci.</span></span></li>
+      <li data-go="sec-pc"><span><b>Polinómio característico</b><span class="small muted">Como determinar os valores próprios e os espaços próprios. Traço e determinante.</span></span></li>
+      <li data-go="sec-diag"><span><b>Diagonalização</b><span class="small muted">Escrever uma matriz como \(PDP^{-1}\), com \(D\) diagonal, e saber quando é possível.</span></span></li>
+      <li data-go="sec-aplic"><span><b>Aplicações</b><span class="small muted">Potências de matrizes, uma rede de bicicletas partilhadas e a sucessão de Fibonacci.</span></span></li>
       <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
-      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">As direções que não mudam, a equação característica no plano e uma galeria de transformações.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Interpretação geométrica dos valores próprios e uma demonstração.</span></span></li>
     </ol>
     <p class="antes"><b>Antes de começar:</b> convém saber escrever a <a href="../transformacoes-lineares/index.html#matriz-canonica">matriz de uma transformação linear</a> e calcular o seu <a href="../transformacoes-lineares/index.html#nucleo">núcleo</a> (Tema 5), calcular <a href="../determinantes/index.html#sec-calculo">determinantes \(3\times3\)</a> (Tema 3) e encontrar uma <a href="../espacos-lineares/index.html#base-subespaco">base de um subespaço</a> (Tema 4).</p>
   </div>
@@ -61,7 +61,7 @@
     <div>
       <p class="kicker">Tema 6 · Secção 1 de 6</p>
       <h1>Valores e vetores próprios</h1>
-      <p class="lead">O que faz uma matriz ao plano? Há vetores que não mudam de direção? A definição, os primeiros exemplos e os espaços próprios.</p>
+      <p class="lead">Um vetor próprio de uma transformação linear é um vetor não nulo que não muda de direção: é apenas multiplicado por um número, o valor próprio.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
       <div class="sec-track" data-out="sectrack"></div>
     </div>
@@ -70,21 +70,17 @@
 </section>
 
 <!-- MOTIVAÇÃO -->
-<section class="slide" data-id="motivacao" data-title="O que faz uma matriz ao plano?" data-sec="Valores e vetores próprios" data-w="plano">
+<section class="slide" data-id="motivacao" data-title="Motivação: vetores que não mudam de direção" data-sec="Valores e vetores próprios" data-w="plano">
 <div class="wrap">
-  <h2>O que faz uma matriz ao plano?</h2>
+  <h2>Motivação: vetores que não mudam de direção</h2>
   <div class="cols c46 mid">
     <div>
-      <div class="box nota"><span class="k">Relembrar</span>Uma transformação linear \(T\colon\R^2\to\R^2\) fica definida pela <a href="../transformacoes-lineares/index.html#matriz-canonica">matriz</a> \(A\) cujas colunas são \(T(e_1)\) e \(T(e_2)\):
-        \[T(x,y)=A\begin{bmatrix}x\\y\end{bmatrix},\qquad A=\Big[\,T(e_1)\ \ T(e_2)\,\Big].\]</div>
-      <div class="box ex step"><span class="k">Experimente</span>Carregue em <b>▶ Aplicar</b> e escolha outros exemplos: as retas continuam retas e paralelas, e a origem fica no sítio.</div>
-      <div class="box ideia step"><span class="k">Pergunta</span>Arraste o vetor azul \(v\). Quase todos os vetores <b>mudam de direção</b>. Haverá vetores que não mudam de direção?</div>
-      <div class="box ex step"><span class="k">Pista</span>No <b>Exemplo</b>, experimente \(v=(1,1)\) e \(v=(1,2)\).</div>
+      <div class="box erro"><span class="k">Enunciado</span>Seja \(T\colon\R^2\to\R^2\) dada por \(T(v)=Av\), com \(A=\begin{bmatrix}1&1\\-2&4\end{bmatrix}\). Há vetores que não mudam de direção quando se aplica \(T\)?</div><div class="box ideia"><span class="k">Como explorar</span><ol><li>Arraste o vetor \(v\), a azul, e carregue em <b>▶ Aplicar</b> para ver \(Av\), a laranja.</li><li>Experimente \(v=(1,0)\), \(v=(1,1)\) e \(v=(1,2)\).</li><li>Escolha outras transformações e repita.</li></ol></div><div class="box prop step"><span class="k">O que se observa</span>Quase todos os vetores mudam de direção. Mas \(A(1,1)=(2,2)=2\,(1,1)\) e \(A(1,2)=(3,6)=3\,(1,2)\): estes vetores são apenas <b>multiplicados por um número</b>.</div>
     </div>
     <div class="panel nosw" style="--plw:min(42vh,calc(100vh - 470px))" data-cfg='{"m":[1,1,-2,4],"edit":true,"presets":"mot","noEig":true,"show":{"grid":1,"vec":1,"circ":0,"eig":0},"range":4.5,"v":[1.5,0.4],"t":0}'>
-      <svg class="pl" viewBox="0 0 400 400" aria-label="Plano com grelha deformada pela matriz"></svg>
+      <svg class="pl" viewBox="0 0 400 400" aria-label="Plano com a quadrícula deformada pela matriz"></svg>
       <div class="ctrl"><button class="btn primary" data-act="play">▶ Aplicar</button><label>\(t\) <input type="range" min="0" max="1000" value="0" data-in="t" aria-label="Interpolação"></label><span class="mtx" data-out="mtx"></span></div>
-      <div class="tog" data-out="tog"></div>
+      
       <div class="seg" data-out="pre"></div>
       <div class="readout" data-out="ro"></div>
     </div>
@@ -93,7 +89,7 @@
 </section>
 
 <!-- DEFINIÇÃO -->
-<section class="slide" data-id="definicao" data-title="Definição" data-sec="Valores e vetores próprios">
+<section class="slide" data-id="definicao" data-title="Valores e vetores próprios" data-sec="Valores e vetores próprios">
 <div class="wrap">
   <h2>Valores e vetores próprios</h2>
   <div class="cols">
@@ -101,48 +97,64 @@
       <div class="box def"><span class="k">Definição</span>Seja \(T\colon V\to V\) uma transformação linear. Se existem \(\lambda\in\R\) e um vetor <b style="color:var(--red)">\(v\neq\mathbf 0\)</b> tais que
         \[\boxed{\,T(v)=\lambda v\,}\]
         dizemos que \(\lambda\) é um <b>valor próprio</b> de \(T\) e que \(v\) é um <b>vetor próprio</b> associado a \(\lambda\). Para uma matriz quadrada \(A\): \(Av=\lambda v.\)</div>
-      <div class="box ideia step"><span class="k">Porque é que \(v\neq\mathbf 0\)?</span>\(T(\mathbf 0)=\lambda\,\mathbf 0\) para <b>qualquer</b> \(\lambda\). Se o vetor nulo contasse, todos os números seriam valores próprios.</div>
+      <div class="box ideia step"><span class="k">Porque se exige \(v\neq\mathbf 0\)</span>\(T(\mathbf 0)=\lambda\,\mathbf 0\) para <b>qualquer</b> \(\lambda\). Se aceitássemos o vetor nulo, todos os números reais seriam valores próprios.</div>
     </div>
     <div>
-      <div class="box ex step"><span class="k">No exemplo da motivação</span>\(A=\begin{bmatrix}1&1\\-2&4\end{bmatrix}\):
+      <div class="box ex step"><span class="k">Exemplo</span>Seja \(A=\begin{bmatrix}1&1\\-2&4\end{bmatrix}\).
         <ul>
           <li>\(A(1,1)=(2,2)=\class{gr}{2}\,(1,1)\): vetor próprio associado a \(\lambda=2\);</li>
           <li>\(A(1,2)=(3,6)=\class{pu}{3}\,(1,2)\): vetor próprio associado a \(\lambda=3\);</li>
           <li>\(A(1,0)=(1,-2)\), que não é múltiplo de \((1,0)\): não é vetor próprio.</li>
         </ul></div>
-      <div class="box nota step"><span class="k">Direção e sentido</span>\(T(x,y)=(2y,2x)\): \(T(1,1)=2(1,1)\) e \(T(1,-1)=(-2,2)=-2\,(1,-1)\). Com \(\lambda\lt0\) o vetor mantém a <b>direção</b>, mas troca de <b>sentido</b>.</div>
+      <div class="box nota step"><span class="k">Valores próprios negativos</span>Seja \(T(x,y)=(2y,2x)\). Então \(T(1,-1)=(-2,2)=-2\,(1,-1)\), logo \((1,-1)\) é vetor próprio associado a \(\lambda=-2\). Quando \(\lambda\lt0\), o vetor mantém a <b>direção</b>, mas muda de <b>sentido</b>.</div>
     </div>
   </div>
 </div>
 </section>
 
-<!-- ESPAÇO PRÓPRIO -->
 <section class="slide" data-id="espaco-proprio" data-title="Espaço próprio" data-sec="Valores e vetores próprios">
 <div class="wrap">
   <h2>Espaço próprio</h2>
-  <div class="cols">
-    <div>
-      <div class="box def"><span class="k">Definição</span>Se \(\lambda\) é um valor próprio de \(T\), o <b>espaço próprio</b> associado a \(\lambda\) é
-        \[E_\lambda=\{v\in V\colon T(v)=\lambda v\}.\]
-        Tem os vetores próprios associados a \(\lambda\) <b>e o vetor nulo</b>.</div>
-      <div class="box teo step"><span class="k">Proposição</span>\(E_\lambda\) é um subespaço de \(V\).</div>
-      <div class="box ideia step"><span class="k">Demonstração</span>Se \(u,v\in E_\lambda\) e \(\alpha,\beta\in\R\):
-        \[\begin{aligned}T(\alpha u+\beta v)&=\alpha T(u)+\beta T(v)\\&=\alpha\lambda u+\beta\lambda v=\lambda(\alpha u+\beta v).\end{aligned}\]</div>
-    </div>
-    <div>
-      <div class="box nota step"><span class="k">Ligação ao núcleo</span>Se \(\lambda=0\) é valor próprio, \(T(v)=0\,v=\mathbf 0\), logo
-        \[E_0=\mathcal N(T).\]
-        Os vetores próprios associados a \(0\) são os vetores não nulos do núcleo.</div>
-      <div class="box ex step"><span class="k">Exemplo</span>\(T(x,y)=(x+2y,\ x+2y)\): <span class="nw">\(T(-2,1)=(0,0)=0\cdot(-2,1)\),</span> logo \(0\) é valor próprio e \(E_0=\mathcal N(T)=L(\{(-2,1)\})\).<br>Também \(T(1,1)=(3,3)=3(1,1)\): \(3\) é outro valor próprio.</div>
-    </div>
-  </div>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>Seja \(\lambda\) um valor próprio de \(T\colon V\to V\). O <b>espaço próprio</b> associado a \(\lambda\) é\[E_\lambda=\{v\in V\colon T(v)=\lambda v\}.\]É formado pelos vetores próprios associados a \(\lambda\) <b>e pelo vetor nulo</b>.</div><div class="box teo step"><span class="k">Proposição</span>\(E_\lambda\) é um subespaço de \(V\).</div><div class="box ideia step"><span class="k">Justificação</span><ul><li class="step"><b>Zero:</b> \(T(\mathbf 0)=\mathbf 0=\lambda\,\mathbf 0\).</li><li class="step"><b>Soma:</b> se \(T(u)=\lambda u\) e \(T(v)=\lambda v\), então \(T(u+v)=\lambda u+\lambda v=\lambda(u+v)\).</li><li class="step"><b>Multiplicação por escalares:</b> se \(T(u)=\lambda u\), então \(T(\alpha u)=\alpha\lambda u=\lambda(\alpha u)\).</li></ul></div>
+</div>
+<div>
+<div class="box prop step"><span class="k">O espaço próprio de \(\lambda=0\)</span>Se \(\lambda=0\) é valor próprio de \(T\), então \(T(v)=0\,v=\mathbf 0\) e\[E_0=\mathcal N(T).\]Os vetores próprios associados a \(0\) são os vetores não nulos do <a href="../transformacoes-lineares/index.html#nucleo">núcleo</a>.</div><div class="box ex step"><span class="k">Exemplo</span>Seja \(T(x,y)=(x+2y,\ x+2y)\).<ul><li class="step">\(T(-2,1)=(0,0)=0\,(-2,1)\): \(0\) é valor próprio e \(E_0=\mathcal N(T)=L(\{(-2,1)\})\).</li><li class="step">\(T(1,1)=(3,3)=3\,(1,1)\): \(3\) também é valor próprio.</li></ul></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-vp" data-title="Exemplo: verificar se são vetores próprios" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Exemplo: verificar se são vetores próprios</h2>
+<div class="box erro"><span class="k">Enunciado</span>Seja \(A=\begin{bmatrix}1&-1&2\\4&0&4\\1&1&0\end{bmatrix}\). Verifique se os seguintes vetores são vetores próprios de \(A\) e, em caso afirmativo, indique o valor próprio.<div class="alineas"><span>a) \(u=(0,2,1)\)</span><span>b) \(v=(1,1,0)\)</span><span>c) \(w=(1,0,-1)\)</span></div></div><div class="cols3">
+<div class="box ex"><span class="k">a) \(u=(0,2,1)\)</span>\[Au=\begin{bmatrix}0-2+2\\0+0+4\\0+2+0\end{bmatrix}=\begin{bmatrix}0\\4\\2\end{bmatrix}=2\,u\]<span class="good">É vetor próprio</span>, associado a \(\lambda=2\).</div>
+<div class="box ex step"><span class="k">b) \(v=(1,1,0)\)</span>\[Av=\begin{bmatrix}1-1+0\\4+0+0\\1+1+0\end{bmatrix}=\begin{bmatrix}0\\4\\2\end{bmatrix}\]<span class="bad">Não é vetor próprio</span>, porque \((0,4,2)\) não é múltiplo de \((1,1,0)\).</div>
+<div class="box ex step"><span class="k">c) \(w=(1,0,-1)\)</span>\[Aw=\begin{bmatrix}1+0-2\\4+0-4\\1+0+0\end{bmatrix}=\begin{bmatrix}-1\\0\\1\end{bmatrix}=-1\,w\]<span class="good">É vetor próprio</span>, associado a \(\lambda=-1\).</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-parametros" data-title="Exemplo: determinar parâmetros a partir de um vetor próprio" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Exemplo: determinar parâmetros a partir de um vetor próprio</h2>
+<div class="box erro"><span class="k">Enunciado</span>Sejam \(a,b\in\R\) e \(A=\begin{bmatrix}1&2&1\\3&a&0\\1&1&b\end{bmatrix}\). Sabendo que \(v=(1,1,-1)\) é vetor próprio de \(A\), determine \(a\) e \(b\).</div><div class="cols">
+<div>
+<div class="box ex"><span class="k">Escrever a condição</span><p><b>Passo 1.</b> Calculamos \(Av\):\[Av=\begin{bmatrix}1+2-1\\3+a+0\\1+1-b\end{bmatrix}=\begin{bmatrix}2\\3+a\\2-b\end{bmatrix}\]</p><p class="step"><b>Passo 2.</b> \(v\) é vetor próprio, logo existe \(\lambda\in\R\) tal que \(Av=\lambda v\):\[\begin{cases}2=\lambda\\3+a=\lambda\\2-b=-\lambda\end{cases}\]</p></div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Resolver</span><p><b>Passo 3.</b> A 1.ª equação não tem parâmetros: \(\lambda=2\).</p><p class="step"><b>Passo 4.</b> Substituímos nas outras equações:<ul><li>\(3+a=2\), logo \(\boxed{a=-1}\);</li><li>\(2-b=-2\), logo \(\boxed{b=4}\).</li></ul></p></div><div class="box nota step"><span class="k">Verificação</span>Com \(a=-1\) e \(b=4\), \(A(1,1,-1)=(2,2,-2)=2\,(1,1,-1)\).</div>
+</div>
+</div>
 </div>
 </section>
 
 <!-- TREINO-VP -->
-<section class="slide" data-id="treino-vp" data-title="Treino: é vetor próprio?" data-sec="Valores e vetores próprios" data-w="ehvp">
+<section class="slide" data-id="treino-vp" data-title="Exercício aleatório: é vetor próprio?" data-sec="Valores e vetores próprios" data-w="ehvp">
 <div class="wrap">
-  <h2>Treino: é vetor próprio?</h2>
+  <h2>Exercício aleatório: é vetor próprio?</h2>
   <div class="cols c64">
     <div class="panel">
       <div class="seg" data-out="nseg"></div>
@@ -151,43 +163,8 @@
       <div class="fb" data-out="fb"></div>
       <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
     </div>
-    <div class="box nota"><span class="k">Como decidir</span>
-      <ol>
-        <li>Calcular \(Av\) (linha a linha).</li>
-        <li>Comparar com \(v\): existe \(\lambda\) com \(Av=\lambda v\)? Basta olhar para uma componente não nula de \(v\) para obter o candidato a \(\lambda\), e confirmar nas outras.</li>
-        <li>Se \(Av=\mathbf 0\), então \(v\) é vetor próprio com \(\lambda=0\) (e \(v\in\mathcal N(A)\)).</li>
-      </ol>
+    <div class="box nota"><span class="k">Passos</span><ol><li>Calcular \(Av\).</li><li>Verificar se existe \(\lambda\) tal que \(Av=\lambda v\). Uma entrada não nula de \(v\) dá o único valor possível para \(\lambda\), que se confirma nas outras entradas.</li><li>Se \(Av=\mathbf 0\) e \(v\neq\mathbf 0\), então \(v\) é vetor próprio associado a \(\lambda=0\).</li></ol>
     </div>
-  </div>
-</div>
-</section>
-<!-- EXAME-VP -->
-<section class="slide" data-id="exame-vp" data-title="Exercício de exame: são vetores próprios?" data-sec="Valores e vetores próprios">
-<div class="wrap">
-  <h2>Exercício de exame: são vetores próprios?</h2>
-  <div class="box erro"><span class="k">2.º Teste 2025/26, ex. 1.c)</span>Considere \(A=\begin{bmatrix}1&-1&2\\4&0&4\\1&1&0\end{bmatrix}\). Justifique se \(u=(0,2,1)\), \(v=(1,1,0)\) e \(w=(1,0,-1)\) são vetores próprios de \(A\) e, nos casos afirmativos, indique o valor próprio.</div>
-  <div class="cols3">
-    <div class="box ex step"><span class="k">\(u=(0,2,1)\)</span>\[Au=\begin{bmatrix}0-2+2\\0+0+4\\0+2+0\end{bmatrix}=\begin{bmatrix}0\\4\\2\end{bmatrix}=2\,u\]<span class="good">Vetor próprio, \(\lambda=2\).</span></div>
-    <div class="box ex step"><span class="k">\(v=(1,1,0)\)</span>\[Av=\begin{bmatrix}1-1+0\\4+0+0\\1+1+0\end{bmatrix}=\begin{bmatrix}0\\4\\2\end{bmatrix}\]<span class="bad">Não é múltiplo de \(v\)</span> (a 1.ª componente daria \(\lambda=0\), a 2.ª daria \(\lambda=4\)).</div>
-    <div class="box ex step"><span class="k">\(w=(1,0,-1)\)</span>\[Aw=\begin{bmatrix}1+0-2\\4+0-4\\1+0+0\end{bmatrix}=\begin{bmatrix}-1\\0\\1\end{bmatrix}=-1\,w\]<span class="good">Vetor próprio, \(\lambda=-1\).</span></div>
-  </div>
-  <div class="box nota step"><span class="k">No 1.º Exame ALG 2024/25 (escolha múltipla)</span>Com a mesma matriz, perguntava-se qual de \((0,2,1)\), \((-1,1,1)\), \((1,0,-1)\), \((1,1,0)\) <b>não</b> é vetor próprio. Note que \(A(-1,1,1)=(0,0,0)=0\cdot(-1,1,1)\): é vetor próprio com \(\lambda=0\). Resposta: \((1,1,0)\).</div>
-</div>
-</section>
-<!-- EXAME-PARAMETROS -->
-<section class="slide" data-id="exame-parametros" data-title="Exercício de exame: encontrar os parâmetros" data-sec="Valores e vetores próprios">
-<div class="wrap">
-  <h2>Exercício de exame: encontrar os parâmetros</h2>
-  <div class="box erro"><span class="k">2.º Exame 2025/26, ex. 2.a)</span>Sejam \(a,b\in\R\) e \(A=\begin{bmatrix}1&2&1\\3&a&0\\1&1&b\end{bmatrix}\). Sabendo que \(v=(1,1,-1)\) é vetor próprio de \(A\), determine \(a\) e \(b\).</div>
-  <div class="cols">
-    <div class="box ex"><span class="k">Resolução</span>
-      <p class="alto step">\(Av=\begin{bmatrix}1+2-1\\3+a+0\\1+1-b\end{bmatrix}=\begin{bmatrix}2\\3+a\\2-b\end{bmatrix}\)</p>
-      <p class="step">\(v\) é vetor próprio: \(Av=\lambda v=(\lambda,\lambda,-\lambda)\).</p>
-      <p class="step">1.ª componente: \(\lambda=2\). &nbsp; 2.ª: \(3+a=2\Rightarrow \boxed{a=-1}\). &nbsp; 3.ª: \(2-b=-2\Rightarrow\boxed{b=4}\).</p>
-      <p class="step small">Verificação: com \(a=-1,b=4\), \(A(1,1,-1)=(2,2,-2)=2(1,1,-1)\) ✓</p>
-    </div>
-    <div class="box ideia step"><span class="k">A estratégia</span>A componente de \(Av\) que <b>não depende dos parâmetros</b> dá logo \(\lambda\). As outras componentes dão equações lineares nos parâmetros.
-      <p class="small" style="margin-top:.5em"><b>Variante para treinar:</b> com a mesma \(A\), para que valores de \(a,b\) é \((1,0,1)\) vetor próprio? <span class="muted">(Resposta: \(A(1,0,1)=(2,3,1+b)\), e a 2.ª componente \(3\neq0\) mostra que nunca é.)</span></p></div>
   </div>
 </div>
 </section>
@@ -200,7 +177,7 @@
     <div>
       <p class="kicker">Tema 6 · Secção 2 de 6</p>
       <h1>Polinómio característico</h1>
-      <p class="lead">Como encontrar os valores próprios e os espaços próprios de uma matriz: um método em dois passos, com exemplos de exame.</p>
+      <p class="lead">Os valores próprios de uma matriz são as raízes do seu polinómio característico. Para cada valor próprio, o espaço próprio determina-se resolvendo um sistema homogéneo.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
       <div class="sec-track" data-out="sectrack"></div>
     </div>
@@ -208,111 +185,80 @@
 </div>
 </section>
 
-<!-- COMO CALCULAR -->
-<section class="slide" data-id="calcular" data-title="Como encontrar os valores próprios?" data-sec="Polinómio característico">
+<section class="slide" data-id="calcular" data-title="Equação característica" data-sec="Polinómio característico">
 <div class="wrap">
-  <h2>Como encontrar os valores próprios?</h2>
-  <p>Seja \(A\) uma matriz \(n\times n\). Queremos \(\lambda\) para os quais existe \(v\neq\mathbf 0\) com:</p>
-  <div class="big" style="text-align:center;line-height:2.2">
-    <span class="step">\(Av=\lambda v\)</span>
-    <span class="step">\(\ \Leftrightarrow\ Av-\lambda\Id v=\mathbf 0\)</span>
-    <span class="step">\(\ \Leftrightarrow\ (A-\lambda\Id)\,v=\mathbf 0\)</span><br>
-    <span class="step">\(\ \Leftrightarrow\ \mathcal N(A-\lambda\Id)\neq\{\mathbf 0\}\)</span>
-    <span class="step">\(\ \overset{\text{Tema 5}}{\Leftrightarrow}\ \) <span class="hlbox">\(\det(A-\lambda\Id)=0\)</span></span>
-  </div>
-  <div class="cols">
-    <div class="box def step"><span class="k">Definição</span>\(p(\lambda)=\det(A-\lambda\Id)\) é um polinómio de grau \(n\) em \(\lambda\), o <b>polinómio característico</b> de \(A\). A equação \(\det(A-\lambda\Id)=0\) é a <b>equação característica</b>.</div>
-    <div class="box teo step"><span class="k">Proposição</span>\(\lambda\) é valor próprio de \(A\) se e só se \(\det(A-\lambda\Id)=0\). Nesse caso \(E_\lambda=\mathcal N(A-\lambda\Id)\).</div>
-  </div>
-  <div class="cols">
-    <div class="box nota step"><span class="k">Já fizemos um!</span>No <a href="../transformacoes-lineares/index.html#invertibilidade">Tema 5</a>, a matriz \(B_k\) era exatamente \(A-k\Id\):\[B_k=\begin{bmatrix}1-k&1\\-2&4-k\end{bmatrix}=A-k\Id,\qquad A=\begin{bmatrix}1&1\\-2&4\end{bmatrix}.\]Vimos que \(\det(A-k\Id)=0\Leftrightarrow k=2\vee k=3\): são os valores próprios de \(A\).</div>
-    <div class="box nota step"><span class="k">Multiplicidade algébrica</span>Se \(p(\lambda)=\pm(\lambda-\lambda_1)^{m_1}\cdots(\lambda-\lambda_k)^{m_k}\) com os \(\lambda_i\) distintos, \(m_a(\lambda_i)=m_i\) é a <b>multiplicidade algébrica</b> (ou aritmética) de \(\lambda_i\).</div>
-  </div>
+  <h2>Equação característica</h2>
+<div class="box erro"><span class="k">Objetivo</span>Seja \(A\) uma matriz \(n\times n\). Para que valores de \(\lambda\) existe um vetor \(v\neq\mathbf 0\) tal que \(Av=\lambda v\)?</div><div class="cols">
+<div>
+<div class="box ideia"><span class="k">Dedução</span><p><b>Passo 1.</b> \(Av=\lambda v\iff Av-\lambda v=\mathbf 0\iff(A-\lambda\Id)\,v=\mathbf 0\).</p><p class="step"><b>Passo 2.</b> Existe uma solução \(v\neq\mathbf 0\) se e só se \(\mathcal N(A-\lambda\Id)\neq\{\mathbf 0\}\).</p><p class="step"><b>Passo 3.</b> Pelo <a href="../transformacoes-lineares/index.html#invertibilidade">Tema 5</a>, isto acontece se e só se \(\det(A-\lambda\Id)=0\).</p></div><div class="box teo step"><span class="k">Proposição</span>\(\lambda\) é valor próprio de \(A\) se e só se \(\boxed{\det(A-\lambda\Id)=0}\). Nesse caso, \(E_\lambda=\mathcal N(A-\lambda\Id)\).</div>
+</div>
+<div>
+<div class="box def step"><span class="k">Definição</span><ul><li>O <b>polinómio característico</b> de \(A\) é \(p(\lambda)=\det(A-\lambda\Id)\). É um polinómio de grau \(n\).</li><li>A <b>equação característica</b> de \(A\) é \(\det(A-\lambda\Id)=0\).</li></ul></div><div class="box ex step"><span class="k">Exemplo</span>Seja \(A=\begin{bmatrix}1&1\\-2&4\end{bmatrix}\). Então\[\begin{aligned}p(\lambda)&=\begin{vmatrix}1-\lambda&1\\-2&4-\lambda\end{vmatrix}\\&=(1-\lambda)(4-\lambda)+2\\&=\lambda^2-5\lambda+6=(\lambda-2)(\lambda-3).\end{aligned}\]Os valores próprios de \(A\) são \(2\) e \(3\).</div>
+</div>
+</div>
 </div>
 </section>
 
-<!-- MÉTODO -->
-<section class="slide" data-id="metodo" data-title="Método em dois passos" data-sec="Polinómio característico">
+<section class="slide" data-id="mult-algebrica" data-title="Multiplicidade algébrica" data-sec="Polinómio característico">
 <div class="wrap">
-  <h2>Método em dois passos</h2>
-  <div class="cols">
-    <div class="card" style="--c:var(--blue)"><h3>1.º passo: valores próprios</h3>
-      <ol class="small"><li>Escrever \(A-\lambda\Id\) (subtrair \(\lambda\) à diagonal).</li><li>Calcular \(p(\lambda)=\det(A-\lambda\Id)\) (Sarrus, Laplace, …).</li><li>Resolver \(p(\lambda)=0\). As soluções reais são os valores próprios; o expoente de cada fator é \(m_a\).</li></ol>
-      <p class="tiny muted">Dica: em \(3\times3\), desenvolver por Laplace numa linha ou coluna com zeros deixa muitas vezes \(p(\lambda)\) já fatorizado.</p></div>
-    <div class="card step" style="--c:var(--green)"><h3>2.º passo: espaços próprios</h3>
-      <ol class="small"><li>Para <b>cada</b> \(\lambda_i\), resolver \((A-\lambda_i\Id)v=\mathbf 0\) por eliminação de Gauss.</li><li>Escrever a solução em função das variáveis livres: os vetores que aparecem formam uma base de \(E_{\lambda_i}\).</li><li>\(\dim(E_{\lambda_i})=\) número de variáveis livres.</li></ol></div>
-  </div>
-  <div class="cols">
-    <div class="box erro step"><span class="k">Sinal de alarme</span>Se \(\lambda\) é mesmo valor próprio, o sistema \((A-\lambda\Id)v=\mathbf 0\) é sempre <b>possível e indeterminado</b>. Se só der \(v=\mathbf 0\), há um erro no 1.º passo.</div>
-    <div class="box nota step"><span class="k">Verificação</span>No fim, confirmar \(Av=\lambda v\) para os vetores encontrados. Demora 30 segundos e apanha quase todos os erros.</div>
-  </div>
+  <h2>Multiplicidade algébrica</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>A <b>multiplicidade algébrica</b> de um valor próprio \(\lambda_i\) é o expoente do fator \((\lambda-\lambda_i)\) na fatorização de \(p(\lambda)\). Representa-se por \(m_a(\lambda_i)\).</div><div class="box ex step"><span class="k">Exemplo 1</span>Se \(p(\lambda)=(\lambda-2)(\lambda-3)\), então \(m_a(2)=1\) e \(m_a(3)=1\).</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Exemplo 2</span>Se \(p(\lambda)=-(\lambda+1)(\lambda-1)^2\), os valores próprios são \(-1\) e \(1\), com \(m_a(-1)=1\) e \(m_a(1)=2\).</div><div class="box ex step"><span class="k">Exemplo 3</span>Se \(p(\lambda)=\lambda^2+1\), a equação \(p(\lambda)=0\) não tem soluções reais. A matriz não tem valores próprios reais.</div>
+</div>
+</div>
 </div>
 </section>
 
-<!-- EXEMPLO PRINCIPAL -->
-<section class="slide" data-id="exemplo" data-title="Exemplo 2×2" data-sec="Polinómio característico">
+<section class="slide" data-id="metodo" data-title="Passos para determinar valores e espaços próprios" data-sec="Polinómio característico">
 <div class="wrap">
-  <h2>Exemplo: \(T(x,y)=(x+y,\ {-2x}+4y)\)</h2>
-  <p class="small muted" style="margin-top:-.4em">A matriz da motivação: \(A=\begin{bmatrix}1&1\\-2&4\end{bmatrix}\)</p>
-  <div class="cols">
-    <div class="box ex"><span class="k">1.º passo: valores próprios</span>
-      <p class="step">\(\det(A-\lambda\Id)=\begin{vmatrix}1-\lambda&1\\-2&4-\lambda\end{vmatrix}=(1-\lambda)(4-\lambda)+2\)</p>
-      <p class="step">\(=\lambda^2-5\lambda+6=(\lambda-2)(\lambda-3)\)</p>
-      <p class="step">\(p(\lambda)=0\ \Leftrightarrow\ \boxed{\lambda_1=2}\ \vee\ \boxed{\lambda_2=3}\), ambos com \(m_a=1\).</p>
-    </div>
-    <div class="box ex"><span class="k">2.º passo: espaços próprios</span>
-      <p class="step">\(E_2\): \(\left[\begin{array}{rr|r}-1&1&0\\-2&2&0\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-2L_1)\end{array}}\longrightarrow\left[\begin{array}{rr|r}-1&1&0\\0&0&0\end{array}\right]\Rightarrow x=y\)</p>
-      <p class="step">\((x,y)=y(1,1)\), logo \(E_2=L(\{(1,1)\})\).</p>
-      <p class="step">\(E_3\): \(\left[\begin{array}{rr|r}-2&1&0\\-2&1&0\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-L_1)\end{array}}\longrightarrow\left[\begin{array}{rr|r}-2&1&0\\0&0&0\end{array}\right]\Rightarrow y=2x\)</p>
-      <p class="step">\((x,y)=x(1,2)\), logo \(E_3=L(\{(1,2)\})\).</p>
-      <p class="step small">Verificação: \(A(1,1)=(2,2)=2\,(1,1)\) ✓ <br>e \(A(1,2)=(3,6)=3\,(1,2)\) ✓</p>
-    </div>
-  </div>
+  <h2>Passos para determinar valores e espaços próprios</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">1.º passo: valores próprios</span><ol><li>Escrever \(A-\lambda\Id\), subtraindo \(\lambda\) às entradas da diagonal.</li><li>Calcular \(p(\lambda)=\det(A-\lambda\Id)\).</li><li>Resolver \(p(\lambda)=0\) e indicar a multiplicidade algébrica de cada valor próprio.</li></ol></div><div class="box nota step"><span class="k">Matrizes \(3\times3\)</span>Aplicar a <a href="../determinantes/index.html#laplace">regra de Laplace</a> a uma linha ou coluna com zeros. Muitas vezes \(p(\lambda)\) fica já fatorizado.</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">2.º passo: espaços próprios</span><ol><li>Para <b>cada</b> valor próprio \(\lambda_i\), resolver o sistema \((A-\lambda_i\Id)\,v=\mathbf 0\).</li><li>Escrever a solução em função das variáveis livres. Os vetores obtidos formam uma base de \(E_{\lambda_i}\).</li><li>\(\dim(E_{\lambda_i})\) é o número de variáveis livres.</li></ol></div><div class="box erro step"><span class="k">Atenção</span>Se \(\lambda\) é valor próprio, o sistema \((A-\lambda\Id)\,v=\mathbf 0\) é sempre <b>indeterminado</b>. Se a única solução for \(v=\mathbf 0\), há um erro no 1.º passo.</div>
+</div>
+</div><div class="box nota step"><span class="k">Verificação</span>No fim, calcular \(Av\) para os vetores obtidos e confirmar que \(Av=\lambda v\).</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo" data-title="Exemplo: valores e espaços próprios de uma matriz 2×2" data-sec="Polinómio característico">
+<div class="wrap">
+  <h2>Exemplo: valores e espaços próprios de uma matriz \(2\times2\)</h2>
+<div class="box erro"><span class="k">Enunciado</span>Seja \(T(x,y)=(x+y,\ -2x+4y)\). Determine os valores próprios de \(T\), a multiplicidade algébrica de cada um e os espaços próprios.</div><div class="cols">
+<div>
+<div class="box ex"><span class="k">Valores próprios</span><p><b>Passo 1.</b> A matriz de \(T\) é \(A=\begin{bmatrix}1&1\\-2&4\end{bmatrix}\).</p><p class="step"><b>Passo 2.</b> \[\begin{aligned}\det(A-\lambda\Id)&=\begin{vmatrix}1-\lambda&1\\-2&4-\lambda\end{vmatrix}\\&=(1-\lambda)(4-\lambda)+2\\&=\lambda^2-5\lambda+6\\&=(\lambda-2)(\lambda-3)\end{aligned}\]</p><p class="step"><b>Passo 3.</b> \(\lambda_1=2\) e \(\lambda_2=3\), com \(m_a(2)=m_a(3)=1\).</p></div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Espaço próprio \(E_2=\mathcal N(A-2\,\Id)\)</span><p class="step">\(\left[\begin{array}{rr|r}-1&1&0\\-2&2&0\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-2L_1)\end{array}}\longrightarrow\left[\begin{array}{rr|r}\pv{-1}&1&0\\0&0&0\end{array}\right]\)</p><p class="step">\(x=y\), logo \((x,y)=y\,(1,1)\) e \(E_2=L(\{(1,1)\})\).</p></div><div class="box ex step"><span class="k">Espaço próprio \(E_3=\mathcal N(A-3\,\Id)\)</span><p class="step">\(\left[\begin{array}{rr|r}-2&1&0\\-2&1&0\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-L_1)\end{array}}\longrightarrow\left[\begin{array}{rr|r}\pv{-2}&1&0\\0&0&0\end{array}\right]\)</p><p class="step">\(y=2x\), logo \((x,y)=x\,(1,2)\) e \(E_3=L(\{(1,2)\})\).</p></div>
+</div>
+</div>
 </div>
 </section>
 
 <!-- EXEMPLO: O QUE SE VÊ -->
-<section class="slide" data-id="exemplo-ver" data-title="O que se vê: as retas E₂ e E₃" data-sec="Polinómio característico" data-w="plano">
+<section class="slide" data-id="exemplo-ver" data-title="Interpretação geométrica dos espaços próprios" data-sec="Polinómio característico" data-w="plano">
 <div class="wrap">
-  <h2>O que se vê: as retas \(E_2\) e \(E_3\)</h2>
+  <h2>Interpretação geométrica dos espaços próprios</h2>
   <div class="cols c46 mid">
     <div>
-      <p>\(A=\begin{bmatrix}1&1\\-2&4\end{bmatrix}\), \(\ E_2=L(\{(1,1)\})\), \(\ E_3=L(\{(1,2)\})\).</p>
+      <div class="box erro"><span class="k">Enunciado</span>Seja \(A=\begin{bmatrix}1&1\\-2&4\end{bmatrix}\), com \(E_2=L(\{(1,1)\})\) e \(E_3=L(\{(1,2)\})\). O que acontece aos vetores de cada espaço próprio quando se aplica \(A\)?</div><p class="small muted">Arraste \(v\) para cima de uma das retas e carregue em <b>▶ Aplicar</b>.</p>
       <ul>
         <li class="step">Na reta <b style="color:var(--green)">\(E_2\)</b> os vetores são <b>multiplicados por 2</b>.</li>
         <li class="step">Na reta <b style="color:var(--purple)">\(E_3\)</b> os vetores são <b>multiplicados por 3</b>.</li>
         <li class="step">Os restantes vetores mudam de direção.</li>
       </ul>
-      <p class="small muted step">Arraste \(v\) para cima de uma das retas (o vetor “cola-se” a elas) e carregue em <b>▶ Aplicar</b>.</p>
     </div>
     <div class="panel nosw" style="--plw:46vh" data-cfg='{"m":[1,1,-2,4],"edit":false,"presets":false,"show":{"grid":1,"vec":1,"circ":0,"eig":1},"range":4.5,"v":[-0.6,0.5],"t":0}'>
       <svg class="pl" viewBox="0 0 400 400" aria-label="Retas próprias da matriz do exemplo"></svg>
       <div class="ctrl"><button class="btn primary" data-act="play">▶ Aplicar</button><label>\(t\) <input type="range" min="0" max="1000" value="0" data-in="t" aria-label="Interpolação"></label></div>
       <div class="tog" data-out="tog"></div>
       <div class="readout" data-out="ro"></div>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- EXEMPLO2 -->
-<section class="slide" data-id="exemplo2" data-title="Exercício de exame: valores e espaços próprios" data-sec="Polinómio característico">
-<div class="wrap">
-  <h2>Exercício de exame: valores e espaços próprios</h2>
-  <div class="box erro"><span class="k">1.º Exame ALG 2024/25</span>\(T(x,y)=(3x+6y,\ x+2y)\) tem matriz <span class="nw">\(A=\begin{bmatrix}3&6\\1&2\end{bmatrix}\).</span> Determine os valores próprios de \(A\), a multiplicidade algébrica de cada um e os espaços próprios. <span class="small muted">(As alíneas anteriores estão no <a href="../transformacoes-lineares/index.html#exame-invertivel">Tema 5</a>.)</span></div>
-  <div class="cols">
-    <div class="box ex"><span class="k">1.º passo: valores próprios</span>
-      <p class="step">\(\det(A-\lambda\Id)=\begin{vmatrix}3-\lambda&6\\1&2-\lambda\end{vmatrix}=(3-\lambda)(2-\lambda)-6\)</p>
-      <p class="step">\(=\lambda^2-5\lambda+6-6=\lambda^2-5\lambda=\lambda(\lambda-5)\)</p>
-      <p class="step">\(p(\lambda)=0\ \Leftrightarrow\ \boxed{\lambda_1=0}\ \vee\ \boxed{\lambda_2=5}\), ambos com \(m_a=1\).</p>
-      <div class="box nota step" style="margin:.4em 0 0"><span class="k">Ligação ao núcleo</span>\(\lambda=0\) é valor próprio, logo \(\mathcal N(T)=E_0\neq\{\mathbf 0\}\) e \(T\) <b>não é invertível</b> (de facto \(\det(A)=0\)).</div>
-    </div>
-    <div class="box ex"><span class="k">2.º passo: espaços próprios</span>
-      <p class="step">\(E_0\): \(\left[\begin{array}{rr|r}3&6&0\\1&2&0\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(3L_2-L_1)\end{array}}\longrightarrow\left[\begin{array}{rr|r}3&6&0\\0&0&0\end{array}\right]\Rightarrow x=-2y\)</p>
-      <p class="step">\((x,y)=y(-2,1)\), logo \(E_0=L(\{(-2,1)\})\).</p>
-      <p class="step">\(E_5\): \(\left[\begin{array}{rr|r}-2&6&0\\1&-3&0\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(2L_2+L_1)\end{array}}\longrightarrow\left[\begin{array}{rr|r}-2&6&0\\0&0&0\end{array}\right]\Rightarrow x=3y\)</p>
-      <p class="step">\((x,y)=y(3,1)\), logo \(E_5=L(\{(3,1)\})\).</p>
-      <p class="step small">Verificação: \(A(-2,1)=(0,0)=0\cdot(-2,1)\) ✓ e \(A(3,1)=(15,5)=5\,(3,1)\) ✓</p>
     </div>
   </div>
 </div>
@@ -343,16 +289,16 @@
   <h2>Traço, determinante e valores próprios</h2>
   <div class="cols c46">
     <div>
-      <div class="box teo"><span class="k">Resultado</span>Se \(\lambda_1,\dots,\lambda_n\) são os valores próprios de \(A\) (<span class="nw">\(n\times n\)),</span> repetidos de acordo com a multiplicidade,
+      <div class="box teo"><span class="k">Proposição</span>Se \(\lambda_1,\dots,\lambda_n\) são os valores próprios de \(A\) (<span class="nw">\(n\times n\)),</span> repetidos de acordo com a multiplicidade,
         \[\begin{aligned}\tr(A)&=\lambda_1+\lambda_2+\dots+\lambda_n,\\ \det(A)&=\lambda_1\,\lambda_2\cdots\lambda_n,\end{aligned}\]onde \(\tr(A)=a_{11}+\dots+a_{nn}\) é o <a href="../matrizes/index.html#traco">traço</a> de <span class="nw">\(A\),</span> a soma da diagonal.</div>
-      <div class="box ideia step"><span class="k">Porquê, no caso \(2\times2\)</span>Com <span class="nw">\(A=\left[\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right]\),</span> \((a-\lambda)(d-\lambda)-bc\) dá
+      <div class="box ideia step"><span class="k">Justificação no caso \(2\times2\)</span>Seja \(A=\begin{bmatrix}a&b\\c&d\end{bmatrix}\). Então \(p(\lambda)=(a-\lambda)(d-\lambda)-bc\), ou seja,
         \[\begin{aligned}\det(A-\lambda\Id)&=\lambda^2-(\tr(A))\lambda+\det(A)\\&=(\lambda-\lambda_1)(\lambda-\lambda_2)\\&=\lambda^2-(\lambda_1+\lambda_2)\lambda+\lambda_1\lambda_2.\end{aligned}\]
-        Basta comparar os coeficientes.</div>
+        Comparando os coeficientes, obtêm-se as duas igualdades.</div>
     </div>
     <div>
-    <div class="box ex step"><span class="k">Para que serve</span>Numa <span class="nw">\(2\times2\),</span> a equação é logo <span class="nw">\(\lambda^2-(\tr(A))\lambda+\det(A)=0\):</span> procuram-se dois números com essa soma e esse produto. Por exemplo, \(\begin{bmatrix}1&1\\-2&4\end{bmatrix}\) tem \(\tr(A)=5\) e <span class="nw">\(\det(A)=6\):</span> \(\lambda=2\) e <span class="nw">\(\lambda=3\).</span> Em <span class="nw">\(3\times3\),</span> serve para confirmar as contas.</div>
+    <div class="box ex step"><span class="k">Exemplo</span>\(A=\begin{bmatrix}1&1\\-2&4\end{bmatrix}\) tem \(\tr(A)=5\) e \(\det(A)=6\). Os valores próprios são dois números com soma \(5\) e produto \(6\): \(\lambda=2\) e \(\lambda=3\).</div>
     <div class="panel">
-      <div class="small muted" style="margin-bottom:.3em">Treino: valores próprios pelo traço e pelo determinante</div>
+      <div class="small muted" style="margin-bottom:.3em"><b>Exercício aleatório.</b> Use o traço e o determinante para determinar os valores próprios de \(A\).</div>
       <div class="enun" data-out="enun" style="min-height:2.8em"></div>
       <div class="xsteps" data-out="steps"></div>
       <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Nova matriz</button></div>
@@ -363,9 +309,9 @@
 </section>
 
 <!-- ESCOLHA MÚLTIPLA ALEATÓRIA -->
-<section class="slide" data-id="escolha-multipla" data-title="Treino: escolha múltipla" data-sec="Polinómio característico" data-w="mc2">
+<section class="slide" data-id="escolha-multipla" data-title="Exercício aleatório: escolha múltipla" data-sec="Polinómio característico" data-w="mc2">
 <div class="wrap">
-  <h2>Treino: escolha múltipla</h2>
+  <h2>Exercício aleatório: escolha múltipla</h2>
   <div class="cols c64">
     <div class="panel">
       <div class="seg" data-out="tseg"></div>
@@ -374,11 +320,11 @@
       <div class="fb" data-out="fb"></div>
       <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
     </div>
-    <div class="box nota"><span class="k">Quatro tipos de pergunta</span>
+    <div class="box nota"><span class="k">Tipos de pergunta</span>
       <ul class="small">
-        <li><b>Polinómio característico</b>: \(\det(A-\lambda\Id)\), cuidado com os sinais.</li>
-        <li><b>Valores próprios</b>: raízes de \(p(\lambda)\) (não são as entradas da diagonal, a não ser que \(A\) seja triangular).</li>
-        <li><b>Vetor próprio</b>: basta calcular \(Av\) e comparar com \(\lambda v\).</li>
+        <li><b>Polinómio característico</b>: calcular \(\det(A-\lambda\Id)\), com atenção aos sinais.</li>
+        <li><b>Valores próprios</b>: são as raízes de \(p(\lambda)\). Só são as entradas da diagonal se \(A\) for triangular.</li>
+        <li><b>Vetor próprio</b>: calcular \(Av\) e comparar com \(\lambda v\).</li>
         <li><b>Espaço próprio</b>: o vetor que gera \(E_\lambda\) tem de satisfazer \((A-\lambda\Id)v=\mathbf 0\).</li>
       </ul>
     </div>
@@ -408,7 +354,7 @@
     <div>
       <p class="kicker">Tema 6 · Secção 3 de 6</p>
       <h1>Diagonalização</h1>
-      <p class="lead">Escrever uma matriz à custa de uma matriz diagonal, que é muito mais fácil de usar, e saber quando é que isso é possível.</p>
+      <p class="lead">Diagonalizar uma matriz é escrevê-la na forma \(PDP^{-1}\), com \(D\) diagonal. Vamos ver como se faz e quando é possível.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
       <div class="sec-track" data-out="sectrack"></div>
     </div>
@@ -416,34 +362,27 @@
 </div>
 </section>
 
-<!-- IDEIA DA DIAGONALIZAÇÃO -->
 <section class="slide" data-id="ideia-diag" data-title="A ideia da diagonalização" data-sec="Diagonalização">
 <div class="wrap">
   <h2>A ideia da diagonalização</h2>
-  <div class="cols">
-    <div>
-      <p>No exemplo \(A=\begin{bmatrix}1&1\\-2&4\end{bmatrix}\): \(\ Av_1=2\,v_1\) e \(Av_2=3\,v_2\), com \(v_1=(1,1)\), \(v_2=(1,2)\).</p>
-      <div class="box ideia step"><span class="k">Ideia</span>Na base \(B=\{v_1,v_2\}\), formada por vetores próprios, \(T\) é muito simples: multiplica a 1.ª coordenada por \(2\) e a 2.ª por \(3\). A <a href="../transformacoes-lineares/index.html#outra-base">matriz de \(T\) nesta base</a> é <b>diagonal</b>:
-        \[T_{BB}=\begin{bmatrix}2&0\\0&3\end{bmatrix}.\]</div>
-      <div class="box nota step"><span class="k">Em geral</span>Se \(B=\{v_1,\dots,v_n\}\) é uma base de vetores próprios, \(T_{BB}\) é a matriz diagonal com os valores próprios \(\lambda_1,\dots,\lambda_n\).</div>
-    </div>
-    <div>
-      <p class="step">Juntando as igualdades \(Av_i=\lambda_iv_i\) numa só, coluna a coluna:</p>
-      <p class="alto step">\[A\underbrace{\begin{bmatrix}|&|\\v_1&v_2\\|&|\end{bmatrix}}_{P}=\begin{bmatrix}|&|\\\lambda_1v_1&\lambda_2v_2\\|&|\end{bmatrix}=\underbrace{\begin{bmatrix}|&|\\v_1&v_2\\|&|\end{bmatrix}}_{P}\underbrace{\begin{bmatrix}\lambda_1&0\\0&\lambda_2\end{bmatrix}}_{D}\]</p>
-      <p class="step" style="text-align:center">\(AP=PD\ \Leftrightarrow\ \) <span class="hlbox">\(A=PDP^{-1}\)</span> \(\ \Leftrightarrow\ P^{-1}AP=D\)</p>
-      <p class="step small">\(\begin{bmatrix}1&1\\-2&4\end{bmatrix}=\begin{bmatrix}1&1\\1&2\end{bmatrix}\begin{bmatrix}2&0\\0&3\end{bmatrix}\begin{bmatrix}2&-1\\-1&1\end{bmatrix}\)</p>
-    </div>
-  </div>
+<div class="box erro"><span class="k">Objetivo</span>Seja \(A=\begin{bmatrix}1&1\\-2&4\end{bmatrix}\), com vetores próprios \(v_1=(1,1)\) e \(v_2=(1,2)\) associados a \(\lambda_1=2\) e \(\lambda_2=3\). Relacionar \(A\) com uma matriz diagonal.</div><div class="cols">
+<div>
+<div class="box ideia"><span class="k">Juntar as duas igualdades</span><p><b>Passo 1.</b> Sabemos que \(Av_1=\lambda_1v_1\) e \(Av_2=\lambda_2v_2\).</p><p class="alto step"><b>Passo 2.</b> Escrevemos \(v_1\) e \(v_2\) nas colunas de uma matriz \(P\):\[A\underbrace{\begin{bmatrix}|&|\\v_1&v_2\\|&|\end{bmatrix}}_{P}=\begin{bmatrix}|&|\\\lambda_1v_1&\lambda_2v_2\\|&|\end{bmatrix}=\underbrace{\begin{bmatrix}|&|\\v_1&v_2\\|&|\end{bmatrix}}_{P}\underbrace{\begin{bmatrix}\lambda_1&0\\0&\lambda_2\end{bmatrix}}_{D}\]</p><p class="step"><b>Passo 3.</b> \(P\) é invertível, porque \(v_1\) e \(v_2\) são linearmente independentes:\[AP=PD\iff\boxed{A=PDP^{-1}}\]</p></div>
+</div>
+<div>
+<div class="box ex step"><span class="k">No exemplo</span>\[\underbrace{\begin{bmatrix}1&1\\-2&4\end{bmatrix}}_{A}=\underbrace{\begin{bmatrix}1&1\\1&2\end{bmatrix}}_{P}\underbrace{\begin{bmatrix}2&0\\0&3\end{bmatrix}}_{D}\underbrace{\begin{bmatrix}2&-1\\-1&1\end{bmatrix}}_{P^{-1}}\]</div><div class="box nota step"><span class="k">Interpretação</span>\(D\) é a <a href="../transformacoes-lineares/index.html#outra-base">matriz da transformação</a> na base \(B=\{v_1,v_2\}\): a 1.ª coordenada é multiplicada por \(2\) e a 2.ª por \(3\).</div>
+</div>
+</div>
 </div>
 </section>
 
 <!-- VER A = PDP^-1 -->
-<section class="slide" data-id="ver-pdp" data-title="Ver A = PDP⁻¹" data-sec="Diagonalização" data-w="pdp">
+<section class="slide" data-id="ver-pdp" data-title="Interpretação geométrica de A = PDP⁻¹" data-sec="Diagonalização" data-w="pdp">
 <div class="wrap">
-  <h2>Ver \(A=PDP^{-1}\) em três movimentos</h2>
+  <h2>Interpretação geométrica de \(A=PDP^{-1}\)</h2>
   <div class="cols c46 mid">
     <div>
-      <div data-out="fact" class="small"></div>
+      <div class="box erro"><span class="k">Objetivo</span>Aplicar \(A\) é o mesmo que aplicar \(P^{-1}\), depois \(D\) e depois \(P\). Observe o efeito de cada passo.</div><div data-out="fact" class="small"></div>
       <div class="stagebar" data-out="sb"></div>
       <div class="stagetxt" data-out="st"></div>
       <div class="ctrl"><button class="btn primary" data-act="play">▶ Passo a passo</button><button class="btn" data-act="direct">▶ \(A\) de uma vez</button><button class="btn" data-act="reset">↺</button></div>
@@ -451,7 +390,7 @@
     </div>
     <div class="panel nosw">
       <svg class="pl" viewBox="0 0 400 400" aria-label="Animação da decomposição A igual a P D P inversa"></svg>
-      <div class="lgd"><span><i style="background:var(--green)"></i>\(v_1\) e a sua imagem</span><span><i style="background:var(--purple)"></i>\(v_2\) e a sua imagem</span><span><i style="background:var(--accent);opacity:.35;height:.8em"></i>paralelogramo de \(v_1\) e \(v_2\)</span><span><i style="background:var(--muted);opacity:.5"></i>grelha usual</span></div>
+      <div class="lgd"><span><i style="background:var(--green)"></i>\(v_1\) e a sua imagem</span><span><i style="background:var(--purple)"></i>\(v_2\) e a sua imagem</span><span><i style="background:var(--accent);opacity:.35;height:.8em"></i>paralelogramo de \(v_1\) e \(v_2\)</span><span><i style="background:var(--muted);opacity:.5"></i>quadrícula usual</span></div>
     </div>
   </div>
 </div>
@@ -469,6 +408,7 @@
 <div class="box ideia step"><span class="k">Interpretação</span>Duas matrizes são semelhantes quando <b>representam a mesma transformação linear em bases diferentes</b>; \(P\) é a <a href="../espacos-lineares/index.html#mudanca-matriz">matriz mudança de base</a>.</div>
 </div>
 </div>
+<div class="box ex step"><span class="k">Exemplo</span>\(A=\begin{bmatrix}1&1\\-2&4\end{bmatrix}\) e \(D=\begin{bmatrix}2&0\\0&3\end{bmatrix}\) são semelhantes, porque \(A=PDP^{-1}\), com \(P=\begin{bmatrix}1&1\\1&2\end{bmatrix}\).</div>
 </div>
 </section>
 
@@ -482,96 +422,92 @@
         <ul><li>as colunas de \(P\): os vetores próprios da base;</li><li>\(D\): os valores próprios na diagonal, <b>pela mesma ordem</b>.</li></ul></div>
 </div>
 <div>
-<div class="box ex step"><span class="k">No exemplo</span>\(B=\{(1,1),(1,2)\}\) é uma base de \(\R^2\) de vetores próprios, logo \(A\) é diagonalizável e \(P=\begin{bmatrix}1&1\\1&2\end{bmatrix}\) é a matriz mudança da base \(B\) para a base canónica.</div>
+<div class="box ex step"><span class="k">Exemplo</span>Seja \(A=\begin{bmatrix}1&1\\-2&4\end{bmatrix}\). \(\{(1,1),(1,2)\}\) é uma base de \(\R^2\) formada por vetores próprios de \(A\), logo \(A\) é diagonalizável. Uma matriz diagonalizante é\[P=\begin{bmatrix}1&1\\1&2\end{bmatrix},\quad\text{com}\quad D=\begin{bmatrix}2&0\\0&3\end{bmatrix}.\]</div>
 </div>
 </div>
 </div>
 </section>
 
-<!-- MULTIPLICIDADES -->
 <section class="slide" data-id="mult-geometrica" data-title="Multiplicidade geométrica" data-sec="Diagonalização">
 <div class="wrap">
   <h2>Multiplicidade geométrica</h2>
 <div class="cols">
 <div>
-<div class="box def"><span class="k">Multiplicidade geométrica</span>A dimensão do espaço próprio é a <b>multiplicidade geométrica</b> de \(\lambda\): \(\ m_g(\lambda)=\dim(E_\lambda)\). (A multiplicidade algébrica \(m_a(\lambda)\) é o expoente de \((\lambda-\lambda_i)\) em \(p(\lambda)\).)</div>
-<div class="box teo step"><span class="k">Proposição</span>Para cada valor próprio, \(\ 1\le m_g(\lambda)\le m_a(\lambda)\).</div>
+<div class="box def"><span class="k">Definição</span>A <b>multiplicidade geométrica</b> de um valor próprio \(\lambda\) é a dimensão do seu espaço próprio:\[m_g(\lambda)=\dim(E_\lambda).\]</div><div class="box teo step"><span class="k">Proposição</span>Para cada valor próprio, \(1\le m_g(\lambda)\le m_a(\lambda)\).</div>
 </div>
 <div>
-<div class="box ex step"><span class="k">Dois exemplos</span><p class="step">\(\Id=\begin{bmatrix}1&0\\0&1\end{bmatrix}\): <span class="nw">\(p(\lambda)=(\lambda-1)^2\),</span> logo <span class="nw">\(m_a(1)=2\).</span> Todos os vetores de \(\R^2\) verificam <span class="nw">\(\Id v=v\),</span> por isso <span class="nw">\(E_1=\R^2\)</span> e <span class="nw">\(m_g(1)=2\).</span></p><p class="step">\(B=\begin{bmatrix}2&1\\0&2\end{bmatrix}\): <span class="nw">\(p(\lambda)=(\lambda-2)^2\),</span> logo <span class="nw">\(m_a(2)=2\).</span> Mas \((B-2\,\Id)v=\mathbf 0\) dá só <span class="nw">\(y=0\),</span> por isso <span class="nw">\(E_2=L(\{(1,0)\})\)</span> e <span class="nw">\(m_g(2)=1\).</span></p></div>
+<div class="box ex step"><span class="k">Exemplo em que \(m_g=m_a\)</span>\(\Id=\begin{bmatrix}1&0\\0&1\end{bmatrix}\) tem \(p(\lambda)=(\lambda-1)^2\), logo \(m_a(1)=2\). Como \(\Id v=v\) para todos os vetores, \(E_1=\R^2\) e \(m_g(1)=2\).</div><div class="box ex step"><span class="k">Exemplo em que \(m_g\lt m_a\)</span>\(B=\begin{bmatrix}2&1\\0&2\end{bmatrix}\) tem \(p(\lambda)=(\lambda-2)^2\), logo \(m_a(2)=2\). O sistema \((B-2\,\Id)\,v=\mathbf 0\) reduz-se a \(y=0\), logo \(E_2=L(\{(1,0)\})\) e \(m_g(2)=1\).</div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-id="diagonalizavel" data-title="Quando é que A é diagonalizável?" data-sec="Diagonalização">
+<section class="slide" data-id="diagonalizavel" data-title="Critério de diagonalização" data-sec="Diagonalização">
 <div class="wrap">
-  <h2>Quando é que \(A\) é diagonalizável?</h2>
+  <h2>Critério de diagonalização</h2>
 <div class="cols">
 <div>
-<div class="box teo"><span class="k">Critério</span>\(A\) é diagonalizável se e só se
-        <ol><li>todas as raízes de \(p(\lambda)\) são <b>reais</b>, e</li><li>\(m_g(\lambda)=m_a(\lambda)\) para <b>cada</b> valor próprio.</li></ol></div>
-<div class="box ex step"><span class="k">Corolário</span>Se \(A\) tem \(n\) valores próprios reais <b>distintos</b>, então é diagonalizável (cada \(m_a=1\) obriga a \(m_g=1\)). É o caso do exemplo (\(\lambda=2\) e \(\lambda=3\)) e do <a data-go="exemplo2" href="#exemplo2">exercício de exame</a> com \(\lambda=0\) e \(\lambda=5\).</div>
+<div class="box teo"><span class="k">Teorema</span>Uma matriz \(A\) é diagonalizável se e só se<ol><li>todas as raízes de \(p(\lambda)\) são <b>reais</b>, e</li><li>\(m_g(\lambda)=m_a(\lambda)\) para <b>cada</b> valor próprio \(\lambda\).</li></ol></div><div class="box prop step"><span class="k">Consequência</span>Se uma matriz \(n\times n\) tem \(n\) valores próprios reais <b>distintos</b>, então é diagonalizável.</div><div class="box ideia step"><span class="k">Justificação da consequência</span>Se os \(n\) valores próprios são distintos, \(m_a(\lambda)=1\) para todos. Como \(1\leq m_g(\lambda)\leq m_a(\lambda)\), temos \(m_g(\lambda)=1=m_a(\lambda)\).</div>
 </div>
 <div>
-<div class="box erro step"><span class="k">Não é diagonalizável se…</span>
-        <ul><li>\(p(\lambda)\) tem raízes complexas: a rotação de \(90^\circ\), \(p(\lambda)=\lambda^2+1\);</li><li>algum \(\lambda\) tem \(m_g(\lambda)\lt m_a(\lambda)\): o cisalhamento \(\begin{bmatrix}1&1\\0&1\end{bmatrix}\) tem \(m_a(1)=2\) e \(m_g(1)=1\).</li></ul></div>
+<div class="box ex step"><span class="k">Exemplo: é diagonalizável</span>\(\begin{bmatrix}1&1\\-2&4\end{bmatrix}\) tem dois valores próprios distintos, \(2\) e \(3\).</div><div class="box ex step"><span class="k">Exemplo: não é diagonalizável</span>\(\begin{bmatrix}2&1\\0&2\end{bmatrix}\) tem \(m_a(2)=2\) e \(m_g(2)=1\).</div><div class="box ex step"><span class="k">Exemplo: não é diagonalizável</span>\(\begin{bmatrix}0&-1\\1&0\end{bmatrix}\) tem \(p(\lambda)=\lambda^2+1\), que não tem raízes reais.</div>
 </div>
 </div>
 </div>
 </section>
 
-<!-- 3x3: 1.º PASSO -->
-<section class="slide" data-id="exemplo3" data-title="Exercício de exame: diagonalizar uma matriz 3×3" data-sec="Diagonalização">
+<section class="slide" data-id="resumo-diag" data-title="Quadro-resumo: verificar se uma matriz é diagonalizável" data-sec="Diagonalização" data-w="diag">
 <div class="wrap">
-  <h2>Exercício de exame: diagonalizar uma matriz \(3\times3\)</h2>
-  <div class="box erro"><span class="k">2.º Teste 2025/26, ex. 2 (e 2.º Exame ALG 2024/25)</span>\(T\colon\R^3\to\R^3\), \(T(x,y,z)=(-x-2z,\ x+y+z,\ z)\). Determine os valores próprios e a sua multiplicidade algébrica, os espaços próprios, e diga se \(A\) é diagonalizável.</div>
-  <div class="cols">
-    <div class="box ex"><span class="k">Matriz e polinómio característico</span>
-      <p class="alto step">\[A=\begin{bmatrix}-1&0&-2\\1&1&1\\0&0&1\end{bmatrix}\]\[\det(A-\lambda\Id)=\begin{vmatrix}-1-\lambda&0&-2\\1&1-\lambda&1\\0&0&1-\lambda\end{vmatrix}\]</p>
-      <p class="step">Laplace na 3.ª linha (só o termo de \(a_{33}\) sobrevive):\[\det(A-\lambda\Id)=(1-\lambda)\begin{vmatrix}-1-\lambda&0\\1&1-\lambda\end{vmatrix}\]</p>
-      <p class="step">\(=(1-\lambda)(-1-\lambda)(1-\lambda)=-(\lambda+1)(\lambda-1)^2\)</p>
-    </div>
-    <div>
-      <div class="box ex step"><span class="k">Valores próprios</span>\[p(\lambda)=0\ \Leftrightarrow\ \lambda=-1\ \vee\ \lambda=1\]
-        \(m_a(-1)=1\) e \(m_a(1)=2\) (o fator \((\lambda-1)\) aparece ao quadrado).</div>
-      <div class="box nota step"><span class="k">Confirmar com o traço e o determinante</span><span class="nw">\(\tr(A)=-1+1+1=1\)</span> e a soma dos valores próprios é <span class="nw">\(-1+1+1=1\)</span> ✓. <span class="nw">\(\det(A)=p(0)=-1\)</span> e o produto é <span class="nw">\((-1)\cdot1\cdot1=-1\)</span> ✓.</div>
-      <div class="box nota step"><span class="k">Dica</span>Procurar sempre uma linha ou coluna com dois zeros: o polinómio sai logo fatorizado, sem regra de Ruffini.</div>
-    </div>
-  </div>
+  <h2>Quadro-resumo: verificar se uma matriz é diagonalizável</h2>
+<div class="quadro fila" data-diag>
+<svg class="lig" aria-hidden="true"></svg>
+<div data-n="a" class="r1 perg"><div><b>Pergunta</b>A matriz \(A\) é diagonalizável?</div></div>
+<div data-n="b" data-de="a" class="r2 step"><div><b>Valores próprios</b>Resolver \(\det(A-\lambda\Id)=0\)<br>e indicar \(m_a(\lambda)\)</div></div>
+<div data-n="c" data-de="b" class="r3 step"><div><b>Espaços próprios</b>Resolver \((A-\lambda\Id)v=\mathbf 0\)<br>e indicar \(m_g(\lambda)=\dim(E_\lambda)\)</div></div>
+<div data-n="d" data-de="c" data-baixo class="r4 step"><div><b>\(m_g(\lambda)=m_a(\lambda)\)</b>para todos os valores próprios</div></div>
+<div data-n="e" data-de="c" data-baixo class="r5 step"><div><b>\(m_g(\lambda)\lt m_a(\lambda)\)</b>para algum valor próprio</div></div>
+<div data-n="f" data-de="d" class="r6 bom step"><div><b>Sim</b>\(A=PDP^{-1}\)<br><span class="small">\(P\): vetores próprios em colunas<br>\(D\): valores próprios, pela mesma ordem</span></div></div>
+<div data-n="g" data-de="e" class="r7 mau step"><div><b>Não</b>\(A\) não é diagonalizável</div></div>
+<div class="leg small"><ul><li>Se \(p(\lambda)\) tiver raízes que não são reais, \(A\) não é diagonalizável.</li><li>Se \(A\) tiver \(n\) valores próprios reais distintos, \(A\) é diagonalizável.</li></ul></div>
+</div>
 </div>
 </section>
 
-<!-- 3x3: 2.º PASSO -->
-<section class="slide" data-id="exemplo3-esp" data-title="Exercício de exame: os espaços próprios" data-sec="Diagonalização">
+<section class="slide" data-id="exemplo3" data-title="Exemplo: diagonalizar uma matriz 3×3 (valores próprios)" data-sec="Diagonalização">
 <div class="wrap">
-  <h2>Exercício de exame: os espaços próprios</h2>
-  <div class="cols">
-    <div class="box ex"><span class="k">\(E_{-1}=\mathcal N(A+\Id)\)</span>
-      <p class="alto step">\(\left[\begin{array}{rrr|r}0&0&-2&0\\1&2&1&0\\0&0&2&0\end{array}\right]\;\op{\begin{array}{l}(L_1\leftrightarrow L_2)\\\phantom{(L_1)}\\\phantom{(L_1)}\end{array}}\) \(\longrightarrow\left[\begin{array}{rrr|r}1&2&1&0\\0&0&-2&0\\0&0&2&0\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3+L_2)\end{array}}\) \(\longrightarrow\left[\begin{array}{rrr|r}1&2&1&0\\0&0&-2&0\\0&0&0&0\end{array}\right]\)</p>
-      <p class="step">\(z=0\) e \(x+2y=0\), com \(y\) livre: \((x,y,z)=y(-2,1,0)\).</p>
-      <p class="step">\(E_{-1}=L(\{(-2,1,0)\})\), \(\ m_g(-1)=1\).</p>
-    </div>
-    <div class="box ex"><span class="k">\(E_{1}=\mathcal N(A-\Id)\)</span>
-      <p class="alto step">\(\left[\begin{array}{rrr|r}-2&0&-2&0\\1&0&1&0\\0&0&0&0\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(2L_2+L_1)\\\phantom{(L_1)}\end{array}}\) \(\longrightarrow\left[\begin{array}{rrr|r}-2&0&-2&0\\0&0&0&0\\0&0&0&0\end{array}\right]\)</p>
-      <p class="step">\(x=-z\), com \(y,z\) livres: \((x,y,z)=y(0,1,0)+z(-1,0,1)\).</p>
-      <p class="step">\(E_1=L(\{(0,1,0),(-1,0,1)\})\), \(\ m_g(1)=2\).</p>
-    </div>
-  </div>
-  <div class="box nota step"><span class="k">Verificação</span>\(A(-2,1,0)=(2,-1,0)=-1\cdot(-2,1,0)\) ✓, \(\ A(0,1,0)=(0,1,0)\) ✓, \(\ A(-1,0,1)=(-1,0,1)\) ✓</div>
+  <h2>Exemplo: diagonalizar uma matriz \(3\times3\) (valores próprios)</h2>
+<div class="box erro"><span class="k">Enunciado</span>Seja \(T\colon\R^3\to\R^3\) dada por \(T(x,y,z)=(-x-2z,\ x+y+z,\ z)\) e \(A\) a sua matriz.<div class="alineas"><span>a) Determine os valores próprios de \(A\) e as multiplicidades algébricas.</span><span>b) Determine os espaços próprios.</span><span>c) Verifique se \(A\) é diagonalizável e, em caso afirmativo, indique uma matriz diagonalizante.</span></div></div><div class="cols">
+<div>
+<div class="box ex"><span class="k">a) Polinómio característico</span><p class="alto"><b>Passo 1.</b> \(A=\begin{bmatrix}-1&0&-2\\1&1&1\\0&0&1\end{bmatrix}\)</p><p class="alto step"><b>Passo 2.</b> Aplicamos a regra de Laplace à 3.ª linha:\[\begin{aligned}\det(A-\lambda\Id)&=\begin{vmatrix}-1-\lambda&0&-2\\1&1-\lambda&1\\0&0&1-\lambda\end{vmatrix}\\&=(1-\lambda)\begin{vmatrix}-1-\lambda&0\\1&1-\lambda\end{vmatrix}\\&=(1-\lambda)(-1-\lambda)(1-\lambda)\\&=-(\lambda+1)(\lambda-1)^2\end{aligned}\]</p></div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Valores próprios</span><p class="step"><b>Passo 3.</b> \(p(\lambda)=0\iff\lambda=-1\ \vee\ \lambda=1\), com\[m_a(-1)=1\qquad\text{e}\qquad m_a(1)=2.\]</p></div><div class="box nota step"><span class="k">Verificação com o traço e o determinante</span><ul><li>\(\tr(A)=-1+1+1=1\) e a soma dos valores próprios é \(-1+1+1=1\).</li><li>\(\det(A)=-1\) e o produto dos valores próprios é \((-1)\cdot1\cdot1=-1\).</li></ul></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo3-esp" data-title="Exemplo: diagonalizar uma matriz 3×3 (espaços próprios)" data-sec="Diagonalização">
+<div class="wrap">
+  <h2>Exemplo: diagonalizar uma matriz \(3\times3\) (espaços próprios)</h2>
+<div class="box erro"><span class="k">Enunciado</span>b) Determine os espaços próprios de \(A=\begin{bmatrix}-1&0&-2\\1&1&1\\0&0&1\end{bmatrix}\), com valores próprios \(-1\) e \(1\).</div><div class="cols">
+<div>
+<div class="box ex"><span class="k">\(E_{-1}=\mathcal N(A+\Id)\)</span><p class="alto">\(\left[\begin{array}{rrr|r}0&0&-2&0\\1&2&1&0\\0&0&2&0\end{array}\right]\;\op{\begin{array}{l}(L_1\leftrightarrow L_2)\\\phantom{(L_1)}\\\phantom{(L_1)}\end{array}}\)</p><p class="alto step">\(\longrightarrow\left[\begin{array}{rrr|r}1&2&1&0\\0&0&-2&0\\0&0&2&0\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3+L_2)\end{array}}\)</p><p class="alto step">\(\longrightarrow\left[\begin{array}{rrr|r}\pv1&2&1&0\\0&0&\pv{-2}&0\\0&0&0&0\end{array}\right]\)</p><p class="step">\(z=0\) e \(x=-2y\), com \(y\) livre:\[(x,y,z)=y\,(-2,1,0).\]</p><p class="step">\(E_{-1}=L(\{(-2,1,0)\})\) e \(m_g(-1)=1\).</p></div>
+</div>
+<div>
+<div class="box ex step"><span class="k">\(E_{1}=\mathcal N(A-\Id)\)</span><p class="alto step">\(\left[\begin{array}{rrr|r}-2&0&-2&0\\1&0&1&0\\0&0&0&0\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(2L_2+L_1)\\\phantom{(L_1)}\end{array}}\)</p><p class="alto step">\(\longrightarrow\left[\begin{array}{rrr|r}\pv{-2}&0&-2&0\\0&0&0&0\\0&0&0&0\end{array}\right]\)</p><p class="step">\(x=-z\), com \(y\) e \(z\) livres:\[(x,y,z)=y\,(0,1,0)+z\,(-1,0,1).\]</p><p class="step">\(E_1=L(\{(0,1,0),(-1,0,1)\})\) e \(m_g(1)=2\).</p></div>
+</div>
+</div>
 </div>
 </section>
 
 <!-- 3x3: 3.º PASSO + 3D -->
-<section class="slide" data-id="exemplo3-diag" data-title="Exercício de exame: a matriz diagonalizante" data-sec="Diagonalização" data-w="esp3d">
+<section class="slide" data-id="exemplo3-diag" data-title="Exemplo: diagonalizar uma matriz 3×3 (matriz diagonalizante)" data-sec="Diagonalização" data-w="esp3d">
 <div class="wrap">
-  <h2>Exercício de exame: a matriz diagonalizante</h2>
+  <h2>Exemplo: diagonalizar uma matriz \(3\times3\) (matriz diagonalizante)</h2>
   <div class="cols c46 mid">
     <div>
-      <div class="box ex"><span class="k">Conclusão</span>\(m_g(-1)=1=m_a(-1)\) e \(m_g(1)=2=m_a(1)\): <b>\(A\) é diagonalizável</b>.</div>
-      <div class="box ex step"><span class="k">Matriz diagonalizante</span>\[P=\begin{bmatrix}-2&0&-1\\1&1&0\\0&0&1\end{bmatrix},\qquad D=\begin{bmatrix}-1&0&0\\0&1&0\\0&0&1\end{bmatrix}\]
-        \(A=PDP^{-1}\). A 1.ª coluna de \(P\) está associada a \(-1\), as outras duas a \(1\).</div>
-      <div class="box ideia step"><span class="k">O que se vê</span>O plano <b style="color:var(--purple)">\(E_1\)</b> fica <b>fixo</b> (\(Av=v\)) e a reta <b style="color:var(--green)">\(E_{-1}\)</b> é <b>invertida</b> (\(Av=-v\)). Um vetor fora destes, como \(e_1\), muda de direção.</div>
+      <div class="box erro"><span class="k">Enunciado</span>c) \(A=\begin{bmatrix}-1&0&-2\\1&1&1\\0&0&1\end{bmatrix}\) é diagonalizável? Em caso afirmativo, indique uma matriz diagonalizante.</div><div class="box ex step"><span class="k">Resolução</span><p class="step"><b>Passo 1.</b> \(m_g(-1)=1=m_a(-1)\) e \(m_g(1)=2=m_a(1)\), logo \(A\) <b>é diagonalizável</b>.</p><p class="step"><b>Passo 2.</b> \(A=PDP^{-1}\), com\[P=\begin{bmatrix}-2&0&-1\\1&1&0\\0&0&1\end{bmatrix}\qquad D=\begin{bmatrix}-1&0&0\\0&1&0\\0&0&1\end{bmatrix}\]</p></div><div class="box ideia step"><span class="k">Interpretação geométrica</span>Os vetores do plano <b style="color:var(--purple)">\(E_1\)</b> não mudam (\(Av=v\)). Os vetores da reta <b style="color:var(--green)">\(E_{-1}\)</b> trocam de sentido (\(Av=-v\)). Os outros vetores, como \(e_1\), mudam de direção.</div>
     </div>
     <div class="panel nosw">
       <svg class="pl" style="touch-action:none;cursor:grab" viewBox="0 0 400 400" aria-label="Animação 3D da transformação: o plano E1 fica fixo e a reta E-1 é invertida"></svg>
@@ -591,7 +527,7 @@
     <div class="panel sticky">
       <div class="seg" data-out="tseg"></div>
       <div class="enun" data-out="enun"></div>
-      <p class="tiny muted">Tipo de exercício dos testes: (a) valores próprios e \(m_a\); (b) espaços próprios; (c) diagonalizável? Matriz diagonalizante.</p>
+      <p class="tiny muted">Compare a sua resolução com a do <a data-go="exemplo3" href="#exemplo3">exemplo anterior</a>.</p>
     </div>
     <div>
       <div class="xsteps" data-out="steps"></div>
@@ -623,7 +559,7 @@
     <div>
       <p class="kicker">Tema 6 · Secção 4 de 6</p>
       <h1>Aplicações</h1>
-      <p class="lead">Potências de matrizes, um sistema que evolui no tempo e a sucessão de Fibonacci.</p>
+      <p class="lead">Três aplicações da diagonalização: potências de matrizes, uma rede de bicicletas partilhadas e a sucessão de Fibonacci.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
       <div class="sec-track" data-out="sectrack"></div>
     </div>
@@ -631,24 +567,17 @@
 </div>
 </section>
 
-<!-- POTÊNCIAS -->
-<section class="slide" data-id="potencias" data-title="Potências de uma matriz" data-sec="Aplicações">
+<section class="slide" data-id="potencias" data-title="Potências de uma matriz diagonalizável" data-sec="Aplicações">
 <div class="wrap">
-  <h2>Potências de uma matriz</h2>
-  <div class="cols">
-    <div class="box teo"><span class="k">Se \(A=PDP^{-1}\)</span>
-      <p class="step">\(A^2=(PDP^{-1})(PDP^{-1})=PD\underbrace{P^{-1}P}_{\Id}DP^{-1}=PD^2P^{-1}\)</p>
-      <p class="step">\(A^3=A^2A=(PD^2P^{-1})(PDP^{-1})=PD^3P^{-1}\)</p>
-      <p class="step">Em geral: \(\ \boxed{A^k=PD^kP^{-1}}\), e \(D^k\) obtém-se elevando cada entrada da diagonal a \(k\).</p>
-      <p class="step small muted">Calcular \(A^{100}\) diretamente são 99 produtos de matrizes; assim são dois. (E, se \(Av=\lambda v\), então \(A^kv=\lambda^kv\).)</p>
-    </div>
-    <div class="box ex"><span class="k">Exemplo: \(A=\begin{bmatrix}1&1\\-2&4\end{bmatrix}=PDP^{-1}\)</span>
-      <p class="step">\[\begin{aligned}A^k&=\begin{bmatrix}1&1\\1&2\end{bmatrix}\begin{bmatrix}2^k&0\\0&3^k\end{bmatrix}\begin{bmatrix}2&-1\\-1&1\end{bmatrix}\\&=\begin{bmatrix}2^k&3^k\\2^k&2\cdot3^k\end{bmatrix}\begin{bmatrix}2&-1\\-1&1\end{bmatrix}\end{aligned}\]</p>
-      <p class="step">\[A^k=\begin{bmatrix}2^{k+1}-3^k&3^k-2^k\\2^{k+1}-2\cdot3^k&2\cdot3^k-2^k\end{bmatrix}\]</p>
-      <p class="step small">\(k=2\): \(A^2=\begin{bmatrix}8-9&9-4\\8-18&18-4\end{bmatrix}=\begin{bmatrix}-1&5\\-10&14\end{bmatrix}\), igual a \(A\cdot A\) ✓</p>
-      <p class="step small">\(k=10\): \(A^{10}=\begin{bmatrix}-57\,001&58\,025\\-116\,050&117\,074\end{bmatrix}\), sem fazer nove produtos.</p>
-    </div>
-  </div>
+  <h2>Potências de uma matriz diagonalizável</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Proposição</span>Se \(A=PDP^{-1}\), então \(\boxed{A^k=PD^kP^{-1}}\) para qualquer \(k\in\N\). A matriz \(D^k\) obtém-se elevando cada entrada da diagonal a \(k\).</div><div class="box ideia step"><span class="k">Justificação</span><ul><li class="step">\(A^2=(PDP^{-1})(PDP^{-1})=PD\underbrace{P^{-1}P}_{\Id}DP^{-1}=PD^2P^{-1}\)</li><li class="step">\(A^3=A^2A=(PD^2P^{-1})(PDP^{-1})=PD^3P^{-1}\)</li><li class="step">Continuando da mesma forma, obtém-se a fórmula para qualquer \(k\).</li></ul></div><div class="box nota step"><span class="k">Vantagem</span>Calcular \(A^{100}\) diretamente exige \(99\) produtos de matrizes. Com a diagonalização, são apenas dois.</div>
+</div>
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Calcule \(A^k\), com \(A=\begin{bmatrix}1&1\\-2&4\end{bmatrix}\).</div><div class="box ex step"><span class="k">Resolução</span><p class="step"><b>Passo 1.</b> Já vimos que \(A=PDP^{-1}\), com \(D=\begin{bmatrix}2&0\\0&3\end{bmatrix}\).</p><p class="step"><b>Passo 2.</b> \[\begin{aligned}A^k&=\begin{bmatrix}1&1\\1&2\end{bmatrix}\begin{bmatrix}2^k&0\\0&3^k\end{bmatrix}\begin{bmatrix}2&-1\\-1&1\end{bmatrix}\\&=\begin{bmatrix}2^k&3^k\\2^k&2\cdot3^k\end{bmatrix}\begin{bmatrix}2&-1\\-1&1\end{bmatrix}\\&=\begin{bmatrix}2^{k+1}-3^k&3^k-2^k\\2^{k+1}-2\cdot3^k&2\cdot3^k-2^k\end{bmatrix}\end{aligned}\]</p><p class="step"><b>Passo 3.</b> Verificação com \(k=2\): \(A^2=\begin{bmatrix}8-9&9-4\\8-18&18-4\end{bmatrix}=\begin{bmatrix}-1&5\\-10&14\end{bmatrix}\), que é igual a \(A\cdot A\).</p></div>
+</div>
+</div>
 </div>
 </section>
 
@@ -660,7 +589,7 @@
     <div class="panel sticky">
       <div class="seg" data-out="tseg"></div>
       <div class="enun" data-out="enun"></div>
-      <p class="tiny muted">Os valores próprios são pequenos para as contas serem simples. O último passo confirma a resposta.</p>
+      <p class="tiny muted">Comece por diagonalizar a matriz: valores próprios, espaços próprios, \(P\) e \(D\).</p>
     </div>
     <div>
       <div class="xsteps" data-out="steps"></div>
@@ -670,35 +599,10 @@
 </div>
 </section>
 
-<!-- EXERCÍCIO DE AVALIAÇÃO 8 -->
-<section class="slide" data-id="avaliacao-potencia" data-title="Exercício de avaliação: diagonalizar e calcular uma potência" data-sec="Aplicações">
-<div class="wrap">
-  <h2>Exercício de avaliação: diagonalizar e calcular uma potência</h2>
-  <div class="cols">
-    <div>
-      <div class="box erro"><span class="k">Exercício de avaliação 8, 2026/27</span>Determine os valores e os espaços próprios de <span class="nw">\(A=\begin{bmatrix}-1&0&0\\1&3&-3\\1&4&-4\end{bmatrix}\).</span> Se \(A\) for diagonalizável, indique uma matriz diagonalizante. Calcule <span class="nw">\(A^{101}\).</span></div>
-      <div class="box ex step"><span class="k">Valores próprios</span>Laplace na 1.ª linha:
-        \[\begin{aligned}\det(A-\lambda\Id)&=(-1-\lambda)\begin{vmatrix}3-\lambda&-3\\4&-4-\lambda\end{vmatrix}\\&=(-1-\lambda)(\lambda^2+\lambda)=-\lambda(\lambda+1)^2\end{aligned}\]
-        \(\lambda=0\) com \(m_a(0)=1\) e \(\lambda=-1\) com <span class="nw">\(m_a(-1)=2\).</span></div>
-      <div class="box ideia step"><span class="k">Antes de fazer contas</span>Olhe para <span class="nw">\(D^k\).</span> Aqui nem foi preciso calcular <span class="nw">\(P^{-1}\).</span></div>
-    </div>
-    <div>
-      <div class="box ex step"><span class="k">Espaços próprios</span>
-        <p><span class="nw">\(Av=\mathbf 0\)</span> dá \(x=0\) e <span class="nw">\(y=z\):</span> <span class="nw">\(E_0=L(\{(0,1,1)\})\).</span></p>
-        <p class="step">\(A+\Id\) tem as linhas <span class="nw">\((0,0,0)\),</span> \((1,4,-3)\) e <span class="nw">\((1,4,-3)\):</span> <span class="nw">\(x=-4y+3z\).</span> <span class="nw">\(E_{-1}=L(\{(-4,1,0),(3,0,1)\})\).</span></p></div>
-      <div class="box ex step"><span class="k">É diagonalizável?</span>\(m_g(0)=1=m_a(0)\) e <span class="nw">\(m_g(-1)=2=m_a(-1)\):</span> <b>sim</b>.
-        \[P=\begin{bmatrix}0&-4&3\\1&1&0\\1&0&1\end{bmatrix},\qquad D=\begin{bmatrix}0&0&0\\0&-1&0\\0&0&-1\end{bmatrix}\]</div>
-      <div class="box ex step"><span class="k">A potência</span><span class="nw">\(A^{101}=PD^{101}P^{-1}\).</span> Na diagonal de \(D^{101}\) ficam \(0^{101}=0\) e \((-1)^{101}=-1\) (o expoente é ímpar), logo <span class="nw">\(D^{101}=D\)</span> e
-        \[A^{101}=PDP^{-1}=A.\]</div>
-    </div>
-  </div>
-</div>
-</section>
-
 <!-- BICICLETAS: PROBLEMA -->
-<section class="slide" data-id="bicicletas" data-title="Bicicletas partilhadas: o problema" data-sec="Aplicações">
+<section class="slide" data-id="bicicletas" data-title="Aplicação: rede de bicicletas partilhadas" data-sec="Aplicações">
 <div class="wrap">
-  <h2>Bicicletas partilhadas: o problema</h2>
+  <h2>Aplicação: rede de bicicletas partilhadas</h2>
   <div class="cols">
     <div>
       <div class="box nota"><span class="k">O problema</span>Uma rede de <b>100 bicicletas</b> tem duas estações: <b>Estação</b> (junto ao comboio) e <b>Palácio</b>. De um dia para o outro:
@@ -710,24 +614,24 @@
       <div class="box def step"><span class="k">O modelo</span>Seja \(x_k=(e_k,p_k)\) o vetor com o número de bicicletas na Estação e no Palácio ao fim de \(k\) dias. Então
         \[\begin{cases}e_{k+1}=0{,}8\,e_k+0{,}3\,p_k\\p_{k+1}=0{,}2\,e_k+0{,}7\,p_k\end{cases}\ \Leftrightarrow\ x_{k+1}=Ax_k,\]
         com \(A=\begin{bmatrix}0{,}8&0{,}3\\0{,}2&0{,}7\end{bmatrix}\).
-        A coluna \(j\) de \(A\) diz para onde vão as bicicletas da estação \(j\) (cada coluna soma \(1\): nenhuma bicicleta desaparece).</div>
-      <div class="box ex step"><span class="k">Dia a dia</span>\(x_1=Ax_0=A\begin{bmatrix}10\\90\end{bmatrix}=\begin{bmatrix}8+27\\2+63\end{bmatrix}=\begin{bmatrix}35\\65\end{bmatrix}\), \(\ x_2=Ax_1\), … e em geral \(\boxed{x_k=A^kx_0}\).</div>
+        A 1.ª coluna de \(A\) indica para onde vão as bicicletas da Estação e a 2.ª coluna para onde vão as do Palácio. A soma de cada coluna é \(1\), porque o número total de bicicletas não muda.</div>
+      <div class="box ex step"><span class="k">Os primeiros dias</span>\(x_1=Ax_0=A\begin{bmatrix}10\\90\end{bmatrix}=\begin{bmatrix}8+27\\2+63\end{bmatrix}=\begin{bmatrix}35\\65\end{bmatrix}\), \(\ x_2=Ax_1\), … e em geral \(\boxed{x_k=A^kx_0}\).</div>
     </div>
   </div>
 </div>
 </section>
 
 <!-- BICICLETAS: RESOLUÇÃO -->
-<section class="slide" data-id="bicicletas-res" data-title="Bicicletas partilhadas: resolução" data-sec="Aplicações" data-w="pot">
+<section class="slide" data-id="bicicletas-res" data-title="Aplicação: rede de bicicletas partilhadas (resolução)" data-sec="Aplicações" data-w="pot">
 <div class="wrap">
-  <h2>Bicicletas partilhadas: resolução</h2>
+  <h2>Aplicação: rede de bicicletas partilhadas (resolução)</h2>
   <div class="cols c46">
     <div>
       <div class="box ex"><span class="k">1. Valores e vetores próprios</span>\(p(\lambda)=\lambda^2-1{,}5\lambda+0{,}5=(\lambda-1)(\lambda-0{,}5)\).<br>\(E_1=L(\{(60,40)\})\) e \(E_{0,5}=L(\{(-1,1)\})\).</div>
       <div class="box ex step"><span class="k">2. Escrever \(x_0\) nesta base</span>\(x_0=(10,90)=(60,40)+50\,(-1,1)\).</div>
       <div class="box ex step"><span class="k">3. Aplicar \(A^k\)</span>Como \(A(60,40)=(60,40)\) e \(A(-1,1)=0{,}5\,(-1,1):\)
         \[x_k=A^kx_0=(60,40)+50\,(0{,}5)^k(-1,1).\]</div>
-      <div class="box ideia step"><span class="k">Conclusão</span>\((0{,}5)^k\to0\), logo \(x_k\to(60,40)\), <b>seja qual for o início</b>: a distribuição de equilíbrio é o vetor próprio de \(\lambda=1\) com total \(100\).</div>
+      <div class="box ideia step"><span class="k">Conclusão</span>\((0{,}5)^k\to0\), logo \(x_k\to(60,40)\). O limite <b>não depende da distribuição inicial</b>: ao fim de muitos dias há cerca de \(60\) bicicletas na Estação e \(40\) no Palácio. Este vetor é o vetor próprio associado a \(\lambda=1\) cujas entradas somam \(100\).</div>
     </div>
     <div class="panel nosw">
       <div class="ctrl"><label>início na Estação <input type="range" min="0" max="100" value="10" data-in="a" aria-label="Bicicletas iniciais na Estação"></label><span class="mono small" data-out="a"></span></div>
@@ -743,19 +647,19 @@
 </section>
 
 <!-- FIBONACCI: PROBLEMA -->
-<section class="slide" data-id="fibonacci" data-title="A sucessão de Fibonacci" data-sec="Aplicações">
+<section class="slide" data-id="fibonacci" data-title="Aplicação: sucessão de Fibonacci" data-sec="Aplicações">
 <div class="wrap">
-  <h2>A sucessão de Fibonacci</h2>
+  <h2>Aplicação: sucessão de Fibonacci</h2>
   <div class="cols">
     <div>
       <div class="box def"><span class="k">A sucessão</span>\(F_0=0\), \(F_1=1\) e cada termo é a soma dos dois anteriores, \(F_{k+1}=F_k+F_{k-1}\):
         \[0,\ 1,\ 1,\ 2,\ 3,\ 5,\ 8,\ 13,\ 21,\ 34,\ 55,\ 89,\ \dots\]</div>
-      <div class="box erro step"><span class="k">Perguntas</span>Haverá uma fórmula para \(F_k\) sem calcular os termos anteriores? Como é que \(F_k\) cresce?</div>
+      <div class="box erro step"><span class="k">Objetivo</span>Determinar uma fórmula para \(F_k\) que não dependa dos termos anteriores.</div>
     </div>
     <div>
       <div class="box ideia step"><span class="k">Escrever com matrizes</span>Seja \(u_k=\begin{bmatrix}F_{k+1}\\F_k\end{bmatrix}\). Então
         \[u_k=\begin{bmatrix}F_k+F_{k-1}\\F_k\end{bmatrix}=\underbrace{\begin{bmatrix}1&1\\1&0\end{bmatrix}}_{A}\begin{bmatrix}F_k\\F_{k-1}\end{bmatrix}=Au_{k-1},\]
-        logo \(u_k=A^ku_0\), com \(u_0=(1,0)\). Como no exemplo das bicicletas, tudo depende dos valores e vetores próprios de \(A\).</div>
+        logo \(u_k=A^ku_0\), com \(u_0=(1,0)\). Tal como no exemplo das bicicletas, precisamos dos valores e dos vetores próprios de \(A\).</div>
       <div class="box ex step"><span class="k">Valores e vetores próprios</span>\(\det(A-\lambda\Id)=(1-\lambda)(-\lambda)-1=\lambda^2-\lambda-1\), cujas raízes são
         \[\varphi=\tfrac{1+\sqrt5}{2}\approx1{,}618,\qquad \psi=\tfrac{1-\sqrt5}{2}\approx-0{,}618.\]
         \(E_\varphi=L(\{(\varphi,1)\})\) e \(E_\psi=L(\{(\psi,1)\})\) (de \(x-\lambda y=0\), a 2.ª linha de \(A-\lambda\Id\)).</div>
@@ -765,16 +669,12 @@
 </section>
 
 <!-- FIBONACCI: FÓRMULA -->
-<section class="slide" data-id="fibonacci-formula" data-title="Fibonacci: uma fórmula para cada termo" data-sec="Aplicações" data-w="fib">
+<section class="slide" data-id="fibonacci-formula" data-title="Aplicação: fórmula para os termos da sucessão de Fibonacci" data-sec="Aplicações" data-w="fib">
 <div class="wrap">
-  <h2>Fibonacci: uma fórmula para cada termo</h2>
+  <h2>Aplicação: fórmula para os termos da sucessão de Fibonacci</h2>
   <div class="cols c64">
     <div>
-      <p class="step">Como \(\varphi-\psi=\sqrt5\): \(\ u_0=\begin{bmatrix}1\\0\end{bmatrix}=\frac{1}{\sqrt5}\left(\begin{bmatrix}\varphi\\1\end{bmatrix}-\begin{bmatrix}\psi\\1\end{bmatrix}\right)\).</p>
-      <p class="step">Aplicando \(A^k\) (cada vetor próprio é multiplicado por \(\lambda^k\)):
-        \[u_k=A^ku_0=\frac{1}{\sqrt5}\left(\varphi^k\begin{bmatrix}\varphi\\1\end{bmatrix}-\psi^k\begin{bmatrix}\psi\\1\end{bmatrix}\right).\]</p>
-      <p class="step" style="text-align:center">2.ª componente (<b>fórmula de Binet</b>): <span class="hlbox">\(F_k=\dfrac{\varphi^k-\psi^k}{\sqrt5}\)</span></p>
-      <div class="box ideia step"><span class="k">Como cresce</span>\(|\psi|\lt1\), logo \(\psi^k\to0\): \(F_k\approx\varphi^k/\sqrt5\) (é o inteiro mais próximo) e \(F_{k+1}/F_k\to\varphi\), o <b>número de ouro</b>. A direção de \(u_k\) aproxima-se da reta \(E_\varphi\).</div>
+      <div class="box ex"><span class="k">Resolução</span><p><b>Passo 1.</b> Escrevemos \(u_0\) com os vetores próprios. Como \(\varphi-\psi=\sqrt5\),\[u_0=\begin{bmatrix}1\\0\end{bmatrix}=\frac{1}{\sqrt5}\left(\begin{bmatrix}\varphi\\1\end{bmatrix}-\begin{bmatrix}\psi\\1\end{bmatrix}\right).\]</p><p class="step"><b>Passo 2.</b> Ao aplicar \(A^k\), cada vetor próprio é multiplicado por \(\lambda^k\):\[u_k=A^ku_0=\frac{1}{\sqrt5}\left(\varphi^k\begin{bmatrix}\varphi\\1\end{bmatrix}-\psi^k\begin{bmatrix}\psi\\1\end{bmatrix}\right).\]</p><p class="step"><b>Passo 3.</b> A 2.ª entrada de \(u_k\) é \(F_k\):\[\boxed{F_k=\frac{\varphi^k-\psi^k}{\sqrt5}}\qquad\text{(fórmula de Binet)}\]</p></div><div class="box ideia step"><span class="k">Crescimento da sucessão</span>Como \(|\psi|\lt1\), temos \(\psi^k\to0\). Logo \(F_k\approx\varphi^k/\sqrt5\) e \(F_{k+1}/F_k\to\varphi\), o <b>número de ouro</b>. A direção de \(u_k\) aproxima-se da reta \(E_\varphi\).</div>
     </div>
     <div class="panel nosw">
       <div class="ctrl"><button class="btn primary" data-act="play">▶ Avançar</button><label>\(k\) <input type="range" min="0" max="25" value="6" data-in="k" aria-label="Índice k"></label><span class="mono small fibk" data-out="k"></span></div>
@@ -793,7 +693,7 @@
     <div>
       <p class="kicker">Tema 6 · Secção 5 de 6</p>
       <h1>Resumo e treino</h1>
-      <p class="lead">Flashcards com as ideias principais, o resumo do tema e exercícios para praticar, com soluções.</p>
+      <p class="lead">Cartões para rever as definições, um resumo do tema e exercícios com soluções.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
       <div class="sec-track" data-out="sectrack"></div>
     </div>
@@ -809,11 +709,11 @@
   <div class="flashcards" data-out="cards">
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é um vetor próprio de \(A\)?</div></div><div class="fc-b"><div>Um vetor \(v\neq\mathbf 0\) tal que \(Av=\lambda v\) para algum \(\lambda\in\R\), o valor próprio.</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Porque é que se exige \(v\neq\mathbf 0\)?</div></div><div class="fc-b"><div>Porque \(A\,\mathbf 0=\lambda\,\mathbf 0\) para qualquer \(\lambda\): todos os números seriam valores próprios.</div></div></div></div>
-    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se verifica se \(v\) é vetor próprio de \(A\)?</div></div><div class="fc-b"><div>Calcula-se \(Av\) e vê-se se é múltiplo de \(v\): \(Av=\lambda v\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se verifica se \(v\) é vetor próprio de \(A\)?</div></div><div class="fc-b"><div>Calcula-se \(Av\) e verifica-se se é múltiplo de \(v\): \(Av=\lambda v\).</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calculam os valores próprios de \(A\)?</div></div><div class="fc-b"><div>São as soluções reais da equação característica \(\det(A-\lambda\Id)=0\).</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é o espaço próprio \(E_\lambda\)?</div></div><div class="fc-b"><div>\(E_\lambda=\mathcal N(A-\lambda\Id)\): os vetores próprios associados a \(\lambda\) e o vetor nulo. É um subespaço.</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(0\) é valor próprio de \(A\). O que se pode concluir?</div></div><div class="fc-b"><div>\(E_0=\mathcal N(A)\neq\{\mathbf 0\}\), logo \(\det(A)=0\) e \(A\) não é invertível.</div></div></div></div>
-    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se confirmam os valores próprios em segundos?</div></div><div class="fc-b"><div>A soma é o traço, \(\tr(A)\), e o produto é o determinante, \(\det(A)\) (com multiplicidades).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se verificam os valores próprios com o traço e o determinante?</div></div><div class="fc-b"><div>A soma é o traço, \(\tr(A)\), e o produto é o determinante, \(\det(A)\) (com multiplicidades).</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quais são os valores próprios de uma matriz triangular?</div></div><div class="fc-b"><div>As entradas da diagonal principal.</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a relação entre \(m_g(\lambda)\) e \(m_a(\lambda)\)?</div></div><div class="fc-b"><div>\(1\le m_g(\lambda)\le m_a(\lambda)\)</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que \(A\) é diagonalizável?</div></div><div class="fc-b"><div>Quando as raízes de \(p(\lambda)\) são todas reais e \(m_g(\lambda)=m_a(\lambda)\) para cada valor próprio: há uma base de vetores próprios.</div></div></div></div>
@@ -830,29 +730,30 @@
   <div class="cols3">
     <div class="card" style="--c:var(--blue)"><h3>Definição</h3><p class="small">\(Av=\lambda v\), \(v\neq\mathbf 0\). \(E_\lambda=\mathcal N(A-\lambda\Id)\) é um subespaço; \(m_g(\lambda)=\dim(E_\lambda)\).</p></div>
     <div class="card" style="--c:var(--blue)"><h3>Valores próprios</h3><p class="small">Raízes reais de \(p(\lambda)=\det(A-\lambda\Id)\). O expoente de \((\lambda-\lambda_i)\) é \(m_a(\lambda_i)\). A soma é \(\tr(A)\) e o produto é \(\det(A)\).</p></div>
-    <div class="card" style="--c:var(--green)"><h3>Vetores próprios</h3><p class="small">Para cada \(\lambda_i\): Gauss em \((A-\lambda_i\Id)v=\mathbf 0\). Tem de haver variáveis livres!</p></div>
-    <div class="card" style="--c:var(--accent)"><h3>Diagonalizável</h3><p class="small">Raízes todas reais e \(m_g=m_a\) para cada \(\lambda\). \(n\) valores próprios distintos chega.</p></div>
+    <div class="card" style="--c:var(--green)"><h3>Vetores próprios</h3><p class="small">Para cada \(\lambda_i\), resolver \((A-\lambda_i\Id)v=\mathbf 0\) por eliminação de Gauss. O sistema é sempre indeterminado.</p></div>
+    <div class="card" style="--c:var(--accent)"><h3>Diagonalizável</h3><p class="small">Raízes todas reais e \(m_g=m_a\) para cada \(\lambda\). É suficiente ter \(n\) valores próprios reais distintos.</p></div>
     <div class="card" style="--c:var(--accent)"><h3>\(A=PDP^{-1}\)</h3><p class="small">Colunas de \(P\): base de vetores próprios. \(D\): valores próprios, pela mesma ordem.</p></div>
     <div class="card" style="--c:var(--purple)"><h3>Aplicações</h3><p class="small">\(A^k=PD^kP^{-1}\). Em sistemas \(x_{k+1}=Ax_k\), o comportamento a longo prazo vem do maior \(|\lambda|\).</p></div>
   </div>
 </div>
 </section>
+
 <!-- PARA-CASA -->
 <section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
 <div class="wrap">
   <h2>Para casa</h2>
   <div class="cols">
     <div>
-      <div class="box erro"><span class="k">1. Exercício de exame (2.º Exame 2025/26, ex. 4)</span>Seja <span class="nw">\(T(x,y,z)=(-x+3y-z,\ y,\ 2x-3y+2z)\).</span> Escreva a matriz \(A\) de \(T\) na base canónica. Determine os valores próprios, a multiplicidade algébrica de cada um e os espaços próprios. \(A\) é diagonalizável? Se sim, indique uma matriz diagonalizante.</div>
+      <div class="box erro"><span class="k">1. Diagonalizar uma matriz \(3\times3\)</span>Seja <span class="nw">\(T(x,y,z)=(-x+3y-z,\ y,\ 2x-3y+2z)\).</span> Escreva a matriz \(A\) de \(T\) na base canónica. Determine os valores próprios, a multiplicidade algébrica de cada um e os espaços próprios. \(A\) é diagonalizável? Se sim, indique uma matriz diagonalizante.</div>
       <div class="box erro"><span class="k">2. Potências</span>Diagonalize \(A=\begin{bmatrix}3&-2\\1&0\end{bmatrix}\) e calcule \(A^k\) e <span class="nw">\(A^{10}\).</span></div>
-      <div class="box erro"><span class="k">3. Diagonalizável?</span>Justifique se \(B=\begin{bmatrix}2&1&0\\0&2&0\\0&0&3\end{bmatrix}\) é diagonalizável.</div>
+      <div class="box erro"><span class="k">3. Critério de diagonalização</span>Justifique se \(B=\begin{bmatrix}2&1&0\\0&2&0\\0&0&3\end{bmatrix}\) é diagonalizável.</div>
     </div>
     <div>
       <div class="box nota step"><span class="k">Soluções (para confirmar)</span>
         <p class="small">1. <span class="nw">\(p(\lambda)=-\lambda(\lambda-1)^2\)</span> (Laplace na 2.ª linha). <span class="nw">\(E_0=L(\{(-1,0,1)\})\),</span> <span class="nw">\(E_1=L(\{(3,2,0),(-1,0,2)\})\).</span> É diagonalizável: os três vetores são as colunas de <span class="nw">\(P\),</span> e a diagonal de \(D\) é <span class="nw">\(0,1,1\).</span></p>
         <p class="small">2. <span class="nw">\(\lambda=2\)</span> e <span class="nw">\(\lambda=1\),</span> <span class="nw">\(P=\begin{bmatrix}2&1\\1&1\end{bmatrix}\).</span> <span class="nw">\(A^k=\begin{bmatrix}2^{k+1}-1&2-2^{k+1}\\2^k-1&2-2^k\end{bmatrix}\)</span> e <span class="nw">\(A^{10}=\begin{bmatrix}2047&-2046\\1023&-1022\end{bmatrix}\).</span></p>
         <p class="small">3. Não: <span class="nw">\(m_a(2)=2\)</span> mas <span class="nw">\(E_2=L(\{(1,0,0)\})\),</span> logo <span class="nw">\(m_g(2)=1\).</span></p></div>
-      <div class="box ideia"><span class="k">Treinar</span><a data-go="treino-vp" href="#treino-vp">É vetor próprio?</a>, <a data-go="aleatorio2" href="#aleatorio2">valores e espaços próprios</a>, <a data-go="traco-det" href="#traco-det">traço e determinante</a>, <a data-go="escolha-multipla" href="#escolha-multipla">escolha múltipla</a>, <a data-go="aleatorio3" href="#aleatorio3">diagonalizar uma matriz \(3\times3\)</a> e <a data-go="aleatorio-pot" href="#aleatorio-pot">potências</a>.</div>
+      <div class="box ideia"><span class="k">Exercícios aleatórios</span><a data-go="treino-vp" href="#treino-vp">Vetores próprios</a>, <a data-go="aleatorio2" href="#aleatorio2">valores e espaços próprios</a>, <a data-go="traco-det" href="#traco-det">traço e determinante</a>, <a data-go="escolha-multipla" href="#escolha-multipla">escolha múltipla</a>, <a data-go="aleatorio3" href="#aleatorio3">diagonalizar uma matriz \(3\times3\)</a> e <a data-go="aleatorio-pot" href="#aleatorio-pot">potências</a>.</div>
           </div>
   </div>
 </div>
@@ -889,7 +790,7 @@
     <div>
       <p class="kicker">Tema 6 · Secção 6 de 6</p>
       <h1>Explorar em casa</h1>
-      <p class="lead">Três diapositivos interativos para experimentar com calma (as direções que não mudam, a equação característica vista no plano e uma galeria de transformações) e uma demonstração.</p>
+      <p class="lead">Para quem quer saber mais: três diapositivos interativos sobre a interpretação geométrica dos valores próprios e a demonstração das fórmulas do traço e do determinante.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
       <div class="sec-track" data-out="sectrack"></div>
     </div>
@@ -898,15 +799,15 @@
 </section>
 
 <!-- CACA -->
-<section class="slide" data-id="caca" data-title="À procura das direções que não mudam" data-sec="Explorar em casa" data-w="caca">
+<section class="slide" data-id="caca" data-title="Procurar graficamente os vetores próprios" data-sec="Explorar em casa" data-w="caca">
 <div class="wrap">
-  <h2>À procura das direções que não mudam</h2>
+  <h2>Procurar graficamente os vetores próprios</h2>
   <div class="cols c46 mid">
     <div>
-      <p>Rode o vetor unitário \(v\) e compare com \(Av\). Quando \(Av\) fica <b>sobre a mesma reta</b> que \(v\), encontrámos uma direção especial.</p>
+      <div class="box erro"><span class="k">Enunciado</span>Rode o vetor \(v\), de norma \(1\), e compare a sua direção com a de \(Av\). Para que direções é que \(v\) é vetor próprio?</div>
       <div class="seg" data-out="mseg"></div>
       <svg class="angplot" data-out="ang" viewBox="0 0 400 110" aria-label="Ângulo entre v e Av em função da direção de v"></svg>
-      <p class="tiny muted">Gráfico: ângulo entre \(v\) e \(Av\) (de \(-180^\circ\) a \(180^\circ\)) para cada direção \(\theta\) de \(v\). Os zeros são as direções procuradas.</p>
+      <p class="tiny muted">Gráfico: ângulo entre \(v\) e \(Av\) (de \(-180^\circ\) a \(180^\circ\)) para cada direção \(\theta\) de \(v\). Quando o ângulo é \(0^\circ\) ou \(\pm180^\circ\), \(v\) é vetor próprio.</p>
       <div class="readout" data-out="ro"></div>
       <div class="small" data-out="found"></div>
     </div>
@@ -918,10 +819,12 @@
   </div>
 </div>
 </section>
+
 <!-- DET-LAMBDA -->
-<section class="slide" data-id="det-lambda" data-title="Ver det(A − λI) = 0" data-sec="Explorar em casa" data-w="detl">
+<section class="slide" data-id="det-lambda" data-title="Interpretação geométrica da equação característica" data-sec="Explorar em casa" data-w="detl">
 <div class="wrap">
-  <h2>Ver a equação característica</h2>
+  <h2>Interpretação geométrica da equação característica</h2>
+<div class="box erro"><span class="k">Enunciado</span>Escolha a matriz \(A\) e altere \(\lambda\). Para que valores de \(\lambda\) é que a área da imagem do quadrado é zero?</div>
   <div class="cols">
     <div class="panel nosw">
       <div class="seg" data-out="mseg"></div>
@@ -934,15 +837,16 @@
         <svg class="pl sm" viewBox="0 0 400 400" aria-label="Imagem do quadrado unitário por A menos lambda I"></svg>
         <p class="tiny muted" style="margin:.3em 0 0">Imagem do quadrado unitário por \(A-\lambda\Id\). A área é \(|\det(A-\lambda\Id)|\).</p>
       </div>
-      <div class="box ideia step"><span class="k">O que se vê</span>Quando \(\det(A-\lambda\Id)=0\), a matriz \(A-\lambda\Id\) <b>esmaga</b> o plano numa reta (ou num ponto). Então há um \(v\neq\mathbf 0\) com \((A-\lambda\Id)v=\mathbf 0\), ou seja, \(Av=\lambda v\): a seta verde.</div>
+      <div class="box ideia step"><span class="k">Conclusão</span>Quando \(\det(A-\lambda\Id)=0\), a imagem do plano por \(A-\lambda\Id\) é uma reta ou um ponto. Então existe um vetor \(v\neq\mathbf 0\) com \((A-\lambda\Id)v=\mathbf 0\), ou seja, \(Av=\lambda v\) (a seta verde).</div>
     </div>
   </div>
 </div>
 </section>
+
 <!-- GALERIA -->
-<section class="slide" data-id="galeria" data-title="Galeria de transformações" data-sec="Explorar em casa" data-w="plano">
+<section class="slide" data-id="galeria" data-title="Exemplos de transformações do plano" data-sec="Explorar em casa" data-w="plano">
 <div class="wrap">
-  <h2>Galeria: preveja antes de animar</h2>
+  <h2>Exemplos de transformações do plano</h2>
   <div class="cols c64 mid">
     <div class="panel nosw" style="--plw:min(42vh,calc(100vh - 470px))" data-cfg='{"m":[0,-1,1,0],"edit":true,"presets":true,"show":{"grid":0,"vec":0,"circ":1,"eig":1},"range":3.2,"v":[1,0.5],"t":0}'>
       <svg class="pl" viewBox="0 0 400 400" aria-label="Transformações do plano e as suas retas próprias"></svg>
@@ -952,11 +856,11 @@
       <div class="readout" data-out="ro"></div>
     </div>
     <div class="small">
-      <p>Escolha um exemplo. Antes de animar: <b>quais são as retas que não rodam?</b></p>
+      <div class="box erro"><span class="k">Enunciado</span>Escolha uma transformação. Que retas que passam na origem são transformadas em si próprias?</div>
       <ul>
-        <li class="step"><b>Rotação de 90°</b>: nenhuma reta fica no sítio. \(p(\lambda)=\lambda^2+1\) não tem raízes reais: <b>não há valores próprios reais</b>.</li>
+        <li class="step"><b>Rotação de 90°</b>: nenhuma reta é transformada em si própria. \(p(\lambda)=\lambda^2+1\) não tem raízes reais: <b>não há valores próprios reais</b>.</li>
         <li class="step"><b>Reflexão</b> na reta \(y=x\): \(\lambda=1\) (a própria reta) e \(\lambda=-1\) (a reta \(y=-x\)).</li>
-        <li class="step"><b>Cisalhamento</b>: \(p(\lambda)=(1-\lambda)^2\), \(m_a(1)=2\), mas só uma reta: \(m_g(1)=1\).</li>
+        <li class="step"><b>Cisalhamento</b>: \(p(\lambda)=(1-\lambda)^2\), \(m_a(1)=2\), mas só há uma reta de vetores próprios: \(m_g(1)=1\).</li>
         <li class="step"><b>Homotetia \(2\Id\)</b>: todos os vetores não nulos são vetores próprios, \(E_2=\R^2\).</li>
         <li class="step"><b>Projeção</b> no eixo dos \(x\): \(\lambda=1\) (o eixo) e \(\lambda=0\), com \(E_0=\mathcal N(T)\) (o eixo dos \(y\)).</li>
       </ul>
@@ -966,24 +870,24 @@
 </section>
 
 <!-- DEMO: TRAÇO E DETERMINANTE -->
-<section class="slide" data-id="demo-traco" data-title="Porque é que o traço é a soma dos valores próprios" data-sec="Explorar em casa">
+<section class="slide" data-id="demo-traco" data-title="Demonstração: traço, determinante e valores próprios" data-sec="Explorar em casa">
 <div class="wrap">
-  <h2>Porque é que o traço é a soma dos valores próprios</h2>
+  <h2>Demonstração: traço, determinante e valores próprios</h2>
   <div class="cols">
     <div>
-      <div class="box teo"><span class="k">O que queremos mostrar</span>Se \(\lambda_1,\dots,\lambda_n\) são os valores próprios de \(A\) (com repetições), <span class="nw">\(\det(A)=\lambda_1\cdots\lambda_n\)</span> e <span class="nw">\(\tr(A)=\lambda_1+\dots+\lambda_n\).</span> O caso \(2\times2\) está <a data-go="traco-det" href="#traco-det">aqui</a>.</div>
-      <div class="box ideia step"><span class="k">O polinómio fatorizado</span>Os valores próprios são as raízes do polinómio característico, logo
+      <div class="box teo"><span class="k">Proposição</span>Se \(\lambda_1,\dots,\lambda_n\) são os valores próprios de \(A\) (com repetições), <span class="nw">\(\det(A)=\lambda_1\cdots\lambda_n\)</span> e <span class="nw">\(\tr(A)=\lambda_1+\dots+\lambda_n\).</span> O caso \(2\times2\) está na <a data-go="traco-det" href="#traco-det">secção 6.2</a>.</div>
+      <div class="box ideia step"><span class="k">1. Fatorizar o polinómio característico</span>Os valores próprios são as raízes do polinómio característico, logo
         \[\det(A-\lambda\Id)=(\lambda_1-\lambda)(\lambda_2-\lambda)\cdots(\lambda_n-\lambda).\]</div>
-      <div class="box ex step"><span class="k">O determinante</span>Com <span class="nw">\(\lambda=0\):</span> <span class="nw">\(\det(A)=\lambda_1\lambda_2\cdots\lambda_n\).</span></div>
+      <div class="box ex step"><span class="k">2. O determinante</span>Com <span class="nw">\(\lambda=0\):</span> <span class="nw">\(\det(A)=\lambda_1\lambda_2\cdots\lambda_n\).</span></div>
     </div>
     <div>
-      <div class="box ex step"><span class="k">O traço</span>Comparam-se os coeficientes de <span class="nw">\(\lambda^{n-1}\).</span>
+      <div class="box ex step"><span class="k">3. O traço</span>Comparam-se os coeficientes de <span class="nw">\(\lambda^{n-1}\).</span>
         <ul>
           <li>No produto fatorizado, é <span class="nw">\((-1)^{n-1}(\lambda_1+\dots+\lambda_n)\).</span></li>
           <li>No determinante, só o produto da diagonal \((a_{11}-\lambda)\cdots(a_{nn}-\lambda)\) tem termos em <span class="nw">\(\lambda^{n-1}\),</span> com coeficiente <span class="nw">\((-1)^{n-1}(a_{11}+\dots+a_{nn})\).</span></li>
         </ul>
         Logo <span class="nw">\(\tr(A)=\lambda_1+\dots+\lambda_n\).</span></div>
-      <div class="box nota step"><span class="k">Com raízes duplas ou complexas</span>
+      <div class="box nota step"><span class="k">Observação</span>
         <ul>
           <li><span class="nw">\(\begin{bmatrix}1&1\\0&1\end{bmatrix}\)</span> tem \(\lambda=1\) duas vezes: soma <span class="nw">\(2\),</span> produto <span class="nw">\(1\).</span></li>
           <li>A rotação \(\begin{bmatrix}0&-1\\1&0\end{bmatrix}\) não tem valores próprios reais, mas as raízes complexas são \(i\) e <span class="nw">\(-i\):</span> soma <span class="nw">\(0=\tr(A)\),</span> produto <span class="nw">\(1=\det(A)\).</span></li>
@@ -1014,7 +918,7 @@ W.capa={init(s){const svg=$('svg.cv',s),P=Plane(svg,4.4),A=[1,1,-2,4],cap=$('[da
 
 /* caça às direções próprias */
 W.caca={init(s){const svg=$('svg.pl',s),ang=$('[data-out=ang]',s),ro=$('[data-out=ro]',s),fd=$('[data-out=found]',s),th=$('[data-in=th]',s);
-  const MS=[['\\(\\begin{bmatrix}1&1\\\\-2&4\\end{bmatrix}\\)',[1,1,-2,4]],['\\(\\begin{bmatrix}1&2\\\\2&-2\\end{bmatrix}\\)',[1,2,2,-2]],['cisalhamento',[1,1,0,1]],['rotação 90°',[0,-1,1,0]]];
+  const MS=[['\\(\\begin{bmatrix}1&1\\\\-2&4\\end{bmatrix}\\)',[1,1,-2,4]],['\\(\\begin{bmatrix}1&2\\\\2&-2\\end{bmatrix}\\)',[1,2,2,-2]],['Cisalhamento',[1,1,0,1]],['Rotação de 90°',[0,-1,1,0]]];
   const P=Plane(svg,4.8);let m=MS[0][1],theta=20*Math.PI/180,found=[],stop=null;
   const seg=$('[data-out=mseg]',s);const bs=MS.map(([l,M],i)=>{const b=document.createElement('button');b.innerHTML=l;b.addEventListener('click',()=>{m=M;found=[];bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));plot();draw()});seg.appendChild(b);return b});
   bs[0].setAttribute('aria-pressed','true');
@@ -1056,7 +960,7 @@ W.ehvp={init(s){const q=$('[data-out=q]',s),ops=$('[data-out=opts]',s),fb=$('[da
     typeset([ops]);setTeX(q,'\\[A='+matT(it.A)+',\\qquad v='+vecT(v)+'\\]');fb.innerHTML='<span class="muted small">Calcule \\(Av\\) e escolha.</span>';typeset([fb])}
   function ans(k,b){if(done)return;done=true;tot++;const right=it.lam===null?'no':'l'+it.lam;if(k===right)ok++;
     $$('button',ops).forEach(x=>{x.disabled=true;if(x.dataset.k===right)x.classList.add('right')});if(k!==right)b.classList.add('wrong');
-    const w=imv(it.A,it.v);let h=(k===right?'<span class="good">Certo!</span> ':'<span class="bad">Não.</span> ')+'\\(Av='+colT(w)+'\\)';
+    const w=imv(it.A,it.v);let h=(k===right?'<span class="good">Certo!</span> ':'<span class="bad">Não está certo.</span> ')+'\\(Av='+colT(w)+'\\)';
     h+=it.lam===null?', que não é múltiplo de \\(v\\): <b>não</b> é vetor próprio.':'\\(\\,='+it.lam+'\\,'+colT(it.v)+'\\), logo \\(v\\) é vetor próprio associado a \\(\\lambda='+it.lam+'\\).';
     setTeX(fb,h);sc.textContent='acertos: '+ok+' / '+tot}
   $('[data-act=new]',s).addEventListener('click',nq);nq();sc.textContent='acertos: 0 / 0'}};
@@ -1105,7 +1009,7 @@ function gen2(tp){for(let k=0;k<500;k++){const P=randUni(2,2),Pi=iinvU(P);let J,
   const A=imul(imul(P,J),Pi);if(maxAbs(A)>7||isDiag(A))continue;if(A.flat().filter(x=>x===0).length>1)continue;if((A[0][1]===0||A[1][0]===0)&&Math.random()<.8)continue;if(tp!=='dist'&&A[0][1]===0&&A[1][0]===0)continue;return{A:A,ls:ls,tp:tp}}}
 W.ex2={init(s){const en=$('[data-out=enun]',s),st=$('[data-out=steps]',s),cap=$('[data-out=cap]',s),svg=$('svg.pl',s),P=Plane(svg,3.4);
   const sp=stepper(st,$('[data-act=next]',s),$('[data-act=all]',s));let tp='aleat';
-  const TP=[['aleat','aleatório'],['dist','valores distintos'],['dupla','raiz dupla'],['comp','sem raízes reais']];
+  const TP=[['aleat','Aleatório'],['dist','Valores próprios distintos'],['dupla','Raiz dupla'],['comp','Sem raízes reais']];
   const seg=$('[data-out=tseg]',s);const bs=TP.map(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.addEventListener('click',()=>{tp=k;bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));nw()});seg.appendChild(b);return b});bs[0].setAttribute('aria-pressed','true');
   function nw(){const t=tp==='aleat'?pick(['dist','dist','dist','dupla','comp']):tp;const g=gen2(t),A=g.A,a=A[0][0],b=A[0][1],c=A[1][0],d=A[1][1],tr=a+d,D=a*d-b*c,dis=tr*tr-4*D;
     setTeX(en,'Determine os valores próprios e os espaços próprios de\\[A='+matT(A)+'.\\]');
@@ -1114,16 +1018,16 @@ W.ex2={init(s){const en=$('[data-out=enun]',s),st=$('[data-out=steps]',s),cap=$(
     const sq=Math.round(Math.sqrt(Math.max(dis,0)));
     P.clear();P.grid([a,b,c,d],'g1',6);
     if(dis<0){h+=XS('Equação característica','\\(\\Delta='+parT(String(-tr))+'^2-4\\cdot'+parT(String(D))+'='+dis+'\\lt0\\): a equação \\(p(\\lambda)=0\\) <b>não tem soluções reais</b>.');
-      h+=XS('Conclusão','\\(A\\) não tem valores próprios (reais), logo também não tem vetores próprios em \\(\\R^2\\): <b>nenhuma direção fica inalterada</b>, \\(A\\) roda todas as direções.',1);
-      cap.textContent='Grelha transformada por A: nenhuma reta fica no sítio.'}
+      h+=XS('Conclusão','\\(A\\) não tem valores próprios (reais), logo também não tem vetores próprios em \\(\\R^2\\): todos os vetores mudam de direção.',1);
+      cap.textContent='Quadrícula transformada por A. Todos os vetores mudam de direção.'}
     else{const l1=(tr+sq)/2,l2=(tr-sq)/2;
       h+=XS('Equação característica',D===0?(dis===0?'\\(\\lambda^2=0\\) dá \\(\\lambda=0\\), raiz dupla: \\(m_a(0)=2\\).':'Não há termo independente: \\(p(\\lambda)='+fatP([l1,l2])+'=0\\) dá \\(\\lambda_1='+l1+'\\) e \\(\\lambda_2='+l2+'\\), ambos com \\(m_a=1\\).'):'\\[\\lambda=\\frac{'+tr+'\\pm\\sqrt{'+parT(String(-tr))+'^2-4\\cdot'+parT(String(D))+'}}{2}=\\frac{'+tr+'\\pm'+sq+'}{2}\\]'+(dis===0?'Raiz dupla: \\(p(\\lambda)='+lamF(l1)+'^2\\), \\(\\lambda='+l1+'\\) com \\(m_a('+l1+')=2\\).':'\\(p(\\lambda)='+fatP([l1,l2])+'\\): \\(\\lambda_1='+l1+'\\), \\(\\lambda_2='+l2+'\\), ambos com \\(m_a=1\\).'));
       const ls=dis===0?[l1]:[l1,l2],res=ls.map(l=>eigStep(A,l,2,true));res.forEach((r,i)=>{h+=XS('Espaço próprio \\(E_{'+ls[i]+'}\\)',r.html)});
-      const vs=res.map(r=>r.basis[0]);h+=XS('Verificação',ls.map((l,i)=>'\\(A'+colT(vs[i])+'='+colT(imv(A,vs[i]))+'='+l+colT(vs[i])+'\\) ✓').join('<br>'));
+      const vs=res.map(r=>r.basis[0]);h+=XS('Verificação',ls.map((l,i)=>'\\(A'+colT(vs[i])+'='+colT(imv(A,vs[i]))+'='+l+colT(vs[i])+'\\)').join('<br>'));
       if(dis===0)h+=XS('Conclusão','Um só valor próprio, \\(\\lambda='+l1+'\\), e uma só reta de vetores próprios, \\(E_{'+l1+'}=L(\\{'+vecT(vs[0])+'\\})\\). Todos os vetores fora desta reta mudam de direção.',1);
       else h+=XS('Conclusão','Dois valores próprios, \\(\\lambda_1='+l1+'\\) e \\(\\lambda_2='+l2+'\\), e duas retas de vetores próprios: \\(E_{'+l1+'}=L(\\{'+vecT(vs[0])+'\\})\\) e \\(E_{'+l2+'}=L(\\{'+vecT(vs[1])+'\\})\\).',1);
       vs.forEach((v,i)=>P.eigLine(v,i?'eB':'eA',''));
-      cap.textContent=dis===0?'Grelha transformada por A e a única reta '+eLab(l1)+'.':'Grelha transformada por A e as retas '+eLab(l1)+' (verde) e '+eLab(l2)+' (roxo).'}
+      cap.textContent=dis===0?'Quadrícula transformada por A e a reta '+eLab(l1)+'.':'Quadrícula transformada por A e as retas '+eLab(l1)+' (verde) e '+eLab(l2)+' (roxo).'}
     sp.set(h)}
   $('[data-act=new]',s).addEventListener('click',nw);nw()}};
 
@@ -1134,7 +1038,7 @@ W.trdet={init(s){const en=$('[data-out=enun]',s),st=$('[data-out=steps]',s);cons
     setTeX(en,'\\(A='+matT(A)+'\\)');
     let h=XS('Traço e determinante','\\(\\tr(A)='+A[0][0]+(A[1][1]<0?'':'+')+A[1][1]+'='+t+'\\), \\(\\det(A)='+ppT(A[0][0])+'\\cdot'+ppT(A[1][1])+'-'+ppT(A[0][1])+'\\cdot'+ppT(A[1][0])+'='+D+'\\).');
     h+=XS('Equação','\\(\\lambda^2'+(t?(t>0?'-':'+')+(Math.abs(t)===1?'':Math.abs(t))+'\\lambda':'')+(D?(D>0?'+':'-')+Math.abs(D):'')+'=0\\): dois números com soma \\('+t+'\\) e produto \\('+D+'\\).');
-    h+=XS('Valores próprios','\\(\\lambda='+l[0]+'\\) e \\(\\lambda='+l[1]+'\\). Confirmação: \\('+l[0]+(l[1]<0?'':'+')+l[1]+'='+t+'\\) e \\('+ppT(l[0])+'\\cdot'+ppT(l[1])+'='+D+'\\).',1);
+    h+=XS('Valores próprios','\\(\\lambda='+l[0]+'\\) e \\(\\lambda='+l[1]+'\\). Verificação: \\('+l[0]+(l[1]<0?'':'+')+l[1]+'='+t+'\\) e \\('+ppT(l[0])+'\\cdot'+ppT(l[1])+'='+D+'\\).',1);
     sp.set(h)}
   $('[data-act=new]',s).addEventListener('click',nw);nw()}};
 
@@ -1143,7 +1047,7 @@ function nvec2(B){/* vetor (inteiro) que gera N(B) para B 2×2 singular e não n
 const linEq=(p,q)=>{let s='';if(p)s+=(p===1?'':p===-1?'-':p)+'x';if(q)s+=(q>0?(s?'+':''):'-')+(Math.abs(q)===1?'':Math.abs(q))+'y';return s+'=0'};
 const par2=(u,v)=>u[0]*v[1]-u[1]*v[0]===0;
 W.mc2={init(s){const q=$('[data-out=q]',s),ops=$('[data-out=opts]',s),fb=$('[data-out=fb]',s),sc=$('[data-out=score]',s);let tp='aleat',it=null,ok=0,tot=0,done=false;
-  const TP=[['aleat','aleatório'],['pc','polinómio'],['vp','valores próprios'],['vec','vetor próprio'],['esp','espaço próprio']];
+  const TP=[['aleat','Aleatório'],['pc','Polinómio característico'],['vp','Valores próprios'],['vec','Vetor próprio'],['esp','Espaço próprio']];
   const seg=$('[data-out=tseg]',s);const bs=TP.map(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.addEventListener('click',()=>{tp=k;bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));nq()});seg.appendChild(b);return b});bs[0].setAttribute('aria-pressed','true');
   function mk(){const t=tp==='aleat'?pick(['pc','vp','vec','esp']):tp;
     for(let k=0;k<200;k++){const g=gen2('dist'),A=g.A,a=A[0][0],b=A[0][1],c=A[1][0],d=A[1][1],tr=a+d,D=a*d-b*c,ls=g.ls;
@@ -1179,14 +1083,14 @@ Object.assign(MCQS,{
  ['Se \\(0\\) é valor próprio de uma matriz \\(A\\), então…',['\\(A\\) é invertível','\\(A\\) não é invertível','\\(A\\) é a matriz nula','\\(\\det(A)=1\\)'],1,'Existe \\(v\\neq\\mathbf 0\\) com \\(Av=0\\,v=\\mathbf 0\\), logo \\(\\mathcal N(A)\\neq\\{\\mathbf 0\\}\\) e \\(\\det(A)=0\\): \\(A\\) não é invertível. Além disso \\(E_0=\\mathcal N(A)\\).'],
  ['O espaço próprio \\(E_\\lambda\\) é igual a…',['\\(\\mathcal N(A)\\)','\\(\\mathcal N(A-\\lambda\\Id)\\)','o conjunto dos vetores próprios associados a \\(\\lambda\\)','\\(\\{v\\colon \\det(A-\\lambda\\Id)=0\\}\\)'],1,'\\(Av=\\lambda v\\Leftrightarrow(A-\\lambda\\Id)v=\mathbf 0\\). Atenção: \\(E_\\lambda\\) tem os vetores próprios <b>e o vetor nulo</b>.'],
  ['Quais são os valores próprios de \\(\\begin{bmatrix}2&5&1\\\\0&-1&4\\\\0&0&3\\end{bmatrix}\\)?',['\\(2,\\ 5\\) e \\(1\\)','\\(2,\\ -1\\) e \\(3\\)','\\(1,\\ 4\\) e \\(3\\)','só \\(2\\)'],1,'A matriz é triangular: \\(\\det(A-\\lambda\\Id)=(2-\\lambda)(-1-\\lambda)(3-\\lambda)\\). Os valores próprios são as entradas da diagonal.'],
- ['Qual é a equação característica de \\(A=\\begin{bmatrix}5&-3&1\\\\3&-2&0\\\\1&0&1\\end{bmatrix}\\)? <span class="src">(2.º Exame ALG 2024/25)</span>',['\\(\\lambda^3+4\\lambda^2-3\\lambda+4=0\\)','\\(-\\lambda^3+2\\lambda^2-2=0\\)','\\(\\lambda^3+3\\lambda^2-\\lambda=0\\)','\\(-\\lambda^3+4\\lambda^2-\\lambda+1=0\\)'],3,'Por Laplace na 3.ª coluna: \\(\\det(A-\\lambda\\Id)=(\\lambda+2)+(1-\\lambda)(\\lambda^2-3\\lambda-1)=-\\lambda^3+4\\lambda^2-\\lambda+1\\). Atalho: \\(p(0)=\\det(A)=1\\) e só a última opção tem termo independente \\(1\\).'],
- ['Qual dos vetores <b>não</b> é vetor próprio de \\(A=\\begin{bmatrix}1&-2&1\\\\0&-1&0\\\\1&2&1\\end{bmatrix}\\)? <span class="src">(1.º Exame ALG 2024/25)</span>',['\\((1,0,1)\\)','\\((2,1,-2)\\)','\\((1,0,-1)\\)','\\((1,1,-1)\\)'],3,'\\(A(1,0,1)=(2,0,2)\\) (\\(\\lambda=2\\)), \\(A(2,1,-2)=(-2,-1,2)\\) (\\(\\lambda=-1\\)), \\(A(1,0,-1)=(0,0,0)\\) (\\(\\lambda=0\\)), mas \\(A(1,1,-1)=(-2,-1,2)\\), que não é múltiplo de \\((1,1,-1)\\).'],
+ ['Qual é a equação característica de \\(A=\\begin{bmatrix}5&-3&1\\\\3&-2&0\\\\1&0&1\\end{bmatrix}\\)?',['\\(\\lambda^3+4\\lambda^2-3\\lambda+4=0\\)','\\(-\\lambda^3+2\\lambda^2-2=0\\)','\\(\\lambda^3+3\\lambda^2-\\lambda=0\\)','\\(-\\lambda^3+4\\lambda^2-\\lambda+1=0\\)'],3,'Por Laplace na 3.ª coluna: \\(\\det(A-\\lambda\\Id)=(\\lambda+2)+(1-\\lambda)(\\lambda^2-3\\lambda-1)=-\\lambda^3+4\\lambda^2-\\lambda+1\\). Também podemos usar \\(p(0)=\\det(A)=1\\) e só a última opção tem termo independente \\(1\\).'],
+ ['Qual dos vetores <b>não</b> é vetor próprio de \\(A=\\begin{bmatrix}1&-2&1\\\\0&-1&0\\\\1&2&1\\end{bmatrix}\\)?',['\\((1,0,1)\\)','\\((2,1,-2)\\)','\\((1,0,-1)\\)','\\((1,1,-1)\\)'],3,'\\(A(1,0,1)=(2,0,2)\\) (\\(\\lambda=2\\)), \\(A(2,1,-2)=(-2,-1,2)\\) (\\(\\lambda=-1\\)), \\(A(1,0,-1)=(0,0,0)\\) (\\(\\lambda=0\\)), mas \\(A(1,1,-1)=(-2,-1,2)\\), que não é múltiplo de \\((1,1,-1)\\).'],
  ['Uma matriz \\(2\\times2\\) tem \\(\\tr(A)=5\\) e \\(\\det(A)=6\\). Quais são os valores próprios?',['\\(1\\) e \\(6\\)','\\(-2\\) e \\(-3\\)','\\(2\\) e \\(3\\)','\\(5\\) e \\(6\\)'],2,'Soma \\(5\\) e produto \\(6\\): \\(\\lambda^2-5\\lambda+6=(\\lambda-2)(\\lambda-3)\\).'],
  ['Se \\(Av=3v\\) com \\(v\\neq\\mathbf 0\\), então \\(A^2v=\\)…',['\\(3v\\)','\\(6v\\)','\\(9v\\)','\\(v\\)'],2,'\\(A^2v=A(Av)=A(3v)=3Av=9v\\). Em geral \\(A^kv=\\lambda^kv\\).'],
- ['A rotação de \\(90^\\circ\\), \\(\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}\\), tem que valores próprios reais?',['\\(1\\) e \\(-1\\)','só \\(0\\)','nenhum','todos os números reais'],2,'\\(p(\\lambda)=\\lambda^2+1\\) não tem raízes reais: nenhuma direção fica inalterada.']],
+ ['A rotação de \\(90^\\circ\\), \\(\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}\\), tem que valores próprios reais?',['\\(1\\) e \\(-1\\)','só \\(0\\)','nenhum','todos os números reais'],2,'\\(p(\\lambda)=\\lambda^2+1\\) não tem raízes reais: todos os vetores mudam de direção.']],
  diag:[
  ['Uma matriz \\(3\\times3\\) tem valores próprios \\(1\\), \\(2\\) e \\(4\\). Então…',['\\(A\\) é diagonalizável','\\(A\\) pode não ser diagonalizável','\\(A\\) não é invertível','\\(\\det(A)=7\\)'],0,'Três valores próprios distintos numa matriz \\(3\\times3\\): cada \\(m_a=1\\) obriga a \\(m_g=1\\), logo é diagonalizável. (E \\(A\\) é invertível, porque \\(0\\) não é valor próprio.)'],
- ['Um valor próprio tem \\(m_a(\\lambda)=2\\) e \\(m_g(\\lambda)=1\\). Então…',['\\(A\\) é diagonalizável','depende dos outros valores próprios','\\(A\\) não é diagonalizável','\\(\\lambda\\) não é valor próprio'],2,'Para ser diagonalizável é preciso \\(m_g=m_a\\) em <b>todos</b> os valores próprios. Basta um falhar.'],
+ ['Um valor próprio tem \\(m_a(\\lambda)=2\\) e \\(m_g(\\lambda)=1\\). Então…',['\\(A\\) é diagonalizável','depende dos outros valores próprios','\\(A\\) não é diagonalizável','\\(\\lambda\\) não é valor próprio'],2,'Para ser diagonalizável é preciso \\(m_g=m_a\\) em <b>todos</b> os valores próprios. Se falhar num deles, \\(A\\) não é diagonalizável.'],
  ['Qual destas matrizes <b>não</b> é diagonalizável?',['\\(\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}\\)','\\(\\begin{bmatrix}1&0\\\\0&2\\end{bmatrix}\\)','\\(\\begin{bmatrix}1&1\\\\-2&4\\end{bmatrix}\\)','\\(\\begin{bmatrix}2&0\\\\0&2\\end{bmatrix}\\)'],0,'O cisalhamento tem \\(p(\\lambda)=(1-\\lambda)^2\\), \\(m_a(1)=2\\), mas \\(E_1=L(\\{(1,0)\\})\\), \\(m_g(1)=1\\). A 2.ª e a 4.ª já são diagonais; a 3.ª tem dois valores próprios distintos, \\(2\\) e \\(3\\).'],
  ['\\(A\\) é \\(6\\times6\\) com \\(p(\\lambda)=\\lambda^2(\\lambda-1)(\\lambda-2)^3\\). Quais são as dimensões possíveis de \\(E_2\\)?',['só \\(3\\)','\\(1\\), \\(2\\) ou \\(3\\)','\\(0\\), \\(1\\), \\(2\\) ou \\(3\\)','só \\(1\\)'],1,'\\(m_a(2)=3\\) e \\(1\\le m_g(2)\\le m_a(2)\\). (Nunca é \\(0\\): um valor próprio tem sempre pelo menos um vetor próprio.)'],
  ['\\(A=PDP^{-1}\\) com \\(P=\\begin{bmatrix}1&1\\\\1&2\\end{bmatrix}\\) e \\(D=\\begin{bmatrix}2&0\\\\0&3\\end{bmatrix}\\). Então…',['\\(A(1,1)=2\\,(1,1)\\)','\\(A(1,1)=3\\,(1,1)\\)','\\(A(1,2)=2\\,(1,2)\\)','\\(A(1,0)=2\\,(1,0)\\)'],0,'A 1.ª coluna de \\(P\\), \\((1,1)\\), é vetor próprio associado à 1.ª entrada da diagonal de \\(D\\), que é \\(2\\). Do mesmo modo \\(A(1,2)=3\\,(1,2)\\).'],
@@ -1198,10 +1102,10 @@ W.pdp={init(s){const svg=$('svg.pl',s),P=Plane(svg,6.5),fact=$('[data-out=fact]'
   let M=[1,0,0,1],stop=null;
   const cum=()=>[[1,0,0,1],c.Pi,mulM(c.D,c.Pi),mulM(c.P,mulM(c.D,c.Pi))];
   const SB=['0 · início','1 · \\(P^{-1}\\)','2 · \\(D\\)','3 · \\(P\\)'];const sbs=SB.map((l,i)=>{const b=document.createElement('button');b.innerHTML=l;b.addEventListener('click',()=>goStage(i));sb.appendChild(b);return b});
-  const TX=['Os vetores próprios \\(v_1=(1,1)\\) (verde) e \\(v_2=(1,2)\\) (roxo) e a grelha que eles definem.',
-    '\\(P^{-1}\\) leva \\(v_1\\mapsto e_1\\) e \\(v_2\\mapsto e_2\\): a grelha dos vetores próprios passa a ser a grelha usual.',
-    '\\(D\\) só estica os eixos: \\(\\times2\\) na horizontal e \\(\\times3\\) na vertical.',
-    '\\(P\\) devolve os eixos às direções próprias. O resultado é exatamente \\(A\\): \\(Av_1=2v_1\\), \\(Av_2=3v_2\\).'];
+  const TX=['Os vetores próprios \\(v_1=(1,1)\\) (verde) e \\(v_2=(1,2)\\) (roxo) e a quadrícula que eles definem.',
+    '\\(P^{-1}\\) transforma \\(v_1\\) em \\(e_1\\) e \\(v_2\\) em \\(e_2\\): a quadrícula dos vetores próprios passa a ser a quadrícula usual.',
+    '\\(D\\) multiplica a 1.ª coordenada por \\(2\\) e a 2.ª por \\(3\\).',
+    '\\(P\\) transforma \\(e_1\\) em \\(v_1\\) e \\(e_2\\) em \\(v_2\\). O resultado é o mesmo que aplicar \\(A\\): \\(Av_1=2v_1\\), \\(Av_2=3v_2\\).'];
   const v1=[c.P[0],c.P[2]],v2=[c.P[1],c.P[3]];
   function draw(){P.clear();P.grid(M,'g0',8,null,true);const n=3,a=v1,b=v2,L=(x,y)=>[x*a[0]+y*b[0],x*a[1]+y*b[1]];
     P.poly([[0,0],apM(M,a),apM(M,[a[0]+b[0],a[1]+b[1]]),apM(M,b)],'','fill:var(--accent);fill-opacity:.16;stroke:none');
@@ -1212,7 +1116,7 @@ W.pdp={init(s){const svg=$('svg.pl',s),P=Plane(svg,6.5),fact=$('[data-out=fact]'
   function reset(){stop&&stop();M=[1,0,0,1];sbs.forEach((b,j)=>b.classList.toggle('on',j===0));setTeX(stx,TX[0]);draw()}
   setTeX(fact,'\\[\\underbrace{'+c.tA+'}_{A}=\\underbrace{'+c.tP+'}_{P}\\underbrace{'+c.tD+'}_{D}\\underbrace{'+c.tPi+'}_{P^{-1}}\\]');
   $('[data-act=play]',s).addEventListener('click',()=>{stop&&stop();M=[1,0,0,1];draw();let i=1;const nx=()=>{if(i>3||!s.classList.contains('active'))return;goStage(i++,()=>setTimeout(nx,1100))};setTimeout(nx,300)});
-  $('[data-act=direct]',s).addEventListener('click',()=>{stop&&stop();M=[1,0,0,1];setTeX(stx,'Aplicar \\(A\\) diretamente dá o mesmo resultado final que os três movimentos.');sbs.forEach(b=>b.classList.remove('on'));stop=animate(1800,u=>{M=lerpM([1,0,0,1],c.A,ease(u));draw()})});
+  $('[data-act=direct]',s).addEventListener('click',()=>{stop&&stop();M=[1,0,0,1];setTeX(stx,'Aplicar \\(A\\) diretamente dá o mesmo resultado que os três passos.');sbs.forEach(b=>b.classList.remove('on'));stop=animate(1800,u=>{M=lerpM([1,0,0,1],c.A,ease(u));draw()})});
   $('[data-act=reset]',s).addEventListener('click',reset);reset();s._leave=()=>{stop&&stop()}}};
 
 /* exercício aleatório 3×3 */
@@ -1229,9 +1133,9 @@ function charSteps(A){/* desenvolvimento de Laplace na linha/coluna com mais zer
     t+=(j===0?(sg==='-'?'-':''):sg)+(/\\lambda/.test(ee)?'('+ee+')':(ee==='1'?'':ee))+x.m});
   return{tex:t,where:(best.row?'na ':'na ')+(best.i+1)+'.ª '+(best.row?'linha':'coluna')}}
 W.ex3={init(s){const en=$('[data-out=enun]',s),st=$('[data-out=steps]',s);const sp=stepper(st,$('[data-act=next]',s),$('[data-act=all]',s));let tp='aleat';
-  const TP=[['aleat','aleatório'],['dist','3 valores distintos'],['sim','raiz dupla, diagonalizável'],['nao','raiz dupla, não diagonalizável']];
+  const TP=[['aleat','Aleatório'],['dist','Três valores próprios distintos'],['dup','Raiz dupla']];
   const seg=$('[data-out=tseg]',s);const bs=TP.map(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.addEventListener('click',()=>{tp=k;bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));nw()});seg.appendChild(b);return b});bs[0].setAttribute('aria-pressed','true');
-  function nw(){const t=tp==='aleat'?pick(['dist','sim','sim','nao']):tp;const g=gen3(t),A=g.A;
+  function nw(){const t=tp==='aleat'?pick(['dist','sim','sim','nao']):tp==='dup'?pick(['sim','nao']):tp;const g=gen3(t),A=g.A;
     const tr=A[0][0]+A[1][1]+A[2][2],c2=idet([[A[0][0],A[0][1]],[A[1][0],A[1][1]]])+idet([[A[0][0],A[0][2]],[A[2][0],A[2][2]]])+idet([[A[1][1],A[1][2]],[A[2][1],A[2][2]]]),D=idet(A);
     const pc=[-1,tr,-c2,D];
     setTeX(en,'Considere \\[A='+matT(A)+'.\\]<ol type="a" class="small"><li>Determine os valores próprios de \\(A\\) e a multiplicidade algébrica de cada um.</li><li>Determine os espaços próprios.</li><li>\\(A\\) é diagonalizável? Em caso afirmativo indique a matriz diagonalizante.</li></ol>');
@@ -1242,7 +1146,7 @@ W.ex3={init(s){const en=$('[data-out=enun]',s),st=$('[data-out=steps]',s);const 
     const uniq=[...new Set(g.ls)];const r0=uniq.slice().sort((a,b)=>Math.abs(a)-Math.abs(b)||a-b)[0];
     const q=[pc[0]];for(let i=1;i<3;i++)q.push(pc[i]+q[i-1]*r0);
     const qd=q[1]*q[1]-4*q[0]*q[2],qs=Math.round(Math.sqrt(qd));const qr=[(-q[1]+qs)/(2*q[0]),(-q[1]-qs)/(2*q[0])];
-    let rt=(D===0?'\\(p(0)=\\det(A)=0\\), logo \\(\\lambda=0\\) é raiz.':'Procuramos raízes inteiras entre os divisores de \\(\\det(A)='+D+'\\): \\(p('+r0+')=0\\).')+(D===0?' Pondo \\(\\lambda\\) em evidência:':' Pela regra de Ruffini:')+'\\[p(\\lambda)='+lamF(r0)+'('+polyT(q)+')\\]';
+    let rt=(D===0?'\\(p(0)=\\det(A)=0\\), logo \\(\\lambda=0\\) é raiz.':'Procuramos raízes inteiras entre os divisores de \\(\\det(A)='+D+'\\): \\(p('+r0+')=0\\).')+(D===0?' Colocando \\(\\lambda\\) em evidência:':' Pela regra de Ruffini:')+'\\[p(\\lambda)='+lamF(r0)+'('+polyT(q)+')\\]';
     const qm=q.map(x=>-x);rt+='e \\('+polyT(q)+'=0\\Leftrightarrow '+polyT(qm)+'=0\\Leftrightarrow\\lambda=\\frac{'+(-qm[1])+'\\pm\\sqrt{'+qd+'}}{2}\\Leftrightarrow\\lambda='+(qd===0?qr[0]+'\\)'+' (raiz dupla)':Math.max(qr[0],qr[1])+'\\vee\\lambda='+Math.min(qr[0],qr[1])+'\\)')+'.';
     h+=XS('Raízes',rt);
     const fac=uniq.map((l,i)=>{const m=g.ma[g.ls.indexOf(l)];return[l,lamF(l)+(m>1?'^'+m:'')]}).sort((a,b)=>(b[0]===0)-(a[0]===0)).map(x=>x[1]).join('');
@@ -1252,7 +1156,7 @@ W.ex3={init(s){const en=$('[data-out=enun]',s),st=$('[data-out=steps]',s);const 
     if(bad.length){const l=bad[0];h+=XS('Conclusão','\\(m_g('+l+')=1\\lt2=m_a('+l+')\\), logo <b>\\(A\\) não é diagonalizável</b> (não há 3 vetores próprios linearmente independentes).',1)}
     else{const cols=[],dg=[];res.forEach((r,i)=>r.basis.forEach(v=>{cols.push(v);dg.push(uniq[i])}));
       const Pm=[0,1,2].map(i=>cols.map(v=>v[i]));const Dm=[0,1,2].map(i=>[0,1,2].map(j=>i===j?dg[i]:0));
-      h+=XS('Conclusão',uniq.map((l,i)=>'\\(m_g('+l+')='+res[i].mg+'=m_a('+l+')\\)').join(', ')+': <b>\\(A\\) é diagonalizável</b>.\\[P='+matT(Pm)+',\\qquad D='+matT(Dm)+',\\qquad P^{-1}AP=D.\\]<span class="small muted">Confirmação: \\(AP=PD='+matT(imul(A,Pm))+'\\).</span>',1)}
+      h+=XS('Conclusão',uniq.map((l,i)=>'\\(m_g('+l+')='+res[i].mg+'=m_a('+l+')\\)').join(', ')+': <b>\\(A\\) é diagonalizável</b>.\\[P='+matT(Pm)+',\\qquad D='+matT(Dm)+',\\qquad P^{-1}AP=D.\\]<span class="small muted">Verificação: \\(AP=PD='+matT(imul(A,Pm))+'\\).</span>',1)}
     sp.set(h)}
   $('[data-act=new]',s).addEventListener('click',nw);nw()}};
 
@@ -1262,7 +1166,7 @@ function genPot(tp){for(let it=0;it<5000;it++){const P=randUni(2,2),Pi=iinvU(P),
 /* c·λ^k em TeX, com k simbólico */
 function potT(c,l){if(!c||l===0)return'';const s=c<0?'-':'+',m=Math.abs(c);if(l===1)return s+m;const p=(l<0?'('+l+')':l)+'^k';return s+(m===1?'':m+'\\cdot ')+p}
 const somaT=ts=>{const s=ts.join('');return s===''?'0':s[0]==='+'?s.slice(1):s};
-W.expot={init(s){exAleat(s,[['geral','fórmula para \\(A^k\\)'],['num','um expoente grande'],['vec','\\(A^ku\\), com \\(u\\) dado']],tp=>{
+W.expot={init(s){exAleat(s,[['geral','Fórmula para \\(A^k\\)'],['num','Expoente grande'],['vec','Calcular \\(A^ku\\)']],tp=>{
   const g=genPot(tp);if(!g)return null;const A=g.A,l=g.l,res=l.map(x=>eigStep(A,x,2,true)),v=res.map(r=>r.basis[0]),t=l[0]+l[1],D=l[0]*l[1];
   const P=[[v[0][0],v[1][0]],[v[0][1],v[1][1]]],dt=P[0][0]*P[1][1]-P[0][1]*P[1][0];if(Math.abs(dt)!==1)return null;
   const Pi=[[P[1][1]*dt,-P[0][1]*dt],[-P[1][0]*dt,P[0][0]*dt]],Dg=[[l[0],0],[0,l[1]]];
@@ -1272,7 +1176,7 @@ W.expot={init(s){exAleat(s,[['geral','fórmula para \\(A^k\\)'],['num','um expoe
     const u=[0,1].map(i=>c[0]*v[0][i]+c[1]*v[1][i]);if(maxAbs([u])>9)return null;
     const n=pick([4,5,6]),pw=l.map(x=>Math.pow(x,n)),rs=[0,1].map(i=>c[0]*pw[0]*v[0][i]+c[1]*pw[1]*v[1][i]),pm=(x,i)=>(i===0?(x<0?'-':''):(x<0?'-':'+'))+(Math.abs(x)===1?'':Math.abs(x));
     const comb=c.map((x,i)=>pm(x,i)+vecT(v[i])).join('');
-    h+=XS('Escrever \\(u\\) com os vetores próprios','Resolver \\(u=\\alpha'+vecT(v[0])+'+\\beta'+vecT(v[1])+'\\): \\(\\alpha='+c[0]+'\\) e \\(\\beta='+c[1]+'\\).\\[u='+comb+'\\]');
+    h+=XS('Escrever \\(u\\) como combinação linear dos vetores próprios','Resolvemos \\(u=c_1'+vecT(v[0])+'+c_2'+vecT(v[1])+'\\): \\(c_1='+c[0]+'\\) e \\(c_2='+c[1]+'\\).\\[u='+comb+'\\]');
     const P0=l.map(x=>(x<0?'('+x+')':x)+'^{'+n+'}'),pr=(x,i,q)=>(i===0?(x<0?'-':''):(x<0?'-':'+'))+(Math.abs(x)===1?'':Math.abs(x)+'\\cdot ')+q;
     h+=XS('Aplicar \\(A^{'+n+'}\\)','Cada vetor próprio é multiplicado por \\(\\lambda^{'+n+'}\\):\\[A^{'+n+'}u='+c.map((x,i)=>pr(x,i,P0[i])+vecT(v[i])).join('')+'\\]');
     h+=XS('Resultado','\\(\\ '+P0.map((q,i)=>q+'='+pw[i]).join('\\), \\(')+'\\).\\[A^{'+n+'}u='+c.map((x,i)=>x*pw[i]).map((x,i)=>(i&&x>=0?'+':'')+x+vecT(v[i])).join('')+'='+vecT(rs)+'\\]',1);
@@ -1288,7 +1192,7 @@ W.expot={init(s){exAleat(s,[['geral','fórmula para \\(A^k\\)'],['num','um expoe
   const dk=x=>x===0?'0':x===1?'1':(x<0?'('+x+')':x)+'^k';
   h+=XS('Potência de \\(D\\)','\\(D^k=\\begin{bmatrix}'+dk(l[0])+'&0\\\\0&'+dk(l[1])+'\\end{bmatrix}\\)'+(zero?' (com \\(k\\ge1\\), porque \\(0^k=0\\))':'')+'.');
   h+=XS('Multiplicar','\\[A^k=PD^kP^{-1}='+K+'\\]');
-  const A2=imul(A,A);h+=XS('Confirmação','Com \\(k=2\\), a fórmula dá \\('+matT(A2)+'\\), que é \\(A\\cdot A\\) ✓',1);
+  const A2=imul(A,A);h+=XS('Verificação','Com \\(k=2\\), a fórmula dá \\('+matT(A2)+'\\), que é \\(A\\cdot A\\).',1);
   return{en:'Calcule \\(A^k\\), com \\(k\\in\\N\\).\\[A='+matT(A)+'\\]',h:h,chk:{A:A,K:K}}})}};
 
 /* bicicletas: x_{k+1} = A x_k */

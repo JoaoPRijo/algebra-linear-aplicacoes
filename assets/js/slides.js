@@ -477,10 +477,10 @@ const lamF=l=>l===0?'\\lambda':'(\\lambda'+(l>0?'-'+l:'+'+(-l))+')';
 /* ======================================================================
    O plano transformado por uma matriz (temas 5 e 6)
    ====================================================================== */
-/* plano: transformação genérica com grelha, vetor, círculo e (opcionalmente) retas próprias */
+/* plano: transformação genérica com quadrícula, vetor, círculo e (opcionalmente) retas próprias */
 const PRESETS={
   mot:[['Exemplo',[1,1,-2,4]],['Rotação 90°',[0,-1,1,0]],['Reflexão em y = x',[0,1,1,0]],['Cisalhamento',[1,1,0,1]],['Homotetia (×2)',[2,0,0,2]],['Projeção no eixo x',[1,0,0,0]]],
-  gal:[['Rotação 90°',[0,-1,1,0]],['Reflexão em y = x',[0,1,1,0]],['Cisalhamento',[1,1,0,1]],['Homotetia 2I',[2,0,0,2]],['Projeção no eixo x',[1,0,0,0]],['Exemplo principal',[1,1,-2,4]],['T(x,y) = (3x+6y, x+2y)',[3,6,1,2]]]};
+  gal:[['Rotação 90°',[0,-1,1,0]],['Reflexão em y = x',[0,1,1,0]],['Cisalhamento',[1,1,0,1]],['Homotetia 2I',[2,0,0,2]],['Projeção no eixo x',[1,0,0,0]],['Exemplo',[1,1,-2,4]],['T(x,y) = (3x+6y, x+2y)',[3,6,1,2]]]};
 const SUBD={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','-':'₋'};
 const eLab=l=>Math.abs(l-Math.round(l))<1e-9?'E'+String(Math.round(l)).replace(/./g,c=>SUBD[c]||c):'E';
 /* valores próprios por ordem crescente (o menor fica a verde) */
@@ -494,7 +494,7 @@ W.plano={init(s){const pn=$('.panel',s),cfg=JSON.parse(pn.dataset.cfg),svg=$('sv
   const ins=mtx?[0,1,2,3].map(i=>{const e=document.createElement('input');e.type='number';e.step='0.5';e.value=m[i];e.setAttribute('aria-label','entrada '+(i+1));
     e.addEventListener('input',()=>{const x=parseFloat(e.value.replace(',','.'));if(isFinite(x)){m[i]=x;E=eig2s(m);markPre();draw()}});mtx.appendChild(e);return e}):[];
   if(!cfg.edit)ins.forEach(e=>e.disabled=true);
-  const TG=[['grid','Grelha'],['vec','Vetor v'],['circ','Círculo']].concat(noE?[]:[['eig','Retas próprias']]);
+  const TG=[['grid','Quadrícula'],['vec','Vetor v'],['circ','Círculo']].concat(noE?[]:[['eig','Retas próprias']]);
   const tg=$('[data-out=tog]',pn);if(tg)TG.forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.setAttribute('aria-pressed',String(!!show[k]));
     b.addEventListener('click',()=>{show[k]=!show[k];b.setAttribute('aria-pressed',String(!!show[k]));draw()});tg.appendChild(b)});
   const pre=$('[data-out=pre]',pn),pbs=[],PS=cfg.presets===true?PRESETS.gal:(PRESETS[cfg.presets]||[]);
@@ -516,7 +516,7 @@ W.plano={init(s){const pn=$('.panel',s),cfg=JSON.parse(pn.dataset.cfg),svg=$('sv
       const cr=v[0]*Av[1]-v[1]*Av[0],nv=Math.hypot(...v),na=Math.hypot(...Av);const par=na<1e-6||Math.abs(cr)<0.01*nv*Math.max(na,1e-6);
       txt+='v = <b>'+vtxt(v)+'</b> → Av = <b>'+vtxt(Av)+'</b> ';
       if(par){const l=na<1e-6?0:(Av[0]*v[0]+Av[1]*v[1])/(nv*nv);h.classList.add('hot');
-        if(noE)txt+=na<1e-6?'<span class="good">Av = 0: v vai parar à origem.</span>':l>0?'<span class="good">Av = '+f2(l)+'·v: v não mudou de direção!</span>':'<span class="good">Av = '+f2(l)+'·v: mesma direção, sentido contrário.</span>';
+        if(noE)txt+=na<1e-6?'<span class="good">Av = 0: v é transformado no vetor nulo.</span>':l>0?'<span class="good">Av = '+f2(l)+'·v: v não mudou de direção!</span>':'<span class="good">Av = '+f2(l)+'·v: mesma direção, sentido contrário.</span>';
         else txt+='<span class="good">Av = '+f2(l)+'·v: vetor próprio!</span>'}
       else txt+='<span class="muted">(muda de direção)</span>'}
     ro.innerHTML=txt}
