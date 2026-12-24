@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Álgebra Linear e Aplicações, Iscte Sintra: determinante de uma matriz quadrada, área e volume, propriedades, regra de Sarrus, regra de Laplace, eliminação de Gauss, matriz adjunta, matriz inversa e regra de Cramer. Slides interativos com exercícios resolvidos e treinos.">
+<meta name="description" content="Álgebra Linear e Aplicações, Iscte Sintra: determinante de uma matriz quadrada, área e volume, propriedades, regra de Sarrus, regra de Laplace, eliminação de Gauss, matriz adjunta, matriz inversa e regra de Cramer. Slides interativos com exemplos resolvidos, exercícios aleatórios passo a passo e flashcards.">
 <title>3. Determinantes · ALA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,7 +82,7 @@
 </div>
 <div>
 <div class="box erro step"><span class="k">Atenção</span><ul><li>Só as matrizes quadradas têm determinante.</li><li>Aqui, as barras não representam o módulo: o determinante pode ser um número <b>negativo</b>.</li></ul></div>
-<div class="box nota step"><span class="k">Para que serve</span>Vamos ver que o determinante está relacionado com a <b>invertibilidade</b> de uma matriz: é igual a zero se e só se a matriz não for invertível.</div>
+<div class="box nota step"><span class="k">Relação com a invertibilidade</span>Vamos ver que o determinante está relacionado com a <b>invertibilidade</b> de uma matriz: é igual a zero se e só se a matriz não for invertível.</div>
 <div class="box ideia step"><span class="k">Por onde começar</span>Primeiro, vamos calcular determinantes de matrizes <span class="nw">\(2\times2\).</span> As matrizes maiores ficam para depois.</div>
 </div>
 </div>
@@ -328,7 +328,7 @@
       <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
     </div>
     <div>
-<div class="box nota"><span class="k">Como fazer</span>Descubra que operações transformam a primeira matriz na segunda. Depois multiplique:
+<div class="box nota"><span class="k">Passos</span>Descubra que operações transformam a primeira matriz na segunda. Depois multiplique:
 <ul><li>por \(-1\) por cada troca;</li><li>por \(\alpha\) por cada linha ou coluna multiplicada por <span class="nw">\(\alpha\);</span></li><li>por \(1\) por cada <span class="nw">\(L_i+\alpha L_j\).</span></li></ul></div>
 <div class="box erro"><span class="k">Atenção</span>Em \(2L_2+L_1\) há <b>duas</b> operações: multiplicar \(L_2\) por \(2\) (o determinante duplica) e somar \(L_1\) (não muda). No total, duplica.</div>
     </div>
@@ -343,12 +343,12 @@
 <div>
 <div class="box prop"><span class="k">Propriedade</span>Se \(A\) é uma matriz \(\vn{n}\times\vn{n}\) e <span class="nw">\(\pv{\alpha}\in\R\),</span>
 \[\det(\pv{\alpha}A)=\pv{\alpha}^{\vn{n}}\det(A).\]</div>
-<div class="box ideia step"><span class="k">Porquê?</span>Multiplicar a matriz por \(\pv{\alpha}\) é multiplicar por \(\pv{\alpha}\) cada uma das \(\vn{n}\) linhas. Pela linearidade, sai um fator \(\pv{\alpha}\) de <b>cada linha</b>.</div>
+<div class="box ideia step"><span class="k">Justificação</span>Multiplicar a matriz por \(\pv{\alpha}\) é multiplicar por \(\pv{\alpha}\) cada uma das \(\vn{n}\) linhas. Pela linearidade, sai um fator \(\pv{\alpha}\) de <b>cada linha</b>.</div>
 </div>
 <div>
 <div class="box ex step"><span class="k">Exemplo</span>Seja <span class="nw">\(A=\begin{bmatrix}1&3\\2&5\end{bmatrix}\),</span> com <span class="nw">\(\det(A)=-1\).</span>
 <p class="step">\(\det(\pv{2}A)=\begin{vmatrix}\pv{2}\cdot1&\pv{2}\cdot3\\\pv{2}\cdot2&\pv{2}\cdot5\end{vmatrix}=\pv{2}\cdot\pv{2}\begin{vmatrix}1&3\\2&5\end{vmatrix}=\pv{2}^{\vn{2}}\cdot(-1)=-4\)</p></div>
-<div class="box erro step"><span class="k">Erro frequente</span>Escrever <span class="nw">\(\det(2A)=2\det(A)\).</span> Só é verdade para matrizes <span class="nw">\(1\times1\).</span></div>
+<div class="box erro step"><span class="k">Atenção</span>Em geral, \(\det(2A)\neq2\det(A)\). A igualdade só é verdadeira para matrizes não invertíveis ou para matrizes <span class="nw">\(1\times1\).</span></div>
 </div>
 </div>
 </div>
@@ -388,7 +388,7 @@
 <p class="step">Pelo teorema, <span class="nw">\(\det(A)\det(A^{-1})=\det(\Id)=1\).</span></p></div>
 </div>
 <div>
-<div class="box erro step"><span class="k">Enunciado</span>\(A\) e \(B\) são matrizes \(2\times2\) invertíveis, com \(\det(A)=-5\) e <span class="nw">\(\det(B)=2\).</span> Calcule: a) <span class="nw">\(\det(A^2B^T)\);</span> b) <span class="nw">\(\det\big(3(AB)^{-1}\big)\);</span> c) <span class="nw">\(\det\big(B^3(A^T)^{-1}\big)\).</span></div>
+<div class="box erro step"><span class="k">Enunciado</span>\(A\) e \(B\) são matrizes \(2\times2\) invertíveis, com \(\det(A)=-5\) e <span class="nw">\(\det(B)=2\).</span> Calcule:<div class="alineas"><span>a) \(\det(A^2B^T)\)</span><span>b) \(\det\big(3(AB)^{-1}\big)\)</span><span>c) \(\det\big(B^3(A^T)^{-1}\big)\)</span></div></div>
 <div class="box ex step"><span class="k">Resolução</span><p class="step">a) \(\det(A)^2\det(B)=(-5)^2\cdot2=50\)</p>
 <p class="step">b) \(3^2\cdot\dfrac1{\det(A)\det(B)}=\dfrac9{-5\cdot2}=-\dfrac9{10}\)</p>
 <p class="step">c) \(\det(B)^3\cdot\dfrac1{\det(A)}=\dfrac{2^3}{-5}=-\dfrac85\)</p></div>
@@ -405,7 +405,7 @@
     <div class="panel sticky">
       <div class="seg" data-out="tseg"></div>
       <div class="enun" data-out="enun"></div>
-<p class="tiny muted">Não é preciso conhecer as matrizes. Repare sempre na dimensão <span class="nw">\(n\).</span></p>
+<p class="tiny muted">Não é preciso conhecer as matrizes. Tenha em atenção a dimensão <span class="nw">\(n\).</span></p>
     </div>
     <div>
       <div class="xsteps" data-out="steps"></div>
@@ -449,7 +449,7 @@
   <h2>Regra de Sarrus para matrizes 3×3</h2>
 <div class="cols c46 mid">
 <div>
-<div class="box prop"><span class="k">Como se faz</span>
+<div class="box prop"><span class="k">Passos</span>
 <ol><li>Copiam-se as duas primeiras colunas para a direita da matriz.</li><li>Somam-se os produtos das três diagonais <b class="gr">descendentes</b>.</li><li>Subtraem-se os produtos das três diagonais <b style="color:var(--accent)">ascendentes</b>.</li></ol></div>
 <div class="readout" data-out="ro" style="min-height:8.5em"></div>
 <div class="box erro step"><span class="k">Só para matrizes 3×3</span>Em matrizes \(4\times4\) ou maiores a regra de Sarrus dá um resultado <b>errado</b>. Nas \(2\times2\) usa-se <span class="nw">\(ad-bc\).</span></div>
@@ -494,7 +494,7 @@ Escolhendo a coluna <span class="nw">\(j\),</span>
 <div>
 <div class="box prop step"><span class="k">Os sinais</span>O sinal \((-1)^{i+j}\) só depende da posição da entrada:
 \[\begin{bmatrix}+&\pv{-}&+&\pv{-}\\\pv{-}&+&\pv{-}&+\\+&\pv{-}&+&\pv{-}\\\pv{-}&+&\pv{-}&+\end{bmatrix}\]</div>
-<div class="box nota step"><span class="k">Que linha ou coluna escolher?</span>O resultado é o mesmo, seja qual for a escolha. Convém escolher a linha ou a coluna com <b>mais zeros</b>, porque esses termos são iguais a zero.</div>
+<div class="box nota step"><span class="k">Escolha da linha ou da coluna</span>O resultado é o mesmo, seja qual for a escolha. Convém escolher a linha ou a coluna com <b>mais zeros</b>, porque esses termos são iguais a zero.</div>
 </div>
 </div>
 </div>
@@ -641,9 +641,9 @@ Escolhendo a coluna <span class="nw">\(j\),</span>
 </div>
 </section>
 
-<section class="slide" data-id="que-metodo" data-title="Que método escolher?" data-sec="Cálculo de determinantes">
+<section class="slide" data-id="que-metodo" data-title="Escolha do método de cálculo" data-sec="Cálculo de determinantes">
 <div class="wrap">
-  <h2>Que método escolher?</h2>
+  <h2>Escolha do método de cálculo</h2>
 <table class="vals">
 <tr><th>Matriz</th><th>Método</th></tr>
 <tr><td>\(2\times2\)</td><td>Fórmula \(ad-bc\)</td></tr>
@@ -780,7 +780,7 @@ Escolhendo a coluna <span class="nw">\(j\),</span>
 <div class="wrap">
   <h2>Quadro-resumo: da matriz A à matriz adjunta</h2>
 <div class="linha5"><div><i>1</i><b>Matriz \(A\)</b>\[\begin{bmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{bmatrix}\]<span>matriz quadrada <span class="nw">\(n\times n\)</span></span></div><div class="step"><i>2</i><b>Menores \(A_{ij}\)</b>\[\begin{bmatrix}a_{11}&\pv{a_{12}}&a_{13}\\\pv{a_{21}}&\pv{a_{22}}&\pv{a_{23}}\\a_{31}&\pv{a_{32}}&a_{33}\end{bmatrix}\]<span>eliminar a linha \(i\) e a coluna \(j\) de \(A\)</span></div><div class="step"><i>3</i><b>Cofatores \(C_{ij}\)</b>\[\begin{bmatrix}\vn{+}&\pv{-}&\vn{+}\\\pv{-}&\vn{+}&\pv{-}\\\vn{+}&\pv{-}&\vn{+}\end{bmatrix}\]<span>determinante do menor-\(i,j\) com o sinal da posição</span></div><div class="step"><i>4</i><b>Matriz dos cofatores</b>\[C=\begin{bmatrix}\vn{C_{11}}&\vn{C_{12}}&\vn{C_{13}}\\C_{21}&C_{22}&C_{23}\\C_{31}&C_{32}&C_{33}\end{bmatrix}\]<span>uma entrada para cada cofator</span></div><div class="step"><i>5</i><b>Matriz adjunta</b>\[C^T=\begin{bmatrix}\vn{C_{11}}&C_{21}&C_{31}\\\vn{C_{12}}&C_{22}&C_{32}\\\vn{C_{13}}&C_{23}&C_{33}\end{bmatrix}\]<span>transposta da matriz \(C\)</span></div></div>
-<div class="box prop step" style="text-align:center"><span class="k">Em resumo</span>\(A\ \longrightarrow\ \text{menores }A_{ij}\ \longrightarrow\ \text{cofatores }C_{ij}\ \longrightarrow\ \text{matriz dos cofatores }C\ \longrightarrow\ \adj(A)=C^T\)</div>
+<div class="box prop step" style="text-align:center"><span class="k">Resumo</span>\(A\ \longrightarrow\ \text{menores }A_{ij}\ \longrightarrow\ \text{cofatores }C_{ij}\ \longrightarrow\ \text{matriz dos cofatores }C\ \longrightarrow\ \adj(A)=C^T\)</div>
 </div>
 </section>
 
@@ -911,7 +911,7 @@ Escolhendo a coluna <span class="nw">\(j\),</span>
   <h2>Sistemas 2×2: a solução com determinantes</h2>
 <div class="cols">
 <div>
-<div class="box erro"><span class="k">Enunciado</span>Resolver, em ordem a \(x\) e a <span class="nw">\(y\),</span> o sistema
+<div class="box erro"><span class="k">Enunciado</span>Resolva, em ordem a \(x\) e a <span class="nw">\(y\),</span> o sistema
 \[\begin{cases}ax+by=\vm{e}\\cx+dy=\vm{f}\end{cases}\]
 em que \(a,b,c,d,e,f\) são números reais quaisquer.</div>
 <div class="box ex step"><span class="k">Resolução</span><p class="step">Para eliminar <span class="nw">\(y\),</span> fazemos <span class="nw">\(d\,L_1-b\,L_2\):</span></p>
@@ -1017,7 +1017,7 @@ em que \(A_i\) é a matriz que se obtém de \(A\) substituindo a <b>coluna \(i\)
 <tr class="step"><th>Desvantagem</th><td>nenhuma</td><td>é preciso calcular a inversa</td><td>são \(n+1\) determinantes</td></tr>
 </table>
 <div class="cols">
-<div class="box ideia step"><span class="k">Confirmar resultados</span>Calcular uma das incógnitas por um segundo método é uma boa forma de confirmar o resultado.</div>
+<div class="box ideia step"><span class="k">Verificar o resultado</span>Calcular uma das incógnitas por um segundo método permite verificar o resultado.</div>
 <div class="box nota step"><span class="k">Se o determinante for zero</span>Se <span class="nw">\(\det(A)=0\),</span> só a eliminação de Gauss diz se o sistema é <a href="../sistemas-equacoes-lineares/index.html#classificacao">indeterminado ou impossível</a>.</div>
 </div>
 </div>
@@ -1104,7 +1104,7 @@ em que \(A_i\) é a matriz que se obtém de \(A\) substituindo a <b>coluna \(i\)
 <p class="small">1. \(-1\) e <span class="nw">\(30\).</span></p>
 <p class="small">2. <span class="nw">\(-\frac23\),</span> \(2^4\cdot(-2)=-32\) e <span class="nw">\(4\cdot3=12\).</span></p>
 <p class="small">3. <span class="nw">\(\det(A)=-12\),</span> \(\det(A_2)=12\) e <span class="nw">\(y=-1\).</span> A solução completa é <span class="nw">\((2,-1,1)\).</span></p></div>
-<div class="box ideia"><span class="k">Treinar</span><a data-go="aleatorio-det" href="#aleatorio-det">Calcular determinantes</a>, <a data-go="aleatorio-props" href="#aleatorio-props">propriedades</a>, <a data-go="aleatorio-parametro" href="#aleatorio-parametro">parâmetros</a> e <a data-go="aleatorio-cramer" href="#aleatorio-cramer">Cramer</a> geram sempre exemplos novos.</div>
+<div class="box ideia"><span class="k">Exercícios aleatórios</span><a data-go="aleatorio-det" href="#aleatorio-det">Calcular determinantes</a>, <a data-go="aleatorio-props" href="#aleatorio-props">propriedades</a>, <a data-go="aleatorio-parametro" href="#aleatorio-parametro">parâmetros</a> e <a data-go="aleatorio-cramer" href="#aleatorio-cramer">Cramer</a> geram sempre exemplos novos.</div>
 </div>
 </div>
 </div>
@@ -1466,7 +1466,7 @@ function par22(){
   H+=XS('Conclusão',r.length?'\\(A\\) é invertível se e só se '+r.map(x=>'\\(k\\neq'+x+'\\)').join(' e ')+'.':'\\(A\\) é invertível para <b>qualquer</b> \\(k\\in\\R\\).',true);return{en:'<p>Para que valores de \\(k\\) é que a matriz é invertível?</p>\\[A='+en+'\\]',h:H}}
 
 /* propriedades: det de uma expressão em A e B */
-W.exprops={init(s){exAleat(s,[['p','Calcular'],['v','Verdadeiro ou falso'],['x','Descobrir det(A)']],tp=>{const n=pick([2,3,3,4]),da=nz(4),db=nz(4),k=pick([2,3,-1,-2,2]);const F=[];/* fatores: [TeX, expoente de det A, expoente de det B] */
+W.exprops={init(s){exAleat(s,[['p','Calcular'],['v','Verdadeiro ou falso'],['x','Determinar det(A)']],tp=>{const n=pick([2,3,3,4]),da=nz(4),db=nz(4),k=pick([2,3,-1,-2,2]);const F=[];/* fatores: [TeX, expoente de det A, expoente de det B] */
   const at=[['A',1,0],['A^T',1,0],['A^{-1}',-1,0],['A^2',2,0]],bt=[['B',0,1],['B^T',0,1],['B^{-1}',0,-1],['B^2',0,2]];const a=pick(at),b=pick(bt);let ex=Math.random()<.5?a[0]+b[0]:b[0]+a[0],ea=a[1],eb=b[2],jun='';
   if(Math.random()<.3){ex='(AB)^{-1}';ea=eb=-1;jun='\\det\\big((AB)^{-1}\\big)=\\frac1{\\det(A)\\det(B)}'}const comk=k!==1&&Math.random()<.75;const pw=(d,e)=>e>0?Q(Math.pow(d,e)):Q(1,Math.pow(d,-e));
   const kn=Q(Math.pow(k,n)),R=qmul(qmul(pw(da,ea),pw(db,eb)),comk?kn:Q(1));if(Math.abs(R.n)>999)return null;const kx=k===-1?'-':k,tex='\\det\\big('+(comk?kx:'')+ex+'\\big)';

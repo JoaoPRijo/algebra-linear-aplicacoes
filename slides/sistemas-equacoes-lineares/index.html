@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Álgebra Linear e Aplicações, Iscte Sintra: sistemas de equações lineares, eliminação de Gauss e de Gauss–Jordan, característica, classificação de sistemas e sistemas com parâmetros. Slides interativos com exercícios resolvidos e treinos.">
+<meta name="description" content="Álgebra Linear e Aplicações, Iscte Sintra: sistemas de equações lineares, eliminação de Gauss e de Gauss–Jordan, característica, classificação de sistemas e sistemas com parâmetros. Slides interativos com exemplos resolvidos, exercícios aleatórios passo a passo e flashcards.">
 <title>1. Sistemas de equações lineares · ALA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,7 +75,7 @@
   <h2>Exemplo: 2 equações e 2 incógnitas</h2>
 <div class="cols">
 <div>
-<div class="box nota"><span class="k">O problema</span>Numa papelaria:<ul><li><b>1 caderno e 3 canetas</b> custam 10 €;</li><li><b>2 cadernos e 5 canetas</b> custam 18 €.</li></ul>Qual é o preço de cada caderno e de cada caneta?</div><div class="box def step"><span class="k">1. Escolher as incógnitas</span>\(x\): preço de cada caderno<br>\(y\): preço de cada caneta</div>
+<div class="box erro"><span class="k">Enunciado</span>Numa papelaria:<ul><li><b>1 caderno e 3 canetas</b> custam 10 €;</li><li><b>2 cadernos e 5 canetas</b> custam 18 €.</li></ul>Qual é o preço de cada caderno e de cada caneta?</div><div class="box def step"><span class="k">1. Escolher as incógnitas</span>\(x\): preço de cada caderno<br>\(y\): preço de cada caneta</div>
 </div>
 <div>
 <div class="box ex step"><span class="k">2. Escrever uma equação para cada informação</span><p class="step">1 caderno e 3 canetas custam 10 €: <span class="nw">\(\quad x+3y=10\)</span></p><p class="step">2 cadernos e 5 canetas custam 18 €: <span class="nw">\(\quad 2x+5y=18\)</span></p></div><div class="box ideia step"><span class="k">O sistema</span>\[\left\{\begin{alignedat}{3}x&{}+{}&3y&{}={}&{10}\\2x&{}+{}&5y&{}={}&{18}\end{alignedat}\right.\]É um sistema de <b>2 equações e 2 incógnitas</b>. Procuramos valores de \(x\) e de \(y\) que verifiquem as duas equações ao mesmo tempo.</div>
@@ -90,7 +90,7 @@
 <div class="passos">
 <div class="passo"><div><span class="pn">0</span><b>O sistema</b><p>Vamos obter uma equação só com uma incógnita.</p></div><div>\(\left\{\begin{alignedat}{3}x&{}+{}&3y&{}={}&{10}\\2x&{}+{}&5y&{}={}&{18}\end{alignedat}\right.\)</div></div><div class="passo step"><div><span class="pn">1</span><b>Isolar uma das variáveis</b><p>Na 1.ª equação é fácil isolar o <span class="nw">\(x\).</span></p></div><div>\(\begin{cases}x=10-3y\\2x+5y=18\end{cases}\)</div></div><div class="passo step"><div><span class="pn">2</span><b>Substituir na 2.ª equação</b><p>No lugar do \(x\) escrevemos <span class="nw">\(10-3y\).</span> A 2.ª equação fica só com o <span class="nw">\(y\).</span></p></div><div>\(\begin{cases}x=10-3y\\2(10-3y)+5y=18\end{cases}\)</div></div><div class="passo step"><div><span class="pn">3</span><b>Resolver a 2.ª equação</b><p>\(20-6y+5y=18\ \Leftrightarrow\ -y=-2\ \Leftrightarrow\ y=2\)</p></div><div>\(\begin{cases}x=10-3y\\y=2\end{cases}\)</div></div><div class="passo step"><div><span class="pn">4</span><b>Voltar à 1.ª equação</b><p>\(x=10-3\cdot2=4\)</p></div><div>\(\begin{cases}x=4\\y=2\end{cases}\)</div></div>
 </div>
-<div class="box ideia step"><span class="k">Resposta</span>Cada caderno custa 4 € e cada caneta 2 €. Confirmação: <span class="nw">\(4+3\cdot2=10\)</span> e <span class="nw">\(2\cdot4+5\cdot2=18\).</span></div>
+<div class="box ideia step"><span class="k">Resposta</span>Cada caderno custa 4 € e cada caneta 2 €. Verificação: <span class="nw">\(4+3\cdot2=10\)</span> e <span class="nw">\(2\cdot4+5\cdot2=18\).</span></div>
 </div>
 </section>
 
@@ -99,7 +99,7 @@
   <h2>Exemplo: 3 equações e 3 incógnitas</h2>
 <div class="cols">
 <div>
-<div class="box nota"><span class="k">O problema</span>Sabemos o seguinte acerca de três irmãos:<ul><li>a soma das suas idades é igual a 43 anos;</li><li>o irmão do meio tem mais 3 anos do que o mais novo;</li><li>o irmão mais velho tem o dobro da idade do mais novo.</li></ul>Quais são as idades dos três irmãos?</div><div class="box def step"><span class="k">1. Escolher as incógnitas</span>\(x\): idade do irmão mais novo<br>\(y\): idade do irmão do meio<br>\(z\): idade do irmão mais velho</div>
+<div class="box erro"><span class="k">Enunciado</span>Sabemos o seguinte acerca de três irmãos:<ul><li>a soma das suas idades é igual a 43 anos;</li><li>o irmão do meio tem mais 3 anos do que o mais novo;</li><li>o irmão mais velho tem o dobro da idade do mais novo.</li></ul>Quais são as idades dos três irmãos?</div><div class="box def step"><span class="k">1. Escolher as incógnitas</span>\(x\): idade do irmão mais novo<br>\(y\): idade do irmão do meio<br>\(z\): idade do irmão mais velho</div>
 </div>
 <div>
 <div class="box ex step"><span class="k">2. Escrever uma equação para cada informação</span><p class="step">A soma das idades é 43: <span class="nw">\(\quad x+y+z=43\)</span></p><p class="step">O do meio tem mais 3 anos do que o mais novo: <span class="nw">\(\quad y=x+3\)</span></p><p class="step">O mais velho tem o dobro da idade do mais novo: <span class="nw">\(\quad z=2x\)</span></p></div><div class="box ideia step"><span class="k">O sistema</span>\[\begin{cases}x+y+z=43\\y=x+3\\z=2x\end{cases}\]É um sistema de <b>3 equações e 3 incógnitas</b>.</div>
@@ -114,7 +114,7 @@
 <div class="passos">
 <div class="passo"><div><span class="pn">1</span><b>Isolar</b><p>A 2.ª e a 3.ª equações já têm o \(y\) e o \(z\) isolados.</p></div><div>\(\begin{cases}x+y+z=43\\y=x+3\\z=2x\end{cases}\)</div></div><div class="passo step"><div><span class="pn">2</span><b>Substituir na 1.ª equação</b><p>No lugar do \(y\) escrevemos \(x+3\) e no lugar do \(z\) escrevemos <span class="nw">\(2x\).</span></p></div><div>\(\begin{cases}x+(x+3)+2x=43\\y=x+3\\z=2x\end{cases}\)</div></div><div class="passo step"><div><span class="pn">3</span><b>Resolver a 1.ª equação</b><p>\(4x+3=43\ \Leftrightarrow\ 4x=40\ \Leftrightarrow\ x=10\)</p></div><div>\(\begin{cases}x=10\\y=x+3\\z=2x\end{cases}\)</div></div><div class="passo step"><div><span class="pn">4</span><b>Voltar às outras equações</b><p>\(y=10+3=13\) e <span class="nw">\(z=2\cdot10=20\)</span></p></div><div>\(\begin{cases}x=10\\y=13\\z=20\end{cases}\)</div></div>
 </div>
-<div class="box ideia step"><span class="k">Resposta</span>Os irmãos têm 10, 13 e 20 anos. Confirmação: <span class="nw">\(10+13+20=43\).</span></div>
+<div class="box ideia step"><span class="k">Resposta</span>Os irmãos têm 10, 13 e 20 anos. Verificação: <span class="nw">\(10+13+20=43\).</span></div>
 </div>
 </section>
 
@@ -160,7 +160,7 @@ em que \(a_1,\dots,a_{\mm}\) (os <b>coeficientes</b>) e \(b\) (o <b>termo indepe
       <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
     </div>
     <div>
-<div class="box nota"><span class="k">Como decidir</span><ol><li>Passar tudo o que tem variáveis para o 1.º membro.</li><li>Ver se cada variável está apenas multiplicada por um número.</li><li>Se sim, olhar para o 2.º membro: se for <span class="nw">\(0\),</span> é homogénea.</li></ol></div>
+<div class="box nota"><span class="k">Passos</span><ol><li>Passar tudo o que tem variáveis para o 1.º membro.</li><li>Ver se cada variável está apenas multiplicada por um número.</li><li>Se sim, olhar para o 2.º membro: se for <span class="nw">\(0\),</span> é homogénea.</li></ol></div>
     </div>
   </div>
 </div>
@@ -193,7 +193,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
       <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
     </div>
     <div>
-<div class="box nota"><span class="k">Como decidir</span><ol><li>Substituir as variáveis pelos valores dados, <b>numa equação de cada vez</b>.</li><li>Se uma das equações falhar, não é solução e não é preciso continuar.</li><li>Só é solução se verificar <b>todas</b> as equações.</li></ol></div><div class="box ex"><span class="k">Exemplo</span>No sistema com as equações <span class="nw">\(x+3y=10\)</span> e <span class="nw">\(2x+5y=18\),</span> os valores \(x=4,\ y=2\) são solução. Já \(x=1,\ y=3\) não são: verificam a 1.ª equação <span class="nw">(\(1+3\cdot3=10\)),</span> mas não a 2.ª <span class="nw">(\(2\cdot1+5\cdot3=17\)</span> e devia dar <span class="nw">\(18\)).</span></div>
+<div class="box nota"><span class="k">Passos</span><ol><li>Substituir as variáveis pelos valores dados, <b>numa equação de cada vez</b>.</li><li>Se uma das equações falhar, não é solução e não é preciso continuar.</li><li>Só é solução se verificar <b>todas</b> as equações.</li></ol></div><div class="box ex"><span class="k">Exemplo</span>No sistema com as equações <span class="nw">\(x+3y=10\)</span> e <span class="nw">\(2x+5y=18\),</span> os valores \(x=4,\ y=2\) são solução. Já \(x=1,\ y=3\) não são: verificam a 1.ª equação <span class="nw">(\(1+3\cdot3=10\)),</span> mas não a 2.ª <span class="nw">(\(2\cdot1+5\cdot3=17\)</span> e devia dar <span class="nw">\(18\)).</span></div>
     </div>
   </div>
 </div>
@@ -202,20 +202,20 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <section class="slide" data-id="exemplo-impossivel" data-title="Exemplo: um sistema sem soluções" data-sec="Equações e sistemas lineares">
 <div class="wrap">
   <h2>Exemplo: um sistema sem soluções</h2>
-<div class="passos">
-<div class="passo"><div><span class="pn">0</span><b>O sistema</b><p>Vamos resolvê-lo por substituição, como antes.</p></div><div>\(\left\{\begin{alignedat}{3}x&{}+{}&3y&{}={}&{4}\\2x&{}+{}&6y&{}={}&{5}\end{alignedat}\right.\)</div></div><div class="passo step"><div><span class="pn">1</span><b>Isolar uma das variáveis</b><p>Na 1.ª equação, isolamos o <span class="nw">\(x\).</span></p></div><div>\(\begin{cases}x=4-3y\\2x+6y=5\end{cases}\)</div></div><div class="passo step"><div><span class="pn">2</span><b>Substituir na 2.ª equação</b><p>No lugar do \(x\) escrevemos <span class="nw">\(4-3y\).</span></p></div><div>\(\begin{cases}x=4-3y\\2(4-3y)+6y=5\end{cases}\)</div></div><div class="passo step"><div><span class="pn">3</span><b>Resolver a 2.ª equação</b><p><span class="nw">\(8-6y+6y=5\).</span> O \(y\) desaparece.</p></div><div>\(\begin{cases}x=4-3y\\\pv{8=5}\end{cases}\)</div></div>
+<div class="box erro"><span class="k">Enunciado</span><div class="linha-m"><span>Resolva o sistema pelo método de substituição.</span><span>\(\left\{\begin{alignedat}{3}x&{}+{}&3y&{}={}&{4}\\2x&{}+{}&6y&{}={}&{5}\end{alignedat}\right.\)</span></div></div>
+<div class="passos"><div class="passo step"><div><span class="pn">1</span><b>Isolar uma das variáveis</b><p>Na 1.ª equação, isolamos o <span class="nw">\(x\).</span></p></div><div>\(\begin{cases}x=4-3y\\2x+6y=5\end{cases}\)</div></div><div class="passo step"><div><span class="pn">2</span><b>Substituir na 2.ª equação</b><p>No lugar do \(x\) escrevemos <span class="nw">\(4-3y\).</span></p></div><div>\(\begin{cases}x=4-3y\\2(4-3y)+6y=5\end{cases}\)</div></div><div class="passo step"><div><span class="pn">3</span><b>Resolver a 2.ª equação</b><p><span class="nw">\(8-6y+6y=5\).</span> O \(y\) desaparece.</p></div><div>\(\begin{cases}x=4-3y\\\pv{8=5}\end{cases}\)</div></div>
 </div>
-<div class="box erro step"><span class="k">O que quer isto dizer?</span>\(8=5\) é <b>falso</b>, qualquer que seja o valor de <span class="nw">\(y\).</span> Não há valores de \(x\) e \(y\) que verifiquem as duas equações ao mesmo tempo. Dizemos que o sistema é <b>impossível</b>.</div>
+<div class="box erro step"><span class="k">Conclusão</span>\(8=5\) é <b>falso</b>, qualquer que seja o valor de <span class="nw">\(y\).</span> Não há valores de \(x\) e \(y\) que verifiquem as duas equações ao mesmo tempo. Dizemos que o sistema é <b>impossível</b>.</div>
 </div>
 </section>
 
 <section class="slide" data-id="exemplo-indeterminado" data-title="Exemplo: um sistema com infinitas soluções" data-sec="Equações e sistemas lineares">
 <div class="wrap">
   <h2>Exemplo: um sistema com infinitas soluções</h2>
-<div class="passos">
-<div class="passo"><div><span class="pn">0</span><b>O sistema</b><p>Mais uma vez, por substituição.</p></div><div>\(\left\{\begin{alignedat}{3}x&{}+{}&3y&{}={}&{2}\\3x&{}+{}&9y&{}={}&{6}\end{alignedat}\right.\)</div></div><div class="passo step"><div><span class="pn">1</span><b>Isolar uma das variáveis</b><p>Na 1.ª equação, isolamos o <span class="nw">\(x\).</span></p></div><div>\(\begin{cases}x=2-3y\\3x+9y=6\end{cases}\)</div></div><div class="passo step"><div><span class="pn">2</span><b>Substituir na 2.ª equação</b><p>No lugar do \(x\) escrevemos <span class="nw">\(2-3y\).</span></p></div><div>\(\begin{cases}x=2-3y\\3(2-3y)+9y=6\end{cases}\)</div></div><div class="passo step"><div><span class="pn">3</span><b>Resolver a 2.ª equação</b><p><span class="nw">\(6-9y+9y=6\).</span> O \(y\) desaparece outra vez.</p></div><div>\(\begin{cases}x=2-3y\\\vd{6=6}\end{cases}\)</div></div>
+<div class="box erro"><span class="k">Enunciado</span><div class="linha-m"><span>Resolva o sistema pelo método de substituição.</span><span>\(\left\{\begin{alignedat}{3}x&{}+{}&3y&{}={}&{2}\\3x&{}+{}&9y&{}={}&{6}\end{alignedat}\right.\)</span></div></div>
+<div class="passos"><div class="passo step"><div><span class="pn">1</span><b>Isolar uma das variáveis</b><p>Na 1.ª equação, isolamos o <span class="nw">\(x\).</span></p></div><div>\(\begin{cases}x=2-3y\\3x+9y=6\end{cases}\)</div></div><div class="passo step"><div><span class="pn">2</span><b>Substituir na 2.ª equação</b><p>No lugar do \(x\) escrevemos <span class="nw">\(2-3y\).</span></p></div><div>\(\begin{cases}x=2-3y\\3(2-3y)+9y=6\end{cases}\)</div></div><div class="passo step"><div><span class="pn">3</span><b>Resolver a 2.ª equação</b><p><span class="nw">\(6-9y+9y=6\).</span> O \(y\) desaparece outra vez.</p></div><div>\(\begin{cases}x=2-3y\\\vd{6=6}\end{cases}\)</div></div>
 </div>
-<div class="box ex step"><span class="k">O que quer isto dizer?</span>\(6=6\) é <b>sempre verdade</b>: a 2.ª equação não nos diz nada de novo. Qualquer valor de \(y\) serve. Por exemplo, \(y=0\) dá <span class="nw">\(x=2\),</span> e \(y=1\) dá <span class="nw">\(x=-1\).</span> Há <b>infinitas</b> soluções. Dizemos que o sistema é <b>possível indeterminado</b>.</div>
+<div class="box ex step"><span class="k">Conclusão</span>\(6=6\) é <b>sempre verdade</b>: a 2.ª equação não acrescenta informação. A incógnita \(y\) pode tomar qualquer valor. Por exemplo, \(y=0\) dá <span class="nw">\(x=2\),</span> e \(y=1\) dá <span class="nw">\(x=-1\).</span> Há <b>infinitas</b> soluções. Dizemos que o sistema é <b>possível indeterminado</b>.</div>
 </div>
 </section>
 
@@ -296,15 +296,15 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 </div>
 </section>
 
-<section class="slide" data-id="gauss-ideia" data-title="A ideia do método: eliminar uma incógnita" data-sec="Método de eliminação de Gauss">
+<section class="slide" data-id="gauss-ideia" data-title="Eliminar uma incógnita" data-sec="Método de eliminação de Gauss">
 <div class="wrap">
-  <h2>A ideia do método: eliminar uma incógnita</h2>
+  <h2>Eliminar uma incógnita</h2>
 <div class="cols">
 <div>
-<div class="box nota"><span class="k">O sistema</span>\[\left\{\begin{alignedat}{3}x&{}+{}&3y&{}={}&{10}\\2x&{}+{}&5y&{}={}&{18}\end{alignedat}\right.\]Chamamos \(L_1\) à primeira equação e \(L_2\) à segunda (\(L\) de linha).</div><div class="box ideia step"><span class="k">A ideia</span>Trocar o sistema por outro <b>mais simples</b>, mas com <b>as mesmas soluções</b>. Para isso, somamos a uma equação um múltiplo de outra, escolhido para fazer desaparecer uma incógnita.</div>
+<div class="box nota"><span class="k">O sistema</span>\[\left\{\begin{alignedat}{3}x&{}+{}&3y&{}={}&{10}\\2x&{}+{}&5y&{}={}&{18}\end{alignedat}\right.\]Chamamos \(L_1\) à primeira equação e \(L_2\) à segunda (\(L\) de linha).</div><div class="box ideia step"><span class="k">Ideia</span>Trocar o sistema por outro <b>mais simples</b>, mas com <b>as mesmas soluções</b>. Para isso, somamos a uma equação um múltiplo de outra, escolhido para fazer desaparecer uma incógnita.</div>
 </div>
 <div>
-<div class="box ex step"><span class="k">Fazer desaparecer o \(x\) da 2.ª equação</span><p>O \(2x\) da 2.ª equação é o dobro do \(x\) da 1.ª. Se à 2.ª subtrairmos <b>o dobro da 1.ª</b>, o \(x\) desaparece:</p><div class="step">\[\begin{alignedat}{4}&&2x&{}+{}&5y&{}={}&18\\&{}-{}&(2x&{}+{}&6y&{}={}&20)\\\hline&&&{}-{}&y&{}={}&-2\end{alignedat}\]</div></div><div class="box def step"><span class="k">Como se escreve</span>Escrevemos \(L_2-2L_1\) ao lado da equação que vai mudar:
+<div class="box ex step"><span class="k">Fazer desaparecer o \(x\) da 2.ª equação</span><p>O \(2x\) da 2.ª equação é o dobro do \(x\) da 1.ª. Se à 2.ª subtrairmos <b>o dobro da 1.ª</b>, o \(x\) desaparece:</p><div class="step">\[\begin{alignedat}{4}&&2x&{}+{}&5y&{}={}&18\\&{}-{}&(2x&{}+{}&6y&{}={}&20)\\\hline&&&{}-{}&y&{}={}&-2\end{alignedat}\]</div></div><div class="box def step"><span class="k">Notação</span>Escrevemos \(L_2-2L_1\) ao lado da equação que vai mudar:
 <div class="cad ops"><span>\(\left\{\begin{alignedat}{3}x&{}+{}&3y&{}={}&{10}\\2x&{}+{}&5y&{}={}&{18}\end{alignedat}\right.\)<span>\(\op{\begin{alignedat}{1}&\phantom{(L_1)}\\&(L_2-2L_1)\end{alignedat}}\)</span></span><span>\(\longrightarrow\left\{\begin{alignedat}{3}x&{}+{}&3y&{}={}&{10}\\&{}-{}&y&{}={}&{-2}\end{alignedat}\right.\)</span></div>A 1.ª equação fica como estava.</div>
 </div>
 </div>
@@ -314,6 +314,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <section class="slide" data-id="gauss-2x2" data-title="Exemplo: eliminação com 2 equações e 2 incógnitas" data-sec="Método de eliminação de Gauss">
 <div class="wrap">
   <h2>Exemplo: eliminação com 2 equações e 2 incógnitas</h2>
+<div class="box erro"><span class="k">Enunciado</span>Resolva o sistema \(x+3y=10,\ 2x+5y=18\) pelo método de eliminação de Gauss.</div>
 <div class="cad ops lg"><span>\(\left\{\begin{alignedat}{3}x&{}+{}&3y&{}={}&{10}\\2x&{}+{}&5y&{}={}&{18}\end{alignedat}\right.\)<span class="step">\(\op{\begin{alignedat}{1}&\phantom{(L_1)}\\&(L_2-2L_1)\end{alignedat}}\)</span></span><span class="step">\(\longrightarrow\left\{\begin{alignedat}{3}x&{}+{}&3y&{}={}&{10}\\&{}-{}&y&{}={}&{-2}\end{alignedat}\right.\)<span class="step">\(\op{\begin{alignedat}{1}&\phantom{(L_1)}\\&(-L_2)\end{alignedat}}\)</span></span><span class="step">\(\longrightarrow\left\{\begin{alignedat}{3}x&{}+{}&3y&{}={}&{10}\\&&y&{}={}&{2}\end{alignedat}\right.\)<span class="step">\(\op{\begin{alignedat}{1}&(L_1-3L_2)\\&\phantom{(L_1)}\end{alignedat}}\)</span></span><span class="step">\(\longrightarrow\left\{\begin{alignedat}{3}x&&&{}={}&{4}\\&&y&{}={}&{2}\end{alignedat}\right.\)</span></div>
 <div class="cols">
 <div class="box nota step"><span class="k">O que fizemos em cada passo</span><ol><li><span class="nw">\(L_2-2L_1\):</span> desaparece o \(x\) da 2.ª equação.</li><li><span class="nw">\(-L_2\):</span> multiplica-se a 2.ª equação por <span class="nw">\(-1\).</span></li><li><span class="nw">\(L_1-3L_2\):</span> desaparece o \(y\) da 1.ª equação.</li></ol></div>
@@ -325,31 +326,32 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <section class="slide" data-id="gauss-3x3" data-title="Exemplo: eliminação com 3 equações e 3 incógnitas" data-sec="Método de eliminação de Gauss">
 <div class="wrap">
   <h2>Exemplo: eliminação com 3 equações e 3 incógnitas</h2>
+<div class="box erro"><span class="k">Enunciado</span>Resolva o sistema de 3 equações e 3 incógnitas pelo método de eliminação de Gauss.</div>
 <div class="cad ops lg"><span>\(\left\{\begin{alignedat}{4}x&{}+{}&y&{}+{}&2z&{}={}&{9}\\2x&{}+{}&4y&{}-{}&3z&{}={}&{1}\\3x&{}+{}&6y&{}-{}&5z&{}={}&{0}\end{alignedat}\right.\)<span class="step">\(\op{\begin{alignedat}{1}&\phantom{(L_1)}\\&(L_2-2L_1)\\&(L_3-3L_1)\end{alignedat}}\)</span></span><span class="step">\(\longrightarrow\left\{\begin{alignedat}{4}x&{}+{}&y&{}+{}&2z&{}={}&{9}\\&&2y&{}-{}&7z&{}={}&{-17}\\&&3y&{}-{}&11z&{}={}&{-27}\end{alignedat}\right.\)<span class="step">\(\op{\begin{alignedat}{1}&\phantom{(L_1)}\\&\phantom{(L_1)}\\&(2L_3-3L_2)\end{alignedat}}\)</span></span><span class="step">\(\longrightarrow\left\{\begin{alignedat}{4}x&{}+{}&y&{}+{}&2z&{}={}&{9}\\&&2y&{}-{}&7z&{}={}&{-17}\\&&&{}-{}&z&{}={}&{-3}\end{alignedat}\right.\)</span></div>
 <div class="cols">
 <div class="box nota step"><span class="k">De cima para baixo</span><ol><li>Com a 1.ª equação, fazemos desaparecer o \(x\) da 2.ª e da 3.ª.</li><li>Com a 2.ª equação, fazemos desaparecer o \(y\) da 3.ª.</li></ol></div>
-<div class="box nota step"><span class="k">Porquê <span class="nw">\(2L_3-3L_2\)?</span></span>Na 3.ª equação há \(3y\) e na 2.ª há <span class="nw">\(2y\).</span> O dobro da 3.ª menos o triplo da 2.ª dá \(6y-6y=0\) e não aparecem frações.</div>
+<div class="box nota step"><span class="k">Escolha da operação \(2L_3-3L_2\)</span>Na 3.ª equação há \(3y\) e na 2.ª há <span class="nw">\(2y\).</span> O dobro da 3.ª menos o triplo da 2.ª dá \(6y-6y=0\) e não aparecem frações.</div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-id="gauss-3x3-subst" data-title="Obter a solução por substituição" data-sec="Método de eliminação de Gauss">
+<section class="slide" data-id="gauss-3x3-subst" data-title="Exemplo: obter a solução por substituição" data-sec="Método de eliminação de Gauss">
 <div class="wrap">
-  <h2>Obter a solução por substituição</h2>
+  <h2>Exemplo: obter a solução por substituição</h2>
 <div class="cols">
 <div>
-<div class="box nota"><span class="k">Onde ficámos</span>\[\left\{\begin{alignedat}{4}x&{}+{}&y&{}+{}&2z&{}={}&{9}\\&&2y&{}-{}&7z&{}={}&{-17}\\&&&{}-{}&z&{}={}&{-3}\end{alignedat}\right.\]A última equação só tem o <span class="nw">\(z\).</span> Começamos por ela e vamos <b>substituindo de baixo para cima</b>.</div><div class="box ideia step"><span class="k">Solução</span><span class="nw">\(x=1,\ y=2,\ z=3\).</span> O sistema é possível determinado.</div>
+<div class="box nota"><span class="k">Sistema obtido</span>\[\left\{\begin{alignedat}{4}x&{}+{}&y&{}+{}&2z&{}={}&{9}\\&&2y&{}-{}&7z&{}={}&{-17}\\&&&{}-{}&z&{}={}&{-3}\end{alignedat}\right.\]A última equação só tem o <span class="nw">\(z\).</span> Começamos por ela e vamos <b>substituindo de baixo para cima</b>.</div><div class="box ideia step"><span class="k">Solução</span><span class="nw">\(x=1,\ y=2,\ z=3\).</span> O sistema é possível determinado.</div>
 </div>
 <div>
-<div class="box ex step"><span class="k">De baixo para cima</span><p class="step"><b>3.ª equação:</b> <span class="nw">\(-z=-3\ \Leftrightarrow\ z=3\)</span></p><p class="step"><b>2.ª equação:</b> <span class="nw">\(2y-7\cdot3=-17\ \Leftrightarrow\ 2y=4\ \Leftrightarrow\ y=2\)</span></p><p class="step"><b>1.ª equação:</b> <span class="nw">\(x+2+2\cdot3=9\ \Leftrightarrow\ x=1\)</span></p></div><div class="box nota step"><span class="k">Confirmar no sistema inicial</span><span class="nw">\(1+2+2\cdot3=9\) ✓</span><br><span class="nw">\(2\cdot1+4\cdot2-3\cdot3=1\) ✓</span><br><span class="nw">\(3\cdot1+6\cdot2-5\cdot3=0\) ✓</span></div>
+<div class="box ex step"><span class="k">De baixo para cima</span><p class="step"><b>3.ª equação:</b> <span class="nw">\(-z=-3\ \Leftrightarrow\ z=3\)</span></p><p class="step"><b>2.ª equação:</b> <span class="nw">\(2y-7\cdot3=-17\ \Leftrightarrow\ 2y=4\ \Leftrightarrow\ y=2\)</span></p><p class="step"><b>1.ª equação:</b> <span class="nw">\(x+2+2\cdot3=9\ \Leftrightarrow\ x=1\)</span></p></div><div class="box nota step"><span class="k">Verificação no sistema inicial</span><span class="nw">\(1+2+2\cdot3=9\)</span><br><span class="nw">\(2\cdot1+4\cdot2-3\cdot3=1\)</span><br><span class="nw">\(3\cdot1+6\cdot2-5\cdot3=0\)</span></div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-id="gauss-3x3-cima" data-title="Obter a solução continuando a eliminação" data-sec="Método de eliminação de Gauss">
+<section class="slide" data-id="gauss-3x3-cima" data-title="Exemplo: obter a solução continuando a eliminação" data-sec="Método de eliminação de Gauss">
 <div class="wrap">
-  <h2>Obter a solução continuando a eliminação</h2>
+  <h2>Exemplo: obter a solução continuando a eliminação</h2>
 <p>Em vez de substituir, podemos aplicar as mesmas operações, agora <b>de baixo para cima</b>.</p>
 <div class="cad ops lg"><span>\(\left\{\begin{alignedat}{4}x&{}+{}&y&{}+{}&2z&{}={}&{9}\\&&2y&{}-{}&7z&{}={}&{-17}\\&&&{}-{}&z&{}={}&{-3}\end{alignedat}\right.\)<span class="step">\(\op{\begin{alignedat}{1}&(L_1+2L_3)\\&(L_2-7L_3)\\&\phantom{(L_1)}\end{alignedat}}\)</span></span><span class="step">\(\longrightarrow\left\{\begin{alignedat}{4}x&{}+{}&y&&&{}={}&{3}\\&&2y&&&{}={}&{4}\\&&&{}-{}&z&{}={}&{-3}\end{alignedat}\right.\)<span class="step">\(\op{\begin{alignedat}{1}&\phantom{(L_1)}\\&(\tfrac{1}{2}L_2)\vphantom{\tfrac12}\\&(-L_3)\end{alignedat}}\)</span></span><span class="step">\(\longrightarrow\left\{\begin{alignedat}{4}x&{}+{}&y&&&{}={}&{3}\\&&y&&&{}={}&{2}\\&&&&z&{}={}&{3}\end{alignedat}\right.\)<span class="step">\(\op{\begin{alignedat}{1}&(L_1-L_2)\\&\phantom{(L_1)}\\&\phantom{(L_1)}\end{alignedat}}\)</span></span><span class="step">\(\longrightarrow\left\{\begin{alignedat}{4}x&&&&&{}={}&{1}\\&&y&&&{}={}&{2}\\&&&&z&{}={}&{3}\end{alignedat}\right.\)</span></div><div class="box ideia step"><span class="k">Dois caminhos, a mesma solução</span>Substituir ou continuar a eliminar: chegamos sempre a <span class="nw">\(x=1,\ y=2,\ z=3\).</span></div>
 </div>
@@ -360,7 +362,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
   <h2>Do sistema para a matriz aumentada</h2>
 <div class="cols">
 <div>
-<div class="box ideia"><span class="k">Só os números mudam</span>Nas contas anteriores, as letras nunca mudaram de sítio. Para escrever menos, podemos guardar só os números numa tabela, a que chamamos <b>matriz</b>.</div><div class="box ex step"><span class="k">Exemplo</span>\[\left\{\begin{alignedat}{4}x&{}-{}&y&{}-{}&z&{}={}&{-4}\\-x&{}+{}&y&{}-{}&2z&{}={}&{-2}\\2x&{}+{}&2y&{}+{}&3z&{}={}&{6}\end{alignedat}\right.\]</div>
+<div class="box ideia"><span class="k">Só os números mudam</span>Nas contas anteriores, as letras ficaram sempre na mesma posição. Para escrever menos, podemos guardar só os números numa tabela, a que chamamos <b>matriz</b>.</div><div class="box ex step"><span class="k">Exemplo</span>\[\left\{\begin{alignedat}{4}x&{}-{}&y&{}-{}&z&{}={}&{-4}\\-x&{}+{}&y&{}-{}&2z&{}={}&{-2}\\2x&{}+{}&2y&{}+{}&3z&{}={}&{6}\end{alignedat}\right.\]</div>
 </div>
 <div>
 <div class="box def step"><span class="k">Matriz dos coeficientes</span>\[\left[\begin{array}{rrr}1&-1&-1\\-1&1&-2\\2&2&3\end{array}\right]\]</div><div class="box def step"><span class="k">Matriz aumentada</span>Junta-se a coluna dos termos independentes:\[\left[\begin{array}{rrr|r}1&-1&-1&-4\\-1&1&-2&-2\\2&2&3&6\end{array}\right]\]<span class="small">A barra que separa os coeficientes dos termos independentes é meramente indicativa.</span></div>
@@ -447,22 +449,23 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <section class="slide" data-id="tres-exemplos" data-title="Eliminação de Gauss com matrizes: três exemplos" data-sec="Método de eliminação de Gauss">
 <div class="wrap">
   <h2>Eliminação de Gauss com matrizes: três exemplos</h2>
+<div class="box erro"><span class="k">Enunciado</span>Resolva cada um dos sistemas pelo método de eliminação de Gauss, usando a matriz aumentada.</div>
 <div class="tbl-wrap"><table class="vals trex"><tr><th></th><th>Sistema</th><th>Matriz aumentada</th></tr>
 <tr><th>Exemplo 1</th><td>\(\left\{\begin{alignedat}{4}x&{}-{}&y&{}-{}&z&{}={}&{-4}\\-x&{}+{}&y&{}-{}&2z&{}={}&{-2}\\2x&{}+{}&2y&{}+{}&3z&{}={}&{6}\end{alignedat}\right.\)</td><td>\(\left[\begin{array}{rrr|r}1&-1&-1&-4\\-1&1&-2&-2\\2&2&3&6\end{array}\right]\)</td></tr>
 <tr class=step><th>Exemplo 2</th><td>\(\left\{\begin{alignedat}{4}x&{}-{}&2y&{}+{}&2z&{}={}&{-1}\\2x&{}-{}&2y&{}+{}&7z&{}={}&{3}\\x&{}-{}&y&{}+{}&3z&{}={}&{2}\\3x&{}-{}&6y&{}+{}&8z&{}={}&{-6}\end{alignedat}\right.\)</td><td>\(\left[\begin{array}{rrr|r}1&-2&2&-1\\2&-2&7&3\\1&-1&3&2\\3&-6&8&-6\end{array}\right]\)</td></tr>
 <tr class=step><th>Exemplo 3</th><td>\(\left\{\begin{alignedat}{5}x&{}-{}&3y&{}-{}&z&{}+{}&3w&{}={}&{5}\\-x&{}+{}&3y&&&{}-{}&4w&{}={}&{-2}\end{alignedat}\right.\)</td><td>\(\left[\begin{array}{rrrr|r}1&-3&-1&3&5\\-1&3&0&-4&-2\end{array}\right]\)</td></tr>
 </table></div>
-<p class="step">Vamos resolver um de cada vez.</p>
 </div>
 </section>
 
 <section class="slide" data-id="exemplo-1" data-title="Exemplo 1: eliminação de Gauss" data-sec="Método de eliminação de Gauss">
 <div class="wrap">
   <h2>Exemplo 1: eliminação de Gauss</h2>
+<div class="box erro"><span class="k">Enunciado</span><div class="linha-m"><span>Resolva o sistema pelo método de eliminação de Gauss.</span><span>\(\left\{\begin{alignedat}{4}x&{}-{}&y&{}-{}&z&{}={}&{-4}\\-x&{}+{}&y&{}-{}&2z&{}={}&{-2}\\2x&{}+{}&2y&{}+{}&3z&{}={}&{6}\end{alignedat}\right.\)</span></div></div>
 <div class="cad ops lg"><span>\(\left[\begin{array}{rrr|r}1&-1&-1&-4\\-1&1&-2&-2\\2&2&3&6\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\(L_2+L_1)\\(L_3-2L_1)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}1&-1&-1&-4\\0&0&-3&-6\\0&4&5&14\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\(L_2\leftrightarrow L_3)\\\phantom{(L_1)}\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}1&-1&-1&-4\\0&4&5&14\\0&0&-3&-6\end{array}\right]\)</span></div>
 <div class="cols">
-<div class="box nota step"><span class="k">O que fizemos</span><ol><li>Com a 1.ª linha, pusemos zeros por baixo do <span class="nw">\(1\).</span></li><li>A 2.ª linha ficou com um zero onde queríamos o próximo número. <b>Trocámos</b> a 2.ª com a 3.ª.</li></ol></div>
-<div class="box ideia step"><span class="k">E agora?</span>A última linha só tem o <span class="nw">\(z\).</span> Como no exemplo com equações, há dois caminhos: <b>substituir</b> de baixo para cima ou <b>continuar a eliminar</b> de baixo para cima.</div>
+<div class="box nota step"><span class="k">O que fizemos</span><ol><li>Com a 1.ª linha, obtivemos zeros por baixo do \(1\).</li><li>A 2.ª linha ficou com um zero na 2.ª coluna, onde precisávamos de um número diferente de zero. <b>Trocámos</b> a 2.ª com a 3.ª.</li></ol></div>
+<div class="box ideia step"><span class="k">Obter a solução</span>A última linha só tem o <span class="nw">\(z\).</span> Como no exemplo com equações, há dois caminhos: <b>substituir</b> de baixo para cima ou <b>continuar a eliminar</b> de baixo para cima.</div>
 </div>
 </div>
 </section>
@@ -492,7 +495,8 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <section class="slide" data-id="exemplo-2" data-title="Exemplo 2: eliminação de Gauss" data-sec="Método de eliminação de Gauss">
 <div class="wrap">
   <h2>Exemplo 2: eliminação de Gauss</h2>
-<div class="cad ops lg"><span>\(\left[\begin{array}{rrr|r}1&-2&2&-1\\2&-2&7&3\\1&-1&3&2\\3&-6&8&-6\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-2L_1)\\(L_3-L_1)\\(L_4-3L_1)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}1&-2&2&-1\\0&2&3&5\\0&1&1&3\\0&0&2&-3\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(2L_3-L_2)\\\phantom{(L_1)}\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}1&-2&2&-1\\0&2&3&5\\0&0&-1&1\\0&0&2&-3\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\\phantom{(L_1)}\\(L_4+2L_3)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}1&-2&2&-1\\0&2&3&5\\0&0&-1&1\\0&0&0&-1\end{array}\right]\)</span></div><div class="box ideia step"><span class="k">Repare na última linha</span>Os coeficientes são todos zero, mas o termo independente não é.</div>
+<div class="box erro"><span class="k">Enunciado</span><div class="linha-m"><span>Resolva o sistema pelo método de eliminação de Gauss.</span><span>\(\left\{\begin{alignedat}{4}x&{}-{}&2y&{}+{}&2z&{}={}&{-1}\\2x&{}-{}&2y&{}+{}&7z&{}={}&{3}\\x&{}-{}&y&{}+{}&3z&{}={}&{2}\\3x&{}-{}&6y&{}+{}&8z&{}={}&{-6}\end{alignedat}\right.\)</span></div></div>
+<div class="cad ops lg"><span>\(\left[\begin{array}{rrr|r}1&-2&2&-1\\2&-2&7&3\\1&-1&3&2\\3&-6&8&-6\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-2L_1)\\(L_3-L_1)\\(L_4-3L_1)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}1&-2&2&-1\\0&2&3&5\\0&1&1&3\\0&0&2&-3\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(2L_3-L_2)\\\phantom{(L_1)}\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}1&-2&2&-1\\0&2&3&5\\0&0&-1&1\\0&0&2&-3\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\\phantom{(L_1)}\\(L_4+2L_3)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}1&-2&2&-1\\0&2&3&5\\0&0&-1&1\\0&0&0&-1\end{array}\right]\)</span></div><div class="box ideia step"><span class="k">Última linha</span>Os coeficientes são todos zero, mas o termo independente não é.</div>
 </div>
 </section>
 
@@ -501,7 +505,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
   <h2>Exemplo 2: o sistema é impossível</h2>
 <div class="cols">
 <div>
-<div class="box nota"><span class="k">Onde ficámos</span>\[\left[\begin{array}{rrr|r}1&-2&2&-1\\0&2&3&5\\0&0&-1&1\\0&0&0&\pv{-1}\end{array}\right]\]</div><div class="box erro step"><span class="k">Voltar à equação</span>A última linha diz <span class="nw">\(0x+0y+0z=-1\),</span> ou seja, <span class="nw">\(\pv{0=-1}\).</span> É falso: o sistema é <b>impossível</b>.</div>
+<div class="box nota"><span class="k">Matriz obtida</span>\[\left[\begin{array}{rrr|r}1&-2&2&-1\\0&2&3&5\\0&0&-1&1\\0&0&0&\pv{-1}\end{array}\right]\]</div><div class="box erro step"><span class="k">Voltar à equação</span>A última linha diz <span class="nw">\(0x+0y+0z=-1\),</span> ou seja, <span class="nw">\(\pv{0=-1}\).</span> É falso: o sistema é <b>impossível</b>.</div>
 </div>
 <div>
 <div class="box teo step"><span class="k">Em geral</span>Um sistema é <b>impossível</b> sempre que aparece uma linha da forma \([\,0\ \cdots\ 0\mid\alpha\,]\) com <span class="nw">\(\alpha\neq0\).</span></div><div class="box erro step"><span class="k">Atenção</span>Uma linha nula, <span class="nw">\([\,0\ \cdots\ 0\mid0\,]\),</span> <b>não indica</b> que o sistema seja impossível. Diz apenas <span class="nw">\(0=0\),</span> que é sempre verdade.</div>
@@ -513,9 +517,10 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <section class="slide" data-id="exemplo-3" data-title="Exemplo 3: eliminação de Gauss" data-sec="Método de eliminação de Gauss">
 <div class="wrap">
   <h2>Exemplo 3: eliminação de Gauss</h2>
+<div class="box erro"><span class="k">Enunciado</span><div class="linha-m"><span>Resolva o sistema pelo método de eliminação de Gauss.</span><span>\(\left\{\begin{alignedat}{5}x&{}-{}&3y&{}-{}&z&{}+{}&3w&{}={}&{5}\\-x&{}+{}&3y&&&{}-{}&4w&{}={}&{-2}\end{alignedat}\right.\)</span></div></div>
 <div class="cad ops lg"><span>\(\left[\begin{array}{rrrr|r}1&-3&-1&3&5\\-1&3&0&-4&-2\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\(L_2+L_1)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr|r}1&-3&-1&3&5\\0&0&-1&-1&3\end{array}\right]\)</span></div>
 <div class="cols">
-<div class="box nota step"><span class="k">E agora?</span>Não aparece nenhuma linha do tipo <span class="nw">\([\,0\ \cdots\ 0\mid\alpha\,]\)</span> com <span class="nw">\(\alpha\neq0\),</span> por isso o sistema <b>não é impossível</b>. Mas também não conseguimos obter uma solução única: ficámos com 2 equações para 4 incógnitas.</div>
+<div class="box nota step"><span class="k">Observação</span>Não aparece nenhuma linha do tipo <span class="nw">\([\,0\ \cdots\ 0\mid\alpha\,]\)</span> com <span class="nw">\(\alpha\neq0\),</span> por isso o sistema <b>não é impossível</b>. Mas também não conseguimos obter uma solução única: ficámos com 2 equações para 4 incógnitas.</div>
 <div class="box ideia step"><span class="k">Conclusão</span>É um sistema <b>possível indeterminado</b>. Iremos ver mais à frente como obter todas as suas soluções.</div>
 </div>
 </div>
@@ -598,15 +603,15 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
       <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
     </div>
     <div>
-<div class="box nota"><span class="k">Como decidir</span><ol><li>Marcar o <b>pivot</b> de cada linha não nula: o primeiro elemento diferente de zero.</li><li>Há alguma linha nula por cima de uma linha não nula? Se sim, não está em escada de linhas.</li><li>Cada pivot está estritamente à direita do pivot da linha anterior? Se não, também não está.</li></ol></div>
+<div class="box nota"><span class="k">Passos</span><ol><li>Marcar o <b>pivot</b> de cada linha não nula: o primeiro elemento diferente de zero.</li><li>Há alguma linha nula por cima de uma linha não nula? Se sim, não está em escada de linhas.</li><li>Cada pivot está estritamente à direita do pivot da linha anterior? Se não, também não está.</li></ol></div>
     </div>
   </div>
 </div>
 </section>
 
-<section class="slide" data-id="unicidade" data-title="A forma de escada de linhas é única?" data-sec="Matrizes em escada de linhas" data-w="diag">
+<section class="slide" data-id="unicidade" data-title="A forma de escada de linhas não é única" data-sec="Matrizes em escada de linhas" data-w="diag">
 <div class="wrap">
-  <h2>A forma de escada de linhas é única?</h2>
+  <h2>A forma de escada de linhas não é única</h2>
 <p>Se o João e a Ana aplicarem a eliminação de Gauss à <b>mesma matriz</b>, podem obter matrizes em escada de linhas <b>diferentes</b>.</p>
 <div class="diag" data-diag>
 <svg class="lig" aria-hidden="true"></svg>
@@ -627,7 +632,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <div class="box def"><span class="k">Definição</span>A <b>característica</b> de uma matriz <span class="nw">\(A\),</span> que representamos por <span class="nw">\(\car(A)\),</span> é o <b>número de pivots</b> de uma matriz em escada de linhas obtida de \(A\) por eliminação de Gauss.</div><div class="box nota step"><span class="k">Está bem definida</span>As posições dos pivots não dependem da forma como fazemos a eliminação. Por isso, o seu número também não.</div><div class="box nota step"><span class="k">Outros nomes</span>A característica também se designa por «posto» ou <i>«rank»</i>.</div>
 </div>
 <div>
-<div class="box ex step"><span class="k">Exemplo</span>\[\left[\begin{array}{rrr}1&2&1\\2&5&3\\3&7&4\end{array}\right]\xrightarrow{\text{Gauss}}\left[\begin{array}{rrr}\pv{1}&2&1\\0&\pv{1}&1\\0&0&0\end{array}\right]\]<p class="step">Há 2 pivots, por isso a característica é <span class="nw">\(2\).</span></p><p class="step small">Com a matriz da Ana dava o mesmo.</p></div><div class="box prop step"><span class="k">Quanto pode valer?</span>Cada linha e cada coluna têm, no máximo, um pivot. A característica nunca é maior do que o número de linhas, nem do que o número de colunas.</div>
+<div class="box ex step"><span class="k">Exemplo</span>\[\left[\begin{array}{rrr}1&2&1\\2&5&3\\3&7&4\end{array}\right]\xrightarrow{\text{Gauss}}\left[\begin{array}{rrr}\pv{1}&2&1\\0&\pv{1}&1\\0&0&0\end{array}\right]\]<p class="step">Há 2 pivots, por isso a característica é <span class="nw">\(2\).</span></p><p class="step small">Com a matriz da Ana dava o mesmo.</p></div><div class="box prop step"><span class="k">Valor máximo</span>Cada linha e cada coluna têm, no máximo, um pivot. A característica nunca é maior do que o número de linhas, nem do que o número de colunas.</div>
 </div>
 </div>
 </div>
@@ -636,8 +641,8 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <section class="slide" data-id="caracteristica-exemplo" data-title="Exemplo: determinar a característica" data-sec="Matrizes em escada de linhas">
 <div class="wrap">
   <h2>Exemplo: determinar a característica</h2>
-<p class="small muted" style="margin-top:-.4em">Basta chegar à forma de escada de linhas e contar os pivots.</p>
-<div class="cad ops"><span>\(\left[\begin{array}{rrrr}4&-2&5&-6\\-2&1&2&-4\\2&-1&1&5\\4&-2&2&3\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\(2L_2+L_1)\\(2L_3-L_1)\\(L_4-L_1)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr}4&-2&5&-6\\0&0&9&-14\\0&0&-3&16\\0&0&-3&9\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(3L_3+L_2)\\(3L_4+L_2)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr}4&-2&5&-6\\0&0&9&-14\\0&0&0&34\vphantom{\tfrac12}\\0&0&0&13\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(\tfrac{1}{34}L_3)\vphantom{\tfrac12}\\\phantom{(L_1)}\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr}4&-2&5&-6\\0&0&9&-14\\0&0&0&1\\0&0&0&13\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\\phantom{(L_1)}\\(L_4-13L_3)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr}\pv{4}&-2&5&-6\\0&0&\pv{9}&-14\\0&0&0&\pv{1}\\0&0&0&0\end{array}\right]\)</span></div><div class="box ideia step"><span class="k">Conclusão</span>Há três pivots, por isso <span class="nw">\(\car(A)=3\).</span> Repare que a 2.ª coluna não tem pivot: um degrau pode avançar mais do que uma coluna.</div>
+<div class="box erro"><span class="k">Enunciado</span>Determine a característica da matriz \(A\), obtendo uma matriz em escada de linhas e contando os pivots.</div>
+<div class="cad ops"><span>\(A=\left[\begin{array}{rrrr}4&-2&5&-6\\-2&1&2&-4\\2&-1&1&5\\4&-2&2&3\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\(2L_2+L_1)\\(2L_3-L_1)\\(L_4-L_1)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr}4&-2&5&-6\\0&0&9&-14\\0&0&-3&16\\0&0&-3&9\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(3L_3+L_2)\\(3L_4+L_2)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr}4&-2&5&-6\\0&0&9&-14\\0&0&0&34\vphantom{\tfrac12}\\0&0&0&13\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(\tfrac{1}{34}L_3)\vphantom{\tfrac12}\\\phantom{(L_1)}\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr}4&-2&5&-6\\0&0&9&-14\\0&0&0&1\\0&0&0&13\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\\phantom{(L_1)}\\(L_4-13L_3)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr}\pv{4}&-2&5&-6\\0&0&\pv{9}&-14\\0&0&0&\pv{1}\\0&0&0&0\end{array}\right]\)</span></div><div class="box ideia step"><span class="k">Conclusão</span>Há três pivots, por isso <span class="nw">\(\car(A)=3\).</span> A 2.ª coluna não tem pivot: um degrau pode avançar mais do que uma coluna.</div>
 </div>
 </section>
 
@@ -685,9 +690,9 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 </div>
 </section>
 
-<section class="slide" data-id="unicidade-reduzida" data-title="A forma de escada de linhas reduzida é única?" data-sec="Matrizes em escada de linhas" data-w="diag">
+<section class="slide" data-id="unicidade-reduzida" data-title="A forma de escada de linhas reduzida é única" data-sec="Matrizes em escada de linhas" data-w="diag">
 <div class="wrap">
-  <h2>A forma de escada de linhas reduzida é única?</h2>
+  <h2>A forma de escada de linhas reduzida é única</h2>
 <p>E se o João e a Ana continuarem com a eliminação de Gauss–Jordan?</p>
 <div class="diag red" data-diag>
 <svg class="lig" aria-hidden="true"></svg>
@@ -737,7 +742,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <section class="slide" data-id="caso-impossivel" data-title="Sistema impossível: eliminação de Gauss" data-sec="Resolver e classificar sistemas">
 <div class="wrap">
   <h2>Sistema impossível: eliminação de Gauss</h2>
-<div class="cols mid sm2"><div>\[\left\{\begin{alignedat}{5}x&{}+{}&y&{}+{}&z&{}+{}&w&{}={}&{4}\\2x&{}+{}&y&{}+{}&3z&{}+{}&2w&{}={}&{9}\\-x&{}+{}&2y&{}-{}&z&{}+{}&w&{}={}&{0}\\3x&{}+{}&2y&{}+{}&4z&{}+{}&3w&{}={}&{14}\end{alignedat}\right.\]</div><div class="step small"><div class="box nota"><span class="k">O caminho é sempre o mesmo</span><ol><li>Escrever a matriz aumentada.</li><li>Fazer a eliminação de Gauss até à escada de linhas.</li></ol></div></div></div>
+<div class="box erro"><span class="k">Enunciado</span><div class="linha-m"><span>Resolva e classifique o sistema.<ol class="small step" style="margin:.35em 0 0"><li>Escrever a matriz aumentada.</li><li>Obter uma matriz em escada de linhas com a eliminação de Gauss.</li></ol></span><span>\(\left\{\begin{alignedat}{5}x&{}+{}&y&{}+{}&z&{}+{}&w&{}={}&{4}\\2x&{}+{}&y&{}+{}&3z&{}+{}&2w&{}={}&{9}\\-x&{}+{}&2y&{}-{}&z&{}+{}&w&{}={}&{0}\\3x&{}+{}&2y&{}+{}&4z&{}+{}&3w&{}={}&{14}\end{alignedat}\right.\)</span></div></div>
 <div class="cad ops"><span class="step">\(\left[\begin{array}{rrrr|r}1&1&1&1&4\\2&1&3&2&9\\-1&2&-1&1&0\\3&2&4&3&14\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-2L_1)\\(L_3+L_1)\\(L_4-3L_1)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr|r}1&1&1&1&4\\0&-1&1&0&1\\0&3&0&2&4\\0&-1&1&0&2\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3+3L_2)\\(L_4-L_2)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr|r}\pv{1}&1&1&1&4\\0&\pv{-1}&1&0&1\\0&0&\pv{3}&2&7\\0&0&0&0&\pv{1}\end{array}\right]\)</span></div>
 </div>
 </section>
@@ -750,7 +755,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <div class="box nota"><span class="k">A matriz em escada de linhas</span>\[\left[\begin{array}{rrrr|r}\pv{1}&1&1&1&4\\0&\pv{-1}&1&0&1\\0&0&\pv{3}&2&7\\0&0&0&0&\pv{1}\end{array}\right]\]</div>
 </div>
 <div>
-<div class="box erro step"><span class="k">Olhar para a última linha</span>Aparece uma linha da forma \([\,0\ \cdots\ 0\mid\alpha\,]\) com <span class="nw">\(\alpha\neq0\).</span> Aqui é <span class="nw">\(\alpha=1\):</span> a linha diz <span class="nw">\(0=1\).</span></div><div class="box ideia step"><span class="k">Conclusão</span>O sistema é <b>impossível</b>: <span class="nw">\(\CS=\emptyset\)</span></div><div class="box nota step"><span class="k">E acabou</span>Não precisamos de fazer a eliminação de Gauss–Jordan.</div>
+<div class="box erro step"><span class="k">Última linha</span>Aparece uma linha da forma \([\,0\ \cdots\ 0\mid\alpha\,]\) com <span class="nw">\(\alpha\neq0\).</span> Aqui é <span class="nw">\(\alpha=1\):</span> a linha diz <span class="nw">\(0=1\).</span></div><div class="box ideia step"><span class="k">Conclusão</span>O sistema é <b>impossível</b>: <span class="nw">\(\CS=\emptyset\)</span></div><div class="box nota step"><span class="k">Observação</span>Neste caso, não é necessário continuar com a eliminação de Gauss–Jordan.</div>
 </div>
 </div>
 </div>
@@ -759,7 +764,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <section class="slide" data-id="caso-determinado" data-title="Sistema possível determinado: eliminação de Gauss" data-sec="Resolver e classificar sistemas">
 <div class="wrap">
   <h2>Sistema possível determinado: eliminação de Gauss</h2>
-\[\left\{\begin{alignedat}{5}2x&{}+{}&y&{}+{}&z&{}-{}&w&{}={}&{0}\\5x&{}+{}&3y&{}+{}&z&{}+{}&4w&{}={}&{-1}\\3x&{}+{}&y&{}+{}&z&{}-{}&w&{}={}&{-2}\\2x&{}+{}&y&&&{}+{}&2w&{}={}&{-2}\end{alignedat}\right.\]
+<div class="box erro"><span class="k">Enunciado</span><div class="linha-m"><span>Resolva e classifique o sistema.</span><span>\(\left\{\begin{alignedat}{5}2x&{}+{}&y&{}+{}&z&{}-{}&w&{}={}&{0}\\5x&{}+{}&3y&{}+{}&z&{}+{}&4w&{}={}&{-1}\\3x&{}+{}&y&{}+{}&z&{}-{}&w&{}={}&{-2}\\2x&{}+{}&y&&&{}+{}&2w&{}={}&{-2}\end{alignedat}\right.\)</span></div></div>
 <div class="cad ops dens"><span class="step">\(\left[\begin{array}{rrrr|r}2&1&1&-1&0\\5&3&1&4&-1\\3&1&1&-1&-2\\2&1&0&2&-2\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\(2L_2-5L_1)\\(2L_3-3L_1)\\(L_4-L_1)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr|r}2&1&1&-1&0\\0&1&-3&13&-2\\0&-1&-1&1&-4\\0&0&-1&3&-2\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3+L_2)\\\phantom{(L_1)}\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr|r}2&1&1&-1&0\\0&1&-3&13&-2\\0&0&-4&14&-6\\0&0&-1&3&-2\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3\leftrightarrow L_4)\\\phantom{(L_1)}\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr|r}2&1&1&-1&0\\0&1&-3&13&-2\\0&0&-1&3&-2\\0&0&-4&14&-6\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\\phantom{(L_1)}\\(L_4-4L_3)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr|r}\pv{2}&1&1&-1&0\\0&\pv{1}&-3&13&-2\\0&0&\pv{-1}&3&-2\\0&0&0&\pv{2}&2\end{array}\right]\)</span></div>
 </div>
 </section>
@@ -772,7 +777,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <div class="box nota"><span class="k">A matriz em escada de linhas</span>\[\left[\begin{array}{rrrr|r}\pv{2}&1&1&-1&0\\0&\pv{1}&-3&13&-2\\0&0&\pv{-1}&3&-2\\0&0&0&\pv{2}&2\end{array}\right]\]</div>
 </div>
 <div>
-<div class="box ex step"><span class="k">1. É possível?</span>Não aparece nenhuma linha da forma \([\,0\ \cdots\ 0\mid\alpha\,]\) com <span class="nw">\(\alpha\neq0\).</span> O sistema é <b>possível</b>.</div><div class="box ex step"><span class="k">2. Contar os pivots</span>Há 4 pivots e 4 incógnitas. O número de pivots é <b>igual</b> ao número de incógnitas: cada linha permite calcular uma delas.</div><div class="box ideia step"><span class="k">Conclusão</span>O sistema é <b>possível determinado</b>.</div>
+<div class="box ex step"><span class="k">1. Verificar se é possível</span>Não aparece nenhuma linha da forma \([\,0\ \cdots\ 0\mid\alpha\,]\) com <span class="nw">\(\alpha\neq0\).</span> O sistema é <b>possível</b>.</div><div class="box ex step"><span class="k">2. Contar os pivots</span>Há 4 pivots e 4 incógnitas. O número de pivots é <b>igual</b> ao número de incógnitas: cada linha permite calcular uma delas.</div><div class="box ideia step"><span class="k">Conclusão</span>O sistema é <b>possível determinado</b>.</div>
 </div>
 </div>
 </div>
@@ -791,7 +796,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <section class="slide" data-id="caso-indeterminado" data-title="Sistema possível indeterminado: eliminação de Gauss" data-sec="Resolver e classificar sistemas">
 <div class="wrap">
   <h2>Sistema possível indeterminado: eliminação de Gauss</h2>
-\[\left\{\begin{alignedat}{5}&&2y&{}+{}&4z&{}-{}&w&{}={}&{7}\\x&{}+{}&y&{}-{}&2z&&&{}={}&{9}\\2x&&&{}-{}&8z&{}-{}&2w&{}={}&{-4}\\-x&{}+{}&y&{}+{}&6z&&&{}={}&{3}\end{alignedat}\right.\]
+<div class="box erro"><span class="k">Enunciado</span><div class="linha-m"><span>Resolva e classifique o sistema.</span><span>\(\left\{\begin{alignedat}{5}&&2y&{}+{}&4z&{}-{}&w&{}={}&{7}\\x&{}+{}&y&{}-{}&2z&&&{}={}&{9}\\2x&&&{}-{}&8z&{}-{}&2w&{}={}&{-4}\\-x&{}+{}&y&{}+{}&6z&&&{}={}&{3}\end{alignedat}\right.\)</span></div></div>
 <div class="cad ops dens"><span class="step">\(\left[\begin{array}{rrrr|r}0&2&4&-1&7\\1&1&-2&0&9\\2&0&-8&-2&-4\\-1&1&6&0&3\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}(L_1\leftrightarrow L_2)\\\phantom{(L_1)}\\\phantom{(L_1)}\\\phantom{(L_1)}\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr|r}1&1&-2&0&9\\0&2&4&-1&7\\2&0&-8&-2&-4\\-1&1&6&0&3\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3-2L_1)\\(L_4+L_1)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr|r}1&1&-2&0&9\\0&2&4&-1&7\\0&-2&-4&-2&-22\\0&2&4&0&12\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3+L_2)\\(L_4-L_2)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr|r}1&1&-2&0&9\\0&2&4&-1&7\\0&0&0&-3&-15\vphantom{\tfrac12}\\0&0&0&1&5\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(-\tfrac{1}{3}L_3)\vphantom{\tfrac12}\\\phantom{(L_1)}\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr|r}1&1&-2&0&9\\0&2&4&-1&7\\0&0&0&1&5\\0&0&0&1&5\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\\phantom{(L_1)}\\(L_4-L_3)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr|r}\pv{1}&1&-2&0&9\\0&\pv{2}&4&-1&7\\0&0&0&\pv{1}&5\\0&0&0&0&0\end{array}\right]\)</span></div>
 </div>
 </section>
@@ -804,7 +809,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <div class="box nota"><span class="k">A matriz em escada de linhas</span>\[\left[\begin{array}{rrrr|r}\pv{1}&1&-2&0&9\\0&\pv{2}&4&-1&7\\0&0&0&\pv{1}&5\\0&0&0&0&0\end{array}\right]\]</div><div class="box nota step"><span class="k">A linha nula</span>Diz apenas <span class="nw">\(0=0\).</span> Não torna o sistema impossível.</div>
 </div>
 <div>
-<div class="box ex step"><span class="k">1. É possível?</span>Não aparece nenhuma linha da forma \([\,0\ \cdots\ 0\mid\alpha\,]\) com <span class="nw">\(\alpha\neq0\).</span> O sistema é <b>possível</b>.</div><div class="box ex step"><span class="k">2. Contar os pivots</span>Há 3 pivots e 4 incógnitas. O número de pivots é <b>menor</b> do que o número de incógnitas: não chegam para calcular todas.</div><div class="box ideia step"><span class="k">Conclusão</span>O sistema é <b>possível indeterminado</b>. Falta descrever as suas infinitas soluções.</div>
+<div class="box ex step"><span class="k">1. Verificar se é possível</span>Não aparece nenhuma linha da forma \([\,0\ \cdots\ 0\mid\alpha\,]\) com <span class="nw">\(\alpha\neq0\).</span> O sistema é <b>possível</b>.</div><div class="box ex step"><span class="k">2. Contar os pivots</span>Há 3 pivots e 4 incógnitas. O número de pivots é <b>menor</b> do que o número de incógnitas, por isso nem todas ficam determinadas.</div><div class="box ideia step"><span class="k">Conclusão</span>O sistema é <b>possível indeterminado</b>. Falta descrever as suas infinitas soluções.</div>
 </div>
 </div>
 </div>
@@ -816,8 +821,8 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <p>Para obtermos a solução geral, precisamos da matriz em <b>escada de linhas reduzida</b>. Aplicamos a eliminação de Gauss–Jordan, de baixo para cima.</p>
 <div class="cad ops"><span>\(\left[\begin{array}{rrrr|r}\pv{1}&1&-2&0&9\\0&\pv{2}&4&-1&7\\0&0&0&\pv{1}&5\\0&0&0&0&0\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\(L_2+L_3)\\\phantom{(L_1)}\\\phantom{(L_1)}\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr|r}\pv{1}&1&-2&0&9\\0&\pv{2}&4&0&12\vphantom{\tfrac12}\\0&0&0&\pv{1}&5\\0&0&0&0&0\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\(\tfrac{1}{2}L_2)\vphantom{\tfrac12}\\\phantom{(L_1)}\\\phantom{(L_1)}\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr|r}\pv{1}&1&-2&0&9\\0&\pv{1}&2&0&6\\0&0&0&\pv{1}&5\\0&0&0&0&0\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}(L_1-L_2)\\\phantom{(L_1)}\\\phantom{(L_1)}\\\phantom{(L_1)}\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrrr|r}\pv{1}&0&-4&0&3\\0&\pv{1}&2&0&6\\0&0&0&\pv{1}&5\\0&0&0&0&0\end{array}\right]\)</span></div>
 <div class="cols">
-<div class="box nota step"><span class="k">Está na forma reduzida?</span>Os três pivots são iguais a \(1\) e, por cima de cada um, só há zeros. Sim.</div>
-<div class="box ideia step"><span class="k">Porque é que ajuda?</span>Cada equação fica com <b>um só pivot</b>: a sua incógnita aparece nessa equação e em mais nenhuma.</div>
+<div class="box nota step"><span class="k">Forma reduzida</span>Os três pivots são iguais a \(1\) e, por cima de cada um, só há zeros. A matriz está em escada de linhas reduzida.</div>
+<div class="box ideia step"><span class="k">Vantagem</span>Cada equação fica com <b>um só pivot</b>: a sua incógnita aparece nessa equação e em mais nenhuma.</div>
 </div>
 </div>
 </section>
@@ -858,7 +863,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <div class="panel nosw">
 <div class="ctrl"><label>Escolha \(z\) <input type="range" min="-3" max="3" step="0.5" value="1" data-in="z" aria-label="Valor da variável livre z"></label></div>
 <div data-out="sol" style="min-height:2.6em"></div>
-<p class="small muted">Confirmar nas quatro equações do sistema:</p>
+<p class="small muted">Verificação nas quatro equações do sistema:</p>
 <div data-out="ver" style="min-height:8em"></div>
 </div>
 </div>
@@ -886,13 +891,6 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <div class="wrap">
   <h2>Exemplo: resolver e classificar um sistema</h2>
 <div class="box erro"><span class="k">Enunciado</span><div class="linha-m"><span>Escreva a matriz aumentada, resolva pelo método de Gauss–Jordan e classifique o sistema.</span><span>\(\left\{\begin{alignedat}{4}-x&{}-{}&3y&{}-{}&2z&{}={}&{0}\\x&{}+{}&4y&{}+{}&3z&{}={}&{-1}\\2x&{}+{}&3y&{}+{}&2z&{}={}&{2}\end{alignedat}\right.\)</span></div></div><div class="cad ops dens"><span class="step">\(\left[\begin{array}{rrr|r}-1&-3&-2&0\\1&4&3&-1\\2&3&2&2\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\(L_2+L_1)\\(L_3+2L_1)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}-1&-3&-2&0\\0&1&1&-1\\0&-3&-2&2\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3+3L_2)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}\pv{-1}&-3&-2&0\\0&\pv{1}&1&-1\\0&0&\pv{1}&-1\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}(L_1+2L_3)\\(L_2-L_3)\\\phantom{(L_1)}\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}-1&-3&0&-2\\0&1&0&0\\0&0&1&-1\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}(L_1+3L_2)\\\phantom{(L_1)}\\\phantom{(L_1)}\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}-1&0&0&-2\\0&1&0&0\\0&0&1&-1\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}(-L_1)\\\phantom{(L_1)}\\\phantom{(L_1)}\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}\pv{1}&0&0&2\\0&\pv{1}&0&0\\0&0&\pv{1}&-1\end{array}\right]\)</span></div><div class="box ideia step"><span class="k">Conclusão</span>Há 3 pivots e 3 incógnitas: o sistema é <b>possível determinado</b>, com solução <span class="nw">\((x,y,z)=(2,0,-1)\).</span></div>
-</div>
-</section>
-
-<section class="slide" data-id="avaliacao-gj-b" data-title="Outro exemplo: resolver e classificar um sistema" data-sec="Resolver e classificar sistemas">
-<div class="wrap">
-  <h2>Outro exemplo: resolver e classificar um sistema</h2>
-<div class="box erro"><span class="k">Enunciado</span><div class="linha-m"><span>Escreva a matriz aumentada, resolva pelo método de Gauss–Jordan e classifique o sistema.</span><span>\(\left\{\begin{alignedat}{4}x&{}+{}&y&{}+{}&z&{}={}&{3}\\2x&{}+{}&y&{}-{}&z&{}={}&{2}\\3x&{}+{}&2y&&&{}={}&{5}\end{alignedat}\right.\)</span></div></div><div class="cad ops dens"><span class="step">\(\left[\begin{array}{rrr|r}1&1&1&3\\2&1&-1&2\\3&2&0&5\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-2L_1)\\(L_3-3L_1)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}1&1&1&3\\0&-1&-3&-4\\0&-1&-3&-4\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3-L_2)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}\pv{1}&1&1&3\\0&\pv{-1}&-3&-4\\0&0&0&0\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}(L_1+L_2)\\\phantom{(L_1)}\\\phantom{(L_1)}\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}1&0&-2&-1\\0&-1&-3&-4\\0&0&0&0\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\(-L_2)\\\phantom{(L_1)}\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}\pv{1}&0&-2&-1\\0&\pv{1}&3&4\\0&0&0&0\end{array}\right]\)</span></div><div class="cols"><div class="box nota step"><span class="k">Classificar</span>Há 2 pivots e 3 incógnitas: o sistema é <b>possível indeterminado</b>. As variáveis \(x\) e \(y\) são dependentes e \(z\) é livre.</div><div class="box ideia step"><span class="k">Solução geral</span><span class="nw">\(x=-1+2z\)</span> e <span class="nw">\(y=4-3z\).</span><br><span class="nw">\(\CS=\{(-1+2z,\ 4-3z,\ z)\colon z\in\R\}\)</span></div></div>
 </div>
 </section>
 
@@ -949,7 +947,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <div>
 <div class="box nota"><span class="k">O sistema</span>\[\begin{cases}x+2y=4\\2x+ky=12\end{cases}\]A letra \(k\) não é uma incógnita. É um <b>parâmetro</b>: um número real que ainda não está escolhido. Para cada valor de \(k\) temos um sistema diferente.</div>
 <div class="box ideia step"><span class="k">O que se pretende</span>Indicar para que valores de \(k\) o sistema é <b>impossível</b>, <b>possível determinado</b> e <b>possível indeterminado</b>. Chama-se a isto <b>discutir</b> o sistema em função de <span class="nw">\(k\).</span></div>
-<div class="box ex step"><span class="k">Experimente</span>Mude o valor de \(k\) e veja o que acontece à 2.ª reta. Há algum valor de \(k\) especial?</div>
+<div class="box ex step"><span class="k">Como explorar</span>Mude o valor de \(k\) e veja o que acontece à 2.ª reta. Há algum valor de \(k\) especial?</div>
 </div>
 <div class="panel nosw">
 <svg class="pl" style="--plw:44vh" viewBox="0 0 400 400" aria-label="As duas retas do sistema para o valor escolhido de k"></svg>
@@ -963,7 +961,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <section class="slide" data-id="parametros-discussao" data-title="Exemplo: discutir um sistema com um parâmetro" data-sec="Sistemas com parâmetros">
 <div class="wrap">
   <h2>Exemplo: discutir um sistema com um parâmetro</h2>
-<div class="box erro"><span class="k">Enunciado</span><div class="linha-m"><span style="flex:1 1 20em">Indicar para que valores de \(k\) o sistema é impossível, possível determinado e possível indeterminado.</span><span>\(\begin{cases}x+2y=4\\2x+ky=12\end{cases}\)</span></div></div><div class="cols">
+<div class="box erro"><span class="k">Enunciado</span><div class="linha-m"><span style="flex:1 1 20em">Indique para que valores de \(k\) o sistema é impossível, possível determinado e possível indeterminado.</span><span>\(\begin{cases}x+2y=4\\2x+ky=12\end{cases}\)</span></div></div><div class="cols">
 <div>
 <div class="box ex step"><span class="k">1. Eliminação de Gauss</span><div class="cad ops"><span>\(\left[\begin{array}{rr|r}1&2&4\\2&k&12\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-2L_1)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rr|r}1&2&4\\0&k-4&4\end{array}\right]\)</span></div></div><div class="box ideia step"><span class="k">2. Quando é que o último pivot se anula?</span><span class="nw">\(k-4=0\ \Leftrightarrow\ k=4\)</span>. Este valor tem de ser estudado à parte.</div>
 </div>
@@ -979,7 +977,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
   <h2>Exemplo: um parâmetro e os três casos possíveis</h2>
 <div class="cols c64 mid">
 <div>
-<div class="box erro"><span class="k">Enunciado</span><div class="linha-m" style="margin:0"><span style="flex:1 1 14em">Indicar para que valores de \(k\) este sistema é impossível, possível determinado e possível indeterminado.</span><span>\(\begin{cases}x+ky=1\\kx+y=1\end{cases}\)</span></div></div>
+<div class="box erro"><span class="k">Enunciado</span><div class="linha-m" style="margin:0"><span style="flex:1 1 14em">Indique para que valores de \(k\) este sistema é impossível, possível determinado e possível indeterminado.</span><span>\(\begin{cases}x+ky=1\\kx+y=1\end{cases}\)</span></div></div>
 <div class="cad ops"><span>\(\left[\begin{array}{rr|r}1&k&1\\k&1&1\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-kL_1)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rr|r}1&k&1\\0&1-k^2&1-k\end{array}\right]\)</span></div>
 <div class="box ideia step"><span class="k">Quando é que o último pivot se anula?</span><span class="nw">\(1-k^2=0\ \Leftrightarrow\ k=1\ \text{ou}\ k=-1\)</span></div>
 <div class="box def step"><span class="k">Discussão</span><ul><li class="step">\(k\neq1\) e <span class="nw">\(k\neq-1\):</span> 2 pivots, <b>possível determinado</b>.</li><li class="step"><span class="nw">\(k=1\):</span> última linha <span class="nw">\([\,0\ \ 0\mid0\,]\),</span> <b>possível indeterminado</b>.</li><li class="step"><span class="nw">\(k=-1\):</span> última linha <span class="nw">\([\,0\ \ 0\mid2\,]\),</span> <b>impossível</b>.</li></ul></div>
@@ -1004,14 +1002,14 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <section class="slide" data-id="dois-parametros" data-title="Exemplo: um sistema com dois parâmetros" data-sec="Sistemas com parâmetros">
 <div class="wrap">
   <h2>Exemplo: um sistema com dois parâmetros</h2>
-<div class="box erro"><span class="k">Enunciado</span><div class="linha-m"><span style="flex:1 1 20em">Sejam <span class="nw">\(a,b\in\R\).</span> Indicar para que valores de \(a\) e de \(b\) o sistema é impossível, possível determinado e possível indeterminado.</span><span>\(\left\{\begin{alignedat}{4}x&{}+{}&2y&{}-{}&z&{}={}&1\\2x&{}+{}&5y&{}+{}&z&{}={}&b\\x&{}+{}&3y&{}+{}&az&{}={}&0\end{alignedat}\right.\)</span></div></div><div class="cad ops"><span class="step">\(\left[\begin{array}{rrr|r}1&2&-1&1\\2&5&1&b\\1&3&a&0\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-2L_1)\\(L_3-L_1)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}1&2&-1&1\\0&1&3&b-2\\0&1&a+1&-1\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3-L_2)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}1&2&-1&1\\0&1&3&b-2\\0&0&a-2&1-b\end{array}\right]\)</span></div>
+<div class="box erro"><span class="k">Enunciado</span><div class="linha-m"><span style="flex:1 1 20em">Sejam <span class="nw">\(a,b\in\R\).</span> Indique para que valores de \(a\) e de \(b\) o sistema é impossível, possível determinado e possível indeterminado.</span><span>\(\left\{\begin{alignedat}{4}x&{}+{}&2y&{}-{}&z&{}={}&1\\2x&{}+{}&5y&{}+{}&z&{}={}&b\\x&{}+{}&3y&{}+{}&az&{}={}&0\end{alignedat}\right.\)</span></div></div><div class="cad ops"><span class="step">\(\left[\begin{array}{rrr|r}1&2&-1&1\\2&5&1&b\\1&3&a&0\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-2L_1)\\(L_3-L_1)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}1&2&-1&1\\0&1&3&b-2\\0&1&a+1&-1\end{array}\right]\)<span class="step">\(\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3-L_2)\end{array}}\)</span></span><span class="step">\(\longrightarrow\left[\begin{array}{rrr|r}1&2&-1&1\\0&1&3&b-2\\0&0&a-2&1-b\end{array}\right]\)</span></div>
 <div class="box ideia step"><span class="k">A última linha decide</span>A linha \([\,0\ \ 0\ \ a-2\mid1-b\,]\) depende dos dois parâmetros. Estuda-se primeiro o coeficiente <span class="nw">\(a-2\)</span> e depois o termo independente <span class="nw">\(1-b\).</span></div>
 </div>
 </section>
 
-<section class="slide" data-id="dois-parametros-discussao" data-title="Exemplo com dois parâmetros: discussão" data-sec="Sistemas com parâmetros">
+<section class="slide" data-id="dois-parametros-discussao" data-title="Exemplo: discussão do sistema com dois parâmetros" data-sec="Sistemas com parâmetros">
 <div class="wrap">
-  <h2>Exemplo com dois parâmetros: discussão</h2>
+  <h2>Exemplo: discussão do sistema com dois parâmetros</h2>
 <div class="cols mid">
 <div>
 <div class="box nota"><span class="k">A matriz em escada de linhas</span>\[\left[\begin{array}{rrr|r}1&2&-1&1\\0&1&3&b-2\\0&0&\pv{a-2}&\vd{1-b}\end{array}\right]\]</div><div class="box ideia step"><span class="k">Primeiro o coeficiente</span>\(\pv{a-2}=0\ \Leftrightarrow\ a=2\)</div><div class="box ideia step"><span class="k">Depois o termo independente</span>\(\vd{1-b}=0\ \Leftrightarrow\ b=1\)</div>
@@ -1083,7 +1081,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <div class="card" style="--c:var(--blue)"><h3>Sistema e matriz</h3><p class="small">Uma linha por equação, uma coluna por incógnita e mais uma coluna para os termos independentes: a matriz aumentada.</p></div>
 <div class="card" style="--c:var(--blue)"><h3>Operações elementares</h3><p class="small"><span class="nw">\(L_i\leftrightarrow L_j\),</span> \(\alpha L_i\) (com <span class="nw">\(\alpha\neq0\))</span> e <span class="nw">\(L_i+\beta L_j\).</span> Não alteram as soluções do sistema.</p></div>
 <div class="card" style="--c:var(--green)"><h3>Escada de linhas e reduzida</h3><p class="small">Eliminação de Gauss: escada de linhas. Eliminação de Gauss–Jordan: escada de linhas reduzida, que é única.</p></div>
-<div class="card" style="--c:var(--accent)"><h3>Classificar</h3><p class="small">Linha \([\,0\cdots0\mid\alpha\,]\) com <span class="nw">\(\alpha\neq0\):</span> impossível. Senão, tantos pivots como incógnitas: determinado. Menos pivots: indeterminado.</p></div>
+<div class="card" style="--c:var(--accent)"><h3>Classificar</h3><p class="small">Linha \([\,0\cdots0\mid\alpha\,]\) com <span class="nw">\(\alpha\neq0\):</span> impossível. Caso contrário, tantos pivots como incógnitas: determinado. Menos pivots: indeterminado.</p></div>
 <div class="card" style="--c:var(--accent)"><h3>Solução geral</h3><p class="small">Colunas sem pivot: variáveis livres. Escrever as variáveis dependentes em função das livres e indicar o conjunto solução.</p></div>
 <div class="card" style="--c:var(--purple)"><h3>Parâmetros</h3><p class="small">Eliminação de Gauss até à última linha. Depois, estudar à parte os valores em que o último pivot desaparece.</p></div>
 </div>
@@ -1102,7 +1100,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 </div>
 <div>
 <div class="box nota step"><span class="k">Soluções (para confirmar)</span><ol><li>Possível determinado, <span class="nw">\((x,y,z)=(1,3,-1)\).</span></li><li>A última linha é <span class="nw">\([\,0\ \ 0\ \ {-(a-2)(a+3)}\mid2-a\,]\).</span> Determinado se \(a\neq2\) e <span class="nw">\(a\neq-3\);</span> indeterminado se <span class="nw">\(a=2\),</span> com <span class="nw">\(\CS=\{(5z,\,1-4z,\,z)\colon z\in\R\}\);</span> impossível se <span class="nw">\(a=-3\).</span></li><li>Só <span class="nw">\(a=1\):</span> a última linha é <span class="nw">\([\,0\ \ 0\ \ a-1\mid a^2-1\,]\).</span></li></ol></div>
-<div class="box ideia"><span class="k">Treinar</span>Os exercícios aleatórios geram sempre exemplos novos, com a resolução passo a passo: <a data-go="aleatorio-car" href="#aleatorio-car">característica</a>, <a data-go="aleatorio-sistema" href="#aleatorio-sistema">resolver e classificar</a> e <a data-go="aleatorio-parametro" href="#aleatorio-parametro">sistema com parâmetro</a>. Para praticar só as operações, há o exercício de <a data-go="laboratorio" href="#laboratorio">eliminação passo a passo</a>.</div>
+<div class="box ideia"><span class="k">Exercícios aleatórios</span>Geram sempre exemplos novos, com a resolução passo a passo: <a data-go="aleatorio-car" href="#aleatorio-car">característica</a>, <a data-go="aleatorio-sistema" href="#aleatorio-sistema">resolver e classificar</a> e <a data-go="aleatorio-parametro" href="#aleatorio-parametro">sistema com parâmetro</a>. Para praticar só as operações, há o exercício de <a data-go="laboratorio" href="#laboratorio">eliminação passo a passo</a>.</div>
 </div>
 </div>
 </div>
@@ -1166,9 +1164,9 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 </div>
 </section>
 
-<section class="slide" data-id="porque-gauss" data-title="Porque é que as operações não alteram as soluções?" data-sec="Explorar em casa">
+<section class="slide" data-id="porque-gauss" data-title="Justificação: as operações não alteram as soluções" data-sec="Explorar em casa">
 <div class="wrap">
-  <h2>Porque é que as operações não alteram as soluções?</h2>
+  <h2>Justificação: as operações não alteram as soluções</h2>
 <div class="cols">
 <div>
 <div class="box ideia"><span class="k">Nenhuma solução se perde</span>Os valores \(x=4,\ y=2\) verificam <span class="nw">\(x+3y=10\)</span> e <span class="nw">\(2x+5y=18\).</span> São duas igualdades verdadeiras. Se à segunda subtrairmos o dobro da primeira, dos dois lados, continuamos a ter uma igualdade verdadeira:\[\underbrace{(2x+5y)-2(x+3y)}_{-y}=\underbrace{18-2\cdot10}_{-2}\]É como tirar o mesmo peso dos dois pratos de uma balança: continua equilibrada.</div><div class="box ideia step"><span class="k">Nenhuma solução aparece</span>Podemos sempre <b>voltar atrás</b> e recuperar o sistema anterior. Se o sistema novo tivesse mais alguma solução, ao voltar atrás ela também seria solução do sistema anterior.</div>
@@ -1180,9 +1178,9 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 </div>
 </section>
 
-<section class="slide" data-id="duas-solucoes" data-title="Porque não há exatamente duas soluções?" data-sec="Explorar em casa" data-w="duassol">
+<section class="slide" data-id="duas-solucoes" data-title="Justificação: um sistema não pode ter só duas soluções" data-sec="Explorar em casa" data-w="duassol">
 <div class="wrap">
-  <h2>Porque não há exatamente duas soluções?</h2>
+  <h2>Justificação: um sistema não pode ter só duas soluções</h2>
 <div class="cols c46 mid">
 <div>
 <div class="box nota"><span class="k">Um exemplo</span>Imagine que um sistema com 2 incógnitas tem as soluções \((0,3)\) e <span class="nw">\((4,1)\).</span> Será que pode ter só essas duas?</div>
@@ -1205,7 +1203,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
 <div>
 <div class="box nota"><span class="k">O problema</span>Procuramos a curva \(y=a+bx+cx^2\) que passa por três pontos dados. Cada ponto dá uma equação <b>linear nas incógnitas \(a,b,c\)</b> (o \(x\) e o \(y\) são números conhecidos).</div>
 <div data-out="sis" style="min-height:10.5em"></div>
-<div class="box ideia step"><span class="k">Experimente</span>Arraste os pontos. O que acontece se dois pontos ficarem na mesma vertical? E se os três ficarem alinhados?</div>
+<div class="box ideia step"><span class="k">Como explorar</span>Arraste os pontos. O que acontece se dois pontos ficarem na mesma vertical? E se os três ficarem alinhados?</div>
 </div>
 <div class="panel nosw">
 <svg class="pl" style="--plw:52vh" viewBox="0 0 400 400" aria-label="Três pontos que se arrastam e a parábola que passa por eles"></svg>
@@ -1220,7 +1218,7 @@ O sistema é <b>homogéneo</b> se <span class="nw">\(b_1=\dots=b_{\nn}=0\).</spa
   <h2>Aplicação: trânsito numa rede de ruas</h2>
 <div class="cols c46 mid">
 <div>
-<div class="box nota"><span class="k">O problema</span>Quatro ruas de sentido único ligam os cruzamentos <span class="nw">\(A,B,C,D\).</span> Entram 300 carros por hora em \(A\) e 100 em <span class="nw">\(B\).</span> Saem 250 em \(C\) e 150 em <span class="nw">\(D\).</span> Em cada cruzamento, <b>o que entra é igual ao que sai</b>.</div>
+<div class="box nota"><span class="k">Enunciado</span>Quatro ruas de sentido único ligam os cruzamentos <span class="nw">\(A,B,C,D\).</span> Entram 300 carros por hora em \(A\) e 100 em <span class="nw">\(B\).</span> Saem 250 em \(C\) e 150 em <span class="nw">\(D\).</span> Em cada cruzamento, <b>o que entra é igual ao que sai</b>.</div>
 <div class="box ex step"><span class="k">O sistema</span>\(\begin{cases}x+y=300&(A)\\x+100=z&(B)\\z+w=250&(C)\\y=w+150&(D)\end{cases}\ \Leftrightarrow\ \begin{cases}x=150-w\\y=150+w\\z=250-w\end{cases}\)</div>
 <div class="box ideia step"><span class="k">Interpretar a variável livre</span>O sistema é <b>possível indeterminado</b>: medir o trânsito numa só rua, <span class="nw">\(w\),</span> basta para saber o das outras. Como não há carros negativos, <span class="nw">\(0\le w\le150\).</span></div>
 </div>
@@ -1380,7 +1378,7 @@ W.exsis={init(s){exAleat(s,[['q','Qualquer caso'],['d','Determinado'],['i','Inde
     const g=solGer(e.R,e.piv,mc,v),fr=g.free.map(j=>v[j]);
     h+=XS('2. Classificar','Não há nenhuma linha \\([\\,0\\cdots0\\mid\\alpha\\,]\\) com \\(\\alpha\\neq0\\): o sistema é possível. '+(r===mc?'Há '+r+' pivots e '+mc+' incógnitas: <b>possível determinado</b>.':'Há '+(r===1?'1 pivot':r+' pivots')+' e '+mc+' incógnitas: <b>possível indeterminado</b>. ')+(!fr.length?'':fr.length===1?'Variável livre: \\('+fr[0]+'\\).':'Variáveis livres: \\('+fr.join('\\) e \\(')+'\\).'));
     if(J.length>1)h+=XS('3. Gauss–Jordan (de baixo para cima)',cadH(J,1));
-    const ver=x=>A.map(l=>l.slice(0,mc).map((c,j)=>[c,x[j]]).filter(p=>p[0]).map(([c,y])=>c+'\\cdot'+ppT(y)).join('+').replace(/\+-/g,'-').replace(/(^|[+-])1\\cdot/g,'$1')+'='+l[mc]+'\\ ✓').join('\\\\');
+    const ver=x=>A.map(l=>l.slice(0,mc).map((c,j)=>[c,x[j]]).filter(p=>p[0]).map(([c,y])=>c+'\\cdot'+ppT(y)).join('+').replace(/\+-/g,'-').replace(/(^|[+-])1\\cdot/g,'$1')+'='+l[mc]+'').join('\\\\');
     if(!fr.length)h+=XS('Solução','\\[('+v.join(',')+')='+vecT(g.part)+'\\]<span class="small">Verificação: \\(\\begin{aligned}&'+ver(g.part).replace(/\\\\/g,'\\\\&')+'\\end{aligned}\\)</span>',true);
     else h+=XS('Solução geral','\\[\\CS=\\{('+g.comp.join(',\\ ')+')\\colon '+fr.join(',')+'\\in\\R\\}\\]<span class="small">Verificação com '+fr.map(x=>'\\('+x+'=0\\)').join(' e ')+', em que a solução é \\('+vecT(g.part)+'\\): \\(\\begin{aligned}&'+ver(g.part).replace(/\\\\/g,'\\\\&')+'\\end{aligned}\\)</span>',true);
     return{en:enun(),h:h};
@@ -1439,7 +1437,7 @@ W.exesc={init(s){const en=$('[data-out=enun]',s),ops=$('[data-out=opts]',s),fb=$
     if(id===2)h+=XS('2. Levar à escada de linhas',cadH(e.ch,0,e.piv));
     h+=XS('Característica','Há '+k+(k===1?' pivot':' pivots')+' na matriz em escada de linhas. A característica é <b>\\('+k+'\\)</b>.',true);sp.set(h)}
   function resp(j,b){if(it.feito)return;it.feito=true;tot++;const c=j===it.id;if(c)ok++;$$('button',ops).forEach((x,i)=>{x.disabled=true;if(i===it.id)x.classList.add('right')});if(!c)b.classList.add('wrong');
-    setTeX(fb,(c?'<span class="good">Certo!</span> ':'<span class="bad">Não.</span> ')+it.ex+' E qual é a característica?');sc.textContent='acertos: '+ok+' / '+tot}
+    setTeX(fb,(c?'<span class="good">Certo!</span> ':'<span class="bad">Não está certo.</span> ')+it.ex+' E qual é a característica?');sc.textContent='acertos: '+ok+' / '+tot}
   $('[data-act=new]',s).addEventListener('click',nova);nova();sc.textContent='acertos: 0 / 0'}};
 
 /* é solução do sistema? */
@@ -1467,7 +1465,7 @@ W.maum={init(s){const pg=$('[data-out=perg]',s),si=$('[data-out=sis]',s),rs=$('[
     pg.textContent=modo==='id'?'Qual é a matriz aumentada deste sistema?':'Escreva a matriz aumentada deste sistema.';modo==='id'?ident():escr()}
   function ident(){const L=shuf([[A,'']].concat(erradas()));rs.innerHTML='<div class="qopts"></div>';const q=rs.firstChild;let feito=false;
     L.forEach(([M,t])=>{const b=document.createElement('button');b.type='button';b.innerHTML='\\('+barT(M,1)+'\\)';b.addEventListener('click',()=>{if(feito)return;feito=true;tot++;const c=!t;if(c)ok++;$$('button',q).forEach((x,i)=>{x.disabled=true;if(!L[i][1])x.classList.add('right')});if(!c)b.classList.add('wrong');
-      setTeX(fb,c?'<span class="good">Certo!</span> Uma linha por equação e uma coluna por incógnita, mais a dos termos independentes.':'<span class="bad">Não.</span> '+t);sc.textContent='acertos: '+ok+' / '+tot});q.appendChild(b)});typeset([rs])}
+      setTeX(fb,c?'<span class="good">Certo!</span> Uma linha por equação e uma coluna por incógnita, mais a dos termos independentes.':'<span class="bad">Não está certo.</span> '+t);sc.textContent='acertos: '+ok+' / '+tot});q.appendChild(b)});typeset([rs])}
   function escr(){const m=v.length;rs.innerHTML='<div style="text-align:center;padding:.6em 0"><div class="hm" data-hm></div></div><div class="ctrl" style="justify-content:center"><button class="btn primary" data-v>Verificar</button><button class="btn" data-m>Mostrar</button></div>';const h=$('[data-hm]',rs);h.style.gridTemplateColumns='repeat('+(m+1)+',auto)';let conta=false;
     const I=A.map((r,i)=>r.map((x,j)=>{const c=document.createElement('span');if(j===m)c.className='barra';const e=document.createElement('input');e.type='text';e.inputMode='text';e.autocomplete='off';e.setAttribute('aria-label','Linha '+(i+1)+', coluna '+(j+1));e.addEventListener('keydown',k=>k.stopPropagation());e.addEventListener('input',()=>{e.className=''});c.appendChild(e);h.appendChild(c);return e}));
     $('[data-v]',rs).addEventListener('click',()=>{let mal=0,vaz=0;A.forEach((r,i)=>r.forEach((x,j)=>{const t=I[i][j].value.trim().replace('−','-');if(t===''){vaz++;I[i][j].className='';return}const c=/^[+-]?\d+$/.test(t)&&+t===x;I[i][j].className=c?'right':'wrong';if(!c)mal++}));
@@ -1479,7 +1477,7 @@ W.maum={init(s){const pg=$('[data-out=perg]',s),si=$('[data-out=sis]',s),rs=$('[
 /* uma solução para cada valor da variável livre */
 W.partic={init(s){const z=$('[data-in=z]',s),so=$('[data-out=sol]',s),ve=$('[data-out=ver]',s),A=[[0,2,4,-1,7],[1,1,-2,0,9],[2,0,-8,-2,-4],[-1,1,6,0,3]],p=x=>x<0?'('+nf(x)+')':nf(x);
   function dr(){const t=+z.value,X=[3+4*t,6-2*t,t,5];so.innerHTML='<span class="muted">z = '+nf(t)+'</span> &nbsp;⟶&nbsp; <b>('+X.map(nf).join('; ')+')</b>';
-    ve.innerHTML=A.map(r=>'<div class="nw">'+r.slice(0,4).map((c,j)=>c?(c<0?'− ':'+ ')+(Math.abs(c)===1?'':Math.abs(c)+' · ')+p(X[j]):'').filter(x=>x).join(' ').replace(/^\+ /,'').replace(/^− /,'−')+' = '+nf(r.slice(0,4).reduce((q,c,j)=>q+c*X[j],0))+' ✓</div>').join('')}
+    ve.innerHTML=A.map(r=>'<div class="nw">'+r.slice(0,4).map((c,j)=>c?(c<0?'− ':'+ ')+(Math.abs(c)===1?'':Math.abs(c)+' · ')+p(X[j]):'').filter(x=>x).join(' ').replace(/^\+ /,'').replace(/^− /,'−')+' = '+nf(r.slice(0,4).reduce((q,c,j)=>q+c*X[j],0))+'</div>').join('')}
   z.addEventListener('input',dr);dr()}};
 
 /* duas retas em função do parâmetro k: ex="a" x+2y=4, 2x+ky=12; ex="b" x+ky=1, kx+y=1 */
@@ -1493,7 +1491,7 @@ W.retak={init(s){const b=s.dataset.ex==='b',P=PlaneB($('svg',s),b?[-4,4,-4,4]:[-
 /* duas soluções diferentes: todos os pontos da reta são soluções */
 W.duassol={init(s){const P=PlaneB($('svg',s),[-3,7,-3,7]),t=$('[data-in=t]',s),ro=$('[data-out=ro]',s);
   function dr(){const u=+t.value,p=[4*u,3-2*u];P.clear();retaC(P,1,2,6,AZUL);P.dot([0,3],'var(--accent)',7);P.txt([0,3],'(0, 3)','var(--accent)',12,-10);P.dot([4,1],'var(--accent)',7);P.txt([4,1],'(4, 1)','var(--accent)',10,-12);P.dot(p,'var(--green)',9,P.top);
-    ro.innerHTML='Ponto verde: <b>('+nf(p[0])+'; '+nf(p[1])+')</b><br>x + 2y = '+nf(p[0])+' + 2 · '+(p[1]<0?'('+nf(p[1])+')':nf(p[1]))+' = 6 ✓'}
+    ro.innerHTML='Ponto verde: <b>('+nf(p[0])+'; '+nf(p[1])+')</b><br>x + 2y = '+nf(p[0])+' + 2 · '+(p[1]<0?'('+nf(p[1])+')':nf(p[1]))+' = 6'}
   t.addEventListener('input',dr);dr()}};
 
 /* parábola por três pontos */

@@ -391,7 +391,7 @@ W.mcq={init(s){const nn=$('[data-out=n]',s),q=$('[data-out=q]',s),ops=$('[data-o
     it[1].forEach((o,j)=>{const b=document.createElement('button');b.innerHTML='<b>'+'ABCD'[j]+')</b> '+o;b.addEventListener('click',()=>ans(j));ops.appendChild(b)});
     setTeX(q,it[0]);typeset([ops]);paint()}
   function paint(){const it=MCQ[i],a=st[i];$$('button',ops).forEach((b,j)=>{b.disabled=a!==null;b.className=a===null?'':(j===it[2]?'right':(j===a?'wrong':''))});
-    if(a===null){fb.innerHTML='<span class="muted small">Escolha uma opção.</span>'}else setTeX(fb,(a===it[2]?'<span class="good">Certo!</span> ':'<span class="bad">Não.</span> ')+it[3]);
+    if(a===null){fb.innerHTML='<span class="muted small">Escolha uma opção.</span>'}else setTeX(fb,(a===it[2]?'<span class="good">Certo!</span> ':'<span class="bad">Não está certo.</span> ')+it[3]);
     const ok=st.filter((x,j)=>x===MCQ[j][2]).length,tot=st.filter(x=>x!==null).length;sc.textContent='acertos: '+ok+' / '+tot}
   function ans(j){if(st[i]!==null)return;st[i]=j;paint()}
   $('[data-act=next]',s).addEventListener('click',()=>{i=(i+1)%MCQ.length;show()});$('[data-act=prev]',s).addEventListener('click',()=>{i=(i-1+MCQ.length)%MCQ.length;show()});show()}};
@@ -587,14 +587,14 @@ function exAleat(s,tipos,gen){const en=$('[data-out=enun]',s),sp=stepper($('[dat
   function nw(){let r=null;for(let i=0;i<20&&!r;i++)r=gen(tp);if(!r)return;setTeX(en,r.en);sp.set(r.h);if(r.fim)r.fim()}
   if(tipos&&seg)segBtns(seg,tipos,k=>{tp=k;nw()});
   $('[data-act=new]',s).addEventListener('click',nw);nw()}
-/* treino de classificação com itens por ordem aleatória: BANCOS[set] = {ops:[…], it:[[enunciado, índice certo, explicação], …]} ou {ops, gen()} */
+/* exercícios de classificação com itens por ordem aleatória: BANCOS[set] = {ops:[…], it:[[enunciado, índice certo, explicação], …]} ou {ops, gen()} */
 const MCQS={},BANCOS={};
 W.banco={init(s){const B=BANCOS[s.dataset.set],q=$('[data-out=q]',s),ops=$('[data-out=opts]',s),fb=$('[data-out=fb]',s),sc=$('[data-out=score]',s);let fila=[],it=null,ok=0,tot=0,done=false;
   function nq(){if(B.gen)it=B.gen();else{if(!fila.length)fila=shuf(B.it.slice());it=fila.pop()}
     done=false;const O=it[3]||B.ops;ops.innerHTML='';O.forEach((o,j)=>{const b=document.createElement('button');b.type='button';b.innerHTML=o;b.addEventListener('click',()=>ans(j,b));ops.appendChild(b)});typeset([ops]);
     setTeX(q,'<div>'+it[0]+'</div>');fb.innerHTML='<span class="muted small">Escolha uma opção.</span>'}
   function ans(j,b){if(done)return;done=true;tot++;const c=j===it[1];if(c)ok++;$$('button',ops).forEach((x,i)=>{x.disabled=true;if(i===it[1])x.classList.add('right')});if(!c)b.classList.add('wrong');
-    setTeX(fb,(c?'<span class="good">Certo!</span> ':'<span class="bad">Não.</span> ')+it[2]);sc.textContent='acertos: '+ok+' / '+tot}
+    setTeX(fb,(c?'<span class="good">Certo!</span> ':'<span class="bad">Não está certo.</span> ')+it[2]);sc.textContent='acertos: '+ok+' / '+tot}
   $('[data-act=new]',s).addEventListener('click',nq);nq();sc.textContent='acertos: 0 / 0'}};
 /* matriz em HTML, com células que se podem destacar: devolve as células */
 function hMat(el,M,cls){el.className='hm '+(cls||'');el.style.gridTemplateColumns='repeat('+M[0].length+',auto)';el.innerHTML='';return M.map(r=>r.map(x=>{const c=document.createElement('span');c.innerHTML=typeof x==='object'?qH(x):String(x).replace('-','−');el.appendChild(c);return c}))}

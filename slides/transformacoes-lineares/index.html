@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Álgebra Linear e Aplicações, Iscte Sintra: definição de transformação linear, representação matricial em relação a bases, transformações geométricas do plano, composição, núcleo, imagem, teorema da dimensão e transformações invertíveis. Slides interativos com exercícios resolvidos e treinos.">
+<meta name="description" content="Álgebra Linear e Aplicações, Iscte Sintra: definição de transformação linear, representação matricial em relação a bases, transformações geométricas do plano, composição, núcleo, imagem, teorema da dimensão e transformações invertíveis. Slides interativos com exemplos resolvidos, exercícios aleatórios passo a passo e flashcards.">
 <title>5. Transformações lineares · ALA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,7 +157,7 @@
   <h2>Interpretação geométrica no plano</h2>
 <div class="cols c46 mid">
 <div>
-<div class="box erro"><span class="k">Enunciado</span>Uma função \(T\colon\R^2\to\R^2\) leva cada ponto do plano para outro ponto. Observe o que acontece à quadrícula: \(T\) é linear? Escolha \(T(x,y)\):<div class="seg" data-out="pre" style="margin:.4em 0 0"></div></div>
+<div class="box erro"><span class="k">Enunciado</span>Uma função \(T\colon\R^2\to\R^2\) transforma cada ponto do plano noutro ponto. Observe o que acontece à quadrícula: \(T\) é linear? Escolha \(T(x,y)\):<div class="seg" data-out="pre" style="margin:.4em 0 0"></div></div>
 <div class="readout" data-out="ro" style="min-height:7.6em"></div>
 <div class="box prop step"><span class="k">Se \(T\) é linear</span>
 <ul><li>\(T(0,0)=(0,0)\);</li><li>as retas são transformadas em retas (ou reduzidas a um ponto);</li><li>as retas paralelas da quadrícula continuam paralelas e igualmente espaçadas.</li></ul></div>
@@ -208,7 +208,7 @@
   <h2>As imagens dos vetores de uma base determinam \(T\)</h2>
 <div class="cols c46 mid">
 <div>
-<div class="box ideia"><span class="k">A ideia</span>Como \((x,y)=x(1,0)+y(0,1)\) e \(T\) é linear,
+<div class="box ideia"><span class="k">Ideia</span>Como \((x,y)=x(1,0)+y(0,1)\) e \(T\) é linear,
 \[T(x,y)=x\,T(1,0)+y\,T(0,1).\]</div>
 <div class="box ex"><span class="k">Exemplo</span>Se \(T(1,0)=(2,-1)\) e \(T(0,1)=(1,1)\), então \[T(x,y)=x\,(2,-1)+y\,(1,1)=(2x+y,\,-x+y).\]</div>
 <div class="readout" data-out="ro" style="min-height:4.8em"></div>
@@ -472,7 +472,7 @@ A matriz de \(S\circ T\) é o <a href="../matrizes/index.html#produto-def">produ
   <h2>Exemplo: composição de transformações lineares</h2>
 <div class="box erro"><span class="k">Enunciado</span>Sejam \(T(x,y,z)=(2x-z,\ x+y+z)\) e \(S(x,y)=(x-y,\ 2y,\ -x+3y,\ -3x)\). Determine a matriz de \(S\circ T\) em relação às bases canónicas e a expressão de \((S\circ T)(x,y,z)\).</div><div class="cols">
 <div>
-<div class="box ex"><span class="k">Dimensões e matrizes</span><p><b>Passo 1.</b> Verificamos as dimensões:\[\R^3\xrightarrow{\ T\ }\R^2\xrightarrow{\ S\ }\R^4\]\(S\circ T\) está definida e a sua matriz é \(4\times3\).</p><p class="step"><b>Passo 2.</b> Matrizes de \(T\) e de \(S\):\[T:\ \begin{bmatrix}2&0&-1\\1&1&1\end{bmatrix}\qquad S:\ \begin{bmatrix}1&-1\\0&2\\-1&3\\-3&0\end{bmatrix}\]</p></div><div class="box nota step"><span class="k">A composição \(T\circ S\) não existe</span>\(S\) chega a \(\R^4\) e \(T\) parte de \(\R^3\).</div>
+<div class="box ex"><span class="k">Dimensões e matrizes</span><p><b>Passo 1.</b> Verificamos as dimensões:\[\R^3\xrightarrow{\ T\ }\R^2\xrightarrow{\ S\ }\R^4\]\(S\circ T\) está definida e a sua matriz é \(4\times3\).</p><p class="step"><b>Passo 2.</b> Matrizes de \(T\) e de \(S\):\[T:\ \begin{bmatrix}2&0&-1\\1&1&1\end{bmatrix}\qquad S:\ \begin{bmatrix}1&-1\\0&2\\-1&3\\-3&0\end{bmatrix}\]</p></div><div class="box nota step"><span class="k">A composição \(T\circ S\) não existe</span>\(S\) tem valores em \(\R^4\), mas \(T\) está definida em \(\R^3\).</div>
 </div>
 <div>
 <div class="box ex step"><span class="k">Produto das matrizes</span><p class="step"><b>Passo 3.</b> \(T\) é aplicada primeiro, por isso fica à direita:\[\begin{bmatrix}1&-1\\0&2\\-1&3\\-3&0\end{bmatrix}\begin{bmatrix}2&0&-1\\1&1&1\end{bmatrix}=\begin{bmatrix}1&-1&-2\\2&2&2\\1&3&4\\-6&0&3\end{bmatrix}\]</p><p class="step"><b>Passo 4.</b> As linhas da matriz dão a expressão:\[\begin{aligned}(S\circ T)(x,y,z)=\big(&x-y-2z,\ 2x+2y+2z,\\&x+3y+4z,\ -6x+3z\big)\end{aligned}\]</p></div><div class="box nota step"><span class="k">Verificação</span>\(T(1,0,0)=(2,1)\) e \(S(2,1)=(1,2,1,-6)\), que é a 1.ª coluna da matriz.</div>
@@ -1036,7 +1036,7 @@ A matriz de \(S\circ T\) é o <a href="../matrizes/index.html#produto-def">produ
 <p>Esse vetor está no núcleo, logo é combinação linear de <span class="nw">\(v_1,\dots,v_k\).</span> Como os \(v_i\) são todos independentes, todos os coeficientes são zero.</p></div>
 <div class="box teo step"><span class="k">4. Conclusão</span>A imagem tem uma base com \(n-k\) vetores:
 \[\car(T)=n-k=\dim(V)-\nul(T).\]</div>
-<div class="box nota step"><span class="k">Observação</span>Esta demonstração serve para quaisquer espaços de dimensão finita, sem escolher bases em \(W\) nem fazer eliminação de Gauss.</div>
+<div class="box nota step"><span class="k">Observação</span>Esta demonstração é válida para quaisquer espaços de dimensão finita, sem escolher bases em \(W\) nem fazer eliminação de Gauss.</div>
 </div>
 </div>
 </div>
@@ -1255,7 +1255,7 @@ W.exmat={init(s){exAleat(s,[['f','A partir da expressão'],['i','A partir de dua
       let h=XS('1. Escrever \\((x,y)\\) como combinação linear dos dois vetores','\\[(x,y)=c_1'+vecT(v[0])+'+c_2'+vecT(v[1])+'\\]\\[\\begin{cases}'+lcT(M[0],GR)+'=x\\\\'+lcT(M[1],GR)+'=y\\end{cases}\\]')+XS('2. Resolver o sistema','\\(c_1='+lcT(al,X)+'\\) e \\(\\ c_2='+lcT(be,X)+'\\).')+XS('3. Aplicar \\(T\\)','\\[T(x,y)=c_1T'+vecT(v[0])+'+c_2T'+vecT(v[1])+'=c_1'+vecT(w[0])+'+c_2'+vecT(w[1])+'\\]')+XS('Resultado','\\[T(x,y)='+exprT(A,X)+'\\]<span class="small">Verificação: \\(T'+vecT(v[0])+'='+vecT(w[0])+'\\) e \\(T'+vecT(v[1])+'='+vecT(w[1])+'\\).</span>',true);
       return{en:'<p>\\(T\\colon\\R^2\\to\\R^2\\) é linear, com \\(T'+vecT(v[0])+'='+vecT(w[0])+'\\) e \\(T'+vecT(v[1])+'='+vecT(w[1])+'\\). Determine \\(T(x,y)\\).</p>',h:h}}return null}
   for(let t=0;t<300;t++){const[m,n]=pick([[2,3],[3,2],[3,3],[2,2],[3,4],[4,2]]),A=matR(n,m,4);if(!cheia(A,Math.floor(n*m/3)))continue;const v=varsN(m),u=randV(m,3);if(u.filter(x=>x).length<2)continue;const w=imv(A,u);
-    return{en:'<p>Determine a matriz de \\(T\\colon\\R^'+m+'\\to\\R^'+n+'\\) em relação às bases canónicas e use-a para calcular \\(T'+vecT(u)+'\\).</p>\\['+exprD('T('+v.join(',')+')',A,v)+'\\]',h:XS('1. Dimensão','Parte de \\(\\R^'+m+'\\) e chega a \\(\\R^'+n+'\\): a matriz é \\('+n+'\\times'+m+'\\).')+XS('2. Imagens da base canónica',trM(A).map((c,i)=>'\\(T'+canT(m,i)+'='+vecT(c)+'\\)').join(', &nbsp;'))+XS('3. Em colunas','\\[A='+matT(A)+'\\]<span class="small">Verificação: cada linha tem os coeficientes de uma entrada de \\(T\\).</span>')+XS('Resultado','\\[T'+vecT(u)+'='+matT(A)+colT(u)+'='+colT(w)+'\\]',true)}}return null})}};
+    return{en:'<p>Determine a matriz de \\(T\\colon\\R^'+m+'\\to\\R^'+n+'\\) em relação às bases canónicas e use-a para calcular \\(T'+vecT(u)+'\\).</p>\\['+exprD('T('+v.join(',')+')',A,v)+'\\]',h:XS('1. Dimensão','\\(T\\colon\\R^'+m+'\\to\\R^'+n+'\\), por isso a matriz é \\('+n+'\\times'+m+'\\).')+XS('2. Imagens da base canónica',trM(A).map((c,i)=>'\\(T'+canT(m,i)+'='+vecT(c)+'\\)').join(', &nbsp;'))+XS('3. Em colunas','\\[A='+matT(A)+'\\]<span class="small">Verificação: cada linha tem os coeficientes de uma entrada de \\(T\\).</span>')+XS('Resultado','\\[T'+vecT(u)+'='+matT(A)+colT(u)+'='+colT(w)+'\\]',true)}}return null})}};
 
 /* polinómios: listas de coeficientes 1, x, x², … */
 const pDer=p=>p.slice(1).map((c,i)=>c*(i+1)),pMul=(p,q)=>{const r=Array(p.length+q.length-1).fill(0);p.forEach((a,i)=>q.forEach((b,j)=>{r[i+j]+=a*b}));return r},pSum=(p,q)=>[...Array(Math.max(p.length,q.length))].map((_,i)=>(p[i]||0)+(q[i]||0)),pT=p=>lcT(p,['','x','x^2','x^3'].slice(0,p.length)),pFix=(p,n)=>[...Array(n+1)].map((_,i)=>p[i]||0);
@@ -1273,7 +1273,7 @@ W.exbases={init(s){exAleat(s,[['b','Mesma base'],['c','Bases B e C'],['p','Polin
 
 W.excomp={init(s){exAleat(s,[['m','Composição'],['d','Dimensões'],['l','Somas e múltiplos']],tp=>{
   if(tp==='d'){const a=2+rnd(3),b=2+rnd(3),mo=rnd(4);let c,d;if(mo===0){c=b;d=a}else if(mo===1){c=b;d=2+rnd(3);if(d===a)d=a===4?2:a+1}else if(mo===2){d=a;c=2+rnd(3);if(c===b)c=b===4?2:b+1}else{c=2+rnd(3);d=2+rnd(3);if(c===b)c=b===4?2:b+1;if(d===a)d=a===4?2:a+1}
-    const e1=c===b,e2=d===a,L=(ok,n,i,o,mi,mj)=>ok?'\\('+n+'\\) existe: \\(\\R^'+i+'\\to\\R^'+o+'\\), com matriz \\('+o+'\\times'+i+'\\).':'\\('+n+'\\) não existe: a primeira chega a \\(\\R^'+mi+'\\) e a segunda parte de \\(\\R^'+mj+'\\).';
+    const e1=c===b,e2=d===a,L=(ok,n,i,o,mi,mj)=>ok?'\\('+n+'\\) existe: \\(\\R^'+i+'\\to\\R^'+o+'\\), com matriz \\('+o+'\\times'+i+'\\).':'\\('+n+'\\) não existe: a primeira tem valores em \\(\\R^'+mi+'\\) e a segunda está definida em \\(\\R^'+mj+'\\).';
     return{en:'<p>\\(T\\colon\\R^'+a+'\\to\\R^'+b+'\\) e \\(S\\colon\\R^'+c+'\\to\\R^'+d+'\\) são lineares. Existem \\(S\\circ T\\) e \\(T\\circ S\\)? Qual é a dimensão das suas matrizes?</p>',h:XS('1. As matrizes','A de \\(T\\) é \\('+b+'\\times'+a+'\\) e a de \\(S\\) é \\('+d+'\\times'+c+'\\).')+XS('2. Primeiro \\(T\\), depois \\(S\\)',L(e1,'S\\circ T',a,d,b,c))+XS('3. Primeiro \\(S\\), depois \\(T\\)',L(e2,'T\\circ S',c,b,d,a))+XS('Conclusão',e1&&e2?'Existem as duas.':e1?'Só existe \\(S\\circ T\\).':e2?'Só existe \\(T\\circ S\\).':'Não existe nenhuma.',true)}}
   for(let t=0;t<400;t++){if(tp==='l'){const m=pick([2,2,3]),n=pick([2,3]),A=matR(n,m,3),B=matR(n,m,3),p=pick([2,3,-1,-2]),q=pick([2,-2,3,-3,-1]);if(!cheia(A,2)||!cheia(B,3))continue;const M=A.map((r,i)=>r.map((x,j)=>p*x+q*B[i][j])),v=varsN(m),n1=lcT([p,q],['T','S']),co=(k,X,f)=>(k===1?(f?'':'+'):k===-1?'-':(k>0&&!f?'+':'')+k)+X;
       return{en:'<p>\\(T,S\\colon\\R^'+m+'\\to\\R^'+n+'\\), com</p>\\['+exprD('T('+v.join(',')+')',A,v)+'\\]\\['+exprD('S('+v.join(',')+')',B,v)+'\\]<p>Determine a matriz e a expressão de \\('+n1+'\\).</p>',h:XS('1. As duas matrizes','\\[T:\\ '+matT(A)+'\\qquad S:\\ '+matT(B)+'\\]')+XS('2. A mesma conta com as matrizes','\\['+co(p,matT(A),true)+co(q,matT(B))+'='+matT(M)+'\\]')+XS('Resultado','\\['+exprD('('+n1+')('+v.join(',')+')',M,v,40)+'\\]',true)}}

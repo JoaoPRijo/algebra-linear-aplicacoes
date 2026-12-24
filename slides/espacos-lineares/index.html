@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Álgebra Linear e Aplicações, Iscte Sintra: espaços e subespaços lineares, combinações lineares, independência linear, bases, coordenadas, dimensão, mudança de base, espaço das linhas, espaço das colunas, núcleo e teorema da dimensão. Slides interativos com exercícios resolvidos e treinos.">
+<meta name="description" content="Álgebra Linear e Aplicações, Iscte Sintra: espaços e subespaços lineares, combinações lineares, independência linear, bases, coordenadas, dimensão, mudança de base, espaço das linhas, espaço das colunas, núcleo e teorema da dimensão. Slides interativos com exemplos resolvidos, exercícios aleatórios passo a passo e flashcards.">
 <title>4. Espaços lineares · ALA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,7 +144,7 @@
 <div class="box ideia step"><span class="k">Representar com listas de números</span>Para somar polinómios somam-se os coeficientes, e para somar matrizes somam-se as entradas. Por isso
 \[a+bx+cx^2\ \longleftrightarrow\ (a,b,c)\qquad\begin{bmatrix}a&b\\c&d\end{bmatrix}\ \longleftrightarrow\ (a,b,c,d)\]
 e as contas em \(P_2\) e em \(M_{2\times2}\) são contas em \(\R^3\) e em <span class="nw">\(\R^4\).</span></div>
-<div class="box nota step"><span class="k">Porquê «menor ou igual»?</span>Os polinómios de grau exatamente \(2\) não formam um espaço linear. Por exemplo, \(x^2+1\) e \(-x^2\) têm grau \(2\), mas a sua soma é \(1\), que tem grau \(0\). Por isso, \(P_2\) contém também os polinómios de grau \(0\) e de grau \(1\).</div>
+<div class="box nota step"><span class="k">Justificação de «menor ou igual»</span>Os polinómios de grau exatamente \(2\) não formam um espaço linear. Por exemplo, \(x^2+1\) e \(-x^2\) têm grau \(2\), mas a sua soma é \(1\), que tem grau \(0\). Por isso, \(P_2\) contém também os polinómios de grau \(0\) e de grau \(1\).</div>
 </div>
 </div>
 </section>
@@ -177,7 +177,7 @@ e as contas em \(P_2\) e em \(M_{2\times2}\) são contas em \(\R^3\) e em <span 
 <div>
 <div class="box prop step"><span class="k">Como se verifica</span><ul><li>Verificar <b>primeiro o zero</b>: se \(\mathbf 0\notin W\), então \(W\) não é um subespaço.</li><li>Para mostrar que <b>é</b> um subespaço, verificam-se as três condições para vetores <b>quaisquer</b>, com letras.</li><li>Para mostrar que <b>não é</b>, basta <b>um exemplo</b> com números em que uma das condições falhe.</li></ul></div>
 <div class="box nota step"><span class="k">Subespaços triviais</span>Qualquer espaço \(V\) tem dois subespaços: \(\{\mathbf 0\}\) e o próprio \(V\).</div>
-<div class="box erro step"><span class="k">Erro frequente</span>Concluir que \(W\) é um subespaço só porque o zero pertence a \(W\). É preciso verificar as três condições.</div>
+<div class="box erro step"><span class="k">Atenção</span>O zero pertencer a \(W\) não é suficiente para \(W\) ser um subespaço: é preciso verificar as três condições.</div>
 </div>
 </div>
 </div>
@@ -310,7 +310,7 @@ O conjunto das soluções é a reta em que os dois planos se intersetam. É um s
       <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
     </div>
     <div>
-<div class="box nota"><span class="k">Como fazer</span><ol><li>O zero pertence ao conjunto?</li><li>A soma de dois elementos quaisquer do conjunto pertence ao conjunto?</li><li>O produto de um elemento por um número qualquer, incluindo números <b>negativos</b> e frações, pertence ao conjunto?</li></ol></div>
+<div class="box nota"><span class="k">Passos</span><ol><li>O zero pertence ao conjunto?</li><li>A soma de dois elementos quaisquer do conjunto pertence ao conjunto?</li><li>O produto de um elemento por um número qualquer, incluindo números <b>negativos</b> e frações, pertence ao conjunto?</li></ol></div>
 <div class="box ideia"><span class="k">Em \(\R^n\)</span>Se o conjunto é formado pelas soluções de um sistema homogéneo, <a data-go="homogeneo" href="#homogeneo">já sabemos</a> que é um subespaço.</div>
     </div>
   </div>
@@ -646,7 +646,7 @@ O conjunto das soluções é a reta em que os dois planos se intersetam. É um s
 <tr class="step"><td>Exatamente \(n\) vetores em \(\R^n\)</td><td>calcular o <b>determinante</b>: independente se e só se \(\det\neq0\)</td><td>\(\begin{vmatrix}1&2\\3&5\end{vmatrix}=-1\neq0\)</td></tr>
 </table>
 <div class="cols">
-<div class="box ideia step"><span class="k">Porque é que quatro vetores de \(\R^3\) são sempre dependentes?</span>A matriz tem \(3\) linhas e \(4\) colunas. Há no máximo \(3\) pivots, logo há sempre pelo menos uma coluna sem pivot.</div>
+<div class="box ideia step"><span class="k">Quatro vetores de \(\R^3\) são sempre linearmente dependentes</span>A matriz tem \(3\) linhas e \(4\) colunas. Há no máximo \(3\) pivots, logo há sempre pelo menos uma coluna sem pivot.</div>
 <div class="box erro step"><span class="k">Atenção: com três ou mais vetores</span>Não basta comparar os vetores dois a dois. Em \(\{(1,1,0),(1,0,1),(2,1,1)\}\) nenhum vetor é múltiplo de outro, mas o conjunto é linearmente dependente, porque o terceiro vetor é a soma dos outros dois.</div>
 </div>
 </div>
@@ -825,7 +825,7 @@ Com esta matriz calculam-se as coordenadas de qualquer vetor. Por exemplo, se \(
 <div>
 <div class="box erro"><span class="k">Enunciado</span>Determine uma base e a dimensão de \(W=\{(x,y,z)\in\R^3\colon x-y-z=0\}\).</div><div class="box ex step"><span class="k">Resolução</span><p class="step"><b>Passo 1.</b> \(x=y+z\), com \(y\) e \(z\) livres.</p><p class="step"><b>Passo 2.</b> \((x,y,z)=(y+z,\ y,\ z)\)</p><p class="step"><b>Passo 3.</b> \((y+z,\ y,\ z)=y\,\vm{(1,1,0)}+z\,\vm{(1,0,1)}\)</p><p class="step">Uma base é \(\{\vm{(1,1,0)},\vm{(1,0,1)}\}\) e \(\dim(W)=2\).</p></div>
 </div>
-</div><div class="box nota step"><span class="k">Porque são linearmente independentes</span>Se \(y\,(1,1,0)+z\,(1,0,1)=(y+z,\ y,\ z)=(0,0,0)\), então \(y=0\) e \(z=0\).</div>
+</div><div class="box nota step"><span class="k">Justificação da independência linear</span>Se \(y\,(1,1,0)+z\,(1,0,1)=(y+z,\ y,\ z)=(0,0,0)\), então \(y=0\) e \(z=0\).</div>
 </div>
 </section>
 
@@ -1097,7 +1097,7 @@ Isto é o produto de uma matriz, com colunas \((\vd{v_1})_C\) e <span class="nw"
 <div class="box ex step"><span class="k">Resolução</span>\[A=\begin{bmatrix}1&1\\2&2\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-2L_1)\end{array}}\longrightarrow U=\begin{bmatrix}\pv1&1\\0&0\end{bmatrix}\]<p class="step">\(\col(A)=L(\{(1,2)\})\) e \(\col(U)=L(\{(1,0)\})\).</p><p class="step">Os dois espaços são diferentes. Por isso, uma base de \(\col(A)\) forma-se com colunas de \(A\), e não de \(U\).</p></div>
 </div>
 <div>
-<div class="box ideia step"><span class="k">Porque servem as posições dos pivots</span>As operações não alteram as <b>relações</b> entre as colunas. Neste exemplo, tanto em \(A\) como em \(U\) a 2.ª coluna é igual à 1.ª. Por isso, as posições dos pivots de \(U\) indicam as colunas de \(A\) que formam uma base.</div>
+<div class="box ideia step"><span class="k">Justificação</span>As operações não alteram as <b>relações</b> entre as colunas. Neste exemplo, tanto em \(A\) como em \(U\) a 2.ª coluna é igual à 1.ª. Por isso, as posições dos pivots de \(U\) indicam as colunas de \(A\) que formam uma base.</div>
 </div>
 </div>
 </div>
@@ -1198,7 +1198,7 @@ Isto é o produto de uma matriz, com colunas \((\vd{v_1})_C\) e <span class="nw"
 <ul><li>\(A\) é <a href="../matrizes/index.html#sec-inversa">invertível</a></li><li>\(\det(A)\neq0\)</li><li>\(\car(A)=n\)</li><li>\(AX=b\) é possível determinado, para qualquer \(b\)</li><li class="step"><b>\(\mathcal N(A)=\{\mathbf 0\}\)</b>, ou seja, \(\nul(A)=0\)</li><li class="step"><b>as colunas de \(A\) são linearmente independentes</b></li><li class="step"><b>as colunas de \(A\) são uma base de \(\R^n\)</b></li><li class="step"><b>as linhas de \(A\) são uma base de \(\R^n\)</b></li></ul>
 <p class="small">As quatro primeiras já eram conhecidas do <a href="../determinantes/index.html#det-invertivel">Tema 3</a>.</p></div>
 <div>
-<div class="box ideia step"><span class="k">Porque são equivalentes</span>Todas significam que a matriz tem <b>\(n\) pivots</b>, um em cada linha e um em cada coluna.</div>
+<div class="box ideia step"><span class="k">Justificação</span>Todas significam que a matriz tem <b>\(n\) pivots</b>, um em cada linha e um em cada coluna.</div>
 <div class="box ex step"><span class="k">Exemplo</span><span class="nw">\(\det\begin{bmatrix}1&2\\3&5\end{bmatrix}=-1\neq0\).</span> Logo:
 <ul><li>\(\{(1,2),(3,5)\}\) e \(\{(1,3),(2,5)\}\) são bases de <span class="nw">\(\R^2\);</span></li><li>só \(X=\mathbf 0\) verifica <span class="nw">\(AX=\mathbf 0\);</span></li><li>qualquer vetor de \(\R^2\) está em <span class="nw">\(\col(A)\).</span></li></ul></div>
 
@@ -1427,12 +1427,12 @@ Object.assign(BANCOS,{
   ["\\(\\{(x,y)\\in\\R^2\\colon x \\text{ e } y \\text{ são inteiros}\\}\\)", 3, "\\((1,1)\\) está no conjunto, mas \\(\\frac12(1,1)\\) não. A soma de inteiros é sempre inteira, por isso a soma não falha."],
   ["\\(\\{(x,y)\\in\\R^2\\colon |x|=|y|\\}\\)", 2, "São as retas \\(y=x\\) e \\(y=-x\\) juntas. \\((1,1)\\) e \\((1,-1)\\) estão lá, mas a soma \\((2,0)\\) não."],
   ["\\(\\{p\\in P_2\\colon p(1)=0\\}\\)", 0, "Se \\(p(1)=q(1)=0\\), então \\((p+q)(1)=0\\) e \\((\\alpha p)(1)=0\\). O polinómio \\(0\\) também verifica."],
-  ["\\(\\{p\\in P_2\\colon p(0)=1\\}\\)", 1, "O polinómio \\(0\\) vale \\(0\\) em \\(x=0\\), e não \\(1\\)."],
+  ["\\(\\{p\\in P_2\\colon p(0)=1\\}\\)", 1, "O polinómio nulo é igual a \\(0\\) em \\(x=0\\), e não a \\(1\\)."],
   ["As matrizes \\(2\\times2\\) com <a href=\"../matrizes/index.html#traco\">traço</a> igual a \\(0\\)", 0, "\\(\\operatorname{tr}(A+B)=\\operatorname{tr}(A)+\\operatorname{tr}(B)=0\\) e \\(\\operatorname{tr}(\\alpha A)=\\alpha\\operatorname{tr}(A)=0\\)."],
   ["As matrizes \\(2\\times2\\) com \\(\\det(A)=0\\)", 2, "\\(\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}\\) e \\(\\begin{bmatrix}0&0\\\\0&1\\end{bmatrix}\\) têm determinante \\(0\\), mas a soma é a identidade."],
   ["As matrizes \\(2\\times2\\) invertíveis", 1, "A matriz nula não é invertível."],
   ["As matrizes \\(2\\times2\\) triangulares superiores", 0, "Somando ou multiplicando por um número, o zero no canto inferior esquerdo mantém-se."],
-  ["As funções \\(f\\colon\\R\\to\\R\\) com \\(f(0)=2\\)", 1, "A função nula vale \\(0\\) em \\(x=0\\)."],
+  ["As funções \\(f\\colon\\R\\to\\R\\) com \\(f(0)=2\\)", 1, "A função nula é igual a \\(0\\) em \\(x=0\\), e não a \\(2\\)."],
   ["As funções \\(f\\colon\\R\\to\\R\\) com \\(f(3)=0\\)", 0, "Se \\(f(3)=g(3)=0\\), então \\((f+g)(3)=0\\) e \\((\\alpha f)(3)=0\\)."],
   ["As funções \\(f\\colon\\R\\to\\R\\) com \\(f(x)\\geq0\\) para todo o \\(x\\)", 3, "\\(f(x)=x^2\\) está no conjunto, mas \\(-f\\) não."]]}});
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Álgebra Linear e Aplicações, Iscte Sintra: valores e vetores próprios, polinómio característico, espaços próprios, diagonalização e aplicações. Slides interativos com animações, exercícios aleatórios passo a passo e flashcards.">
+<meta name="description" content="Álgebra Linear e Aplicações, Iscte Sintra: valores e vetores próprios, polinómio característico, espaços próprios, diagonalização e aplicações. Slides interativos com exemplos resolvidos, exercícios aleatórios passo a passo e flashcards.">
 <title>6. Valores e vetores próprios · ALA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -362,15 +362,15 @@
 </div>
 </section>
 
-<section class="slide" data-id="ideia-diag" data-title="A ideia da diagonalização" data-sec="Diagonalização">
+<section class="slide" data-id="ideia-diag" data-title="Ideia da diagonalização" data-sec="Diagonalização">
 <div class="wrap">
-  <h2>A ideia da diagonalização</h2>
+  <h2>Ideia da diagonalização</h2>
 <div class="box erro"><span class="k">Objetivo</span>Seja \(A=\begin{bmatrix}1&1\\-2&4\end{bmatrix}\), com vetores próprios \(v_1=(1,1)\) e \(v_2=(1,2)\) associados a \(\lambda_1=2\) e \(\lambda_2=3\). Relacionar \(A\) com uma matriz diagonal.</div><div class="cols">
 <div>
 <div class="box ideia"><span class="k">Juntar as duas igualdades</span><p><b>Passo 1.</b> Sabemos que \(Av_1=\lambda_1v_1\) e \(Av_2=\lambda_2v_2\).</p><p class="alto step"><b>Passo 2.</b> Escrevemos \(v_1\) e \(v_2\) nas colunas de uma matriz \(P\):\[A\underbrace{\begin{bmatrix}|&|\\v_1&v_2\\|&|\end{bmatrix}}_{P}=\begin{bmatrix}|&|\\\lambda_1v_1&\lambda_2v_2\\|&|\end{bmatrix}=\underbrace{\begin{bmatrix}|&|\\v_1&v_2\\|&|\end{bmatrix}}_{P}\underbrace{\begin{bmatrix}\lambda_1&0\\0&\lambda_2\end{bmatrix}}_{D}\]</p><p class="step"><b>Passo 3.</b> \(P\) é invertível, porque \(v_1\) e \(v_2\) são linearmente independentes:\[AP=PD\iff\boxed{A=PDP^{-1}}\]</p></div>
 </div>
 <div>
-<div class="box ex step"><span class="k">No exemplo</span>\[\underbrace{\begin{bmatrix}1&1\\-2&4\end{bmatrix}}_{A}=\underbrace{\begin{bmatrix}1&1\\1&2\end{bmatrix}}_{P}\underbrace{\begin{bmatrix}2&0\\0&3\end{bmatrix}}_{D}\underbrace{\begin{bmatrix}2&-1\\-1&1\end{bmatrix}}_{P^{-1}}\]</div><div class="box nota step"><span class="k">Interpretação</span>\(D\) é a <a href="../transformacoes-lineares/index.html#outra-base">matriz da transformação</a> na base \(B=\{v_1,v_2\}\): a 1.ª coordenada é multiplicada por \(2\) e a 2.ª por \(3\).</div>
+<div class="box ex step"><span class="k">Exemplo</span>\[\underbrace{\begin{bmatrix}1&1\\-2&4\end{bmatrix}}_{A}=\underbrace{\begin{bmatrix}1&1\\1&2\end{bmatrix}}_{P}\underbrace{\begin{bmatrix}2&0\\0&3\end{bmatrix}}_{D}\underbrace{\begin{bmatrix}2&-1\\-1&1\end{bmatrix}}_{P^{-1}}\]</div><div class="box nota step"><span class="k">Interpretação</span>\(D\) é a <a href="../transformacoes-lineares/index.html#outra-base">matriz da transformação</a> na base \(B=\{v_1,v_2\}\): a 1.ª coordenada é multiplicada por \(2\) e a 2.ª por \(3\).</div>
 </div>
 </div>
 </div>
@@ -799,9 +799,9 @@
 </section>
 
 <!-- CACA -->
-<section class="slide" data-id="caca" data-title="Procurar graficamente os vetores próprios" data-sec="Explorar em casa" data-w="caca">
+<section class="slide" data-id="caca" data-title="Determinar graficamente os vetores próprios" data-sec="Explorar em casa" data-w="caca">
 <div class="wrap">
-  <h2>Procurar graficamente os vetores próprios</h2>
+  <h2>Determinar graficamente os vetores próprios</h2>
   <div class="cols c46 mid">
     <div>
       <div class="box erro"><span class="k">Enunciado</span>Rode o vetor \(v\), de norma \(1\), e compare a sua direção com a de \(Av\). Para que direções é que \(v\) é vetor próprio?</div>
@@ -955,7 +955,7 @@ W.ehvp={init(s){const q=$('[data-out=q]',s),ops=$('[data-out=opts]',s),fb=$('[da
     if(Math.random()<.55){const j=rnd(n),c=pick([1,1,-1,2]);v=g.P.map(r=>r[j]*c);lam=g.ls[j]}
     else{for(let k=0;k<200;k++){v=[...Array(n)].map(()=>rnd(5)-2);if(v.every(x=>x===0))continue;const w=imv(g.A,v);let par=true;for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(w[i]*v[j]!==w[j]*v[i])par=false;if(!par)break}}
     it={A:g.A,v:v,lam:lam,ls:g.ls.slice().sort((a,b)=>a-b)};done=false;ops.innerHTML='';
-    const opt=[['no','não é vetor próprio']].concat(it.ls.map(l=>['l'+l,'sim, \\(\\lambda='+l+'\\)']));
+    const opt=[['no','Não é vetor próprio']].concat(it.ls.map(l=>['l'+l,'Sim, \\(\\lambda='+l+'\\)']));
     opt.forEach(([k,l])=>{const b=document.createElement('button');b.innerHTML=l;b.dataset.k=k;b.addEventListener('click',()=>ans(k,b));ops.appendChild(b)});
     typeset([ops]);setTeX(q,'\\[A='+matT(it.A)+',\\qquad v='+vecT(v)+'\\]');fb.innerHTML='<span class="muted small">Calcule \\(Av\\) e escolha.</span>';typeset([fb])}
   function ans(k,b){if(done)return;done=true;tot++;const right=it.lam===null?'no':'l'+it.lam;if(k===right)ok++;
@@ -1074,7 +1074,7 @@ W.mc2={init(s){const q=$('[data-out=q]',s),ops=$('[data-out=opts]',s),fb=$('[dat
   function nq(){it=mk();done=false;ops.innerHTML='';it.opts.forEach((o,j)=>{const b=document.createElement('button');b.innerHTML='<b>'+'ABCD'[j]+')</b> '+o;b.addEventListener('click',()=>ans(j,b));ops.appendChild(b)});
     typeset([ops]);setTeX(q,it.q);fb.innerHTML='<span class="muted small">Escolha uma opção.</span>'}
   function ans(j,b){if(done)return;done=true;tot++;if(j===it.right)ok++;$$('button',ops).forEach((x,i)=>{x.disabled=true;if(i===it.right)x.classList.add('right')});if(j!==it.right)b.classList.add('wrong');
-    setTeX(fb,(j===it.right?'<span class="good">Certo!</span> ':'<span class="bad">Não.</span> ')+it.ex);sc.textContent='acertos: '+ok+' / '+tot}
+    setTeX(fb,(j===it.right?'<span class="good">Certo!</span> ':'<span class="bad">Não está certo.</span> ')+it.ex);sc.textContent='acertos: '+ok+' / '+tot}
   $('[data-act=new]',s).addEventListener('click',nq);nq();sc.textContent='acertos: 0 / 0'}};
 
 /* perguntas rápidas (escolha múltipla), por conjuntos */

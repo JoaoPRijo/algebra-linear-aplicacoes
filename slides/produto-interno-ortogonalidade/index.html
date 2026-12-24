@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Álgebra Linear e Aplicações, Iscte Sintra: produto interno, norma, distância, ângulo, ortogonalidade, projeções, Gram–Schmidt e distância a um subespaço. Slides interativos com animações, exercícios aleatórios passo a passo e flashcards.">
+<meta name="description" content="Álgebra Linear e Aplicações, Iscte Sintra: produto interno, norma, distância, ângulo, ortogonalidade, projeções, Gram–Schmidt e distância a um subespaço. Slides interativos com exemplos resolvidos, exercícios aleatórios passo a passo e flashcards.">
 <title>7. Produto interno e ortogonalidade · ALA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,7 +1005,7 @@ W.exn={init(s){const mode=s.dataset.mode||'ang',en=$('[data-out=enun]',s),st=$('
 /* treino: agudo, reto ou obtuso? */
 W.ortq={init(s){const q=$('[data-out=q]',s),ops=$('[data-out=opts]',s),fb=$('[data-out=fb]',s),sc=$('[data-out=score]',s);let n=3,it=null,ok=0,tot=0,done=false;
   const seg=$('[data-out=nseg]',s);const nb=[2,3].map(k=>{const b=document.createElement('button');b.innerHTML='\\(\\R^'+k+'\\)';b.addEventListener('click',()=>{n=k;nb.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));nq()});seg.appendChild(b);return b});nb[1].setAttribute('aria-pressed','true');typeset([seg]);
-  const OP=[['ag','ângulo agudo'],['or','ortogonais'],['ob','ângulo obtuso']];
+  const OP=[['ag','Ângulo agudo'],['or','Ortogonais'],['ob','Ângulo obtuso']];
   function nq(){const want=pick([-1,0,1]);let u,v;for(let k=0;k<3000;k++){u=randV(n,3);v=randV(n,3);if(u.every(x=>!x)||v.every(x=>!x)||isPar(u,v))continue;if(Math.sign(iDot(u,v))===want)break}
     it={u:u,v:v,d:iDot(u,v)};done=false;ops.innerHTML='';OP.forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.k=k;b.addEventListener('click',()=>ans(k,b));ops.appendChild(b)});
     setTeX(q,'\\[u='+vecT(u)+',\\qquad v='+vecT(v)+'\\]');fb.innerHTML='<span class="muted small">Calcule \\(u\\cdot v\\) e escolha.</span>';typeset([fb])}

@@ -31,14 +31,18 @@ Uma alteração em `assets/` aplica-se a todos os temas.
   «Resumo e treino» (`#flashcards`, `#resumo`, `#para-casa`, `#mais-exercicios`, `#mais-solucoes`) e «Explorar em
   casa» (`#explorar`).
 - **Progressão.** Os slides servem para dar aulas e para estudar. Um conceito só aparece depois de definido (ou logo
-  antes, para o motivar), há um exemplo de cada vez e um exemplo pode ocupar vários diapositivos. Demonstrações e
-  curiosidades ficam em «Explorar em casa».
+  antes, para o motivar), há um exemplo de cada vez e um exemplo pode ocupar vários diapositivos. Não há exemplos
+  que só repetem o anterior: para praticar, há os exercícios aleatórios. Demonstrações
+  longas e aplicações ficam em «Explorar em casa».
 - **Exercícios.** Todos os exercícios estão escritos nos slides, com solução. Não há referências a livros.
 - **Eliminação de Gauss.** As operações escrevem-se à direita da linha que muda, com os pivots a vermelho; o número de
   linhas $n$ aparece a azul e o de colunas $m$ a verde.
-- **Títulos.** «Exercício de exame: …», «Exercício de avaliação: …», «Exercício aleatório: …», «Treino: …» e
-  «Perguntas rápidas: …» recebem uma etiqueta no índice. «Exame» é para testes e exames; «avaliação» é para os
-  exercícios de avaliação das aulas e os testes modelo.
+- **Títulos.** O título diz qual é o tópico: «Exemplo: …», «Exercício aleatório: …», «Interpretação geométrica: …»,
+  «Quadro-resumo: …», «Perguntas rápidas: …», «Demonstração: …» ou «Aplicação: …». Os exercícios têm todos o mesmo
+  aspeto.
+- **Enunciado primeiro.** Antes de qualquer resolução aparece o que se pretende: caixa `erro` com o rótulo
+  «Enunciado» (ou «Objetivo») e, a seguir, caixa `ex` com «Resolução» ou «Passo 1», «Passo 2», …
+- **Elementos interativos.** Usam exemplos aleatórios.
 - **Tamanho.** Num ecrã baixo, a letra de um diapositivo que quase cabe diminui um pouco. No telemóvel, as fórmulas
   largas encolhem até 70 %.
 - **Diapositivo.** `<section class="slide" data-id="…" data-title="…" data-sec="…">`. O que tem a classe `step`
