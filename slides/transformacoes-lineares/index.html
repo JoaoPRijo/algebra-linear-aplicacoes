@@ -23,7 +23,7 @@
     <div>
       <p class="kicker">Tema 5 · Licenciatura em MATD</p>
       <h1>Transformações lineares</h1>
-      <p class="lead">Funções que respeitam a soma e o produto por números. Cada uma é uma matriz disfarçada, e cada matriz é uma delas.</p>
+      <p class="lead">Funções entre espaços lineares que respeitam a soma e a multiplicação por escalares. Vamos ver que cada uma pode ser representada por uma matriz.</p>
       <p class="date">João Rijo · Iscte Sintra</p>
       <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span><span><kbd>B</kbd> ecrã preto</span></p>
     </div>
@@ -41,13 +41,13 @@
   <h2>Plano</h2>
   <div style="max-width:46em">
     <ol class="plan">
-      <li data-go="sec-definicao"><span><b>O que é uma transformação linear</b><span class="small muted">Definição, exemplos e contraexemplos, e o que fazem ao plano.</span></span></li>
-      <li data-go="sec-representacao"><span><b>Representação matricial</b><span class="small muted">A matriz de <span class="nw">\(T\),</span> transformações geométricas e outras bases.</span></span></li>
-      <li data-go="sec-operacoes"><span><b>Operações e composição</b><span class="small muted">Soma, produto por escalares e composição.</span></span></li>
-      <li data-go="sec-nucleo"><span><b>Núcleo e imagem</b><span class="small muted">Núcleo, imagem, teorema da dimensão, injetiva e sobrejetiva.</span></span></li>
-      <li data-go="sec-invertivel"><span><b>Transformações invertíveis</b><span class="small muted">Inversa, critérios, dimensões e a ligação ao determinante.</span></span></li>
+      <li data-go="sec-definicao"><span><b>O que é uma transformação linear</b><span class="small muted">Definição, propriedades e exemplos.</span></span></li>
+      <li data-go="sec-representacao"><span><b>Representação matricial</b><span class="small muted">Bases canónicas, transformações geométricas e outras bases.</span></span></li>
+      <li data-go="sec-operacoes"><span><b>Operações e composição</b><span class="small muted">Soma, multiplicação por escalares e composição.</span></span></li>
+      <li data-go="sec-nucleo"><span><b>Núcleo e imagem</b><span class="small muted">Núcleo, imagem, teorema da dimensão, transformações injetivas e sobrejetivas.</span></span></li>
+      <li data-go="sec-invertivel"><span><b>Transformações invertíveis</b><span class="small muted">Definição de inversa, critérios de invertibilidade e determinante.</span></span></li>
       <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
-      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Outra base, computação gráfica e uma demonstração.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Mudança de base, computação gráfica e a demonstração do teorema da dimensão.</span></span></li>
     </ol>
     <p class="antes"><b>Antes de começar:</b> convém dominar o <a href="../matrizes/index.html#produto-def">produto de matrizes</a> (Tema 2), saber quando é que um <a href="../determinantes/index.html#det-invertivel">determinante é zero</a> (Tema 3) e estar à vontade com <a href="../espacos-lineares/index.html#sec-bases">bases e coordenadas</a> e com o <a href="../espacos-lineares/index.html#sec-associados">núcleo e o espaço das colunas</a> de uma matriz (Tema 4).</p>
   </div>
@@ -62,32 +62,11 @@
     <div>
       <p class="kicker">Tema 5 · Secção 1 de 7</p>
       <h1>O que é uma transformação linear</h1>
-      <p class="lead">Funções entre espaços lineares que respeitam as duas operações: a soma e o produto por números.</p>
+      <p class="lead">Uma transformação linear é uma função entre dois espaços lineares que respeita as duas operações: a soma de vetores e a multiplicação por escalares.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
       <div class="sec-track" data-out="sectrack"></div>
     </div>
   </div>
-</div>
-</section>
-
-<section class="slide" data-id="motivo" data-title="Da compra ao total" data-sec="O que é uma transformação linear">
-<div class="wrap">
-  <h2>Da compra ao total</h2>
-<div class="cols">
-<div>
-<div class="box ex"><span class="k">Na papelaria</span>Um caderno custa \(4\) € e uma caneta \(2\) €. Uma compra de \(x\) cadernos e \(y\) canetas dá uma despesa e um número de artigos:
-\[T(x,y)=(4x+2y,\ x+y).\]
-<span class="nw">\(T(1,3)=(10,4)\):</span> são \(10\) € e \(4\) artigos.</div>
-<div class="box ex step"><span class="k">Duas compras</span>A primeira foi \((1,3)\) e a segunda foi <span class="nw">\((2,5)\),</span> com <span class="nw">\(T(2,5)=(18,7)\).</span> Quanto se gastou ao todo?
-\[T\big((1,3)+(2,5)\big)=T(3,8)=(28,11)=(10,4)+(18,7)\]</div>
-</div>
-<div>
-<div class="box ideia step"><span class="k">Duas contas que dão o mesmo</span>
-<ul><li>Somar as compras e ver o total, ou somar os totais: <b>é igual</b>.</li><li>Comprar o triplo custa o triplo.</li></ul></div>
-<div class="box erro step"><span class="k">Nem sempre é assim</span>Com \(3\) € de entrega por encomenda, a despesa é <span class="nw">\(4x+2y+3\).</span> Duas encomendas pagam \(6\) € de entrega, e uma só encomenda com tudo paga \(3\) €: já <b>não</b> é igual.</div>
-<div class="box nota step"><span class="k">O nome</span>Às funções do primeiro tipo chama-se <b>transformações lineares</b>. A partir de poucos valores sabe-se tudo sobre elas.</div>
-</div>
-</div>
 </div>
 </section>
 
@@ -96,93 +75,64 @@
   <h2>Transformação linear</h2>
 <div class="cols">
 <div>
-<div class="box def"><span class="k">Definição</span>Sejam \(V\) e \(W\) espaços lineares. Uma função \(T\colon V\to W\) é uma <b>transformação linear</b> se, para quaisquer \(u,v\in V\) e <span class="nw">\(\alpha\in\R\),</span>
-<ol><li><span class="nw">\(T(u+v)=T(u)+T(v)\);</span></li><li><span class="nw">\(T(\alpha u)=\alpha\,T(u)\).</span></li></ol></div>
-<div class="box ideia step"><span class="k">Por palavras</span>Somar antes ou depois de aplicar \(T\) dá o mesmo. Multiplicar por um número antes ou depois também.</div>
+<div class="box def"><span class="k">Definição</span>Sejam \(V\) e \(W\) espaços lineares. Uma função \(T\colon V\to W\) é uma <b>transformação linear</b> se, para quaisquer \(u,v\in V\) e \(\alpha\in\R\),<ol><li>\(T(u+v)=T(u)+T(v)\);</li><li>\(T(\alpha u)=\alpha\,T(u)\).</li></ol></div><div class="box prop step"><span class="k">Propriedades</span>Se \(T\) é uma transformação linear, então:<ul><li class="step">\(T(\mathbf 0)=\mathbf 0\);</li><li class="step">\(T(-u)=-T(u)\);</li><li class="step">\(T(\alpha_1v_1+\cdots+\alpha_kv_k)=\alpha_1T(v_1)+\cdots+\alpha_kT(v_k)\).</li></ul></div>
 </div>
 <div>
-<div class="box prop step"><span class="k">Propriedades</span>Se \(T\) é linear, então:
-<ul><li><span class="nw">\(T(\mathbf 0)=\mathbf 0\);</span></li><li><span class="nw">\(T(-u)=-T(u)\);</span></li><li><span class="nw">\(T(\alpha_1v_1+\cdots+\alpha_kv_k)=\alpha_1T(v_1)+\cdots+\alpha_kT(v_k)\).</span></li></ul></div>
-<div class="box ideia step"><span class="k">Porquê</span>As duas primeiras são a condição 2 com \(\alpha=0\) e com <span class="nw">\(\alpha=-1\).</span> A terceira junta as duas condições: \(T\) passa por dentro de qualquer <a href="../espacos-lineares/index.html#combinacoes">combinação linear</a>.</div>
-<div class="box erro step"><span class="k">Primeiro teste</span>Se <span class="nw">\(T(\mathbf 0)\neq\mathbf 0\),</span> <b>não</b> é linear. Se <span class="nw">\(T(\mathbf 0)=\mathbf 0\),</span> ainda não se sabe: falta verificar as duas condições.</div>
+<div class="box ideia step"><span class="k">Justificação</span><ul><li class="step">Condição 2 com \(\alpha=0\): \(T(\mathbf 0)=T(0\,u)=0\,T(u)=\mathbf 0\).</li><li class="step">Condição 2 com \(\alpha=-1\): \(T(-u)=T((-1)u)=(-1)\,T(u)=-T(u)\).</li><li class="step">Com dois vetores, usamos a condição 1 e depois a condição 2:\[\begin{aligned}T(\alpha_1v_1+\alpha_2v_2)&=T(\alpha_1v_1)+T(\alpha_2v_2)\\&=\alpha_1T(v_1)+\alpha_2T(v_2).\end{aligned}\]Com mais vetores, repete-se o mesmo raciocínio.</li></ul></div><div class="box prop step"><span class="k">Como se verifica</span><ul><li>Calcular <b>primeiro</b> \(T(\mathbf 0)\). Se \(T(\mathbf 0)\neq\mathbf 0\), então \(T\) não é linear.</li><li>Para mostrar que <b>é</b> linear, verificam-se as duas condições para vetores <b>quaisquer</b>, com letras.</li><li>Para mostrar que <b>não é</b>, basta <b>um exemplo</b> com números em que uma das condições falhe.</li></ul></div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-id="exemplos-r" data-title="De números em números" data-sec="O que é uma transformação linear" data-w="grafico">
+<section class="slide" data-id="exemplos-r" data-title="Exemplo: funções de R em R" data-sec="O que é uma transformação linear">
 <div class="wrap">
-  <h2>De números em números</h2>
+  <h2>Exemplo: funções de \(\R\) em \(\R\)</h2>
+<div class="box erro"><span class="k">Enunciado</span>Quais das seguintes funções \(T\colon\R\to\R\) são transformações lineares?<div class="alineas"><span>a) \(T(x)=3x\)</span><span>b) \(T(x)=3x+1\)</span><span>c) \(T(x)=x^2\)</span></div></div><div class="cols3">
+<div class="box ex"><span class="k">a) \(T(x)=3x\) é linear</span><p class="step"><b>Soma:</b></p>\[\begin{aligned}T(x+y)&=3(x+y)\\&=3x+3y\\&=T(x)+T(y)\end{aligned}\]<p class="step"><b>Multiplicação por escalares:</b></p>\[T(\alpha x)=3\alpha x=\alpha\,3x=\alpha\,T(x)\]</div>
+<div class="box ex step"><span class="k">b) \(T(x)=3x+1\) não é linear</span><p class="step">\(T(0)=1\neq0\). Não é preciso verificar mais nada.</p><p class="step">Também podemos ver que a condição da soma falha:</p>\[\begin{aligned}T(x+y)&=3x+3y+1\\T(x)+T(y)&=3x+3y+2\end{aligned}\]</div>
+<div class="box ex step"><span class="k">c) \(T(x)=x^2\) não é linear</span><p class="step">\(T(0)=0\), por isso é preciso verificar as condições.</p>\[\begin{aligned}T(x+y)&=x^2+2xy+y^2\\T(x)+T(y)&=x^2+y^2\end{aligned}\]<p class="step">Por exemplo, com \(x=1\) e \(y=2\): \(T(1+2)=9\), mas \(T(1)+T(2)=1+4=5\).</p></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="grafico-r" data-title="Funções de R em R: interpretação gráfica" data-sec="O que é uma transformação linear" data-w="grafico">
+<div class="wrap">
+  <h2>Funções de \(\R\) em \(\R\): interpretação gráfica</h2>
 <div class="cols c46 mid">
 <div>
-<div class="box ideia"><span class="k">Experimente</span>Mude \(x\) e <span class="nw">\(y\).</span> A coluna da direita tem altura <span class="nw">\(T(x)+T(y)\),</span> e o ponto preto está à altura <span class="nw">\(T(x+y)\).</span></div>
-<div class="readout" data-out="ro" style="min-height:7.6em"></div>
-<div class="box prop step"><span class="k">De \(\R\) em \(\R\)</span>As únicas transformações lineares \(T\colon\R\to\R\) são <span class="nw">\(T(x)=ax\),</span> com <span class="nw">\(a\in\R\).</span> O gráfico é uma reta que <b>passa na origem</b>.</div>
-<div class="box nota step"><span class="k">Porquê</span><span class="nw">\(T(x)=T(x\cdot1)=x\,T(1)\).</span> O número \(a\) é <span class="nw">\(T(1)\).</span></div>
+<div class="box erro"><span class="k">Enunciado</span>Verifique, no gráfico, se \(T(x+y)=T(x)+T(y)\). Escolha a função e altere \(x\) e \(y\):<div class="seg" data-out="pre" style="margin:.4em 0 0"></div></div><p class="small" style="margin:.6em 0">A coluna da direita tem altura \(T(x)+T(y)\). O ponto preto está à altura \(T(x+y)\).</p>
+<div class="readout" data-out="ro" style="min-height:7.6em"></div><div class="box prop step"><span class="k">Conclusão</span>As únicas transformações lineares \(T\colon\R\to\R\) são \(T(x)=ax\), com \(a\in\R\). O gráfico é uma reta que <b>passa na origem</b>.</div><div class="box ideia step"><span class="k">Justificação</span>\(T(x)=T(x\cdot1)=x\,T(1)\), pela condição 2. O número \(a\) é \(T(1)\).</div>
 </div>
+<div>
 <div class="panel nosw">
-<div class="seg" data-out="pre"></div>
 <svg class="pl" style="--plw:48vh" viewBox="0 0 400 400" aria-label="Gráfico de uma função com as alturas de T(x), T(y) e T(x+y)"></svg>
 <div class="ctrl"><label>\(x\) <input type="range" min="0.25" max="2" step="0.25" value="1" data-in="x" aria-label="Valor de x"></label><label>\(y\) <input type="range" min="0.25" max="2" step="0.25" value="2" data-in="y" aria-label="Valor de y"></label></div>
 </div>
 </div>
 </div>
-</section>
-
-<section class="slide" data-id="escrever-linear" data-title="Como se escreve a resposta" data-sec="O que é uma transformação linear">
-<div class="wrap">
-  <h2>Como se escreve a resposta</h2>
-<div class="cols3">
-<div class="box ex"><span class="k">\(T(x,y)=(2x+y,\,-x+y)\)</span>
-<p><b>Soma:</b> com \(u=(x_1,y_1)\) e <span class="nw">\(v=(x_2,y_2)\),</span></p>
-<p>\(\begin{aligned}T(u+v)&=\big(2(x_1+x_2)+(y_1+y_2),\\&\quad\,-(x_1+x_2)+(y_1+y_2)\big)\\&=(2x_1+y_1,-x_1+y_1)\\&\quad+(2x_2+y_2,-x_2+y_2)\\&=T(u)+T(v).\end{aligned}\)</p>
-<p><b>Escalares:</b></p>
-<p>\(\begin{aligned}T(\alpha u)&=(2\alpha x_1+\alpha y_1,-\alpha x_1+\alpha y_1)\\&=\alpha\,T(u).\end{aligned}\)</p>
-<p><b>É linear.</b></p></div>
-<div class="box ex step"><span class="k">\(T(x,y)=(x+1,\,y)\)</span>
-<p><span class="nw">\(T(0,0)=(1,0)\neq(0,0)\).</span></p>
-<p><b>Não é linear.</b> Não é preciso ver mais nada.</p></div>
-<div class="box ex step"><span class="k">\(T(x,y)=(xy,\,x)\)</span>
-<p><span class="nw">\(T(0,0)=(0,0)\),</span> por isso nada se conclui.</p>
-<p>Com <span class="nw">\(u=(1,1)\),</span> <span class="nw">\(T(u)=(1,1)\),</span> mas</p>
-<p>\[\begin{aligned}T(2u)&=T(2,2)=(4,2),\\2\,T(u)&=(2,2).\end{aligned}\]</p>
-<p><b>Não é linear.</b></p></div>
-</div>
-<div class="box ideia step"><span class="k">Ver logo pela fórmula</span>De \(\R^m\) em <span class="nw">\(\R^n\),</span> uma transformação é linear quando cada entrada é uma soma de múltiplos das variáveis, como <span class="nw">\(2x+y\).</span> Termos independentes, produtos, quadrados ou módulos estragam tudo. Para mostrar que <b>não</b> é, basta <b>um</b> exemplo com números.</div>
 </div>
 </section>
 
-<section class="slide" data-id="ver-linear" data-title="O que uma transformação linear faz ao plano" data-sec="O que é uma transformação linear" data-w="grelha">
+<section class="slide" data-id="escrever-linear" data-title="Exemplo: funções de R² em R²" data-sec="O que é uma transformação linear">
 <div class="wrap">
-  <h2>O que uma transformação linear faz ao plano</h2>
-<div class="cols c46 mid">
-<div>
-<div class="box ideia"><span class="k">Olhar para a quadrícula</span>Uma função \(T\colon\R^2\to\R^2\) leva cada ponto do plano para outro. Carregue em <b>Aplicar</b> e veja para onde vai a quadrícula.</div>
-<div class="readout" data-out="ro" style="min-height:7.6em"></div>
-<div class="box prop step"><span class="k">Se \(T\) é linear</span>
-<ul><li>a origem não sai do sítio;</li><li>retas continuam retas (ou ficam reduzidas a um ponto);</li><li>retas paralelas e igualmente espaçadas assim continuam.</li></ul></div>
-</div>
-<div class="panel nosw">
-<div class="seg" data-out="pre"></div>
-<svg class="pl" style="--plw:48vh" viewBox="0 0 400 400" aria-label="A quadrícula do plano antes e depois de aplicar T"></svg>
-<div class="ctrl"><button class="btn primary" data-act="play">▶ Aplicar</button><label>antes <input type="range" min="0" max="1000" value="0" data-in="t" aria-label="Do plano inicial ao plano transformado"> depois</label></div>
-</div>
-</div>
+  <h2>Exemplo: funções de \(\R^2\) em \(\R^2\)</h2>
+<div class="box erro"><span class="k">Enunciado</span>Quais das seguintes funções \(T\colon\R^2\to\R^2\) são transformações lineares?<div class="alineas"><span>a) \(T(x,y)=(2x+y,\,-x+y)\)</span><span>b) \(T(x,y)=(x+1,\,y)\)</span><span>c) \(T(x,y)=(xy,\,x)\)</span></div></div><div class="cols3">
+<div class="box ex"><span class="k">a) É linear</span><p class="step">Sejam \(u=(x_1,y_1)\) e \(v=(x_2,y_2)\).</p><p class="step"><b>Soma:</b></p>\[\begin{aligned}T(u+v)&=\big(2(x_1+x_2)+(y_1+y_2),\\&\quad\,-(x_1+x_2)+(y_1+y_2)\big)\\&=(2x_1+y_1,\,-x_1+y_1)\\&\quad+(2x_2+y_2,\,-x_2+y_2)\\&=T(u)+T(v)\end{aligned}\]<p class="step"><b>Multiplicação por escalares:</b></p>\[\begin{aligned}T(\alpha u)&=(2\alpha x_1+\alpha y_1,\,-\alpha x_1+\alpha y_1)\\&=\alpha\,T(u)\end{aligned}\]</div>
+<div class="box ex step"><span class="k">b) Não é linear</span><p class="step">\(T(0,0)=(1,0)\neq(0,0)\).</p><p class="step">Não é preciso verificar mais nada.</p></div>
+<div class="box ex step"><span class="k">c) Não é linear</span><p class="step">\(T(0,0)=(0,0)\), por isso é preciso verificar as condições.</p><p class="step">Com \(u=(1,1)\) e \(\alpha=2\):</p>\[\begin{aligned}T(2u)&=T(2,2)=(4,2)\\2\,T(u)&=2\,(1,1)=(2,2)\end{aligned}\]<p class="step">A condição 2 falha.</p></div>
+</div><div class="box prop step"><span class="k">De \(\R^m\) em \(\R^n\)</span>\(T\) é linear quando cada entrada de \(T\) é uma soma de múltiplos das variáveis, como \(2x+y\). Se aparecerem termos independentes, produtos de variáveis, potências ou módulos, \(T\) não é linear.</div>
 </div>
 </section>
 
-<section class="slide" data-id="exemplos-lineares" data-title="Exemplos importantes" data-sec="O que é uma transformação linear">
+<section class="slide" data-id="exemplos-lineares" data-title="Transformações matriciais e multiplicação por um escalar" data-sec="O que é uma transformação linear">
 <div class="wrap">
-  <h2>Exemplos importantes</h2>
+  <h2>Transformações matriciais e multiplicação por um escalar</h2>
 <div class="cols">
 <div>
-<div class="box def"><span class="k">Transformação matricial</span>Se \(A\) é uma matriz <span class="nw">\(n\times m\),</span> a função
-\[T\colon\R^m\to\R^n,\qquad T(X)=AX\]
-é linear, porque \(A(X+Y)=AX+AY\) e <span class="nw">\(A(\alpha X)=\alpha AX\).</span> Daqui a pouco veremos que de \(\R^m\) em \(\R^n\) não há outras.</div>
+<div class="box ex"><span class="k">Exemplo</span>\(T(x,y)=(2x+y,\,-x+y)\) pode escrever-se com uma matriz:\[\begin{bmatrix}2x+y\\-x+y\end{bmatrix}=\begin{bmatrix}2&1\\-1&1\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}\]</div><div class="box def step"><span class="k">Transformação matricial</span>Seja \(A\) uma matriz \(n\times m\). A função \(T\colon\R^m\to\R^n\) dada por \(T(X)=AX\) é uma transformação linear e chama-se <b>transformação matricial</b>.</div><div class="box ideia step"><span class="k">Justificação</span>São propriedades do <a href="../matrizes/index.html#propriedades-produto">produto de matrizes</a>: \(A(X+Y)=AX+AY\) e \(A(\alpha X)=\alpha\,AX\).</div>
 </div>
 <div>
-<div class="box def step"><span class="k">Multiplicar por um número \(c\)</span>\(T(u)=c\,u\) é linear em qualquer espaço.
-<table class="vals"><tr><th>\(c\)</th><th>Nome</th></tr><tr><td>\(0\)</td><td>transformação <b>nula</b></td></tr><tr><td>\(1\)</td><td><b>identidade</b></td></tr><tr><td>\(-1\)</td><td><b>simetria</b></td></tr><tr><td>\(|c|\gt1\)</td><td><b>dilatação</b></td></tr><tr><td>\(0\lt|c|\lt1\)</td><td><b>contração</b></td></tr></table></div>
+<div class="box def step"><span class="k">Multiplicação por um escalar</span>Seja \(c\in\R\). A função \(T\colon V\to V\) dada por \(T(u)=c\,u\) é linear em qualquer espaço linear \(V\).<table class="vals"><tr><th>\(c\)</th><th>Nome</th></tr><tr><td>\(0\)</td><td>transformação <b>nula</b></td></tr><tr><td>\(1\)</td><td><b>identidade</b></td></tr><tr><td>\(-1\)</td><td><b>simetria</b></td></tr><tr><td>\(|c|\gt1\)</td><td><b>dilatação</b></td></tr><tr><td>\(0\lt|c|\lt1\)</td><td><b>contração</b></td></tr></table></div>
 </div>
 </div>
 </div>
@@ -193,21 +143,36 @@
   <h2>Exemplos com polinómios e com matrizes</h2>
 <div class="cols">
 <div>
-<div class="box ex"><span class="k">Com polinómios</span>
-<ul><li><span class="nw">\(T\colon P_2\to P_1\),</span> <span class="nw">\(T(p)=p'\ \):</span> a derivada da soma é a soma das derivadas.</li><li><span class="nw">\(T\colon P_1\to P_2\),</span> <span class="nw">\(T(p)=(x+2)\,p(x)\).</span></li><li><span class="nw">\(T\colon P_2\to\R\),</span> <span class="nw">\(T(p)=p(1)\).</span></li></ul></div>
+<div class="box ex"><span class="k">Transformações lineares com polinómios</span><ul><li class="step">\(T\colon P_2\to P_1\), \(T(p)=p^\prime\), porque \((p+q)^\prime=p^\prime+q^\prime\) e \((\alpha p)^\prime=\alpha p^\prime\).</li><li class="step">\(T\colon P_1\to P_2\), \(T(p)=(x+2)\,p(x)\), porque \((x+2)(p+q)=(x+2)p+(x+2)q\) e \((x+2)(\alpha p)=\alpha(x+2)p\).</li><li class="step">\(T\colon P_2\to\R\), \(T(p)=p(1)\), porque \((p+q)(1)=p(1)+q(1)\) e \((\alpha p)(1)=\alpha\,p(1)\).</li></ul></div>
 </div>
 <div>
-<div class="box ex step"><span class="k">Com matrizes</span>
-<ul><li><span class="nw">\(T(A)=A^T\),</span> porque <span class="nw">\((A+B)^T=A^T+B^T\).</span></li><li><span class="nw">\(T(A)=\tr(A)\),</span> o <a href="../matrizes/index.html#traco">traço</a>.</li><li>\(T(A)=\det(A)\) <b>não</b> é linear: \(\det(2A)=4\det(A)\) se \(A\) é <span class="nw">\(2\times2\).</span></li></ul></div>
+<div class="box ex step"><span class="k">Transformações lineares com matrizes</span><ul><li class="step">\(T(A)=A^T\), porque \((A+B)^T=A^T+B^T\) e \((\alpha A)^T=\alpha A^T\).</li><li class="step">\(T(A)=\tr(A)\), porque \(\tr(A+B)=\tr(A)+\tr(B)\) e \(\tr(\alpha A)=\alpha\tr(A)\).</li></ul></div><div class="box ex step"><span class="k">Uma função que não é linear</span>\(T\colon M_{2\times2}\to\R\), \(T(A)=\det(A)\), porque \(\det(2A)=4\det(A)\), que em geral é diferente de \(2\det(A)\).</div>
 </div>
-</div>
-<div class="box ideia step"><span class="k">Coordenadas</span>Fixada uma base \(B\) de <span class="nw">\(V\),</span> com \(n\) vetores, a função que a cada \(u\) associa as <a href="../espacos-lineares/index.html#coordenadas">coordenadas</a> \((u)_B\) é linear de \(V\) em <span class="nw">\(\R^n\).</span> É por isso que as contas em \(P_2\) se podem fazer em <span class="nw">\(\R^3\).</span></div>
+</div><div class="box nota step"><span class="k">Coordenadas</span>Seja \(B\) uma base de \(V\), com \(n\) vetores. A função de \(V\) em \(\R^n\) que a cada \(u\) associa as suas <a href="../espacos-lineares/index.html#coordenadas">coordenadas</a> \((u)_B\) também é uma transformação linear.</div>
 </div>
 </section>
 
-<section class="slide" data-id="treino-linear" data-title="Treino: é uma transformação linear?" data-sec="O que é uma transformação linear" data-w="banco" data-set="lin">
+<section class="slide" data-id="ver-linear" data-title="Interpretação geométrica no plano" data-sec="O que é uma transformação linear" data-w="grelha">
 <div class="wrap">
-  <h2>Treino: é uma transformação linear?</h2>
+  <h2>Interpretação geométrica no plano</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Uma função \(T\colon\R^2\to\R^2\) leva cada ponto do plano para outro ponto. Observe o que acontece à quadrícula: \(T\) é linear? Escolha \(T(x,y)\):<div class="seg" data-out="pre" style="margin:.4em 0 0"></div></div>
+<div class="readout" data-out="ro" style="min-height:7.6em"></div>
+<div class="box prop step"><span class="k">Se \(T\) é linear</span>
+<ul><li>\(T(0,0)=(0,0)\);</li><li>as retas são transformadas em retas (ou reduzidas a um ponto);</li><li>as retas paralelas da quadrícula continuam paralelas e igualmente espaçadas.</li></ul></div>
+</div>
+<div class="panel nosw">
+<svg class="pl" style="--plw:48vh" viewBox="0 0 400 400" aria-label="A quadrícula do plano antes e depois de aplicar T"></svg>
+<div class="ctrl"><button class="btn primary" data-act="play">▶ Aplicar</button><label>antes <input type="range" min="0" max="1000" value="0" data-in="t" aria-label="Do plano inicial ao plano transformado"> depois</label></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-linear" data-title="Exercício aleatório: verificar se T é linear" data-sec="O que é uma transformação linear" data-w="banco" data-set="lin">
+<div class="wrap">
+  <h2>Exercício aleatório: verificar se \(T\) é linear</h2>
   <div class="cols c64">
     <div class="panel">
       <div class="qf" data-out="q" style="min-height:5.5em"></div>
@@ -216,8 +181,7 @@
       <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
     </div>
     <div>
-<div class="box nota"><span class="k">Como fazer</span>
-<ol><li>Calcule <span class="nw">\(T(\mathbf 0)\).</span> Se não for <span class="nw">\(\mathbf 0\),</span> acabou.</li><li>Se for, veja se cada entrada é uma soma de múltiplos das variáveis.</li><li>Se desconfiar, experimente \(T(2u)\) e \(T(-u)\) com números simples.</li></ol></div>
+<div class="box nota"><span class="k">Passos</span><ol><li>Calcular \(T(\mathbf 0)\). Se \(T(\mathbf 0)\neq\mathbf 0\), \(T\) não é linear.</li><li>Se \(T(\mathbf 0)=\mathbf 0\), verificar se cada entrada é uma soma de múltiplos das variáveis.</li><li>Em caso de dúvida, comparar \(T(2u)\) com \(2\,T(u)\) e \(T(-u)\) com \(-T(u)\), com números simples.</li></ol></div>
     </div>
   </div>
 </div>
@@ -231,7 +195,7 @@
     <div>
       <p class="kicker">Tema 5 · Secção 2 de 7</p>
       <h1>Representação matricial</h1>
-      <p class="lead">Basta saber o que acontece aos vetores de uma base. Com esses valores, colocados em colunas, constrói-se a matriz da transformação.</p>
+      <p class="lead">Para conhecer uma transformação linear, basta conhecer as imagens dos vetores de uma base. Com essas imagens, escritas em colunas, constrói-se a matriz da transformação.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
       <div class="sec-track" data-out="sectrack"></div>
     </div>
@@ -239,76 +203,66 @@
 </div>
 </section>
 
-<section class="slide" data-id="basta-base" data-title="Basta saber o que acontece a uma base" data-sec="Representação matricial" data-w="imagens">
+<section class="slide" data-id="basta-base" data-title="As imagens dos vetores de uma base determinam T" data-sec="Representação matricial" data-w="imagens">
 <div class="wrap">
-  <h2>Basta saber o que acontece a uma base</h2>
+  <h2>As imagens dos vetores de uma base determinam \(T\)</h2>
 <div class="cols c46 mid">
 <div>
-<div class="box ideia"><span class="k">Duas imagens chegam</span>Como \((x,y)=x(1,0)+y(0,1)\) e \(T\) é linear,
+<div class="box ideia"><span class="k">A ideia</span>Como \((x,y)=x(1,0)+y(0,1)\) e \(T\) é linear,
 \[T(x,y)=x\,T(1,0)+y\,T(0,1).\]</div>
-<div class="box ex"><span class="k">O nosso exemplo</span><span class="nw">\(T(x,y)=(2x+y,\,-x+y)\):</span> \(T(1,0)=(2,-1)\) e <span class="nw">\(T(0,1)=(1,1)\).</span></div>
+<div class="box ex"><span class="k">Exemplo</span>Se \(T(1,0)=(2,-1)\) e \(T(0,1)=(1,1)\), então \[T(x,y)=x\,(2,-1)+y\,(1,1)=(2x+y,\,-x+y).\]</div>
 <div class="readout" data-out="ro" style="min-height:4.8em"></div>
-<div class="box prop step"><span class="k">Em qualquer espaço</span>Se \(\{v_1,\dots,v_n\}\) é uma base de <span class="nw">\(V\),</span> uma transformação linear \(T\colon V\to W\) fica determinada por <span class="nw">\(T(v_1),\dots,T(v_n)\).</span></div>
+<div class="box prop step"><span class="k">Proposição</span>Se \(\{v_1,\dots,v_n\}\) é uma base de <span class="nw">\(V\),</span> uma transformação linear \(T\colon V\to W\) fica determinada por <span class="nw">\(T(v_1),\dots,T(v_n)\).</span></div>
 </div>
 <div class="panel nosw">
 <div class="doisp"><figure><figcaption>Partida</figcaption><svg class="pl" style="--plw:44vh" viewBox="0 0 400 400" aria-label="Vetor u no plano de partida"></svg></figure><figure><figcaption>Chegada</figcaption><svg class="pl" style="--plw:44vh" viewBox="0 0 400 400" aria-label="Imagem de u no plano de chegada"></svg></figure></div>
-<div class="ctrl"><span class="tiny muted">Arraste a ponta de <span class="nw">\(u\).</span> À direita dão-se os mesmos passos, mas com \(T(1,0)\) e <span class="nw">\(T(0,1)\).</span></span></div>
+<div class="ctrl"><span class="tiny muted">Arraste a ponta de <span class="nw">\(u\).</span> À direita, os coeficientes são os mesmos, mas com os vetores \(T(1,0)\) e \(T(0,1)\).</span></div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-id="imagens-dadas" data-title="Encontrar T a partir de duas imagens" data-sec="Representação matricial">
+<section class="slide" data-id="imagens-dadas" data-title="Exemplo: determinar T a partir de duas imagens" data-sec="Representação matricial">
 <div class="wrap">
-  <h2>Encontrar \(T\) a partir de duas imagens</h2>
-<p>Seja \(T\colon\R^2\to\R^2\) uma transformação linear com \(T(1,1)=(3,0)\) e <span class="nw">\(T(1,-1)=(1,-2)\).</span> Qual é a expressão de <span class="nw">\(T(x,y)\)?</span></p>
-<div class="cols">
-<div class="box ex"><span class="k">1. Coordenadas de \((x,y)\) na base</span>
-<p>\(\{(1,1),(1,-1)\}\) é uma base de <span class="nw">\(\R^2\).</span> Procura-se</p>
-<p>\[(x,y)=\alpha(1,1)+\beta(1,-1).\]</p>
-<p class="step">\(\begin{cases}\alpha+\beta=x\\\alpha-\beta=y\end{cases}\) dá \(\alpha=\dfrac{x+y}2\) e <span class="nw">\(\beta=\dfrac{x-y}2\).</span></p>
+  <h2>Exemplo: determinar \(T\) a partir de duas imagens</h2>
+<div class="box erro"><span class="k">Enunciado</span>Seja \(T\colon\R^2\to\R^2\) uma transformação linear com \(T(1,1)=(3,0)\) e \(T(1,-1)=(1,-2)\). Determine a expressão de \(T(x,y)\).</div><div class="cols">
+<div>
+<div class="box ex"><span class="k">Escrever \((x,y)\) como combinação linear</span><p><b>Passo 1.</b> \(\{\vm{(1,1)},\vm{(1,-1)}\}\) é uma base de \(\R^2\), logo existem \(\pv{c_1},\pv{c_2}\in\R\) tais que\[(x,y)=\pv{c_1}\vm{(1,1)}+\pv{c_2}\vm{(1,-1)}.\]</p><p class="step"><b>Passo 2.</b> Resolvemos o sistema em ordem a \(\pv{c_1}\) e \(\pv{c_2}\):\[\begin{cases}\pv{c_1}+\pv{c_2}=x\\\pv{c_1}-\pv{c_2}=y\end{cases}\iff\begin{cases}\pv{c_1}=\frac{x+y}2\\\pv{c_2}=\frac{x-y}2\end{cases}\]</p></div>
 </div>
-<div class="box ex step"><span class="k">2. Aplicar \(T\)</span>
-<p>\[\begin{aligned}T(x,y)&=\alpha\,T(1,1)+\beta\,T(1,-1)\\&=\tfrac{x+y}2(3,0)+\tfrac{x-y}2(1,-2)\\&=\left(\tfrac{3x+3y+x-y}2,\ -(x-y)\right)\\&=(2x+y,\ -x+y)\end{aligned}\]</p>
+<div>
+<div class="box ex step"><span class="k">Aplicar \(T\)</span><p><b>Passo 3.</b> Como \(T\) é linear,\[\begin{aligned}T(x,y)&=\pv{c_1}\,T\vm{(1,1)}+\pv{c_2}\,T\vm{(1,-1)}\\&=\tfrac{x+y}2(3,0)+\tfrac{x-y}2(1,-2)\\&=\left(\tfrac{3x+3y+x-y}2,\ -(x-y)\right)\\&=(2x+y,\ -x+y).\end{aligned}\]</p><p class="step"><b>Passo 4.</b> Verificação: \(T(1,1)=(3,0)\) e \(T(1,-1)=(1,-2)\).</p></div>
 </div>
-</div>
-<div class="cols">
-<div class="box nota step"><span class="k">Confirmar</span>\(T(1,1)=(2+1,\,-1+1)=(3,0)\) e <span class="nw">\(T(1,-1)=(2-1,\,-1-1)=(1,-2)\).</span> Certo.</div>
-<div class="box erro step"><span class="k">E se os vetores dados não formarem uma base?</span>Com \(T(1,1)\) e \(T(2,2)\) não se sabe <span class="nw">\(T(1,0)\):</span> há muitas transformações possíveis. E se fosse \(T(1,1)=(3,0)\) e <span class="nw">\(T(2,2)=(5,1)\),</span> não havia nenhuma.</div>
-</div>
+</div><div class="box nota step"><span class="k">Os vetores têm de formar uma base</span>Se só conhecermos \(T(1,1)\) e \(T(2,2)\), não conseguimos determinar \(T(1,0)\): os vetores \((1,1)\) e \((2,2)\) não geram \(\R^2\).</div>
 </div>
 </section>
 
-<section class="slide" data-id="matriz-canonica" data-title="A matriz de uma transformação linear" data-sec="Representação matricial">
+<section class="slide" data-id="matriz-canonica" data-title="Representação matricial nas bases canónicas" data-sec="Representação matricial">
 <div class="wrap">
-  <h2>A matriz de uma transformação linear</h2>
+  <h2>Representação matricial nas bases canónicas</h2>
 <div class="cols">
 <div>
 <div class="box teo"><span class="k">Teorema</span>Toda a transformação linear \(T\colon\R^{\mm}\to\R^{\nn}\) é da forma <span class="nw">\(T(X)=AX\),</span> em que \(A\) é a matriz \(\nn\times\mm\) cujas <b class="cm">colunas</b> são as imagens dos vetores da base canónica:
 \[A=\begin{bmatrix}\vdots&&\vdots\\\az{T(e_1)}&\cdots&\az{T(e_m)}\\\vdots&&\vdots\end{bmatrix}.\]</div>
 </div>
 <div>
-<div class="box ideia step"><span class="k">Porquê</span><span class="nw">\(T(x_1,\dots,x_m)=x_1T(e_1)+\cdots+x_mT(e_m)\),</span> e <a href="../espacos-lineares/index.html#linhas-colunas">combinar as colunas</a> de \(A\) com os coeficientes \(x_1,\dots,x_m\) é calcular <span class="nw">\(AX\).</span></div>
-<div class="box nota step"><span class="k">O nome</span>\(A\) é a <b>representação matricial</b> de \(T\) em relação às bases canónicas.</div>
+<div class="box ideia step"><span class="k">Justificação</span><ul><li class="step">\(X=(x_1,\dots,x_m)=x_1e_1+\cdots+x_me_m\)</li><li class="step">Como \(T\) é linear, \(T(X)=x_1\az{T(e_1)}+\cdots+x_m\az{T(e_m)}\).</li><li class="step">Esta é a <a href="../espacos-lineares/index.html#linhas-colunas">combinação linear das colunas</a> de \(A\) com os coeficientes de \(X\), ou seja, \(AX\).</li></ul></div>
+<div class="box nota step"><span class="k">Representação matricial</span>\(A\) é a <b>representação matricial</b> de \(T\) em relação às bases canónicas.</div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-id="matriz-canonica-exemplos" data-title="A matriz de uma transformação: exemplos" data-sec="Representação matricial">
+<section class="slide" data-id="matriz-canonica-exemplos" data-title="Exemplo: determinar a representação matricial" data-sec="Representação matricial">
 <div class="wrap">
-  <h2>A matriz de uma transformação: exemplos</h2>
-<div class="cols">
+  <h2>Exemplo: determinar a representação matricial</h2>
+<div class="box erro"><span class="k">Enunciado</span>Determine a representação matricial de \(T\) em relação às bases canónicas.<div class="alineas"><span>a) \(T(x,y)=(2x+y,\,-x+y)\)</span><span>b) \(T(x,y,z)=(-2y+z,\ 5x-z,\ -x+4y+3z,\ x+y)\)</span></div></div><div class="cols">
 <div>
-<div class="box ex"><span class="k">O nosso exemplo</span><span class="nw">\(T(x,y)=(2x+y,\,-x+y)\),</span> com \(\az{T(1,0)=(2,-1)}\) e <span class="nw">\(\az{T(0,1)=(1,1)}\):</span>
-\[A=\begin{bmatrix}2&1\\-1&1\end{bmatrix}\qquad\begin{bmatrix}2&1\\-1&1\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}2x+y\\-x+y\end{bmatrix}\]</div>
+<div class="box ex"><span class="k">a) \(T\colon\R^2\to\R^2\)</span><p><b>Passo 1.</b> Imagens da base canónica:\[\az{T(1,0)=(2,-1)}\qquad\az{T(0,1)=(1,1)}\]</p><p class="step"><b>Passo 2.</b> Escrevemos as imagens em colunas:\[A=\begin{bmatrix}\az2&\az1\\\az{-1}&\az1\end{bmatrix}\]</p><p class="step"><b>Passo 3.</b> Verificação: \(\begin{bmatrix}2&1\\-1&1\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}2x+y\\-x+y\end{bmatrix}\).</p></div>
 </div>
 <div>
-<div class="box ex step"><span class="k">De \(\R^3\) em \(\R^4\)</span>\(T(x,y,z)=(-2y+z,\ 5x-z,\ -x+4y+3z,\ x+y)\)
-\[A=\begin{bmatrix}0&-2&1\\5&0&-1\\-1&4&3\\1&1&0\end{bmatrix}\quad\text{é }4\times3.\]</div>
+<div class="box ex step"><span class="k">b) \(T\colon\R^3\to\R^4\)</span><p class="step"><b>Passo 1.</b> Imagens da base canónica:\[\begin{aligned}\az{T(1,0,0)}&\az{{}=(0,5,-1,1)}\\\az{T(0,1,0)}&\az{{}=(-2,0,4,1)}\\\az{T(0,0,1)}&\az{{}=(1,-1,3,0)}\end{aligned}\]</p><p class="step"><b>Passo 2.</b> Escrevemos as imagens em colunas:\[A=\begin{bmatrix}\az0&\az{-2}&\az1\\\az5&\az0&\az{-1}\\\az{-1}&\az4&\az3\\\az1&\az1&\az0\end{bmatrix}\quad\text{de dimensão }4\times3.\]</p></div>
 </div>
-</div>
-<div class="box ideia step"><span class="k">A maneira rápida</span>Cada <b class="cn">linha</b> de \(A\) tem os coeficientes de uma entrada de <span class="nw">\(T(x,y,z)\).</span> Se faltar uma variável, o coeficiente é <span class="nw">\(0\).</span></div>
+</div><div class="box ideia step"><span class="k">Leitura direta</span>Cada <b class="cn">linha</b> de \(A\) tem os coeficientes de \(x\), \(y\) e \(z\) de uma entrada de \(T(x,y,z)\). Se faltar uma variável, o coeficiente é \(0\).</div>
 </div>
 </section>
 
@@ -317,13 +271,11 @@
   <h2>Transformações geométricas do plano</h2>
 <div class="cols c46 mid">
 <div>
-<div class="box ideia"><span class="k">Receita</span>
-<ol><li>Desenhar \((1,0)\) e <span class="nw">\((0,1)\).</span></li><li>Ver para onde vai cada um.</li><li>Pôr as duas imagens nas <b class="cm">colunas</b>.</li></ol></div>
-<div class="readout" data-out="ro" style="min-height:11.5em"></div>
-<div class="box nota step"><span class="k">O determinante</span>As áreas ficam multiplicadas por <a href="../determinantes/index.html#area">\(|\det(A)|\)</a>. Na projeção <span class="nw">\(\det(A)=0\):</span> a casa fica espalmada numa reta.</div>
+<div class="box erro"><span class="k">Enunciado</span>Determine a matriz, em relação à base canónica, da transformação do plano escolhida:<div class="seg" data-out="pre" style="margin:.4em 0 0"></div></div><div class="box ideia"><span class="k">Passos</span><ol><li>Determinar, no gráfico, as imagens de \((1,0)\) e de \((0,1)\).</li><li>Escrever as duas imagens nas <b class="cm">colunas</b> da matriz.</li></ol></div>
+<div class="readout" data-out="ro" style="min-height:9.5em"></div>
+<div class="box nota step"><span class="k">O determinante</span>As áreas ficam multiplicadas por <a href="../determinantes/index.html#area">\(|\det(A)|\)</a>. Na projeção <span class="nw">\(\det(A)=0\):</span> a imagem da figura fica numa reta e tem área zero.</div>
 </div>
 <div class="panel nosw">
-<div class="seg" data-out="pre"></div>
 <svg class="pl" style="--plw:46vh" viewBox="0 0 400 400" aria-label="Uma casa desenhada no plano, antes e depois da transformação"></svg>
 <div class="ctrl"><button class="btn primary" data-act="play">▶ Aplicar</button><span class="lgd"><span><i style="background:var(--accent)"></i>imagem de \((1,0)\)</span><span><i style="background:var(--teal)"></i>imagem de \((0,1)\)</span></span></div>
 </div>
@@ -331,16 +283,16 @@
 </div>
 </section>
 
-<section class="slide" data-id="rotacao" data-title="A matriz de uma rotação" data-sec="Representação matricial" data-w="rot">
+<section class="slide" data-id="rotacao" data-title="Matriz de uma rotação" data-sec="Representação matricial" data-w="rot">
 <div class="wrap">
-  <h2>A matriz de uma rotação</h2>
+  <h2>Matriz de uma rotação</h2>
 <div class="cols c46 mid">
 <div>
-<div class="box ex"><span class="k">Rodar um ângulo \(\theta\)</span>Em torno da origem, no sentido contrário ao dos ponteiros do relógio:
-<ul><li>\((1,0)\) vai para <span class="nw">\((\cos\theta,\ \text{sen}\,\theta)\);</span></li><li>\((0,1)\) vai para <span class="nw">\((-\text{sen}\,\theta,\ \cos\theta)\).</span></li></ul>
+<div class="box ex"><span class="k">Rotação de ângulo \(\theta\)</span>Numa rotação em torno da origem, no sentido contrário ao dos ponteiros do relógio:
+<ul><li>\(T(1,0)=(\cos\theta,\ \text{sen}\,\theta)\);</li><li>\(T(0,1)=(-\text{sen}\,\theta,\ \cos\theta)\).</li></ul>
 \[R_\theta=\begin{bmatrix}\cos\theta&-\text{sen}\,\theta\\\text{sen}\,\theta&\cos\theta\end{bmatrix}\]</div>
 <div class="readout" data-out="ro" style="min-height:7.4em"></div>
-<div class="box nota step"><span class="k">Não muda comprimentos nem áreas</span><span class="nw">\(\det(R_\theta)=\cos^2\theta+\text{sen}^2\,\theta=1\),</span> seja qual for o ângulo.</div>
+<div class="box nota step"><span class="k">Os comprimentos e as áreas não mudam</span><span class="nw">\(\det(R_\theta)=\cos^2\theta+\text{sen}^2\,\theta=1\)</span>, para qualquer ângulo \(\theta\).</div>
 </div>
 <div class="panel nosw">
 <svg class="pl" style="--plw:50vh" viewBox="0 0 400 400" aria-label="Os vetores da base canónica rodados de um ângulo teta"></svg>
@@ -357,7 +309,7 @@
     <div class="panel sticky">
       <div class="seg" data-out="tseg"></div>
       <div class="enun" data-out="enun"></div>
-<p class="tiny muted">Nas geométricas, faça primeiro o desenho dos dois vetores da base canónica.</p>
+<p class="tiny muted">Nas transformações geométricas, comece por desenhar os vetores \((1,0)\) e \((0,1)\).</p>
     </div>
     <div>
       <div class="xsteps" data-out="steps"></div>
@@ -367,9 +319,9 @@
 </div>
 </section>
 
-<section class="slide" data-id="outras-bases" data-title="Representação matricial em outras bases" data-sec="Representação matricial">
+<section class="slide" data-id="outras-bases" data-title="Representação matricial em bases quaisquer" data-sec="Representação matricial">
 <div class="wrap">
-  <h2>Representação matricial em outras bases</h2>
+  <h2>Representação matricial em bases quaisquer</h2>
 <div class="cols">
 <div>
 <div class="box def"><span class="k">Definição</span>Sejam \(B=\{\vd{v_1},\dots,\vd{v_n}\}\) uma base de <span class="nw">\(V\),</span> \(C\) uma base de <span class="nw">\(W\),</span> com \(m\) vetores, e \(T\colon V\to W\) linear. A <b>representação matricial</b> de \(T\) em relação a \(B\) e \(C\) é a matriz \(m\times n\) cujas <b class="cm">colunas</b> são as coordenadas, <b class="kw">na base \(C\)</b>, das imagens dos vetores de <span class="nw">\(B\):</span>
@@ -384,59 +336,46 @@
 </div>
 </section>
 
-<section class="slide" data-id="outras-bases-receita" data-title="Como se calcula a matriz noutras bases" data-sec="Representação matricial">
+<section class="slide" data-id="outras-bases-receita" data-title="Passos para determinar a representação matricial" data-sec="Representação matricial">
 <div class="wrap">
-  <h2>Como se calcula a matriz noutras bases</h2>
+  <h2>Passos para determinar a representação matricial</h2>
 <div class="cols">
 <div>
-<div class="box ex"><span class="k">Receita</span>
-<ol><li>Calcular <span class="nw">\(T(v_1),\dots,T(v_n)\).</span></li><li>Escrever cada um como combinação linear dos vetores de <span class="nw">\(C\).</span></li><li>Pôr os coeficientes em colunas, pela ordem.</li></ol></div>
+<div class="box prop"><span class="k">Como se determina \(T_{CB}\)</span>
+<ol><li>Calcular <span class="nw">\(T(v_1),\dots,T(v_n)\).</span></li><li>Escrever cada um como combinação linear dos vetores de <span class="nw">\(C\).</span></li><li>Escrever os coeficientes nas colunas da matriz, pela mesma ordem.</li></ol></div>
 </div>
 <div>
 <div class="box nota step"><span class="k">Casos particulares</span>
-<ul><li>Com as bases canónicas de \(\R^m\) e \(\R^n\) obtém-se a matriz \(A\) do costume.</li><li>Se \(V=W\) e <span class="nw">\(C=B\),</span> escreve-se <span class="nw">\(T_{BB}\).</span></li><li>Se \(T\) é a identidade, \(T_{CB}\) é a matriz mudança de base <span class="nw">\(P_{CB}\).</span></li></ul></div>
+<ul><li>Com as bases canónicas de \(\R^m\) e \(\R^n\) obtém-se a matriz \(A\) dos diapositivos anteriores.</li><li>Se \(V=W\) e <span class="nw">\(C=B\),</span> escreve-se <span class="nw">\(T_{BB}\).</span></li><li>Se \(T\) é a identidade, \(T_{CB}\) é a matriz mudança de base <span class="nw">\(P_{CB}\).</span></li></ul></div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-id="exemplo-polinomios" data-title="Exemplo com polinómios" data-sec="Representação matricial">
+<section class="slide" data-id="exemplo-polinomios" data-title="Exemplo: representação matricial com polinómios" data-sec="Representação matricial">
 <div class="wrap">
-  <h2>Exemplo com polinómios</h2>
-<p>Seja \(T\colon P_1\to P_2\) dada por <span class="nw">\(T(p)=(x+2)\,p(x)\).</span> Qual é a matriz de \(T\) em relação às bases canónicas \(B=\{\vd{1},\vd{x}\}\) e <span class="nw">\(C=\{\rx{1},\rx{x},\rx{x^2}\}\)?</span></p>
-<div class="cols">
-<div class="box ex"><span class="k">Construir a matriz</span>
-<p><span class="nw">\(T(\vd{1})=x+2=2\cdot\rx1+1\cdot\rx x+0\cdot\rx{x^2}\),</span> com coordenadas <span class="nw">\((2,1,0)\).</span></p>
-<p class="step"><span class="nw">\(T(\vd{x})=x^2+2x=0\cdot\rx1+2\cdot\rx x+1\cdot\rx{x^2}\),</span> com coordenadas <span class="nw">\((0,2,1)\).</span></p>
-<p class="alto step">\[T_{CB}=\begin{bmatrix}2&0\\1&2\\0&1\end{bmatrix}\]</p>
+  <h2>Exemplo: representação matricial com polinómios</h2>
+<div class="box erro"><span class="k">Enunciado</span>Seja \(T\colon P_1\to P_2\) dada por \(T(p)=(x+2)\,p(x)\).<div class="alineas"><span>a) Determine a matriz de \(T\) em relação às bases canónicas \(B=\{\vd{1},\vd{x}\}\) e \(C=\{\rx{1},\rx{x},\rx{x^2}\}\).</span><span>b) Use a matriz para calcular \(T(3-x)\).</span></div></div><div class="cols">
+<div>
+<div class="box ex"><span class="k">a) Determinar a matriz</span><p><b>Passo 1.</b> Imagens dos vetores de \(B\):\[T(\vd{1})=x+2\qquad T(\vd{x})=x^2+2x\]</p><p class="step"><b>Passo 2.</b> Coordenadas na base \(C\):\[\begin{aligned}x+2&=2\cdot\rx1+1\cdot\rx x+0\cdot\rx{x^2}\\x^2+2x&=0\cdot\rx1+2\cdot\rx x+1\cdot\rx{x^2}\end{aligned}\]</p><p class="step"><b>Passo 3.</b> Coordenadas em colunas:\[T_{\rx C\vd B}=\begin{bmatrix}2&0\\1&2\\0&1\end{bmatrix}\]</p></div>
 </div>
 <div>
-<div class="box ex step"><span class="k">Usar a matriz</span>Para <span class="nw">\(p(x)=3-x\),</span> \((p)_B=(3,-1)\) e
-\[(T(p))_C=\begin{bmatrix}2&0\\1&2\\0&1\end{bmatrix}\begin{bmatrix}3\\-1\end{bmatrix}=\begin{bmatrix}6\\1\\-1\end{bmatrix},\]
-ou seja, <span class="nw">\(T(p)=6+x-x^2\).</span></div>
-<div class="box nota step"><span class="k">Confirmar</span><span class="nw">\((x+2)(3-x)=3x-x^2+6-2x=6+x-x^2\).</span> Certo.</div>
+<div class="box ex step"><span class="k">b) Usar a matriz</span><p class="step"><b>Passo 1.</b> As coordenadas de \(p(x)=3-x\) na base \(B\) são \((p)_B=(3,-1)\).</p><p class="step"><b>Passo 2.</b> Multiplicamos a matriz pelas coordenadas:\[(T(p))_C=\begin{bmatrix}2&0\\1&2\\0&1\end{bmatrix}\begin{bmatrix}3\\-1\end{bmatrix}=\begin{bmatrix}6\\1\\-1\end{bmatrix}\]</p><p class="step"><b>Passo 3.</b> Logo, \(T(3-x)=6+x-x^2\).</p></div><div class="box nota step"><span class="k">Verificação</span>\((x+2)(3-x)=3x-x^2+6-2x=6+x-x^2\).</div>
 </div>
 </div>
-<div class="box ideia step"><span class="k">Para que serve</span>Um problema com polinómios (ou com matrizes) passa a ser um problema com uma matriz de números, que já sabemos resolver.</div>
 </div>
 </section>
 
-<section class="slide" data-id="exame-representacao" data-title="Exercício de exame: representação noutra base" data-sec="Representação matricial">
+<section class="slide" data-id="exemplo-bases" data-title="Exemplo: representação matricial noutra base" data-sec="Representação matricial">
 <div class="wrap">
-  <h2>Exercício de exame: representação noutra base</h2>
-<div class="box erro"><span class="k">2.º Exame ALG 2024/25</span>Considere a transformação linear \(T\colon\R^2\to\R^2\) dada por <span class="nw">\(T(x,y)=(-2x+y,\,x)\).</span> Qual é a representação matricial de \(T\) em relação à base \(B=\{(1,1),(-1,1)\}\) no espaço de partida e no espaço de chegada?</div>
-<div class="cols">
-<div class="box ex step"><span class="k">1. Imagens dos vetores de \(B\)</span>
-<p>\(T(1,1)=(-2+1,\,1)=(-1,1)\)</p>
-<p>\(T(-1,1)=(2+1,\,-1)=(3,-1)\)</p></div>
-<div class="box ex step"><span class="k">2. Coordenadas na base \(B\)</span>
-<p><span class="nw">\((-1,1)=0(1,1)+1(-1,1)\):</span> 1.ª coluna <span class="nw">\((0,1)\).</span></p>
-<p>\((3,-1)=\alpha(1,1)+\beta(-1,1)\) é \(\begin{cases}\alpha-\beta=3\\\alpha+\beta=-1\end{cases}\)</p>
-<p>\(\alpha=1\) e <span class="nw">\(\beta=-2\):</span> 2.ª coluna <span class="nw">\((1,-2)\).</span></p></div>
+  <h2>Exemplo: representação matricial noutra base</h2>
+<div class="box erro"><span class="k">Enunciado</span>Seja \(T\colon\R^2\to\R^2\) dada por \(T(x,y)=(-2x+y,\,x)\). Determine a representação matricial de \(T\) em relação à base \(B=\{\vd{(1,1)},\vd{(-1,1)}\}\), no espaço de partida e no espaço de chegada.</div><div class="cols">
+<div>
+<div class="box ex"><span class="k">Imagens dos vetores de \(B\)</span><p><b>Passo 1.</b> Calculamos \(T\) nos dois vetores:\[\begin{aligned}T\vd{(1,1)}&=(-2+1,\,1)=(-1,1)\\T\vd{(-1,1)}&=(2+1,\,-1)=(3,-1)\end{aligned}\]</p></div><div class="box ex step"><span class="k">Coordenadas na base \(B\)</span><p class="step"><b>Passo 2.</b> \((-1,1)=\pv0\,\vd{(1,1)}+\pv1\,\vd{(-1,1)}\), logo as coordenadas são \((0,1)\).</p><p class="step">\((3,-1)=\pv{c_1}\vd{(1,1)}+\pv{c_2}\vd{(-1,1)}\) corresponde ao sistema\[\begin{cases}\pv{c_1}-\pv{c_2}=3\\\pv{c_1}+\pv{c_2}=-1\end{cases}\iff\begin{cases}\pv{c_1}=1\\\pv{c_2}=-2\end{cases}\]e as coordenadas são \((1,-2)\).</p></div>
 </div>
-<div class="cols">
-<div class="box ex step"><span class="k">Resposta</span>\[T_{BB}=\begin{bmatrix}0&1\\1&-2\end{bmatrix}\]</div>
-<div class="box erro step"><span class="k">O engano mais comum</span>Pôr nas colunas \((-1,1)\) e <span class="nw">\((3,-1)\).</span> Essas são as imagens na base <b>canónica</b>: falta passar para coordenadas em <span class="nw">\(B\).</span></div>
+<div>
+<div class="box ex step"><span class="k">Representação matricial</span><p><b>Passo 3.</b> Coordenadas em colunas:\[T_{BB}=\begin{bmatrix}0&1\\1&-2\end{bmatrix}\]</p></div><div class="box erro step"><span class="k">Erro frequente</span>Escrever nas colunas os vetores \((-1,1)\) e \((3,-1)\). Estes vetores são as imagens, mas ainda falta determinar as suas coordenadas na base \(B\).</div>
+</div>
 </div>
 </div>
 </section>
@@ -448,7 +387,7 @@ ou seja, <span class="nw">\(T(p)=6+x-x^2\).</span></div>
     <div class="panel sticky">
       <div class="seg" data-out="tseg"></div>
       <div class="enun" data-out="enun"></div>
-<p class="tiny muted">Calcule primeiro as imagens dos vetores de <span class="nw">\(B\).</span></p>
+<p class="tiny muted">Comece por calcular as imagens dos vetores de \(B\).</p>
     </div>
     <div>
       <div class="xsteps" data-out="steps"></div>
@@ -458,9 +397,9 @@ ou seja, <span class="nw">\(T(p)=6+x-x^2\).</span></div>
 </div>
 </section>
 
-<section class="slide" data-id="perguntas-repr" data-title="Perguntas rápidas: definição e matriz" data-sec="Representação matricial" data-w="mcq" data-set="repr">
+<section class="slide" data-id="perguntas-repr" data-title="Perguntas rápidas: definição e representação matricial" data-sec="Representação matricial" data-w="mcq" data-set="repr">
 <div class="wrap">
-  <h2>Perguntas rápidas: definição e matriz</h2>
+  <h2>Perguntas rápidas: definição e representação matricial</h2>
   <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
     <div class="qnum" data-out="n"></div>
     <div class="enun" data-out="q" style="min-height:3em"></div>
@@ -479,7 +418,7 @@ ou seja, <span class="nw">\(T(p)=6+x-x^2\).</span></div>
     <div>
       <p class="kicker">Tema 5 · Secção 3 de 7</p>
       <h1>Operações e composição</h1>
-      <p class="lead">As transformações lineares também se somam e se multiplicam por números. E aplicar uma a seguir à outra é multiplicar as matrizes.</p>
+      <p class="lead">As transformações lineares podem somar-se, multiplicar-se por escalares e compor-se. A cada operação corresponde uma operação com matrizes.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
       <div class="sec-track" data-out="sectrack"></div>
     </div>
@@ -487,33 +426,30 @@ ou seja, <span class="nw">\(T(p)=6+x-x^2\).</span></div>
 </div>
 </section>
 
-<section class="slide" data-id="soma-escalar" data-title="Somar e multiplicar por números" data-sec="Operações e composição">
+<section class="slide" data-id="soma-escalar" data-title="Soma e multiplicação por escalares" data-sec="Operações e composição">
 <div class="wrap">
-  <h2>Somar e multiplicar por números</h2>
+  <h2>Soma e multiplicação por escalares</h2>
 <div class="cols">
 <div>
 <div class="box def"><span class="k">Definição</span>Sejam \(T,S\colon V\to W\) transformações lineares e <span class="nw">\(\alpha\in\R\).</span> Para cada <span class="nw">\(v\in V\),</span>
 \[(T+S)(v)=T(v)+S(v)\qquad(\alpha T)(v)=\alpha\,T(v).\]</div>
 <div class="box prop step"><span class="k">Proposição</span>\(T+S\) e \(\alpha T\) são lineares e, em relação às mesmas bases,
 \[(T+S)_{CB}=T_{CB}+S_{CB}\qquad(\alpha T)_{CB}=\alpha\,T_{CB}.\]</div>
-<div class="box nota step"><span class="k">Mais um espaço linear</span>O conjunto das transformações lineares de \(V\) em \(W\) é ele próprio um espaço linear, tal como o das matrizes <span class="nw">\(m\times n\).</span></div>
+<div class="box nota step"><span class="k">Observação</span>Só se podem somar transformações com o mesmo espaço de partida e o mesmo espaço de chegada. O conjunto das transformações lineares de \(V\) em \(W\) é também um espaço linear.</div>
 </div>
 <div>
-<div class="box ex step"><span class="k">Exemplo</span>\(T(x,y)=(-x+2y,\,4y,\,2x+y)\) e <span class="nw">\(S(x,y)=(3y,\,0,\,5x-y)\).</span> Qual é a matriz de <span class="nw">\(3T-2S\)?</span>
-\[3\begin{bmatrix}-1&2\\0&4\\2&1\end{bmatrix}-2\begin{bmatrix}0&3\\0&0\\5&-1\end{bmatrix}=\begin{bmatrix}-3&0\\0&12\\-4&5\end{bmatrix}\]</div>
-<div class="box ex step"><span class="k">E a expressão</span>\((3T-2S)(x,y)=(-3x,\ 12y,\ -4x+5y)\)</div>
-<div class="box ideia step"><span class="k">São as contas de sempre</span>Somam-se matrizes da mesma dimensão, <a href="../matrizes/index.html#soma">entrada a entrada</a>. Só é possível somar \(T\) e \(S\) se partirem do mesmo espaço e chegarem ao mesmo espaço.</div>
+<div class="box erro"><span class="k">Enunciado</span>Sejam \(T(x,y)=(-x+2y,\,4y,\,2x+y)\) e \(S(x,y)=(3y,\,0,\,5x-y)\). Determine a matriz de \(3T-2S\) em relação às bases canónicas e a expressão de \((3T-2S)(x,y)\).</div><div class="box ex step"><span class="k">Resolução</span><p class="step"><b>Passo 1.</b> Matrizes de \(T\) e de \(S\):\[T:\ \begin{bmatrix}-1&2\\0&4\\2&1\end{bmatrix}\qquad S:\ \begin{bmatrix}0&3\\0&0\\5&-1\end{bmatrix}\]</p><p class="step"><b>Passo 2.</b> A mesma operação com as matrizes:\[3\begin{bmatrix}-1&2\\0&4\\2&1\end{bmatrix}-2\begin{bmatrix}0&3\\0&0\\5&-1\end{bmatrix}=\begin{bmatrix}-3&0\\0&12\\-4&5\end{bmatrix}\]</p><p class="step"><b>Passo 3.</b> \((3T-2S)(x,y)=(-3x,\ 12y,\ -4x+5y)\)</p></div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-id="composicao" data-title="Aplicar uma a seguir à outra" data-sec="Operações e composição">
+<section class="slide" data-id="composicao" data-title="Composição de transformações lineares" data-sec="Operações e composição">
 <div class="wrap">
-  <h2>Aplicar uma a seguir à outra</h2>
+  <h2>Composição de transformações lineares</h2>
 <div class="cols">
 <div>
-<div class="box def"><span class="k">Composição</span>Sejam \(T\colon V\to U\) e \(S\colon U\to W\) transformações lineares. A <b>composição</b> \(S\circ T\colon V\to W\) é
+<div class="box def"><span class="k">Definição</span>Sejam \(T\colon V\to U\) e \(S\colon U\to W\) transformações lineares. A <b>composição</b> \(S\circ T\colon V\to W\) é
 \[(S\circ T)(v)=S\big(T(v)\big).\]
 \[V\xrightarrow{\ \ T\ \ }U\xrightarrow{\ \ S\ \ }W\]</div>
 <div class="box teo step"><span class="k">Teorema</span>\(S\circ T\) é linear e, se <span class="nw">\(B\),</span> \(C\) e \(D\) são bases de <span class="nw">\(V\),</span> \(U\) e <span class="nw">\(W\),</span>
@@ -521,47 +457,40 @@ ou seja, <span class="nw">\(T(p)=6+x-x^2\).</span></div>
 A matriz da composição é o <b>produto das matrizes</b>.</div>
 </div>
 <div>
-<div class="box ideia step"><span class="k">Porquê</span>Com \(T(X)=AX\) e <span class="nw">\(S(Y)=BY\),</span>
-\[S(T(X))=B(AX)=(BA)X.\]
-É por isto que o <a href="../matrizes/index.html#produto-def">produto de matrizes</a> se define linha por coluna: para corresponder à composição.</div>
-<div class="box erro step"><span class="k">A ordem</span>Em \(S\circ T\) aplica-se <b>primeiro</b> <span class="nw">\(T\),</span> que está à direita, junto do vetor. A matriz de \(T\) também fica à direita.</div>
-<div class="box nota step"><span class="k">Quando existe</span>\(S\circ T\) só existe se \(S\) partir do espaço onde \(T\) chega. É a mesma regra das dimensões do produto: os números do meio têm de ser iguais.</div>
+<div class="box ideia step"><span class="k">Justificação</span>Com \(T(X)=AX\) e \(S(Y)=BY\),
+\[(S\circ T)(X)=S(T(X))=B(AX)=(BA)X.\]
+A matriz de \(S\circ T\) é o <a href="../matrizes/index.html#produto-def">produto</a> \(BA\).</div>
+<div class="box erro step"><span class="k">A ordem das matrizes</span>Em \(S\circ T\) aplica-se <b>primeiro</b> \(T\) e <b>depois</b> \(S\). No produto, a matriz de \(T\) fica à <b>direita</b>.</div>
+<div class="box nota step"><span class="k">Quando existe</span>\(S\circ T\) só está definida se o espaço de chegada de \(T\) for o espaço de partida de \(S\). Corresponde à condição sobre as dimensões no produto de matrizes.</div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-id="composicao-exemplo" data-title="Calcular uma composição" data-sec="Operações e composição">
+<section class="slide" data-id="composicao-exemplo" data-title="Exemplo: composição de transformações lineares" data-sec="Operações e composição">
 <div class="wrap">
-  <h2>Calcular uma composição</h2>
-<p>\(T(x,y,z)=(2x-z,\ x+y+z)\) e <span class="nw">\(S(x,y)=(x-y,\ 2y,\ -x+3y,\ -3x)\).</span> Qual é a matriz de \(S\circ T\) em relação às bases canónicas?</p>
-<div class="cols">
-<div class="box ex"><span class="k">1. As dimensões</span>
-<p>\[\R^3\xrightarrow{\ T\ }\R^2\xrightarrow{\ S\ }\R^4\]</p>
-<p>A matriz de \(T\) é \(2\times3\) e a de \(S\) é <span class="nw">\(4\times2\).</span> O produto \((4\times2)(2\times3)\) existe e é <span class="nw">\(4\times3\).</span></p>
-<p class="step">\(T\circ S\) não existe: \(S\) chega a \(\R^4\) e \(T\) parte de <span class="nw">\(\R^3\).</span></p></div>
-<div class="box ex step"><span class="k">2. O produto</span>
-\[\begin{bmatrix}1&-1\\0&2\\-1&3\\-3&0\end{bmatrix}\begin{bmatrix}2&0&-1\\1&1&1\end{bmatrix}=\begin{bmatrix}1&-1&-2\\2&2&2\\1&3&4\\-6&0&3\end{bmatrix}\]</div>
+  <h2>Exemplo: composição de transformações lineares</h2>
+<div class="box erro"><span class="k">Enunciado</span>Sejam \(T(x,y,z)=(2x-z,\ x+y+z)\) e \(S(x,y)=(x-y,\ 2y,\ -x+3y,\ -3x)\). Determine a matriz de \(S\circ T\) em relação às bases canónicas e a expressão de \((S\circ T)(x,y,z)\).</div><div class="cols">
+<div>
+<div class="box ex"><span class="k">Dimensões e matrizes</span><p><b>Passo 1.</b> Verificamos as dimensões:\[\R^3\xrightarrow{\ T\ }\R^2\xrightarrow{\ S\ }\R^4\]\(S\circ T\) está definida e a sua matriz é \(4\times3\).</p><p class="step"><b>Passo 2.</b> Matrizes de \(T\) e de \(S\):\[T:\ \begin{bmatrix}2&0&-1\\1&1&1\end{bmatrix}\qquad S:\ \begin{bmatrix}1&-1\\0&2\\-1&3\\-3&0\end{bmatrix}\]</p></div><div class="box nota step"><span class="k">A composição \(T\circ S\) não existe</span>\(S\) chega a \(\R^4\) e \(T\) parte de \(\R^3\).</div>
 </div>
-<div class="cols">
-<div class="box ex step"><span class="k">3. A expressão</span>\[\begin{aligned}(S\circ T)(x,y,z)=\big(&x-y-2z,\ 2x+2y+2z,\\&x+3y+4z,\ -6x+3z\big)\end{aligned}\]</div>
-<div class="box nota step"><span class="k">Confirmar com um vetor</span>\(T(1,0,0)=(2,1)\) e <span class="nw">\(S(2,1)=(1,2,1,-6)\):</span> é a 1.ª coluna da matriz.</div>
+<div>
+<div class="box ex step"><span class="k">Produto das matrizes</span><p class="step"><b>Passo 3.</b> \(T\) é aplicada primeiro, por isso fica à direita:\[\begin{bmatrix}1&-1\\0&2\\-1&3\\-3&0\end{bmatrix}\begin{bmatrix}2&0&-1\\1&1&1\end{bmatrix}=\begin{bmatrix}1&-1&-2\\2&2&2\\1&3&4\\-6&0&3\end{bmatrix}\]</p><p class="step"><b>Passo 4.</b> As linhas da matriz dão a expressão:\[\begin{aligned}(S\circ T)(x,y,z)=\big(&x-y-2z,\ 2x+2y+2z,\\&x+3y+4z,\ -6x+3z\big)\end{aligned}\]</p></div><div class="box nota step"><span class="k">Verificação</span>\(T(1,0,0)=(2,1)\) e \(S(2,1)=(1,2,1,-6)\), que é a 1.ª coluna da matriz.</div>
+</div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-id="composicao-ver" data-title="Trocar a ordem muda o resultado" data-sec="Operações e composição" data-w="compor">
+<section class="slide" data-id="composicao-ver" data-title="A composição não é comutativa" data-sec="Operações e composição" data-w="compor">
 <div class="wrap">
-  <h2>Trocar a ordem muda o resultado</h2>
+  <h2>A composição não é comutativa</h2>
 <div class="cols c46 mid">
 <div>
-<div class="box ex"><span class="k">Duas transformações</span><span class="nw">\(T\):</span> rodar <span class="nw">\(90^\circ\).</span> <span class="nw">\(S\):</span> refletir no eixo <span class="nw">\(x\).</span>
-\[T:\ \begin{bmatrix}0&-1\\1&0\end{bmatrix}\qquad S:\ \begin{bmatrix}1&0\\0&-1\end{bmatrix}\]</div>
+<div class="box erro"><span class="k">Enunciado</span>Seja \(T\) a rotação de \(90^\circ\) e \(S\) a reflexão no eixo \(x\):\[T:\ \begin{bmatrix}0&-1\\1&0\end{bmatrix}\qquad S:\ \begin{bmatrix}1&0\\0&-1\end{bmatrix}\]\(S\circ T\) e \(T\circ S\) são iguais? Escolha a ordem:<div class="seg" data-out="pre" style="margin:.4em 0 0"></div></div>
 <div class="readout" data-out="ro" style="min-height:9.5em"></div>
-<div class="box ideia step"><span class="k">O que se descobre</span>As duas composições são reflexões, mas em retas diferentes: <span class="nw">\(S\circ T\neq T\circ S\).</span> É a versão geométrica de <a href="../matrizes/index.html#nao-comutativo">\(AB\neq BA\)</a>.</div>
+<div class="box ideia step"><span class="k">Conclusão</span>As duas composições são reflexões, mas em retas diferentes: <span class="nw">\(S\circ T\neq T\circ S\).</span> Corresponde ao facto de o <a href="../matrizes/index.html#nao-comutativo">produto de matrizes</a> não ser comutativo.</div>
 </div>
 <div class="panel nosw">
-<div class="seg" data-out="pre"></div>
 <svg class="pl" style="--plw:48vh" viewBox="0 0 400 400" aria-label="Uma casa a que se aplicam duas transformações seguidas"></svg>
 <div class="ctrl"><button class="btn primary" data-act="play">▶ Aplicar as duas</button></div>
 </div>
@@ -586,23 +515,6 @@ A matriz da composição é o <b>produto das matrizes</b>.</div>
 </div>
 </section>
 
-<section class="slide" data-id="exame-composicao" data-title="Exercício de exame: representação e composição" data-sec="Operações e composição">
-<div class="wrap">
-  <h2>Exercício de exame: representação e composição</h2>
-<div class="box erro"><span class="k">2.º Teste 2025/26, ex. 3</span>Considere as transformações lineares \(T\colon\R^2\to\R^3\) e \(S\colon\R^3\to\R^2\) dadas por \(T(x,y)=(x-y,\,2y,\,x+y)\) e <span class="nw">\(S(x,y,z)=(2x+y-z,\,-y+3z)\).</span> a) Determine a representação matricial de \(T\) e de \(S\) em relação às bases canónicas. b) Usando a alínea anterior, determine a de \(T\circ S\) e a de <span class="nw">\(S\circ T\).</span></div>
-<div class="cols">
-<div class="box ex step"><span class="k">a)</span>
-\[T:\ \begin{bmatrix}1&-1\\0&2\\1&1\end{bmatrix}\qquad S:\ \begin{bmatrix}2&1&-1\\0&-1&3\end{bmatrix}\]</div>
-<div class="box nota step"><span class="k">Antes da b), as dimensões</span><span class="nw">\(T\circ S\colon\R^3\to\R^3\),</span> matriz <span class="nw">\(3\times3\).</span><br><span class="nw">\(S\circ T\colon\R^2\to\R^2\),</span> matriz <span class="nw">\(2\times2\).</span></div>
-</div>
-<div class="cols">
-<div class="box ex step"><span class="k">b) \(T\circ S\)</span>\[\begin{bmatrix}1&-1\\0&2\\1&1\end{bmatrix}\begin{bmatrix}2&1&-1\\0&-1&3\end{bmatrix}=\begin{bmatrix}2&2&-4\\0&-2&6\\2&0&2\end{bmatrix}\]</div>
-<div class="box ex step"><span class="k">b) \(S\circ T\)</span>\[\begin{bmatrix}2&1&-1\\0&-1&3\end{bmatrix}\begin{bmatrix}1&-1\\0&2\\1&1\end{bmatrix}=\begin{bmatrix}1&-1\\3&1\end{bmatrix}\]</div>
-</div>
-<div class="box erro step"><span class="k">Onde se perdem pontos</span>Trocar as duas. Em \(T\circ S\) aplica-se primeiro <span class="nw">\(S\),</span> e a matriz de \(S\) fica à <b>direita</b>.</div>
-</div>
-</section>
-
 <!-- SECÇÃO 5.4: NÚCLEO E IMAGEM -->
 <section class="slide secao" data-id="sec-nucleo" data-title="Núcleo e imagem" data-sec="Núcleo e imagem">
 <div class="wrap">
@@ -611,7 +523,7 @@ A matriz da composição é o <b>produto das matrizes</b>.</div>
     <div>
       <p class="kicker">Tema 5 · Secção 4 de 7</p>
       <h1>Núcleo e imagem</h1>
-      <p class="lead">Que vetores vão parar a zero? Que vetores se conseguem obter? As respostas são dois subespaços, e as suas dimensões estão ligadas.</p>
+      <p class="lead">O núcleo é formado pelos vetores cuja imagem é zero. A imagem é formada pelos vetores que se obtêm com \(T\). São dois subespaços, e as suas dimensões estão relacionadas.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
       <div class="sec-track" data-out="sectrack"></div>
     </div>
@@ -624,14 +536,9 @@ A matriz da composição é o <b>produto das matrizes</b>.</div>
   <h2>Núcleo de uma transformação linear</h2>
 <div class="cols c46 mid">
 <div>
-<div class="box def"><span class="k">Núcleo</span>Seja \(T\colon V\to W\) linear. O <b>núcleo</b> de \(T\) é o conjunto dos vetores que vão parar a zero:
-\[\mathcal N(T)=\{v\in V\colon T(v)=\mathbf 0\}.\]</div>
-<div class="box ex step"><span class="k">\(T(x,y)=(x+2y,\ x+2y)\)</span>\(x+2y=0\) dá <span class="nw">\(x=-2y\),</span> logo <span class="nw">\(\mathcal N(T)=L(\{(-2,1)\})\).</span> Toda a reta vermelha vai parar à origem.</div>
-<div class="box ex step"><span class="k">\(T(x,y)=(2x+y,\ -x+y)\)</span>\(\begin{cases}2x+y=0\\-x+y=0\end{cases}\) só tem a solução nula, logo <span class="nw">\(\mathcal N(T)=\{\mathbf 0\}\).</span></div>
-<div class="box nota step"><span class="k">Outra notação</span>Também se escreve <span class="nw">\(\ker(T)\).</span> O vetor \(\mathbf 0\) está sempre no núcleo.</div>
+<div class="box def"><span class="k">Definição</span>Seja \(T\colon V\to W\) uma transformação linear. O <b>núcleo</b> de \(T\) é o conjunto dos vetores de \(V\) cuja imagem é zero:\[\mathcal N(T)=\{v\in V\colon T(v)=\mathbf 0\}.\]Também se escreve \(\ker(T)\).</div><div class="box erro"><span class="k">Enunciado</span>Determine o núcleo de \(T\colon\R^2\to\R^2\). Escolha \(T(x,y)\):<div class="seg" data-out="mseg" style="margin:.4em 0 0"></div></div><div class="box ex step"><span class="k">Resolução</span><div data-out="res" style="min-height:8.5em"></div></div>
 </div>
 <div class="panel nosw">
-<div class="seg" data-out="mseg"></div>
 <svg class="pl" style="--plw:44vh" viewBox="0 0 400 400" aria-label="O plano transformado e o núcleo a ser enviado para a origem"></svg>
 <div class="ctrl"><button class="btn primary" data-act="play">▶ Aplicar</button><label>antes <input type="range" min="0" max="1000" value="0" data-in="t" aria-label="Do plano inicial ao plano transformado"> depois</label></div>
 <div class="small" data-out="ro" style="margin-top:.3em;min-height:3.6em"></div>
@@ -645,55 +552,71 @@ A matriz da composição é o <b>produto das matrizes</b>.</div>
   <h2>Imagem de uma transformação linear</h2>
 <div class="cols">
 <div>
-<div class="box def"><span class="k">Imagem</span>A <b>imagem</b> de \(T\colon V\to W\) é o conjunto dos vetores de \(W\) que se conseguem obter:
-\[\im(T)=T(V)=\{T(v)\colon v\in V\}.\]</div>
-<div class="box teo step"><span class="k">Teorema</span>\(\mathcal N(T)\) é um subespaço de \(V\) e \(\im(T)\) é um subespaço de <span class="nw">\(W\).</span></div>
-<div class="box ideia step"><span class="k">Porquê</span>Se <span class="nw">\(T(u)=T(v)=\mathbf 0\),</span> então \(T(u+v)=\mathbf 0+\mathbf 0\) e <span class="nw">\(T(\alpha u)=\alpha\mathbf 0\).</span> E \(T(u)+T(v)=T(u+v)\) e \(\alpha T(u)=T(\alpha u)\) também são imagens de alguém.</div>
+<div class="box def"><span class="k">Definição</span>A <b>imagem</b> de \(T\colon V\to W\) é o conjunto dos vetores de \(W\) que são imagem de algum vetor de \(V\):\[\im(T)=T(V)=\{T(v)\colon v\in V\}.\]</div><div class="box prop step"><span class="k">Como se determina</span>Se \(\{v_1,\dots,v_n\}\) é uma base de \(V\), então\[\im(T)=L(\{T(v_1),\dots,T(v_n)\}).\]</div><div class="box ideia step"><span class="k">Justificação</span>Qualquer \(v\in V\) é da forma \(v=c_1v_1+\cdots+c_nv_n\). Como \(T\) é linear, \(T(v)=c_1T(v_1)+\cdots+c_nT(v_n)\).</div>
 </div>
 <div>
-<div class="box def step"><span class="k">As dimensões têm nome</span>
-<ul><li><b>nulidade</b>: \(\nul(T)=\dim(\mathcal N(T))\)</li><li><b>característica</b>: \(\car(T)=\dim(\im(T))\)</li></ul></div>
-<div class="box prop step"><span class="k">Como se obtém a imagem</span>Se \(\{v_1,\dots,v_n\}\) é uma base de <span class="nw">\(V\),</span> então
-\[\im(T)=L(\{T(v_1),\dots,T(v_n)\}).\]</div>
-<div class="box ex step"><span class="k">Nos exemplos anteriores</span>
-<ul><li><span class="nw">\(T(x,y)=(x+2y,\,x+2y)\):</span> <span class="nw">\(\im(T)=L(\{(1,1),(2,2)\})=L(\{(1,1)\})\),</span> uma reta.</li><li><span class="nw">\(T(x,y)=(2x+y,\,-x+y)\):</span> <span class="nw">\(\im(T)=L(\{(2,-1),(1,1)\})=\R^2\).</span></li></ul></div>
+<div class="box erro"><span class="k">Enunciado</span>Determine a imagem de \(T\colon\R^2\to\R^2\).<div class="alineas"><span>a) \(T(x,y)=(x+2y,\,x+2y)\)</span><span>b) \(T(x,y)=(2x+y,\,-x+y)\)</span></div></div><div class="box ex step"><span class="k">a)</span>\(T(1,0)=(1,1)\) e \(T(0,1)=(2,2)\). O segundo vetor é múltiplo do primeiro, logo\[\im(T)=L(\{(1,1),(2,2)\})=L(\{(1,1)\}).\]A imagem é uma reta.</div><div class="box ex step"><span class="k">b)</span>\(T(1,0)=(2,-1)\) e \(T(0,1)=(1,1)\). São dois vetores linearmente independentes de \(\R^2\), logo\[\im(T)=L(\{(2,-1),(1,1)\})=\R^2.\]</div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-id="nucleo-calcular" data-title="Calcular com a matriz" data-sec="Núcleo e imagem">
+<section class="slide" data-id="nucleo-subespacos" data-title="O núcleo e a imagem são subespaços" data-sec="Núcleo e imagem">
 <div class="wrap">
-  <h2>Calcular com a matriz</h2>
-<div class="box prop"><span class="k">Tudo se lê na matriz</span>Se <span class="nw">\(T(X)=AX\),</span> então \(\mathcal N(T)=\mathcal N(A)\) e <span class="nw">\(\im(T)=\col(A)\).</span> Uma só <a href="../espacos-lineares/index.html#bases-associados">eliminação de Gauss</a> dá as duas bases.</div>
-<div class="cols c64">
-<div class="box ex step"><span class="k">\(T(x,y,z)=(x+y,\ y+z,\ x+2y+z)\)</span>
-<p class="alto step">\(A=\begin{bmatrix}1&1&0\\0&1&1\\1&2&1\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3-L_1)\end{array}}\) \(\longrightarrow\begin{bmatrix}1&1&0\\0&1&1\\0&1&1\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3-L_2)\end{array}}\) \(\longrightarrow\begin{bmatrix}1&1&0\\0&1&1\\0&0&0\end{bmatrix}\;\op{\begin{array}{l}(L_1-L_2)\\\phantom{(L_1)}\\\phantom{(L_1)}\end{array}}\) \(\longrightarrow\begin{bmatrix}1&0&-1\\0&1&1\\0&0&0\end{bmatrix}\)</p>
-<p class="step"><b>Núcleo:</b> \(x=z\) e <span class="nw">\(y=-z\),</span> com \(z\) livre: <span class="nw">\((x,y,z)=z(1,-1,1)\).</span></p>
-<p>\(\mathcal N(T)=L(\{(1,-1,1)\})\) e <span class="nw">\(\nul(T)=1\).</span></p>
-<p class="step"><b>Imagem:</b> pivots nas colunas 1 e 2, logo servem essas colunas <b>de \(A\)</b>.</p>
-<p>\(\im(T)=L(\{(1,0,1),(1,1,2)\})\) e <span class="nw">\(\car(T)=2\).</span></p>
+  <h2>O núcleo e a imagem são subespaços</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Teorema</span>Seja \(T\colon V\to W\) uma transformação linear.<ul><li>\(\mathcal N(T)\) é um subespaço de \(V\).</li><li>\(\im(T)\) é um subespaço de \(W\).</li></ul></div><div class="box def step"><span class="k">Definição</span><ul><li>A <b>nulidade</b> de \(T\) é a dimensão do núcleo: \(\nul(T)=\dim(\mathcal N(T))\).</li><li>A <b>característica</b> de \(T\) é a dimensão da imagem: \(\car(T)=\dim(\im(T))\).</li></ul></div>
 </div>
 <div>
-<div class="box nota step"><span class="k">Confirmar</span><span class="nw">\(T(1,-1,1)=(1-1,\,-1+1,\,1-2+1)=(0,0,0)\).</span></div>
-<div class="box ideia step"><span class="k">Noutras bases</span>Se \(T_{CB}\) representa <span class="nw">\(T\),</span> também \(\nul(T)=\nul(T_{CB})\) e <span class="nw">\(\car(T)=\car(T_{CB})\).</span> As bases que se obtêm vêm em <b>coordenadas</b> e é preciso traduzi-las.</div>
+<div class="box ideia step"><span class="k">Justificação para o núcleo</span><ul><li class="step"><b>Zero:</b> \(T(\mathbf 0)=\mathbf 0\), logo \(\mathbf 0\in\mathcal N(T)\).</li><li class="step"><b>Soma:</b> se \(T(u)=T(v)=\mathbf 0\), então \(T(u+v)=T(u)+T(v)=\mathbf 0\).</li><li class="step"><b>Multiplicação por escalares:</b> se \(T(u)=\mathbf 0\), então \(T(\alpha u)=\alpha\,T(u)=\mathbf 0\).</li></ul></div><div class="box ideia step"><span class="k">Justificação para a imagem</span><ul><li class="step"><b>Zero:</b> \(\mathbf 0=T(\mathbf 0)\in\im(T)\).</li><li class="step"><b>Soma:</b> \(T(u)+T(v)=T(u+v)\in\im(T)\).</li><li class="step"><b>Multiplicação por escalares:</b> \(\alpha\,T(u)=T(\alpha u)\in\im(T)\).</li></ul></div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-id="nucleo-ver" data-title="Quem vai parar ao mesmo sítio?" data-sec="Núcleo e imagem" data-w="nuc3">
+<section class="slide" data-id="nucleo-calcular" data-title="Quadro-resumo: determinar o núcleo e a imagem" data-sec="Núcleo e imagem" data-w="diag">
 <div class="wrap">
-  <h2>Quem vai parar ao mesmo sítio?</h2>
+  <h2>Quadro-resumo: determinar o núcleo e a imagem</h2>
+<div class="quadro fila" data-diag>
+<svg class="lig" aria-hidden="true"></svg>
+<div data-n="a" class="r1 perg"><div><b>Transformação</b>\(T\colon\R^m\to\R^n\)\[T(X)=AX\]</div></div>
+<div data-n="b" data-de="a" class="r2 step"><div><b>Representação matricial</b>Escrever a matriz \(A\)\[\mathcal N(T)=\mathcal N(A)\qquad\im(T)=\col(A)\]</div></div>
+<div data-n="c" data-de="b" class="r3 step"><div><b>Eliminação de Gauss–Jordan</b>Localizar as colunas com <span class="bad">pivot</span></div></div>
+<div data-n="d" data-de="c" data-baixo class="r4 step"><div><b>Colunas sem pivot</b>correspondem às variáveis livres</div></div>
+<div data-n="e" data-de="c" data-baixo class="r5 step"><div><b>Colunas com pivot</b>indicam as colunas de \(A\) a escolher</div></div>
+<div data-n="f" data-de="d" class="r6 bom step"><div><b>Núcleo</b>Resolver \(AX=\mathbf 0\)\[\nul(T)=\text{n.º de variáveis livres}\]</div></div>
+<div data-n="g" data-de="e" class="r7 bom step"><div><b>Imagem</b>Colunas de \(A\) com pivot\[\car(T)=\text{n.º de pivots}\]</div></div>
+<div class="leg small">São os mesmos passos que usámos para determinar <a href="../espacos-lineares/index.html#bases-associados">bases do núcleo e do espaço das colunas</a> de uma matriz.</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="nucleo-exemplo" data-title="Exemplo: núcleo e imagem" data-sec="Núcleo e imagem">
+<div class="wrap">
+  <h2>Exemplo: núcleo e imagem</h2>
+<div class="box erro"><span class="k">Enunciado</span>Seja \(T\colon\R^3\to\R^3\) dada por \(T(x,y,z)=(x+y,\ y+z,\ x+2y+z)\). Determine o núcleo e a imagem de \(T\), a nulidade e a característica.</div><div class="cols">
+<div>
+<div class="box ex"><span class="k">Matriz e eliminação de Gauss–Jordan</span><p><b>Passo 1.</b> Escrevemos a matriz de \(T\) em relação à base canónica.</p><p class="step"><b>Passo 2.</b> Aplicamos a eliminação de Gauss–Jordan:</p><p class="alto step">\(A=\begin{bmatrix}1&1&0\\0&1&1\\1&2&1\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3-L_1)\end{array}}\longrightarrow\begin{bmatrix}1&1&0\\0&1&1\\0&1&1\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3-L_2)\end{array}}\)</p><p class="alto step">\(\longrightarrow\begin{bmatrix}1&1&0\\0&1&1\\0&0&0\end{bmatrix}\;\op{\begin{array}{l}(L_1-L_2)\\\phantom{(L_1)}\\\phantom{(L_1)}\end{array}}\longrightarrow\begin{bmatrix}\pv1&0&-1\\0&\pv1&1\\0&0&0\end{bmatrix}\)</p><p class="step">As colunas 1 e 2 têm pivot. A variável \(z\) é livre.</p></div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Núcleo</span><p><b>Passo 3.</b> \(\begin{cases}x-z=0\\y+z=0\end{cases}\iff\begin{cases}x=z\\y=-z\end{cases}\), logo \((x,y,z)=z\,(1,-1,1)\).</p><p class="step">\(\mathcal N(T)=L(\{(1,-1,1)\})\) e \(\nul(T)=1\).</p></div><div class="box ex step"><span class="k">Imagem</span><p><b>Passo 4.</b> Uma base é formada pelas colunas 1 e 2 <b>de \(A\)</b>.</p><p class="step">\(\im(T)=L(\{(1,0,1),(1,1,2)\})\) e \(\car(T)=2\).</p></div><div class="box nota step"><span class="k">Verificação</span>\(T(1,-1,1)=(1-1,\ -1+1,\ 1-2+1)=(0,0,0)\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="nucleo-ver" data-title="Interpretação geométrica do núcleo e da imagem" data-sec="Núcleo e imagem" data-w="nuc3">
+<div class="wrap">
+  <h2>Interpretação geométrica do núcleo e da imagem</h2>
 <div class="cols c46 mid">
 <div>
-<div class="box ex"><span class="k">O exemplo anterior</span><span class="nw">\(T(x,y,z)=(x+y,\ y+z,\ x+2y+z)\).</span> O núcleo é a reta vermelha, e a imagem é o plano azul, <span class="nw">\(z=x+y\).</span></div>
+<div class="box erro"><span class="k">Enunciado</span>Seja \(T(x,y,z)=(x+y,\ y+z,\ x+2y+z)\), do exemplo anterior. O núcleo é a reta vermelha e a imagem é o plano azul, \(z=x+y\). O que acontece a \(T(u)\) quando se soma a \(u_0\) um vetor do núcleo? Escolha \(u_0\):<div class="seg" data-out="pre" style="margin:.4em 0 0"></div></div>
 <div class="readout" data-out="ro" style="min-height:7.8em"></div>
-<div class="box ideia step"><span class="k">O que se descobre</span>Somar a \(u\) um vetor do núcleo não altera <span class="nw">\(T(u)\).</span> Os vetores com a mesma imagem formam uma reta <b>paralela ao núcleo</b>.</div>
-<div class="box nota step"><span class="k">Perde-se uma dimensão</span>De \(\R^3\) (dimensão <span class="nw">\(3\))</span> chega-se a um plano (dimensão <span class="nw">\(2\)).</span> A que falta é a do núcleo (dimensão <span class="nw">\(1\)).</span></div>
+<div class="box ideia step"><span class="k">Conclusão</span>Somar um vetor do núcleo não altera a imagem. Os vetores com a mesma imagem formam uma reta <b>paralela ao núcleo</b>.</div>
+<div class="box nota step"><span class="k">Dimensões</span>O espaço de partida tem dimensão \(3\), o núcleo tem dimensão \(1\) e a imagem tem dimensão \(2\): \(3=1+2\).</div>
 </div>
 <div class="panel nosw">
-<div class="seg" data-out="pre"></div>
 <div class="doisp"><figure><figcaption>Partida</figcaption><svg class="pl" style="--plw:42vh" viewBox="0 0 400 400" aria-label="Núcleo e reta paralela ao núcleo no espaço de partida"></svg></figure><figure><figcaption>Chegada</figcaption><svg class="pl" style="--plw:42vh" viewBox="0 0 400 400" aria-label="Imagem de T, um plano, no espaço de chegada"></svg></figure></div>
 <div class="ctrl"><label>\(k\) <input type="range" min="-1" max="1" step="0.25" value="0" data-in="k" aria-label="Valor de k"></label><button class="btn" data-act="spin" aria-pressed="false">Rodar</button><span class="tiny muted">\(k\) é o múltiplo de \((1,-1,1)\) que se soma a <span class="nw">\(u_0\).</span></span></div>
 </div>
@@ -701,152 +624,75 @@ A matriz da composição é o <b>produto das matrizes</b>.</div>
 </div>
 </section>
 
-<section class="slide" data-id="nucleo-polinomios" data-title="Núcleo e imagem com polinómios" data-sec="Núcleo e imagem">
+<section class="slide" data-id="nucleo-polinomios" data-title="Exemplo: núcleo e imagem com polinómios" data-sec="Núcleo e imagem">
 <div class="wrap">
-  <h2>Núcleo e imagem com polinómios</h2>
-<p>Seja \(T\colon P_1\to P_2\) dada por <span class="nw">\(T(p)=p(x)+(1+x^2)\,p'(x)\).</span></p>
-<div class="cols">
-<div class="box ex"><span class="k">A expressão de \(T\)</span>Com <span class="nw">\(p(x)=a+bx\),</span> \(p'(x)=b\) e
-\[T(a+bx)=a+bx+b+bx^2=(a+b)+bx+bx^2.\]</div>
-<div class="box ex step"><span class="k">Núcleo</span>\(T(p)=0\) quando todos os coeficientes são zero:
-\[\begin{cases}a+b=0\\b=0\end{cases}\Leftrightarrow\ a=b=0.\]
-\(\mathcal N(T)=\{\mathbf 0\}\) e <span class="nw">\(\nul(T)=0\).</span></div>
+  <h2>Exemplo: núcleo e imagem com polinómios</h2>
+<div class="box erro"><span class="k">Enunciado</span>Seja \(T\colon P_1\to P_2\) dada por \(T(p)=p(x)+(1+x^2)\,p^\prime(x)\). Determine o núcleo e a imagem de \(T\), a nulidade e a característica.</div><div class="cols">
+<div>
+<div class="box ex"><span class="k">Expressão de \(T\)</span><p><b>Passo 1.</b> Se \(p(x)=a+bx\), então \(p^\prime(x)=b\) e\[\begin{aligned}T(a+bx)&=a+bx+(1+x^2)\,b\\&=(a+b)+bx+bx^2.\end{aligned}\]</p></div><div class="box ex step"><span class="k">Núcleo</span><p><b>Passo 2.</b> \(T(p)=\mathbf 0\) se e só se todos os coeficientes são zero:\[\begin{cases}a+b=0\\b=0\end{cases}\iff\begin{cases}a=0\\b=0\end{cases}\]Logo, \(\mathcal N(T)=\{\mathbf 0\}\) e \(\nul(T)=0\).</p></div>
 </div>
-<div class="cols">
-<div class="box ex step"><span class="k">Imagem</span>É gerada pelas imagens da base <span class="nw">\(\{1,x\}\):</span> \(T(1)=1\) e <span class="nw">\(T(x)=1+x+x^2\).</span> Não são múltiplas uma da outra, logo formam uma base:
-\[\im(T)=L(\{1,\ 1+x+x^2\}),\qquad\car(T)=2.\]</div>
-<div class="box ex step"><span class="k">O mesmo com a matriz</span>Nas bases canónicas, <span class="nw">\(T_{CB}=\begin{bmatrix}1&1\\0&1\\0&1\end{bmatrix}\):</span> dois pivots, nenhuma variável livre. Dá também \(\nul(T)=0\) e <span class="nw">\(\car(T)=2\).</span></div>
+<div>
+<div class="box ex step"><span class="k">Imagem</span><p><b>Passo 3.</b> É gerada pelas imagens da base \(\{1,x\}\):\[T(1)=1\qquad T(x)=1+x+x^2\]</p><p class="step">Os dois polinómios são linearmente independentes, logo formam uma base:\[\im(T)=L(\{1,\ 1+x+x^2\})\qquad\car(T)=2.\]</p></div><div class="box nota step"><span class="k">Verificação com a matriz</span>Nas bases canónicas, \(T_{CB}=\begin{bmatrix}\pv1&1\\0&\pv1\\0&1\end{bmatrix}\). Há pivot nas duas colunas: \(\nul(T)=0\) e \(\car(T)=2\).</div>
+</div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-id="teorema-dimensao" data-title="Teorema da dimensão" data-sec="Núcleo e imagem" data-w="dims">
+<section class="slide" data-id="teorema-dimensao" data-title="Teorema da dimensão" data-sec="Núcleo e imagem">
 <div class="wrap">
   <h2>Teorema da dimensão</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Teorema da dimensão</span>Seja \(T\colon V\to W\) uma transformação linear. Então\[\dim(V)=\nul(T)+\car(T).\]</div><div class="box ideia step"><span class="k">Justificação com a matriz</span><ul><li class="step">A matriz de \(T\) tem \(\dim(V)\) colunas.</li><li class="step">As colunas com pivot são \(\car(T)\).</li><li class="step">As colunas sem pivot são \(\nul(T)\), tal como nas <a href="../espacos-lineares/index.html#teorema-dimensao">matrizes</a>.</li></ul></div><div class="box erro step"><span class="k">Atenção</span>A soma é a dimensão do espaço de <b>partida</b>, \(V\). Sobre o espaço de chegada, só sabemos que \(\car(T)\leq\dim(W)\).</div>
+</div>
+<div>
+<div class="step"><div class="box erro"><span class="k">Enunciado</span>Em cada linha, \(T\) é uma transformação linear. Complete a tabela.</div><table class="vals"><tr><th>\(T\colon V\to W\)</th><th>\(\dim(V)\)</th><th>\(\car(T)\)</th><th>\(\nul(T)\)</th></tr><tr><td>\(\R^6\to\R^3\)</td><td><span class="step">\(\pv{6}\)</span></td><td>\(2\)</td><td><span class="step">\(\pv{4}\)</span></td></tr><tr><td>\(M_{3\times3}\to P_4\)</td><td><span class="step">\(\pv{9}\)</span></td><td><span class="step">\(\pv{4}\)</span></td><td>\(5\)</td></tr><tr><td>\(\R^8\to P_3\)</td><td><span class="step">\(\pv{8}\)</span></td><td>\(4\)</td><td><span class="step">\(\pv{4}\)</span></td></tr><tr><td>\(P_9\to M_{2\times4}\)</td><td><span class="step">\(\pv{10}\)</span></td><td><span class="step">\(\pv{4}\)</span></td><td>\(6\)</td></tr><tr><td>\(M_{4\times4}\to M_{3\times5}\)</td><td><span class="step">\(\pv{16}\)</span></td><td>\(11\)</td><td><span class="step">\(\pv{5}\)</span></td></tr></table></div>
+<div class="box nota step"><span class="k">Dimensões</span>\(\dim(\R^n)=n\), \(\ \dim(P_n)=n+1\) e \(\ \dim(M_{n\times m})=nm\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="dimensoes-ver" data-title="Interpretação do teorema da dimensão" data-sec="Núcleo e imagem" data-w="dims">
+<div class="wrap">
+  <h2>Interpretação do teorema da dimensão</h2>
 <div class="cols c46 mid">
 <div>
-<div class="box teo"><span class="k">Teorema da dimensão</span>Se \(T\colon V\to W\) é linear,
-\[\dim(V)=\nul(T)+\car(T).\]</div>
-<div class="box ideia step"><span class="k">Porquê</span>Com uma matriz: as colunas são <span class="nw">\(\dim(V)\).</span> As que têm pivot contam para <span class="nw">\(\car(T)\),</span> as outras dão variáveis livres e contam para <span class="nw">\(\nul(T)\).</span> É o <a href="../espacos-lineares/index.html#teorema-dimensao">teorema do Tema 4</a>.</div>
-<div class="readout" data-out="ro" style="min-height:7.6em"></div>
-<div class="box erro step"><span class="k">Qual dimensão?</span>A soma é a dimensão do espaço de <b>partida</b>. A dimensão de \(W\) só limita: <span class="nw">\(\car(T)\leq\dim(W)\).</span></div>
+<div class="box erro"><span class="k">Enunciado</span>Os pontos de \(V\) são os vetores de uma base. Escolha \(T\colon V\to W\) e altere \(\nul(T)\). O que acontece a \(\car(T)\)?<div class="seg" data-out="pre" style="margin:.4em 0 0"></div></div><div class="readout" data-out="ro" style="min-height:7.6em"></div><div class="box prop step"><span class="k">Conclusão</span>Os vetores do núcleo (a vermelho) têm imagem zero. As imagens dos restantes (a azul) formam uma base da imagem. Se \(\nul(T)\) aumenta, \(\car(T)\) diminui.</div>
 </div>
+<div>
 <div class="panel nosw">
-<div class="seg" data-out="pre"></div>
 <svg class="fig" viewBox="0 0 420 330" style="width:100%;max-height:46vh" aria-label="Vetores de uma base de V: uns vão para zero, os outros geram a imagem"></svg>
-<div class="ctrl"><label>\(\dim(V)\) <input type="range" min="1" max="7" step="1" value="4" data-in="v" aria-label="Dimensão de V"></label><label>\(\dim(W)\) <input type="range" min="1" max="7" step="1" value="3" data-in="w" aria-label="Dimensão de W"></label><label>\(\nul(T)\) <input type="range" min="0" max="7" step="1" value="2" data-in="n" aria-label="Nulidade de T"></label></div>
+<div class="ctrl"><label>\(\nul(T)\) <input type="range" min="0" max="4" step="1" value="2" data-in="n" aria-label="Nulidade de T"></label></div><div class="ctrl" data-out="livre"><label>\(\dim(V)\) <input type="range" min="1" max="7" step="1" value="4" data-in="v" aria-label="Dimensão de V"></label><label>\(\dim(W)\) <input type="range" min="1" max="7" step="1" value="3" data-in="w" aria-label="Dimensão de W"></label></div>
 </div>
-</div>
-</div>
-</section>
-
-<section class="slide" data-id="tabela-dimensoes" data-title="Completar a tabela" data-sec="Núcleo e imagem">
-<div class="wrap">
-  <h2>Completar a tabela</h2>
-<div class="cols c46">
-<div class="box ex"><span class="k">Exercício</span>Em cada linha, \(T\) é linear. Complete com <span class="nw">\(\dim(V)\),</span> \(\car(T)\) e <span class="nw">\(\nul(T)\).</span>
-<table class="vals"><tr><th>\(T\colon V\to W\)</th><th>\(\dim(V)\)</th><th>\(\car(T)\)</th><th>\(\nul(T)\)</th></tr>
-<tr><td>\(\R^6\to\R^3\)</td><td></td><td>\(2\)</td><td></td></tr>
-<tr><td>\(M_{3\times3}\to P_4\)</td><td></td><td></td><td>\(5\)</td></tr>
-<tr><td>\(\R^8\to P_3\)</td><td></td><td>\(4\)</td><td></td></tr>
-<tr><td>\(P_9\to M_{2\times4}\)</td><td></td><td></td><td>\(6\)</td></tr>
-<tr><td>\(M_{4\times4}\to M_{3\times5}\)</td><td></td><td>\(11\)</td><td></td></tr></table></div>
-<div>
-<div class="box ex step"><span class="k">Solução</span>
-<table class="vals"><tr><th>\(T\colon V\to W\)</th><th>\(\dim(V)\)</th><th>\(\car(T)\)</th><th>\(\nul(T)\)</th></tr>
-<tr><td>\(\R^6\to\R^3\)</td><td>\(6\)</td><td>\(2\)</td><td>\(4\)</td></tr>
-<tr><td>\(M_{3\times3}\to P_4\)</td><td>\(9\)</td><td>\(4\)</td><td>\(5\)</td></tr>
-<tr><td>\(\R^8\to P_3\)</td><td>\(8\)</td><td>\(4\)</td><td>\(4\)</td></tr>
-<tr><td>\(P_9\to M_{2\times4}\)</td><td>\(10\)</td><td>\(4\)</td><td>\(6\)</td></tr>
-<tr><td>\(M_{4\times4}\to M_{3\times5}\)</td><td>\(16\)</td><td>\(11\)</td><td>\(5\)</td></tr></table></div>
-<div class="box erro step"><span class="k">Lembre-se</span>\(\dim(P_n)=n+1\) e <span class="nw">\(\dim(M_{n\times m})=nm\).</span> (Ver <a href="../espacos-lineares/index.html#dimensao">dimensão</a>.)</div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-id="injetiva" data-title="Injetiva e sobrejetiva" data-sec="Núcleo e imagem">
+<section class="slide" data-id="injetiva" data-title="Transformações injetivas e sobrejetivas" data-sec="Núcleo e imagem">
 <div class="wrap">
-  <h2>Injetiva e sobrejetiva</h2>
+  <h2>Transformações injetivas e sobrejetivas</h2>
 <div class="cols">
 <div>
-<div class="box def"><span class="k">Injetiva</span>\(T\) é <b>injetiva</b> se vetores diferentes têm imagens diferentes: \(T(u)=T(v)\) só quando <span class="nw">\(u=v\).</span></div>
-<div class="box teo step"><span class="k">Critério</span>\(T\) é injetiva <span class="nw">\(\Leftrightarrow\ \mathcal N(T)=\{\mathbf 0\}\ \Leftrightarrow\ \nul(T)=0\).</span></div>
-<div class="box ideia step"><span class="k">Porquê</span>\(T(u)=T(v)\) é o mesmo que <span class="nw">\(T(u-v)=\mathbf 0\),</span> isto é, <span class="nw">\(u-v\in\mathcal N(T)\).</span> Se no núcleo só há o zero, então <span class="nw">\(u=v\).</span></div>
+<div class="box def"><span class="k">Injetiva</span>\(T\colon V\to W\) é <b>injetiva</b> se vetores diferentes têm imagens diferentes, isto é, se \(T(u)=T(v)\) só quando \(u=v\).</div><div class="box teo step"><span class="k">Critério</span>\(T\) é injetiva \(\iff\ \mathcal N(T)=\{\mathbf 0\}\ \iff\ \nul(T)=0\).</div><div class="box ideia step"><span class="k">Justificação</span><ul><li class="step">\(T(u)=T(v)\iff T(u-v)=\mathbf 0\), isto é, \(u-v\in\mathcal N(T)\).</li><li class="step">Se \(\mathcal N(T)=\{\mathbf 0\}\), então \(u-v=\mathbf 0\), ou seja, \(u=v\).</li></ul></div>
 </div>
 <div>
-<div class="box def step"><span class="k">Sobrejetiva</span>\(T\) é <b>sobrejetiva</b> se todos os vetores de \(W\) são imagem de algum vetor: <span class="nw">\(\im(T)=W\).</span></div>
-<div class="box teo step"><span class="k">Critério</span>\(T\) é sobrejetiva <span class="nw">\(\Leftrightarrow\ \car(T)=\dim(W)\).</span></div>
-<div class="box prop step"><span class="k">Só pelas dimensões</span>
-<ul><li>Se <span class="nw">\(\dim(V)\gt\dim(W)\),</span> \(T\) <b>não</b> é injetiva.</li><li>Se <span class="nw">\(\dim(V)\lt\dim(W)\),</span> \(T\) <b>não</b> é sobrejetiva.</li><li>Se <span class="nw">\(\dim(V)=\dim(W)\),</span> ou é as duas coisas, ou nenhuma.</li></ul></div>
+<div class="box def step"><span class="k">Sobrejetiva</span>\(T\colon V\to W\) é <b>sobrejetiva</b> se todos os vetores de \(W\) são imagem de algum vetor de \(V\), isto é, se \(\im(T)=W\).</div><div class="box teo step"><span class="k">Critério</span>\(T\) é sobrejetiva \(\iff\ \car(T)=\dim(W)\).</div><div class="box ideia step"><span class="k">Justificação</span>\(\im(T)\) é um subespaço de \(W\). É igual a \(W\) quando tem a mesma dimensão.</div>
 </div>
 </div>
-<div class="box ex step"><span class="k">Experimente</span>Volte ao <a data-go="teorema-dimensao" href="#teorema-dimensao">diapositivo do teorema</a> e procure valores para cada caso.</div>
 </div>
 </section>
 
-<section class="slide" data-id="exame-dimensoes" data-title="Exercício de exame: dimensão da imagem" data-sec="Núcleo e imagem">
+<section class="slide" data-id="injetiva-dimensoes" data-title="Injetividade, sobrejetividade e dimensões" data-sec="Núcleo e imagem">
 <div class="wrap">
-  <h2>Exercício de exame: dimensão da imagem</h2>
+  <h2>Injetividade, sobrejetividade e dimensões</h2>
 <div class="cols">
 <div>
-<div class="box erro"><span class="k">2.º Teste 2025/26, ex. 5 e 1.º Exame 2025/26, ex. 6</span>Seja \(T\colon P_6\to M_{3\times2}\) uma transformação linear cujo núcleo tem dimensão <span class="nw">\(3\).</span> a) Determine a dimensão da imagem de <span class="nw">\(T\).</span> b) \(T\) é injetiva e/ou sobrejetiva?</div>
-<div class="box ex step"><span class="k">Resolução</span>
-<p><b>a)</b> <span class="nw">\(\dim(P_6)=7\).</span> Pelo teorema da dimensão, <span class="nw">\(7=3+\car(T)\),</span> logo a imagem tem dimensão <span class="nw">\(4\).</span></p>
-<p class="step"><b>b)</b> <span class="nw">\(\nul(T)=3\neq0\):</span> <b>não</b> é injetiva.</p>
-<p><span class="nw">\(\dim(M_{3\times2})=6\neq4\):</span> <b>não</b> é sobrejetiva.</p></div>
+<div class="box prop"><span class="k">Proposição</span>Seja \(T\colon V\to W\) uma transformação linear.<ul><li>Se \(\dim(V)\gt\dim(W)\), então \(T\) <b>não</b> é injetiva.</li><li>Se \(\dim(V)\lt\dim(W)\), então \(T\) <b>não</b> é sobrejetiva.</li><li>Se \(\dim(V)=\dim(W)\), então \(T\) é injetiva se e só se é sobrejetiva.</li></ul></div><div class="box ideia step"><span class="k">Justificação da primeira afirmação</span><ol><li class="step">\(\im(T)\) é um subespaço de \(W\), logo \(\car(T)\leq\dim(W)\).</li><li class="step">Pelo teorema da dimensão, \(\nul(T)=\dim(V)-\car(T)\geq\dim(V)-\dim(W)\).</li><li class="step">Como \(\dim(V)-\dim(W)\gt0\), temos \(\nul(T)\gt0\), e \(T\) não é injetiva.</li></ol></div>
 </div>
 <div>
-<div class="box erro step"><span class="k">1.º Exame ALG 2024/25</span><span class="nw">\(\dim(V)=7\),</span> \(\dim(W)=5\) e o núcleo de \(T\colon V\to W\) tem dimensão <span class="nw">\(3\).</span> Qual é a opção <b>verdadeira</b>?
-<p class="small">A) A dimensão da imagem de \(T\) é <span class="nw">\(2\).</span> &nbsp; B) \(T\) é sobrejetiva. &nbsp; C) \(T\) é injetiva. &nbsp; D) A dimensão da imagem de \(T\) é <span class="nw">\(4\).</span></p></div>
-<div class="box ex step"><span class="k">Resolução</span><span class="nw">\(\car(T)=7-3=4\).</span> Como <span class="nw">\(4\neq5\),</span> não é sobrejetiva. Como <span class="nw">\(\nul(T)\neq0\),</span> não é injetiva. É a <b>D</b>.</div>
-<div class="box erro step"><span class="k">O engano que a opção A espera</span>\(5-3=2\) usa a dimensão da <b>chegada</b>. No teorema entra a da <b>partida</b>.</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="slide" data-id="exame-injetiva" data-title="Exercício de exame: uma demonstração curta" data-sec="Núcleo e imagem">
-<div class="wrap">
-  <h2>Exercício de exame: uma demonstração curta</h2>
-<div class="box erro"><span class="k">2.º Exame 2025/26, ex. 6</span>Seja \(T\colon V\to W\) uma transformação linear. Mostre que se <span class="nw">\(\dim(V)\gt\dim(W)\),</span> então \(T\) não é injetiva.</div>
-<div class="cols">
-<div class="box ex step"><span class="k">Resolução</span>
-<p class="step">\(\im(T)\) é um subespaço de <span class="nw">\(W\),</span> logo <span class="nw">\(\car(T)\leq\dim(W)\).</span></p>
-<p class="step">Pelo teorema da dimensão, <span class="nw">\(\nul(T)=\dim(V)-\car(T)\).</span></p>
-<p class="step">Juntando: <span class="nw">\(\nul(T)\geq\dim(V)-\dim(W)\gt0\).</span></p>
-<p class="step">O núcleo tem vetores diferentes de <span class="nw">\(\mathbf 0\).</span> Portanto \(T\) não é injetiva.</p></div>
-<div>
-<div class="box ideia step"><span class="k">A ideia</span>Não cabe. Se \(V\) é maior do que <span class="nw">\(W\),</span> alguma coisa tem de ser esmagada.</div>
-<div class="box nota step"><span class="k">Um caso concreto</span>Qualquer \(T\colon\R^3\to\R^2\) tem <span class="nw">\(\nul(T)\geq1\):</span> há sempre, pelo menos, uma reta que vai toda para a origem.</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="slide" data-id="avaliacao-nucleo" data-title="Exercício de avaliação: matriz, núcleo e imagem" data-sec="Núcleo e imagem">
-<div class="wrap">
-  <h2>Exercício de avaliação: matriz, núcleo e imagem</h2>
-<div class="box erro"><span class="k">Exercício de avaliação 7, 2026/27, a) e b)</span>Seja \(T\colon\R^3\to\R^3\) dada por <span class="nw">\(T(x,y,z)=(-x-3z,\ 3x+y+7z,\ 2x+y+4z)\).</span> a) Determine a matriz de \(T\) em relação à base canónica. b) Determine uma base para o núcleo e uma base para a imagem de <span class="nw">\(T\).</span> Indique a nulidade e a característica.</div>
-<div class="box ex step"><span class="k">a) A matriz, e a eliminação</span>
-<p class="alto step">\(A=\begin{bmatrix}-1&0&-3\\3&1&7\\2&1&4\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2+3L_1)\\(L_3+2L_1)\end{array}}\) \(\longrightarrow\begin{bmatrix}-1&0&-3\\0&1&-2\\0&1&-2\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3-L_2)\end{array}}\) \(\longrightarrow\begin{bmatrix}-1&0&-3\\0&1&-2\\0&0&0\end{bmatrix}\;\op{\begin{array}{l}(-L_1)\\\phantom{(L_1)}\\\phantom{(L_1)}\end{array}}\) \(\longrightarrow\begin{bmatrix}1&0&3\\0&1&-2\\0&0&0\end{bmatrix}\)</p>
-</div>
-</div>
-</section>
-
-<section class="slide" data-id="avaliacao-nucleo-b" data-title="Exercício de avaliação: ler o núcleo e a imagem" data-sec="Núcleo e imagem">
-<div class="wrap">
-  <h2>Exercício de avaliação: ler o núcleo e a imagem</h2>
-<div class="box ex"><span class="k">b) Núcleo e imagem</span>
-<p class="step"><b>Núcleo:</b> \(x=-3z\) e <span class="nw">\(y=2z\),</span> com \(z\) livre. Base: \(\{(-3,2,1)\}\) e <span class="nw">\(\nul(T)=1\).</span></p>
-<p class="step"><b>Imagem:</b> colunas 1 e 2 de <span class="nw">\(A\).</span> Base: \(\{(-1,3,2),(0,1,1)\}\) e <span class="nw">\(\car(T)=2\).</span></p>
-</div>
-<div class="cols">
-<div>
-<div class="box nota step"><span class="k">Confirmar</span>\(T(-3,2,1)\) tem de ser zero: <span class="nw">\(3-3=0\),</span> \(-9+2+7=0\) e <span class="nw">\(-6+2+4=0\).</span> E <span class="nw">\(1+2=3=\dim(\R^3)\).</span></div>
-</div>
-<div>
-<div class="box nota step"><span class="k">A alínea c)</span>Precisa de um conceito que ainda não vimos. Fica para a <a data-go="exame-invertivel" href="#exame-invertivel">secção seguinte</a>.</div>
+<div class="box erro"><span class="k">Enunciado</span>Seja \(T\colon P_6\to M_{3\times2}\) uma transformação linear cujo núcleo tem dimensão \(3\).<div class="alineas"><span>a) Determine a dimensão da imagem de \(T\).</span><span>b) \(T\) é injetiva? E sobrejetiva?</span></div></div><div class="box ex step"><span class="k">Resolução</span><p class="step"><b>a)</b> \(\dim(P_6)=7\). Pelo teorema da dimensão, \(7=3+\car(T)\), logo \(\car(T)=4\).</p><p class="step"><b>b)</b> \(\nul(T)=3\neq0\), logo \(T\) <b>não</b> é injetiva.</p><p class="step">\(\dim(M_{3\times2})=6\) e \(\car(T)=4\neq6\), logo \(T\) <b>não</b> é sobrejetiva.</p></div>
 </div>
 </div>
 </div>
@@ -859,7 +705,7 @@ A matriz da composição é o <b>produto das matrizes</b>.</div>
     <div class="panel sticky">
       <div class="seg" data-out="tseg"></div>
       <div class="enun" data-out="enun"></div>
-<p class="tiny muted">Confirme sempre que \(T\) de cada vetor da base do núcleo dá zero.</p>
+<p class="tiny muted">Verifique sempre que a imagem de cada vetor da base do núcleo é zero.</p>
     </div>
     <div>
       <div class="xsteps" data-out="steps"></div>
@@ -890,7 +736,7 @@ A matriz da composição é o <b>produto das matrizes</b>.</div>
     <div>
       <p class="kicker">Tema 5 · Secção 5 de 7</p>
       <h1>Transformações invertíveis</h1>
-      <p class="lead">Quando é que se pode voltar atrás? Quando nada se perde, isto é, quando o núcleo só tem o zero.</p>
+      <p class="lead">Uma transformação linear é invertível quando é possível recuperar \(v\) a partir de \(T(v)\). Isto acontece quando o núcleo só tem o vetor zero.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
       <div class="sec-track" data-out="sectrack"></div>
     </div>
@@ -898,84 +744,71 @@ A matriz da composição é o <b>produto das matrizes</b>.</div>
 </div>
 </section>
 
-<section class="slide" data-id="voltar-atras" data-title="Voltar atrás" data-sec="Transformações invertíveis">
+<section class="slide" data-id="inversa-def" data-title="Transformação linear invertível" data-sec="Transformações invertíveis">
 <div class="wrap">
-  <h2>Voltar atrás</h2>
+  <h2>Transformação linear invertível</h2>
 <div class="cols">
 <div>
-<div class="box ex"><span class="k">Na papelaria</span>Um caderno custa \(4\) € e uma caneta \(2\) €: <span class="nw">\(T(x,y)=(4x+2y,\ x+y)\).</span> Uma compra custou \(16\) € e tinha \(5\) artigos. O que se comprou?</div>
-<div class="box ex step"><span class="k">Resposta</span>Queremos \((x,y)\) com <span class="nw">\(T(x,y)=(16,5)\).</span> A matriz de \(T\) é <span class="nw">\(A=\begin{bmatrix}4&2\\1&1\end{bmatrix}\),</span> com <span class="nw">\(\det(A)=2\):</span>
-\[\begin{bmatrix}x\\y\end{bmatrix}=A^{-1}\begin{bmatrix}16\\5\end{bmatrix}=\frac12\begin{bmatrix}1&-2\\-1&4\end{bmatrix}\begin{bmatrix}16\\5\end{bmatrix}=\begin{bmatrix}3\\2\end{bmatrix}.\]
-Três cadernos e duas canetas.</div>
+<div class="box def"><span class="k">Definição</span>Uma transformação linear \(T\colon V\to W\) é <b>invertível</b> se existir uma função \(S\colon T(V)\to V\) tal que<ol><li>\((S\circ T)(v)=v\), para qualquer \(v\in V\);</li><li>\((T\circ S)(w)=w\), para qualquer \(w\in T(V)\).</li></ol>\(S\) chama-se a <b>inversa</b> de \(T\) e representa-se por \(T^{-1}\).</div><div class="box prop step"><span class="k">Propriedades</span><ul><li>A inversa, quando existe, é <b>única</b>.</li><li>A inversa também é uma transformação <b>linear</b>.</li></ul></div><div class="box nota step"><span class="k">Observação</span>\(T^{-1}\) está definida na imagem de \(T\). Se \(\im(T)=W\), está definida em todo o \(W\).</div>
 </div>
 <div>
-<div class="box ideia step"><span class="k">A transformação que desfaz</span>Serve para qualquer compra. Com despesa \(d\) e \(n\) artigos,
-\[T^{-1}(d,n)=\left(\frac{d-2n}2,\ \frac{-d+4n}2\right).\]</div>
-<div class="box erro step"><span class="k">Nem sempre se consegue</span>Se só soubermos a despesa, <span class="nw">\(S(x,y)=4x+2y\),</span> não há maneira de voltar atrás: \(16\) € podem ser <span class="nw">\((4,0)\),</span> \((3,2)\) ou <span class="nw">\((2,4)\).</span> A diferença entre duas destas respostas está no núcleo de <span class="nw">\(S\).</span></div>
+<div class="box erro"><span class="k">Enunciado</span>Sejam \(T\colon\R^2\to\R^3\), \(T(x,y)=(x+y,\ x-y,\ 2x)\), e \(W=\{(x,y,z)\in\R^3\colon z=x+y\}\). Mostre que \(\im(T)=W\) e que \(T\) é invertível, com inversa\[S\colon W\to\R^2,\quad S(x,y,z)=\left(\tfrac{x+y}2,\ \tfrac{x-y}2\right).\]</div><div class="box ex step"><span class="k">Resolução</span><p class="step"><b>Passo 1.</b> \(T(1,0)=(1,1,2)\) e \(T(0,1)=(1,-1,0)\) geram \(\im(T)\). Pertencem a \(W\), são linearmente independentes e \(\dim(W)=2\), logo \(\im(T)=W\).</p><p class="step"><b>Passo 2.</b> Verificamos a condição 1:\[\begin{aligned}(S\circ T)(x,y)&=S(x+y,\ x-y,\ 2x)\\&=\left(\tfrac{2x}2,\ \tfrac{2y}2\right)=(x,y)\end{aligned}\]</p><p class="step"><b>Passo 3.</b> Verificamos a condição 2, com \((x,y,x+y)\in W\):\[\begin{aligned}(T\circ S)(x,y,x+y)&=T\left(\tfrac{x+y}2,\ \tfrac{x-y}2\right)\\&=(x,\ y,\ x+y)\end{aligned}\]</p><p class="step">Portanto, \(T\) é invertível e \(T^{-1}=S\).</p></div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-id="inversa-def" data-title="Transformação invertível" data-sec="Transformações invertíveis">
+<section class="slide" data-id="inversa-quando" data-title="Critérios de invertibilidade" data-sec="Transformações invertíveis">
 <div class="wrap">
-  <h2>Transformação invertível</h2>
+  <h2>Critérios de invertibilidade</h2>
 <div class="cols">
 <div>
-<div class="box def"><span class="k">Definição</span>Uma transformação linear \(T\colon V\to W\) é <b>invertível</b> se existir uma função \(S\colon T(V)\to V\) tal que
-<ol><li><span class="nw">\((S\circ T)(v)=v\),</span> para qualquer <span class="nw">\(v\in V\);</span></li><li><span class="nw">\((T\circ S)(w)=w\),</span> para qualquer <span class="nw">\(w\in T(V)\).</span></li></ol>
-\(S\) é a <b>inversa</b> de \(T\) e escreve-se <span class="nw">\(T^{-1}\).</span></div>
-<div class="box prop step"><span class="k">Propriedades</span>A inversa, quando existe, é <b>única</b> e também é uma transformação <b>linear</b>.</div>
-<div class="box nota step"><span class="k">Repare</span>\(T^{-1}\) só está definida na imagem de <span class="nw">\(T\).</span> Se <span class="nw">\(\im(T)=W\),</span> está definida em todo o <span class="nw">\(W\).</span></div>
+<div class="box teo"><span class="k">Teorema</span>Seja \(T\colon V\to W\) uma transformação linear. As seguintes afirmações são equivalentes:<ul><li>\(T\) é invertível;</li><li>\(T\) é injetiva;</li><li>\(\mathcal N(T)=\{\mathbf 0\}\).</li></ul></div><div class="box prop step"><span class="k">Proposição</span>Seja \(A\) a matriz de \(T\) em relação a bases de \(V\) e de \(T(V)\). Então \(T\) é invertível se e só se \(A\) é invertível. Nesse caso, a matriz de \(T^{-1}\) é \(A^{-1}\).</div>
 </div>
 <div>
-<div class="box ex step"><span class="k">De \(\R^2\) para um plano de \(\R^3\)</span><span class="nw">\(T\colon\R^2\to\R^3\),</span> <span class="nw">\(T(x,y)=(x+y,\ x-y,\ 2x)\).</span> A imagem é gerada por \((1,1,2)\) e <span class="nw">\((1,-1,0)\):</span> é o plano <span class="nw">\(W=\{(x,y,z)\colon z=x+y\}\).</span></div>
-<div class="box ex step"><span class="k">A inversa</span>Seja <span class="nw">\(S\colon W\to\R^2\),</span> <span class="nw">\(S(x,y,z)=\left(\frac{x+y}2,\frac{x-y}2\right)\).</span>
-<p>\(S(x+y,\,x-y,\,2x)=\left(\frac{2x}2,\frac{2y}2\right)=(x,y)\)</p>
-<p><span class="nw">\(T\left(\frac{x+y}2,\frac{x-y}2\right)=(x,\ y,\ x+y)\),</span> que é o vetor de \(W\) de onde se partiu.</p>
-<p>Logo \(T\) é invertível e <span class="nw">\(T^{-1}=S\).</span></p></div>
+<div class="box ideia step"><span class="k">Justificação do teorema</span><ul><li class="step">Se \(T\) é injetiva, cada \(w\in T(V)\) é imagem de um único vetor \(v\in V\). A inversa é a função que a cada \(w\) associa esse \(v\).</li><li class="step">Se \(T\) não é injetiva, há vetores \(u\neq v\) com \(T(u)=T(v)\). A partir desta imagem não é possível recuperar os dois.</li></ul></div><div class="box ideia step"><span class="k">Justificação da proposição</span>\(T^{-1}\circ T\) é a identidade. Como a composição corresponde ao produto de matrizes, o produto da matriz de \(T^{-1}\) por \(A\) é \(\Id\).</div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-id="inversa-quando" data-title="Quando é invertível, e como se inverte" data-sec="Transformações invertíveis">
+<section class="slide" data-id="inversa-matriz" data-title="Exemplo: determinar a inversa" data-sec="Transformações invertíveis">
 <div class="wrap">
-  <h2>Quando é invertível, e como se inverte</h2>
-<div class="cols">
+  <h2>Exemplo: determinar a inversa</h2>
+<div class="box erro"><span class="k">Enunciado</span>Seja \(T\colon\R^2\to\R^2\) dada por \(T(x,y)=(2x+y,\ -x+y)\). Verifique que \(T\) é invertível e determine a expressão de \(T^{-1}(x,y)\).</div><div class="cols">
 <div>
-<div class="box teo"><span class="k">Teorema</span>Seja \(T\colon V\to W\) linear. São equivalentes:
-<ul><li>\(T\) é invertível;</li><li>\(T\) é injetiva;</li><li><span class="nw">\(\mathcal N(T)=\{\mathbf 0\}\).</span></li></ul></div>
-<div class="box prop step"><span class="k">Com a matriz</span>Seja \(A\) a matriz de \(T\) em relação a bases de \(V\) e de <span class="nw">\(T(V)\).</span> \(T\) é invertível se e só se \(A\) é invertível, e a matriz de \(T^{-1}\) é <span class="nw">\(A^{-1}\).</span></div>
-<div class="box ideia step"><span class="k">Porquê</span>\(S\circ T\) é a identidade, e a composição é o produto: <span class="nw">\(S_{BC}\,T_{CB}=\Id\).</span></div>
+<div class="box ex"><span class="k">\(T\) é invertível</span><p><b>Passo 1.</b> Em relação à base canónica, a matriz de \(T\) é\[A=\begin{bmatrix}2&1\\-1&1\end{bmatrix}.\]</p><p class="step"><b>Passo 2.</b> \(\det(A)=2\cdot1-1\cdot(-1)=3\neq0\). Logo, \(A\) é invertível e \(T\) é invertível.</p></div>
 </div>
 <div>
-<div class="box ex step"><span class="k">O nosso exemplo</span>\(T(x,y)=(2x+y,\ -x+y)\)
-<p>\(A=\begin{bmatrix}2&1\\-1&1\end{bmatrix}\) e <span class="nw">\(\det(A)=3\neq0\):</span> \(T\) é invertível.</p>
-<p>\[A^{-1}=\frac13\begin{bmatrix}1&-1\\1&2\end{bmatrix}\]</p>
-<p>\[T^{-1}(x,y)=\left(\frac{x-y}3,\ \frac{x+2y}3\right)\]</p></div>
-<div class="box nota step"><span class="k">Confirmar</span>\(T(1,1)=(3,0)\) e <span class="nw">\(T^{-1}(3,0)=\left(\frac33,\frac33\right)=(1,1)\).</span></div>
-<div class="box ideia step"><span class="k">Geometricamente</span>A inversa de rodar \(\theta\) é rodar <span class="nw">\(-\theta\).</span> A inversa de uma reflexão é ela própria. Uma projeção não tem inversa.</div>
+<div class="box ex step"><span class="k">Expressão da inversa</span><p><b>Passo 3.</b> A matriz de \(T^{-1}\) é\[A^{-1}=\frac13\begin{bmatrix}1&-1\\1&2\end{bmatrix}.\]</p><p class="step"><b>Passo 4.</b> As linhas da matriz dão a expressão:\[T^{-1}(x,y)=\left(\frac{x-y}3,\ \frac{x+2y}3\right)\]</p></div><div class="box nota step"><span class="k">Verificação</span>\(T(1,1)=(3,0)\) e \(T^{-1}(3,0)=\left(\frac33,\ \frac33\right)=(1,1)\).</div>
+</div>
+</div>
+</div>
+</section><div class="box ideia step"><span class="k">Exemplos geométricos</span>A inversa da rotação de ângulo \(\theta\) é a rotação de ângulo \(-\theta\). A inversa de uma reflexão é a própria reflexão. Uma projeção não tem inversa, porque o núcleo não é \(\{\mathbf 0\}\).</div>
+
+<section class="slide" data-id="invertivel-nucleo" data-title="Exemplo: verificar se T é invertível" data-sec="Transformações invertíveis">
+<div class="wrap">
+  <h2>Exemplo: verificar se \(T\) é invertível</h2>
+<div class="box erro"><span class="k">Enunciado</span>Escreva a matriz de \(T\) em relação à base canónica, determine o núcleo e justifique se \(T\) é invertível.<div class="alineas"><span>a) \(T(x,y)=(3x+6y,\ x+2y)\)</span><span>b) \(T(x,y,z)=(-x-2z,\ x+y+z,\ z)\)</span></div></div><div class="cols">
+<div>
+<div class="box ex"><span class="k">a)</span><p><b>Passo 1.</b> \(A=\begin{bmatrix}3&6\\1&2\end{bmatrix}\)</p><p class="step"><b>Passo 2.</b> \(\begin{cases}3x+6y=0\\x+2y=0\end{cases}\iff x=-2y\), logo\[\mathcal N(T)=L(\{(-2,1)\}).\]</p><p class="step"><b>Passo 3.</b> Como \(\mathcal N(T)\neq\{\mathbf 0\}\), \(T\) <b>não</b> é invertível.</p><p class="small step">Verificação: \(\det(A)=6-6=0\).</p></div>
+</div>
+<div>
+<div class="box ex step"><span class="k">b)</span><p class="alto"><b>Passo 1.</b> \(A=\begin{bmatrix}-1&0&-2\\1&1&1\\0&0&1\end{bmatrix}\)</p><p class="step"><b>Passo 2.</b> \(\begin{cases}-x-2z=0\\x+y+z=0\\z=0\end{cases}\iff\begin{cases}x=0\\y=0\\z=0\end{cases}\), logo \(\mathcal N(T)=\{\mathbf 0\}\).</p><p class="step"><b>Passo 3.</b> Portanto, \(T\) <b>é</b> invertível.</p><p class="small step">Verificação: \(\det(A)=-1\neq0\).</p></div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-id="inversa-dimensoes" data-title="O que as dimensões dizem" data-sec="Transformações invertíveis">
+<section class="slide" data-id="inversa-dimensoes" data-title="Invertibilidade e dimensões" data-sec="Transformações invertíveis">
 <div class="wrap">
-  <h2>O que as dimensões dizem</h2>
+  <h2>Invertibilidade e dimensões</h2>
 <div class="cols">
 <div>
-<div class="box prop"><span class="k">Consequência do teorema da dimensão</span>Se \(T\colon V\to W\) é invertível, então \(\nul(T)=0\) e <span class="nw">\(\dim(V)=\car(T)\leq\dim(W)\).</span>
-<p>Portanto, se <span class="nw">\(\dim(V)\gt\dim(W)\),</span> \(T\) <b>não</b> é invertível.</p></div>
-<div class="box ex step"><span class="k">Nenhuma destas é invertível</span>
-<ul><li><span class="nw">\(T\colon\R^3\to\R^2\),</span> porque \(3\gt2\)</li><li><span class="nw">\(T\colon M_{2\times2}\to\R^3\),</span> porque \(4\gt3\)</li><li><span class="nw">\(T\colon P_3\to P_2\),</span> porque \(4\gt3\)</li></ul></div>
+<div class="box prop"><span class="k">Consequência do teorema da dimensão</span>Se \(T\colon V\to W\) é invertível, então \(\nul(T)=0\) e\[\dim(V)=\car(T)\leq\dim(W).\]Portanto, se \(\dim(V)\gt\dim(W)\), então \(T\) <b>não</b> é invertível.</div><div class="box ex step"><span class="k">Exemplos de transformações que não são invertíveis</span><ul><li>\(T\colon\R^3\to\R^2\), porque \(3\gt2\)</li><li>\(T\colon M_{2\times2}\to\R^3\), porque \(4\gt3\)</li><li>\(T\colon P_3\to P_2\), porque \(4\gt3\)</li></ul></div>
 </div>
 <div>
-<div class="box erro step"><span class="k">Exercício</span>Para quais destas escolhas de \(V\) e \(W\) se tem a certeza de que \(T\colon V\to W\) não é invertível?
-<table class="vals"><tr><td>a) \(\R^2,\ \R\)</td><td>b) \(\R^3,\ \R^3\)</td><td>c) \(\R^3,\ M_{2\times2}\)</td></tr><tr><td>d) \(\R^5,\ M_{2\times2}\)</td><td>e) \(P_3,\ M_{2\times2}\)</td><td>f) \(P_2,\ \R^2\)</td></tr></table></div>
-<div class="box ex step"><span class="k">Solução</span>Quando a dimensão desce: a) <span class="nw">\(2\gt1\),</span> \(\) d) \(5\gt4\) e \(\) f) <span class="nw">\(3\gt2\).</span>
-<p>Nas outras <b>pode</b> ser ou não ser: depende de <span class="nw">\(T\).</span> Em b), por exemplo, a identidade é invertível e a transformação nula não é.</p></div>
+<div class="box erro"><span class="k">Enunciado</span>Para quais das seguintes escolhas de \(V\) e \(W\) podemos garantir que \(T\colon V\to W\) não é invertível?<div class="alineas"><span>a) \(\R^2,\ \R\)</span><span>b) \(\R^3,\ \R^3\)</span><span>c) \(\R^3,\ M_{2\times2}\)</span><span>d) \(\R^5,\ M_{2\times2}\)</span><span>e) \(P_3,\ M_{2\times2}\)</span><span>f) \(P_2,\ \R^2\)</span></div></div><div class="box ex step"><span class="k">Resolução</span><p class="step">Podemos garantir quando \(\dim(V)\gt\dim(W)\):</p><ul><li class="step">a) \(2\gt1\)</li><li class="step">d) \(5\gt4\)</li><li class="step">f) \(3\gt2\)</li></ul><p class="step">Nas outras alíneas, depende de \(T\). Em b), por exemplo, a transformação identidade é invertível e a transformação nula não é.</p></div>
 </div>
 </div>
 </div>
@@ -986,50 +819,10 @@ Três cadernos e duas canetas.</div>
   <h2>Invertibilidade, núcleo e determinante</h2>
 <div class="cols">
 <div>
-<div class="box teo"><span class="k">Para uma matriz <span class="nw">\(A\),</span> <span class="nw">\(n\times n\),</span> e \(T(X)=AX\)</span>É tudo a mesma coisa:
-<ul><li>\(T\) é <b>invertível</b></li><li>\(T\) é <b>injetiva</b>: \(\mathcal N(T)=\{\mathbf 0\}\)</li><li>\(T\) é <b>sobrejetiva</b>: \(\im(T)=\R^n\)</li><li>\(A\) é invertível</li><li>\(\det(A)\neq0\)</li><li>\(\car(A)=n\)</li></ul>
-<p class="small">Continua a <a href="../espacos-lineares/index.html#equivalencias">lista do Tema 4</a>.</p></div>
-<div class="box ideia step"><span class="k">Ao contrário</span>Existe \(v\neq\mathbf 0\) com \(Av=\mathbf 0\) se e só se <span class="nw">\(\boxed{\det(A)=0}\).</span>
-<p class="small">Esta frase é a chave do <a href="../valores-vetores-proprios/index.html">Tema 6</a>.</p></div>
+<div class="box teo"><span class="k">Teorema</span>Seja \(A\) uma matriz \(n\times n\) e \(T\colon\R^n\to\R^n\), \(T(X)=AX\). As seguintes afirmações são equivalentes:<ul><li>\(T\) é invertível;</li><li>\(T\) é injetiva, isto é, \(\mathcal N(T)=\{\mathbf 0\}\);</li><li>\(T\) é sobrejetiva, isto é, \(\im(T)=\R^n\);</li><li>\(A\) é invertível;</li><li>\(\det(A)\neq0\);</li><li>\(\car(A)=n\).</li></ul><p class="small">Estas condições juntam-se às <a href="../espacos-lineares/index.html#equivalencias">condições equivalentes do Tema 4</a>.</p></div><div class="box prop step"><span class="k">Consequência</span>Existe um vetor \(v\neq\mathbf 0\) com \(Av=\mathbf 0\) se e só se \(\boxed{\det(A)=0}\).<p class="small">Vamos usar este resultado no <a href="../valores-vetores-proprios/index.html">Tema 6</a>.</p></div>
 </div>
 <div>
-<div class="box erro step"><span class="k">Exercício</span>Para que valores de \(k\) é que a matriz \(B_k=\begin{bmatrix}1-k&1\\-2&4-k\end{bmatrix}\) tem núcleo diferente de <span class="nw">\(\{\mathbf 0\}\)?</span></div>
-<div class="box ex step"><span class="k">Resolução</span>
-<p>\[\begin{aligned}\det(B_k)&=(1-k)(4-k)+2\\&=k^2-5k+6=(k-2)(k-3)\end{aligned}\]</p>
-<p>É zero para \(k=2\) e para <span class="nw">\(k=3\).</span></p>
-<p class="step"><span class="nw">\(k=2\):</span> <span class="nw">\(B_2=\begin{bmatrix}-1&1\\-2&2\end{bmatrix}\),</span> \(\mathcal N(B_2)=L(\{(1,1)\})\)</p>
-<p class="step"><span class="nw">\(k=3\):</span> <span class="nw">\(B_3=\begin{bmatrix}-2&1\\-2&1\end{bmatrix}\),</span> \(\mathcal N(B_3)=L(\{(1,2)\})\)</p></div>
-<div class="box nota step"><span class="k">Guarde este exemplo</span>Vai voltar a aparecer, com outro nome, no <a href="../valores-vetores-proprios/index.html#calcular">Tema 6</a>.</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="slide" data-id="exame-invertivel" data-title="Exercício de exame: é invertível?" data-sec="Transformações invertíveis">
-<div class="wrap">
-  <h2>Exercício de exame: é invertível?</h2>
-<div class="cols3">
-<div>
-<div class="box erro"><span class="k">1.º Exame ALG 2024/25</span>Seja <span class="nw">\(T(x,y)=(3x+6y,\ x+2y)\).</span> Escreva a matriz de <span class="nw">\(T\),</span> determine o núcleo e justifique se \(T\) é invertível.</div>
-<div class="box ex step"><span class="k">Resolução</span>
-<p>\(A=\begin{bmatrix}3&6\\1&2\end{bmatrix}\)</p>
-<p>\(x+2y=0\) dá \(x=-2y\) e <span class="nw">\(\mathcal N(T)=L(\{(-2,1)\})\).</span></p>
-<p>Como <span class="nw">\(\mathcal N(T)\neq\{\mathbf 0\}\),</span> <b>não</b> é invertível. (De facto, <span class="nw">\(\det(A)=6-6=0\).)</span></p></div>
-</div>
-<div>
-<div class="box erro step"><span class="k">2.º Exame ALG 2024/25</span>O mesmo para <span class="nw">\(T(x,y,z)=(-x-2z,\ x+y+z,\ z)\).</span></div>
-<div class="box ex step"><span class="k">Resolução</span>
-<p class="alto">\(A=\begin{bmatrix}-1&0&-2\\1&1&1\\0&0&1\end{bmatrix}\)</p>
-<p>\(\begin{cases}-x-2z=0\\x+y+z=0\\z=0\end{cases}\)</p>
-<p>Dá <span class="nw">\(z=0\),</span> \(x=0\) e <span class="nw">\(y=0\).</span></p>
-<p><span class="nw">\(\mathcal N(T)=\{\mathbf 0\}\):</span> <b>é</b> invertível. <span class="nw">(\(\det(A)=-1\).)</span></p></div>
-</div>
-<div>
-<div class="box erro step"><span class="k">Exercício de avaliação 7, 2026/27, c)</span>\[\begin{aligned}T(x,y,z)=\big(&{-}x-3z,\\&3x+y+7z,\\&2x+y+4z\big)\end{aligned}\] é invertível?</div>
-<div class="box ex step"><span class="k">Resolução</span>
-<p>Já <a data-go="avaliacao-nucleo" href="#avaliacao-nucleo">vimos</a> que <span class="nw">\(\mathcal N(T)=L(\{(-3,2,1)\})\).</span></p>
-<p>O núcleo tem vetores diferentes de zero, logo <b>não</b> é invertível.</p></div>
-<div class="box ideia step"><span class="k">Aproveitar o que está feito</span>Se já tem o núcleo, não é preciso calcular o determinante.</div>
+<div class="box erro"><span class="k">Enunciado</span>Seja \(B_k=\begin{bmatrix}1-k&1\\-2&4-k\end{bmatrix}\), com \(k\in\R\). Para que valores de \(k\) é que \(\mathcal N(B_k)\neq\{\mathbf 0\}\)? Determine o núcleo nesses casos.</div><div class="box ex step"><span class="k">Resolução</span><p class="step"><b>Passo 1.</b> Calculamos o determinante:\[\begin{aligned}\det(B_k)&=(1-k)(4-k)+2\\&=k^2-5k+6=(k-2)(k-3)\end{aligned}\]</p><p class="step"><b>Passo 2.</b> \(\det(B_k)=0\) para \(k=2\) e para \(k=3\).</p><p class="step"><b>Passo 3.</b> \(k=2\): \(B_2=\begin{bmatrix}-1&1\\-2&2\end{bmatrix}\) e \(\mathcal N(B_2)=L(\{(1,1)\})\).</p><p class="step">\(k=3\): \(B_3=\begin{bmatrix}-2&1\\-2&1\end{bmatrix}\) e \(\mathcal N(B_3)=L(\{(1,2)\})\).</p></div>
 </div>
 </div>
 </div>
@@ -1042,7 +835,7 @@ Três cadernos e duas canetas.</div>
     <div class="panel sticky">
       <div class="seg" data-out="tseg"></div>
       <div class="enun" data-out="enun"></div>
-<p class="tiny muted">Confirme a inversa com um vetor: aplique \(T\) e depois <span class="nw">\(T^{-1}\).</span></p>
+<p class="tiny muted">Verifique a inversa com um vetor: aplique \(T\) e depois \(T^{-1}\).</p>
     </div>
     <div>
       <div class="xsteps" data-out="steps"></div>
@@ -1073,7 +866,7 @@ Três cadernos e duas canetas.</div>
     <div>
       <p class="kicker">Tema 5 · Secção 6 de 7</p>
       <h1>Resumo e treino</h1>
-      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <p class="lead">Cartões para rever as definições, um resumo do tema e exercícios com soluções.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
       <div class="sec-track" data-out="sectrack"></div>
     </div>
@@ -1092,8 +885,8 @@ Três cadernos e duas canetas.</div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a dimensão da matriz de <span class="nw">\(T\colon\R^m\to\R^n\)?</span></div></div><div class="fc-b"><div><span class="nw">\(n\times m\):</span> uma coluna por cada vetor da base de partida.</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quais são as colunas de <span class="nw">\(T_{CB}\)?</span></div></div><div class="fc-b"><div>As coordenadas, na base <span class="nw">\(C\),</span> das imagens dos vetores de <span class="nw">\(B\).</span> <span class="nw">\((T(u))_C=T_{CB}(u)_B\).</span></div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Matriz da rotação de ângulo <span class="nw">\(\theta\)?</span></div></div><div class="fc-b"><div>\(\begin{bmatrix}\cos\theta&-\text{sen}\,\theta\\\text{sen}\,\theta&\cos\theta\end{bmatrix}\)</div></div></div></div>
-    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a matriz de <span class="nw">\(S\circ T\)?</span></div></div><div class="fc-b"><div>O produto: matriz de \(S\) vezes matriz de <span class="nw">\(T\).</span> Primeiro atua <span class="nw">\(T\),</span> que está à direita.</div></div></div></div>
-    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que são \(\mathcal N(T)\) e <span class="nw">\(\im(T)\)?</span></div></div><div class="fc-b"><div>Os vetores que vão para zero, e os vetores que se obtêm. Com <span class="nw">\(T(X)=AX\):</span> \(\mathcal N(A)\) e <span class="nw">\(\col(A)\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a matriz de <span class="nw">\(S\circ T\)?</span></div></div><div class="fc-b"><div>O produto da matriz de \(S\) pela matriz de \(T\). \(T\) aplica-se primeiro e fica à direita.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que são \(\mathcal N(T)\) e <span class="nw">\(\im(T)\)?</span></div></div><div class="fc-b"><div>\(\mathcal N(T)\): os vetores com imagem zero. \(\im(T)\): os vetores que são imagem de algum vetor. Com <span class="nw">\(T(X)=AX\):</span> \(\mathcal N(A)\) e <span class="nw">\(\col(A)\).</span></div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que diz o teorema da dimensão?</div></div><div class="fc-b"><div><span class="nw">\(\dim(V)=\nul(T)+\car(T)\),</span> em que \(V\) é o espaço de partida.</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que \(T\) é injetiva? E sobrejetiva?</div></div><div class="fc-b"><div>Injetiva: <span class="nw">\(\nul(T)=0\).</span> Sobrejetiva: <span class="nw">\(\car(T)=\dim(W)\).</span></div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que \(T\) é invertível?</div></div><div class="fc-b"><div>Quando <span class="nw">\(\mathcal N(T)=\{\mathbf 0\}\).</span> De \(\R^n\) em <span class="nw">\(\R^n\):</span> quando <span class="nw">\(\det(A)\neq0\).</span></div></div></div></div>
@@ -1106,9 +899,9 @@ Três cadernos e duas canetas.</div>
 <div class="wrap">
   <h2>Resumo</h2>
 <div class="cols3">
-<div class="card" style="--c:var(--blue)"><h3>Linear</h3><p class="small">\(T(u+v)=T(u)+T(v)\) e <span class="nw">\(T(\alpha u)=\alpha T(u)\).</span> Primeiro teste: <span class="nw">\(T(\mathbf 0)=\mathbf 0\).</span></p></div>
+<div class="card" style="--c:var(--blue)"><h3>Linear</h3><p class="small">\(T(u+v)=T(u)+T(v)\) e <span class="nw">\(T(\alpha u)=\alpha T(u)\).</span> Se \(T(\mathbf 0)\neq\mathbf 0\), \(T\) não é linear.</p></div>
 <div class="card" style="--c:var(--blue)"><h3>Matriz</h3><p class="small">Colunas \(=\) imagens da base canónica. Noutras bases, em coordenadas: <span class="nw">\((T(u))_C=T_{CB}(u)_B\).</span></p></div>
-<div class="card" style="--c:var(--green)"><h3>Composição</h3><p class="small"><span class="nw">\((S\circ T)_{DB}=S_{DC}T_{CB}\).</span> À direita fica a que atua primeiro.</p></div>
+<div class="card" style="--c:var(--green)"><h3>Composição</h3><p class="small"><span class="nw">\((S\circ T)_{DB}=S_{DC}T_{CB}\).</span> À direita fica a que se aplica primeiro.</p></div>
 <div class="card" style="--c:var(--green)"><h3>Núcleo e imagem</h3><p class="small"><span class="nw">\(\mathcal N(T)=\mathcal N(A)\):</span> resolver <span class="nw">\(AX=\mathbf 0\).</span> <span class="nw">\(\im(T)=\col(A)\):</span> colunas de \(A\) com pivot.</p></div>
 <div class="card" style="--c:var(--accent)"><h3>Dimensões</h3><p class="small"><span class="nw">\(\dim(V)=\nul(T)+\car(T)\).</span> Injetiva: <span class="nw">\(\nul(T)=0\).</span> Sobrejetiva: <span class="nw">\(\car(T)=\dim(W)\).</span></p></div>
 <div class="card" style="--c:var(--purple)"><h3>Invertível</h3><p class="small"><span class="nw">\(\mathcal N(T)=\{\mathbf 0\}\).</span> Se \(A\) é quadrada, <span class="nw">\(\det(A)\neq0\).</span> A matriz de \(T^{-1}\) é <span class="nw">\(A^{-1}\).</span></p></div>
@@ -1132,7 +925,7 @@ Três cadernos e duas canetas.</div>
 <p class="small">2. \(T_{BB}=\begin{bmatrix}2&3\\1&2\end{bmatrix}\) e <span class="nw">\(T^{-1}(x,y)=(x-2y,\ -x+3y)\).</span></p>
 <p class="alto small">3. <span class="nw">\(\begin{bmatrix}1&-1&0\\0&1&-2\\0&0&1\end{bmatrix}\).</span> O determinante é <span class="nw">\(1\):</span> é invertível.</p>
 <p class="small">4. <span class="nw">\(\begin{bmatrix}0&-1\\1&0\end{bmatrix}\begin{bmatrix}0&1\\1&0\end{bmatrix}=\begin{bmatrix}-1&0\\0&1\end{bmatrix}\):</span> a reflexão no eixo <span class="nw">\(y\).</span></p></div>
-<div class="box ideia"><span class="k">Treinar</span><a data-go="treino-linear" href="#treino-linear">É linear?</a>, <a data-go="aleatorio-matriz" href="#aleatorio-matriz">a matriz de \(T\)</a>, <a data-go="aleatorio-bases" href="#aleatorio-bases">outras bases</a>, <a data-go="aleatorio-composicao" href="#aleatorio-composicao">composição</a>, <a data-go="aleatorio-nucleo" href="#aleatorio-nucleo">núcleo e imagem</a> e <a data-go="aleatorio-invertivel" href="#aleatorio-invertivel">inversa</a>.</div>
+<div class="box ideia"><span class="k">Exercícios aleatórios</span><a data-go="treino-linear" href="#treino-linear">Verificar se é linear</a>, <a data-go="aleatorio-matriz" href="#aleatorio-matriz">representação matricial</a>, <a data-go="aleatorio-bases" href="#aleatorio-bases">outras bases</a>, <a data-go="aleatorio-composicao" href="#aleatorio-composicao">composição</a>, <a data-go="aleatorio-nucleo" href="#aleatorio-nucleo">núcleo e imagem</a> e <a data-go="aleatorio-invertivel" href="#aleatorio-invertivel">inversa</a>.</div>
 </div>
 </div>
 </div>
@@ -1143,8 +936,8 @@ Três cadernos e duas canetas.</div>
   <h2>Mais exercícios</h2>
 <div class="cols">
 <div>
-<div class="box erro"><span class="k">5. Linear ou não?</span>a) <span class="nw">\(T(x,y)=(x-2y,\,0,\,3x)\)</span> &nbsp; b) <span class="nw">\(T(x,y)=(x^2,y)\)</span> &nbsp; c) <span class="nw">\(T\colon P_2\to\R\),</span> <span class="nw">\(T(p)=p(0)+p'(1)\)</span></div>
-<div class="box erro"><span class="k">6. Descobrir a transformação</span>\(T\colon\R^2\to\R^2\) é linear, \(T(1,0)=(1,2)\) e <span class="nw">\(T(1,1)=(0,3)\).</span> Determine \(T(x,y)\) e <span class="nw">\(T^{-1}(x,y)\).</span></div>
+<div class="box erro"><span class="k">5. Transformações lineares</span>Verifique se \(T\) é uma transformação linear: a) \(T(x,y)=(x-2y,\,0,\,3x)\) &nbsp; b) <span class="nw">\(T(x,y)=(x^2,y)\)</span> &nbsp; c) <span class="nw">\(T\colon P_2\to\R\),</span> <span class="nw">\(T(p)=p(0)+p'(1)\)</span></div>
+<div class="box erro"><span class="k">6. Determinar a transformação</span>\(T\colon\R^2\to\R^2\) é linear, \(T(1,0)=(1,2)\) e <span class="nw">\(T(1,1)=(0,3)\).</span> Determine \(T(x,y)\) e <span class="nw">\(T^{-1}(x,y)\).</span></div>
 </div>
 <div>
 <div class="box erro"><span class="k">7. Núcleo e imagem</span>Seja <span class="nw">\(T(x,y,z,w)=(x+y-z,\,2z+w)\).</span> Determine uma base do núcleo, a nulidade e a característica. \(T\) é injetiva? E sobrejetiva?</div>
@@ -1169,7 +962,7 @@ Três cadernos e duas canetas.</div>
     <div>
       <p class="kicker">Tema 5 · Secção 7 de 7</p>
       <h1>Explorar em casa</h1>
-      <p class="lead">Para quem quer ver mais: a mesma transformação noutra base, como se movem figuras num ecrã e a demonstração do teorema da dimensão.</p>
+      <p class="lead">Para quem quer saber mais: a relação entre representações matriciais em bases diferentes, uma aplicação à computação gráfica e a demonstração do teorema da dimensão.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
       <div class="sec-track" data-out="sectrack"></div>
     </div>
@@ -1177,49 +970,49 @@ Três cadernos e duas canetas.</div>
 </div>
 </section>
 
-<section class="slide" data-id="outra-base" data-title="A mesma transformação, noutra base" data-sec="Explorar em casa">
+<section class="slide" data-id="outra-base" data-title="Mudança de base na representação matricial" data-sec="Explorar em casa">
 <div class="wrap">
-  <h2>A mesma transformação, noutra base</h2>
+  <h2>Mudança de base na representação matricial</h2>
 <div class="cols">
 <div>
-<div class="box prop"><span class="k">Mudar de base</span>Seja \(A\) a matriz de \(T\colon\R^n\to\R^n\) na base canónica e \(P\) a matriz com os vetores de uma base \(B\) nas colunas. Então
+<div class="box prop"><span class="k">Proposição</span>Seja \(A\) a matriz de \(T\colon\R^n\to\R^n\) na base canónica e \(P\) a matriz com os vetores de uma base \(B\) nas colunas. Então
 \[T_{BB}=P^{-1}AP.\]</div>
 </div>
 <div>
-<div class="box ideia step"><span class="k">Ler da direita para a esquerda</span>Entram coordenadas em <span class="nw">\(B\).</span> \(P\) <a href="../espacos-lineares/index.html#mudanca-matriz">traduz</a> para a base canónica, \(A\) aplica <span class="nw">\(T\),</span> e \(P^{-1}\) traduz de volta para <span class="nw">\(B\).</span></div>
-<div class="box nota step"><span class="k">Confirmar com o exercício de exame</span>Com <span class="nw">\(B=\{(1,1),(-1,1)\}\),</span>
+<div class="box ideia step"><span class="k">Justificação</span>Lê-se da direita para a esquerda: \(P\) transforma <a href="../espacos-lineares/index.html#mudanca-matriz">coordenadas em \(B\)</a> em coordenadas na base canónica, \(A\) aplica \(T\), e \(P^{-1}\) transforma o resultado em coordenadas em \(B\).</div>
+<div class="box nota step"><span class="k">Exemplo</span>Seja \(T(x,y)=(-2x+y,\,x)\) e \(B=\{(1,1),(-1,1)\}\), como na <a data-go="exemplo-bases" href="#exemplo-bases">secção 5.2</a>. Então
 \[\frac12\begin{bmatrix}1&1\\-1&1\end{bmatrix}\begin{bmatrix}-2&1\\1&0\end{bmatrix}\begin{bmatrix}1&-1\\1&1\end{bmatrix}=\begin{bmatrix}0&1\\1&-2\end{bmatrix}.\]</div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-id="base-escolhida" data-title="Uma base bem escolhida" data-sec="Explorar em casa">
+<section class="slide" data-id="base-escolhida" data-title="Exemplo: uma base em que a matriz é diagonal" data-sec="Explorar em casa">
 <div class="wrap">
-  <h2>Uma base bem escolhida</h2>
+  <h2>Exemplo: uma base em que a matriz é diagonal</h2>
 <div class="cols">
 <div>
-<div class="box ex"><span class="k">Uma base bem escolhida</span>\(T(x,y)=(x+y,\ -2x+4y)\) e <span class="nw">\(B=\{(1,1),(1,2)\}\):</span>
+<div class="box ex"><span class="k">Exemplo</span>Seja \(T(x,y)=(x+y,\ -2x+4y)\) e \(B=\{(1,1),(1,2)\}\). Então \(T_{BB}=P^{-1}AP\) é uma matriz diagonal:
 \[\begin{bmatrix}2&-1\\-1&1\end{bmatrix}\begin{bmatrix}1&1\\-2&4\end{bmatrix}\begin{bmatrix}1&1\\1&2\end{bmatrix}=\begin{bmatrix}2&0\\0&3\end{bmatrix}.\]</div>
 </div>
 <div>
-<div class="box ideia step"><span class="k">O que se ganhou</span>Nesta base \(T\) limita-se a multiplicar a 1.ª coordenada por \(2\) e a 2.ª por <span class="nw">\(3\).</span> De facto, \(T(1,1)=(2,2)\) e <span class="nw">\(T(1,2)=(3,6)\).</span></div>
-<div class="box nota step"><span class="k">Como se encontra uma base assim?</span>É essa a pergunta do <a href="../valores-vetores-proprios/index.html">Tema 6</a>. (Repare nos números \(2\) e \(3\) e no exercício da matriz <a data-go="invertibilidade" href="#invertibilidade">\(B_k\)</a>.)</div>
+<div class="box ideia step"><span class="k">Interpretação</span>Em relação a esta base, \(T\) multiplica a 1.ª coordenada por \(2\) e a 2.ª por \(3\). De facto, \(T(1,1)=(2,2)\) e <span class="nw">\(T(1,2)=(3,6)\).</span></div>
+<div class="box nota step"><span class="k">Como determinar uma base destas</span>É o que vamos aprender no <a href="../valores-vetores-proprios/index.html">Tema 6</a>. Os números \(2\) e \(3\) são os valores de \(k\) do exemplo da matriz <a data-go="invertibilidade" href="#invertibilidade">\(B_k\)</a>.</div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="slide" data-id="computacao" data-title="Como se move uma figura num ecrã" data-sec="Explorar em casa" data-w="homog">
+<section class="slide" data-id="computacao" data-title="Aplicação: mover figuras num ecrã" data-sec="Explorar em casa" data-w="homog">
 <div class="wrap">
-  <h2>Como se move uma figura num ecrã</h2>
+  <h2>Aplicação: mover figuras num ecrã</h2>
 <div class="cols c46 mid">
 <div>
-<div class="box ideia"><span class="k">O problema</span>Num jogo ou numa animação, cada ponto da figura é multiplicado por uma matriz. Mas deslocar, <span class="nw">\((x,y)\mapsto(x+a,\ y+b)\),</span> <b>não é linear</b>: a origem sai do sítio.</div>
-<div class="box ex step"><span class="k">O truque</span>Junta-se uma 3.ª coordenada, sempre igual a <span class="nw">\(1\):</span>
+<div class="box ideia"><span class="k">O problema</span>Num jogo ou numa animação, cada ponto de uma figura é multiplicado por uma matriz. Mas o deslocamento \(T(x,y)=(x+a,\ y+b)\) <b>não é linear</b> se \((a,b)\neq(0,0)\), porque \(T(0,0)=(a,b)\).</div>
+<div class="box ex step"><span class="k">Uma coordenada extra</span>Acrescenta-se uma 3.ª coordenada, sempre igual a \(1\), e o deslocamento passa a ser um produto por uma matriz:
 \[\begin{bmatrix}1&0&a\\0&1&b\\0&0&1\end{bmatrix}\begin{bmatrix}x\\y\\1\end{bmatrix}=\begin{bmatrix}x+a\\y+b\\1\end{bmatrix}.\]</div>
 <div class="readout" data-out="ro" style="min-height:7.6em"></div>
-<div class="box nota step"><span class="k">O que se ganha</span>Rodar, mudar o tamanho e deslocar passam a ser <b>uma só</b> matriz <span class="nw">\(3\times3\).</span> É o que as placas gráficas fazem, milhões de vezes por segundo.</div>
+<div class="box nota step"><span class="k">Vantagem</span>Rodar, mudar o tamanho e deslocar passam a ser <b>uma só</b> matriz <span class="nw">\(3\times3\).</span> É este cálculo que as placas gráficas fazem.</div>
 </div>
 <div class="panel nosw">
 <svg class="pl" style="--plw:46vh" viewBox="0 0 400 400" aria-label="Uma casa que se roda e se desloca com uma matriz três por três"></svg>
@@ -1229,21 +1022,21 @@ Três cadernos e duas canetas.</div>
 </div>
 </section>
 
-<section class="slide" data-id="demo-dimensao" data-title="Porque é que o teorema da dimensão é verdade" data-sec="Explorar em casa">
+<section class="slide" data-id="demo-dimensao" data-title="Demonstração do teorema da dimensão" data-sec="Explorar em casa">
 <div class="wrap">
-  <h2>Porque é que o teorema da dimensão é verdade</h2>
+  <h2>Demonstração do teorema da dimensão</h2>
 <div class="cols">
 <div>
-<div class="box teo"><span class="k">O que se quer mostrar</span>Se \(T\colon V\to W\) é linear, <span class="nw">\(\dim(V)=\nul(T)+\car(T)\).</span></div>
-<div class="box ideia step"><span class="k">1. Escolher bem a base</span>Seja \(\{v_1,\dots,v_k\}\) uma base do núcleo. Juntam-se vetores até ter uma base de <span class="nw">\(V\):</span> <span class="nw">\(\{v_1,\dots,v_k,v_{k+1},\dots,v_n\}\).</span></div>
-<div class="box ideia step"><span class="k">2. Os que faltam geram a imagem</span>A imagem é gerada por <span class="nw">\(T(v_1),\dots,T(v_n)\).</span> Os primeiros \(k\) são zero, por isso bastam <span class="nw">\(T(v_{k+1}),\dots,T(v_n)\).</span></div>
+<div class="box teo"><span class="k">Teorema</span>Se \(T\colon V\to W\) é linear, <span class="nw">\(\dim(V)=\nul(T)+\car(T)\).</span></div>
+<div class="box ideia step"><span class="k">1. Escolher uma base de \(V\)</span>Seja \(\{v_1,\dots,v_k\}\) uma base do núcleo. Juntam-se vetores até ter uma base de <span class="nw">\(V\):</span> <span class="nw">\(\{v_1,\dots,v_k,v_{k+1},\dots,v_n\}\).</span></div>
+<div class="box ideia step"><span class="k">2. Os outros vetores geram a imagem</span>A imagem é gerada por <span class="nw">\(T(v_1),\dots,T(v_n)\).</span> Os primeiros \(k\) são zero, por isso bastam <span class="nw">\(T(v_{k+1}),\dots,T(v_n)\).</span></div>
 </div>
 <div>
-<div class="box ideia step"><span class="k">3. E são independentes</span>Se <span class="nw">\(\alpha_{k+1}T(v_{k+1})+\cdots+\alpha_nT(v_n)=\mathbf 0\),</span> então <span class="nw">\(T(\alpha_{k+1}v_{k+1}+\cdots+\alpha_nv_n)=\mathbf 0\).</span>
+<div class="box ideia step"><span class="k">3. São linearmente independentes</span>Se <span class="nw">\(\alpha_{k+1}T(v_{k+1})+\cdots+\alpha_nT(v_n)=\mathbf 0\),</span> então <span class="nw">\(T(\alpha_{k+1}v_{k+1}+\cdots+\alpha_nv_n)=\mathbf 0\).</span>
 <p>Esse vetor está no núcleo, logo é combinação linear de <span class="nw">\(v_1,\dots,v_k\).</span> Como os \(v_i\) são todos independentes, todos os coeficientes são zero.</p></div>
-<div class="box teo step"><span class="k">4. Contar</span>A imagem tem uma base com \(n-k\) vetores:
+<div class="box teo step"><span class="k">4. Conclusão</span>A imagem tem uma base com \(n-k\) vetores:
 \[\car(T)=n-k=\dim(V)-\nul(T).\]</div>
-<div class="box nota step"><span class="k">Sem matrizes</span>Esta demonstração serve para quaisquer espaços de dimensão finita, sem escolher bases em \(W\) nem fazer eliminação de Gauss.</div>
+<div class="box nota step"><span class="k">Observação</span>Esta demonstração serve para quaisquer espaços de dimensão finita, sem escolher bases em \(W\) nem fazer eliminação de Gauss.</div>
 </div>
 </div>
 </div>
@@ -1257,17 +1050,17 @@ Três cadernos e duas canetas.</div>
 /* perguntas rápidas: [enunciado, opções, índice da certa, explicação] */
 Object.assign(MCQS,{
  repr:[
-  ["\\(T\\colon\\R^2\\to\\R^2\\) é linear, com \\(T(1,0)=(3,1)\\) e \\(T(0,1)=(-1,2)\\). Quanto vale \\(T(2,1)\\)?", ["\\((2,3)\\)", "\\((5,4)\\)", "\\((7,0)\\)", "não se pode saber"], 1, "\\(T(2,1)=2(3,1)+(-1,2)=(5,4)\\)."],
+  ["\\(T\\colon\\R^2\\to\\R^2\\) é linear, com \\(T(1,0)=(3,1)\\) e \\(T(0,1)=(-1,2)\\). Quanto vale \\(T(2,1)\\)?", ["\\((2,3)\\)", "\\((5,4)\\)", "\\((7,0)\\)", "não é possível saber"], 1, "\\(T(2,1)=2(3,1)+(-1,2)=(5,4)\\)."],
   ["Se \\(T\\colon\\R^3\\to\\R^2\\) é linear, a matriz de \\(T\\) em relação às bases canónicas é…", ["\\(3\\times2\\)", "\\(2\\times3\\)", "\\(3\\times3\\)", "\\(2\\times2\\)"], 1, "Uma coluna por cada vetor da base de partida (\\(3\\)) e uma linha por cada entrada da chegada (\\(2\\))."],
-  ["A matriz de \\(T(x,y,z)=(x-z,\\ 2y)\\) é…", ["\\(\\begin{bmatrix}1&0\\\\0&2\\\\-1&0\\end{bmatrix}\\)", "\\(\\begin{bmatrix}1&0&-1\\\\0&2&0\\end{bmatrix}\\)", "\\(\\begin{bmatrix}1&-1\\\\2&0\\end{bmatrix}\\)", "\\(\\begin{bmatrix}1&0&-1\\\\2&0&0\\end{bmatrix}\\)"], 1, "Cada linha tem os coeficientes de \\(x\\), \\(y\\) e \\(z\\) de uma entrada. Quando falta a variável, põe-se \\(0\\)."],
+  ["A matriz de \\(T(x,y,z)=(x-z,\\ 2y)\\) é…", ["\\(\\begin{bmatrix}1&0\\\\0&2\\\\-1&0\\end{bmatrix}\\)", "\\(\\begin{bmatrix}1&0&-1\\\\0&2&0\\end{bmatrix}\\)", "\\(\\begin{bmatrix}1&-1\\\\2&0\\end{bmatrix}\\)", "\\(\\begin{bmatrix}1&0&-1\\\\2&0&0\\end{bmatrix}\\)"], 1, "Cada linha tem os coeficientes de \\(x\\), \\(y\\) e \\(z\\) de uma entrada. Se faltar uma variável, o coeficiente é \\(0\\)."],
   ["\\(T\\) é linear e \\(T(u)=(1,2)\\), \\(\\ T(v)=(0,-1)\\). Então \\(T(2u-v)=\\)…", ["\\((2,5)\\)", "\\((2,3)\\)", "\\((1,3)\\)", "\\((2,4)\\)"], 0, "\\(2\\,T(u)-T(v)=(2,4)-(0,-1)=(2,5)\\)."],
   ["Que matriz representa a reflexão no eixo \\(y\\)?", ["\\(\\begin{bmatrix}1&0\\\\0&-1\\end{bmatrix}\\)", "\\(\\begin{bmatrix}-1&0\\\\0&1\\end{bmatrix}\\)", "\\(\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}\\)", "\\(\\begin{bmatrix}-1&0\\\\0&-1\\end{bmatrix}\\)"], 1, "\\((1,0)\\) vai para \\((-1,0)\\) e \\((0,1)\\) fica onde está."],
-  ["A matriz \\(\\begin{bmatrix}0&1\\\\-1&0\\end{bmatrix}\\) representa…", ["a rotação de \\(90^\\circ\\) no sentido contrário ao dos ponteiros do relógio", "a rotação de \\(90^\\circ\\) no sentido dos ponteiros do relógio", "a reflexão na reta \\(y=x\\)", "a projeção no eixo \\(y\\)"], 1, "\\((1,0)\\) vai para \\((0,-1)\\) e \\((0,1)\\) vai para \\((1,0)\\): ambos rodam no sentido dos ponteiros."],
+  ["A matriz \\(\\begin{bmatrix}0&1\\\\-1&0\\end{bmatrix}\\) representa…", ["a rotação de \\(90^\\circ\\) no sentido contrário ao dos ponteiros do relógio", "a rotação de \\(90^\\circ\\) no sentido dos ponteiros do relógio", "a reflexão na reta \\(y=x\\)", "a projeção no eixo \\(y\\)"], 1, "\\((1,0)\\) vai para \\((0,-1)\\) e \\((0,1)\\) vai para \\((1,0)\\): ambos rodam no sentido dos ponteiros do relógio."],
   ["Qual destas funções pode ser linear, sabendo apenas os valores indicados?", ["\\(T(0,0)=(1,0)\\)", "\\(T(1,1)=(2,0)\\) e \\(T(2,2)=(4,1)\\)", "\\(T(1,1)=(2,0)\\) e \\(T(-1,-1)=(-2,0)\\)", "\\(T(1,0)=(1,1)\\) e \\(T(3,0)=(1,1)\\)"], 2, "É preciso \\(T(\\mathbf 0)=\\mathbf 0\\) e \\(T(\\alpha u)=\\alpha T(u)\\). Só a terceira respeita as duas."],
   ["Seja \\(T\\colon P_2\\to P_1\\), \\(\\ T(p)=p'\\). Qual é a matriz de \\(T\\) em relação às bases canónicas?", ["\\(\\begin{bmatrix}1&0&0\\\\0&2&0\\end{bmatrix}\\)", "\\(\\begin{bmatrix}0&0\\\\1&0\\\\0&2\\end{bmatrix}\\)", "\\(\\begin{bmatrix}0&1&0\\\\0&0&2\\end{bmatrix}\\)", "\\(\\begin{bmatrix}0&1&2\\\\0&0&0\\end{bmatrix}\\)"], 2, "\\(T(1)=0\\), \\(\\ T(x)=1\\) e \\(T(x^2)=2x\\), com coordenadas \\((0,0)\\), \\((1,0)\\) e \\((0,2)\\) na base \\(\\{1,x\\}\\)."]],
  nuc:[
   ["Qual é o núcleo de \\(T(x,y)=(x-y,\\ 2x-2y)\\)?", ["\\(\\{(0,0)\\}\\)", "\\(L(\\{(1,1)\\})\\)", "\\(L(\\{(1,-1)\\})\\)", "\\(\\R^2\\)"], 1, "\\(T(x,y)=(0,0)\\) quando \\(x=y\\), logo \\(\\mathcal N(T)=L(\\{(1,1)\\})\\) e \\(\\nul(T)=1\\)."],
-  ["E a imagem de \\(T(x,y)=(x-y,\\ 2x-2y)\\)?", ["\\(L(\\{(1,2)\\})\\)", "\\(L(\\{(1,1)\\})\\)", "\\(L(\\{(1,-1)\\})\\)", "\\(\\R^2\\)"], 0, "\\(T(1,0)=(1,2)\\) e \\(T(0,1)=(-1,-2)\\) são múltiplos um do outro: a imagem é a reta gerada por \\((1,2)\\)."],
+  ["E a imagem de \\(T(x,y)=(x-y,\\ 2x-2y)\\)?", ["\\(L(\\{(1,2)\\})\\)", "\\(L(\\{(1,1)\\})\\)", "\\(L(\\{(1,-1)\\})\\)", "\\(\\R^2\\)"], 0, "\\(T(1,0)=(1,2)\\) e \\(T(0,1)=(-1,-2)\\) são múltiplos um do outro: a imagem é a reta \\(L(\\{(1,2)\\})\\)."],
   ["\\(T\\colon\\R^5\\to\\R^3\\) é linear e sobrejetiva. Qual é a dimensão do núcleo?", ["\\(0\\)", "\\(2\\)", "\\(3\\)", "\\(5\\)"], 1, "\\(\\car(T)=\\dim(\\R^3)=3\\), logo \\(\\nul(T)=5-3=2\\)."],
   ["\\(T\\colon V\\to W\\) é linear, com \\(\\dim(V)=8\\), \\(\\dim(W)=3\\) e \\(\\nul(T)=5\\). Então…", ["\\(T\\) é injetiva", "\\(T\\) é sobrejetiva", "\\(\\car(T)=5\\)", "esta situação é impossível"], 1, "\\(\\car(T)=8-5=3=\\dim(W)\\). Não é injetiva, porque \\(\\nul(T)\\neq0\\)."],
   ["Que valores pode ter \\(\\nul(T)\\), se \\(T\\colon\\R^4\\to\\R^2\\) é linear?", ["\\(0\\), \\(1\\) ou \\(2\\)", "só \\(2\\)", "\\(2\\), \\(3\\) ou \\(4\\)", "qualquer valor entre \\(0\\) e \\(4\\)"], 2, "\\(\\car(T)\\) pode ser \\(0\\), \\(1\\) ou \\(2\\), e \\(\\nul(T)=4-\\car(T)\\)."],
@@ -1278,23 +1071,23 @@ Object.assign(MCQS,{
   ["Se \\(\\det(A)=0\\), o sistema homogéneo \\(AX=\\mathbf 0\\)…", ["só tem a solução nula", "tem infinitas soluções", "não tem soluções", "tem exatamente duas soluções"], 1, "\\(\\mathcal N(A)\\neq\\{\\mathbf 0\\}\\) e, como é um subespaço, tem infinitos vetores. (Um sistema homogéneo é sempre possível.)"],
   ["A matriz \\(\\begin{bmatrix}3&1\\\\6&2\\end{bmatrix}\\)…", ["é invertível", "não é invertível, porque o determinante é \\(0\\)", "tem núcleo \\(\\{\\mathbf 0\\}\\)", "tem característica \\(2\\)"], 1, "\\(3\\cdot2-1\\cdot6=0\\). A 2.ª linha é o dobro da 1.ª e \\(\\mathcal N(A)=L(\\{(1,-3)\\})\\)."],
   ["Para que valor de \\(k\\) é que \\(\\begin{bmatrix}k&2\\\\2&1\\end{bmatrix}\\) <b>não</b> é invertível?", ["\\(k=0\\)", "\\(k=2\\)", "\\(k=4\\)", "\\(k=-4\\)"], 2, "\\(\\det=k-4\\), que é zero só para \\(k=4\\)."],
-  ["\\(T\\) é invertível e \\(T(2,1)=(5,3)\\). Então \\(T^{-1}(10,6)=\\)…", ["\\((2,1)\\)", "\\((4,2)\\)", "\\((1,\\frac12)\\)", "não se pode saber"], 1, "\\(T^{-1}\\) é linear: \\(T^{-1}(10,6)=2\\,T^{-1}(5,3)=2(2,1)\\)."],
-  ["Qual destas transformações do plano <b>não</b> é invertível?", ["rodar \\(30^\\circ\\)", "refletir na reta \\(y=x\\)", "projetar no eixo \\(x\\)", "multiplicar por \\(-2\\)"], 2, "A projeção manda todo o eixo \\(y\\) para a origem: o núcleo não é só o zero."],
-  ["\\(T\\colon\\R^3\\to\\R^3\\) é linear e sobrejetiva. Então…", ["\\(T\\) é invertível", "\\(T\\) pode não ser injetiva", "\\(\\nul(T)=3\\)", "\\(\\det(A)=0\\), em que \\(A\\) é a matriz de \\(T\\)"], 0, "\\(\\car(T)=3\\), logo \\(\\nul(T)=3-3=0\\). Com dimensões iguais, sobrejetiva e injetiva é o mesmo."],
-  ["A inversa de \\(T(x,y)=(x+y,\\ y)\\) é…", ["\\(T^{-1}(x,y)=(x+y,\\ -y)\\)", "\\(T^{-1}(x,y)=(-x-y,\\ -y)\\)", "\\(T^{-1}(x,y)=(x-y,\\ y)\\)", "não existe"], 2, "\\(\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}^{-1}=\\begin{bmatrix}1&-1\\\\0&1\\end{bmatrix}\\). Confirmar: \\((x+y,y)\\) vai para \\((x+y-y,\\,y)=(x,y)\\)."],
-  ["Se \\(T\\) e \\(S\\) são transformações invertíveis de \\(\\R^2\\) em \\(\\R^2\\), então \\((S\\circ T)^{-1}=\\)…", ["\\(S^{-1}\\circ T^{-1}\\)", "\\(T^{-1}\\circ S^{-1}\\)", "\\(S\\circ T\\)", "pode não existir"], 1, "Desfaz-se primeiro o que se fez em último lugar, tal como em \\((BA)^{-1}=A^{-1}B^{-1}\\)."]]});
+  ["\\(T\\) é invertível e \\(T(2,1)=(5,3)\\). Então \\(T^{-1}(10,6)=\\)…", ["\\((2,1)\\)", "\\((4,2)\\)", "\\((1,\\frac12)\\)", "não é possível saber"], 1, "\\(T^{-1}\\) é linear: \\(T^{-1}(10,6)=2\\,T^{-1}(5,3)=2(2,1)\\)."],
+  ["Qual destas transformações do plano <b>não</b> é invertível?", ["rodar \\(30^\\circ\\)", "refletir na reta \\(y=x\\)", "projetar no eixo \\(x\\)", "multiplicar por \\(-2\\)"], 2, "Todos os vetores do eixo \\(y\\) têm imagem zero: o núcleo não é \\(\\{\\mathbf 0\\}\\)."],
+  ["\\(T\\colon\\R^3\\to\\R^3\\) é linear e sobrejetiva. Então…", ["\\(T\\) é invertível", "\\(T\\) pode não ser injetiva", "\\(\\nul(T)=3\\)", "\\(\\det(A)=0\\), em que \\(A\\) é a matriz de \\(T\\)"], 0, "\\(\\car(T)=3\\), logo \\(\\nul(T)=3-3=0\\). Quando as dimensões são iguais, \\(T\\) é sobrejetiva se e só se é injetiva."],
+  ["A inversa de \\(T(x,y)=(x+y,\\ y)\\) é…", ["\\(T^{-1}(x,y)=(x+y,\\ -y)\\)", "\\(T^{-1}(x,y)=(-x-y,\\ -y)\\)", "\\(T^{-1}(x,y)=(x-y,\\ y)\\)", "não existe"], 2, "\\(\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}^{-1}=\\begin{bmatrix}1&-1\\\\0&1\\end{bmatrix}\\). Verificação: \\(T^{-1}(x+y,\\,y)=(x+y-y,\\,y)=(x,y)\\)."],
+  ["Se \\(T\\) e \\(S\\) são transformações invertíveis de \\(\\R^2\\) em \\(\\R^2\\), então \\((S\\circ T)^{-1}=\\)…", ["\\(S^{-1}\\circ T^{-1}\\)", "\\(T^{-1}\\circ S^{-1}\\)", "\\(S\\circ T\\)", "pode não existir"], 1, "A matriz de \\(S\\circ T\\) é \\(BA\\), em que \\(A\\) e \\(B\\) são as matrizes de \\(T\\) e de \\(S\\), e \\((BA)^{-1}=A^{-1}B^{-1}\\)."]]});
 
 /* treinos de classificação */
 Object.assign(BANCOS,{
- lin:{ops:["é linear", "não é: T(0) ≠ 0", "T(0) = 0, mas não é linear"],it:[
+ lin:{ops:["É linear", "Não é linear, porque T(0) ≠ 0", "Não é linear, apesar de T(0) = 0"],it:[
   ["\\(T\\colon\\R^2\\to\\R^2\\), \\(\\ T(x,y)=(x-3y,\\ 2x)\\)", 0, "Cada entrada é uma soma de múltiplos de \\(x\\) e \\(y\\). É \\(T(X)=\\begin{bmatrix}1&-3\\\\2&0\\end{bmatrix}X\\)."],
-  ["\\(T\\colon\\R^2\\to\\R^2\\), \\(\\ T(x,y)=(x,\\ y+2)\\)", 1, "\\(T(0,0)=(0,2)\\). O termo independente estraga tudo."],
+  ["\\(T\\colon\\R^2\\to\\R^2\\), \\(\\ T(x,y)=(x,\\ y+2)\\)", 1, "\\(T(0,0)=(0,2)\\neq(0,0)\\), por causa do termo independente."],
   ["\\(T\\colon\\R^2\\to\\R\\), \\(\\ T(x,y)=xy\\)", 2, "\\(T(0,0)=0\\), mas \\(T(2,2)=4\\) e \\(2\\,T(1,1)=2\\)."],
   ["\\(T\\colon\\R\\to\\R\\), \\(\\ T(x)=|x|\\)", 2, "\\(T(-1)=1\\) e \\(-T(1)=-1\\). Numa transformação linear, \\(T(-u)=-T(u)\\)."],
   ["\\(T\\colon\\R\\to\\R\\), \\(\\ T(x)=-5x\\)", 0, "É da forma \\(T(x)=ax\\), com \\(a=-5\\)."],
   ["\\(T\\colon\\R\\to\\R\\), \\(\\ T(x)=2x-1\\)", 1, "\\(T(0)=-1\\). O gráfico é uma reta, mas não passa na origem."],
   ["\\(T\\colon\\R^3\\to\\R^2\\), \\(\\ T(x,y,z)=(z,\\ x-y)\\)", 0, "Cada entrada é uma soma de múltiplos das variáveis. É \\(T(X)=\\begin{bmatrix}0&0&1\\\\1&-1&0\\end{bmatrix}X\\)."],
-  ["\\(T\\colon\\R^2\\to\\R^3\\), \\(\\ T(x,y)=(x,\\ 0,\\ x+y)\\)", 0, "O zero na 2.ª entrada não faz mal: é \\(0x+0y\\)."],
+  ["\\(T\\colon\\R^2\\to\\R^3\\), \\(\\ T(x,y)=(x,\\ 0,\\ x+y)\\)", 0, "Cada entrada é uma soma de múltiplos de \\(x\\) e \\(y\\). A 2.ª entrada é \\(0x+0y\\)."],
   ["\\(T\\colon\\R^2\\to\\R^3\\), \\(\\ T(x,y)=(x,\\ 1,\\ x+y)\\)", 1, "\\(T(0,0)=(0,1,0)\\)."],
   ["\\(T\\colon\\R^2\\to\\R^2\\), \\(\\ T(x,y)=(x^2,\\ y)\\)", 2, "\\(T(0,0)=(0,0)\\), mas \\(T(2,0)=(4,0)\\) e \\(2\\,T(1,0)=(2,0)\\)."],
   ["\\(T\\colon P_2\\to P_1\\), \\(\\ T(p)=p'\\)", 0, "\\((p+q)'=p'+q'\\) e \\((\\alpha p)'=\\alpha p'\\)."],
@@ -1309,7 +1102,7 @@ Object.assign(BANCOS,{
   ["\\(T\\colon\\R^2\\to\\R\\), \\(\\ T(x,y)=\\sqrt{x^2+y^2}\\)", 2, "\\(T(0,0)=0\\), mas \\(T(-1,0)=1\\) e \\(-T(1,0)=-1\\)."]]}});
 
 const nz=m=>{let x=0;while(!x)x=rnd(2*m+1)-m;return x};
-const GR=['\\alpha','\\beta','\\gamma','\\delta'];
+const GR=['c_1','c_2','c_3','c_4'];
 function mistura(R,lim){for(let t=0;t<200;t++){let M=R.map(r=>r.slice());const n=M.length;for(let i=1;i<n;i++)for(let j=0;j<i;j++){const f=rnd(5)-2;M[i]=M[i].map((x,k)=>x+f*R[j][k])}
     const f=rnd(3)-1;if(n>2&&f)M[0]=M[0].map((x,k)=>x+f*R[1][k]);if(Math.random()<.5)M=shuf(M);
     if(maxAbs(M)<=lim&&M.every(r=>r.some(x=>x))&&M.every((r,i)=>M.every((q,j)=>j<=i||(r.some((x,k)=>x!==q[k])&&r.some((x,k)=>x!==-q[k])))))return M}return null}
@@ -1348,7 +1141,7 @@ W.capa={init(s){const P=Plane($('svg',s),5),cap=$('[data-out=cap]',s),M=[2,1,-1,
 W.grafico={init(s){const svg=$('svg',s),A=$('[data-in=x]',s),B=$('[data-in=y]',s),ro=$('[data-out=ro]',s),X=x=>34+x*82,Y=y=>372-y*21.5;const base=S('g',{},svg),g=S('g',{},svg);
   for(let i=0;i<=4;i++)S('line',{x1:X(i),y1:8,x2:X(i),y2:Y(0),class:'g0'},base);for(let j=0;j<=16;j+=2)S('line',{x1:X(0),y1:Y(j),x2:396,y2:Y(j),class:'g0'},base);
   S('line',{x1:X(0),y1:Y(0),x2:398,y2:Y(0),class:'ax0'},base);S('line',{x1:X(0),y1:6,x2:X(0),y2:Y(0),class:'ax0'},base);[4,8,12,16].forEach(j=>T(base,X(0)-6,Y(j)+4,String(j),'lbl',{'text-anchor':'end','font-size':'12'}));
-  const F={a:{l:'\\(3x\\)',f:x=>3*x,t:'3x',r:'<b class="good">São iguais</b>, sejam quais forem \\(x\\) e \\(y\\): \\(3(x+y)=3x+3y\\). É linear.'},b:{l:'\\(3x+1\\)',f:x=>3*x+1,t:'3x+1',r:'<b class="bad">São diferentes</b>: o \\(+1\\) é contado uma vez num lado e duas no outro. Não é linear, e vê-se logo em \\(T(0)=1\\).'},c:{l:'\\(x^2\\)',f:x=>x*x,t:'x^2',r:'<b class="bad">São diferentes</b>: \\((x+y)^2=x^2+y^2+2xy\\), e a diferença é \\(2xy\\). Não é linear, apesar de \\(T(0)=0\\).'}};let k='a';
+  const F={a:{l:'\\(3x\\)',f:x=>3*x,t:'3x',r:'<b class="good">São iguais</b> para quaisquer \\(x\\) e \\(y\\): \\(3(x+y)=3x+3y\\). É linear.'},b:{l:'\\(3x+1\\)',f:x=>3*x+1,t:'3x+1',r:'<b class="bad">São diferentes</b>: \\(3(x+y)+1\\neq(3x+1)+(3y+1)\\). Não é linear. Também podíamos ver que \\(T(0)=1\\neq0\\).'},c:{l:'\\(x^2\\)',f:x=>x*x,t:'x^2',r:'<b class="bad">São diferentes</b>: \\((x+y)^2=x^2+y^2+2xy\\), e a diferença é \\(2xy\\). Não é linear, apesar de \\(T(0)=0\\).'}};let k='a';
   function dr(){g.innerHTML='';const c=F[k],x=+A.value,y=+B.value,z=x+y,fx0=c.f(x),fy=c.f(y),fz=c.f(z);const pts=[];for(let i=0;i<=88;i++){const q=i*.05;pts.push(X(q).toFixed(1)+','+Y(c.f(q)).toFixed(1))}
     const bar=(cx,y0,h,col)=>S('rect',{x:(cx-9).toFixed(1),y:Y(y0+h).toFixed(1),width:18,height:Math.max(0,Y(y0)-Y(y0+h)).toFixed(1),style:'fill:'+col+';fill-opacity:.55;stroke:'+col+';stroke-width:1.2'},g);
     const eq=Math.abs(x-y)<.01,d=eq?10:0;bar(X(x)-d,0,fx0,'var(--blue)');bar(X(y)+d,0,fy,'var(--accent)');bar(X(z),0,fx0,'var(--blue)');bar(X(z),fx0,fy,'var(--accent)');
@@ -1359,7 +1152,7 @@ W.grafico={init(s){const svg=$('svg',s),A=$('[data-in=x]',s),B=$('[data-in=y]',s
 
 /* a quadrícula antes e depois, com funções lineares e não lineares */
 W.grelha={init(s){const P=PlaneB($('svg',s),[-6,6,-6,6]),I=$('[data-in=t]',s),ro=$('[data-out=ro]',s);let k='a',t=0,stop=null;
-  const F={a:{l:'\\((2x+y,\\,-x+y)\\)',f:p=>[2*p[0]+p[1],p[1]-p[0]],ok:1,r:'É linear.'},d:{l:'\\((x,\\,0)\\)',f:p=>[p[0],0],ok:1,r:'É linear: o plano fica espalmado numa reta, mas as contas dão certo.'},b:{l:'\\((x+1,\\,y+2)\\)',f:p=>[p[0]+1,p[1]+2],r:'Não é linear: as retas continuam retas, mas a origem saiu do sítio.'},c:{l:'\\((x,\\,y+\\frac12x^2)\\)',f:p=>[p[0],p[1]+p[0]*p[0]/2],r:'Não é linear: há retas que ficam curvas.'}};
+  const F={a:{l:'\\((2x+y,\\,-x+y)\\)',f:p=>[2*p[0]+p[1],p[1]-p[0]],ok:1,r:'É linear.'},d:{l:'\\((x,\\,0)\\)',f:p=>[p[0],0],ok:1,r:'É linear. A imagem do plano é uma reta.'},b:{l:'\\((x+1,\\,y+2)\\)',f:p=>[p[0]+1,p[1]+2],r:'Não é linear: \\(T(0,0)=(1,2)\\neq(0,0)\\).'},c:{l:'\\((x,\\,y+\\frac12x^2)\\)',f:p=>[p[0],p[1]+p[0]*p[0]/2],r:'Não é linear: há retas que são transformadas em curvas.'}};
   const u=[1,1],v=[1,-1];
   function dr(){const c=F[k],m=p=>{const q=c.f(p);return[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]};P.clear();for(let i=-12;i<=12;i++){const a=[],b=[];if(k==='c'){for(let j=-24;j<=24;j++){a.push(m([i,j/2]));b.push(m([j/2,i]))}}else{a.push(m([i,-12]),m([i,12]));b.push(m([-12,i]),m([12,i]))}
       const st='stroke:var(--teal);stroke-width:'+(i?1.1:2.4)+';opacity:'+(i?.55:.9);P.path(a,st);P.path(b,st)}
@@ -1380,9 +1173,9 @@ W.imagens={init(s){const[a,b]=$$('svg',s),L=PlaneB(a,[-6,6,-6,6]),R=PlaneB(b,[-6
 
 /* transformações geométricas */
 W.geom={init(s){const P=PlaneB($('svg',s),[-6,6,-6,6]),ro=$('[data-out=ro]',s);let k='rx',t=1,stop=null;
-  const G={rx:['Reflexão no eixo \\(x\\)',[1,0,0,-1],'troca a frente com o verso'],ry:['Reflexão em \\(y=x\\)',[0,1,1,0],'troca a frente com o verso'],ro:['Rotação de \\(90^\\circ\\)',[0,-1,1,0],'só muda de posição'],pr:['Projeção no eixo \\(x\\)',[1,0,0,0],'fica sem área'],di:['Dilatação \\(\\times2\\)',[2,0,0,2],'o dobro em cada direção'],ci:['Cisalhamento',[1,1,0,1],'inclina, mas mantém a área']};
+  const G={rx:['Reflexão no eixo \\(x\\)',[1,0,0,-1],'as áreas não mudam, mas a figura fica invertida'],ry:['Reflexão em \\(y=x\\)',[0,1,1,0],'as áreas não mudam, mas a figura fica invertida'],ro:['Rotação de \\(90^\\circ\\)',[0,-1,1,0],'as áreas não mudam'],pr:['Projeção no eixo \\(x\\)',[1,0,0,0],'a imagem tem área zero'],di:['Dilatação \\(\\times2\\)',[2,0,0,2],'as áreas são multiplicadas por \\(4\\)'],ci:['Cisalhamento',[1,1,0,1],'a figura inclina-se, mas as áreas não mudam']};
   function dr(){const m=interpM(G[k][1],t),f=p=>apM(m,p);P.clear();if(k==='ry')P.line([1,1],'stroke:var(--muted);stroke-width:1.6;stroke-dasharray:6 5');casa(P,p=>p,'var(--muted)',0,true);casa(P,f,'var(--blue)',.16);P.arrow([0,0],f([1,0]),'var(--accent)',4);P.arrow([0,0],f([0,1]),'var(--teal)',4)}
-  function txt(){const m=G[k][1],d=m[0]*m[3]-m[1]*m[2];setTeX(ro,'\\((1,0)\\) vai para \\(('+m[0]+','+m[2]+')\\)<br>\\((0,1)\\) vai para \\(('+m[1]+','+m[3]+')\\)\\[A='+matT([[m[0],m[1]],[m[2],m[3]]])+'\\]\\(\\det(A)='+d+'\\): '+G[k][2]+'.')}
+  function txt(){const m=G[k][1],d=m[0]*m[3]-m[1]*m[2];setTeX(ro,'\\(T(1,0)=('+m[0]+','+m[2]+')\\) e \\(T(0,1)=('+m[1]+','+m[3]+')\\)\\[A='+matT([[m[0],m[1]],[m[2],m[3]]])+'\\]\\(\\det(A)='+d+'\\): '+G[k][2]+'.')}
   function play(){stop&&stop();stop=animate(1500,x=>{t=ease(x);dr()},()=>{t=1;dr()})}
   segBtns($('[data-out=pre]',s),Object.keys(G).map(q=>[q,G[q][0]]),q=>{k=q;txt();play()},'rx');$('[data-act=play]',s).addEventListener('click',play);dr();txt();s._leave=()=>{stop&&stop();t=1;dr()}}};
 
@@ -1401,21 +1194,21 @@ W.rot={init(s){const P=PlaneB($('svg',s),[-3.5,3.5,-3.5,3.5]),I=$('[data-in=a]',
 W.compor={init(s){const P=PlaneB($('svg',s),[-4,4,-4,4]),ro=$('[data-out=ro]',s),RT=[0,-1,1,0],RF=[1,0,0,-1],I2=[1,0,0,1];let k='st',t=2,stop=null;
   const O={st:{a:RT,b:RF,d:[1,-1],n:'S\\circ T',m:'\\begin{bmatrix}1&0\\\\0&-1\\end{bmatrix}\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}=\\begin{bmatrix}0&-1\\\\-1&0\\end{bmatrix}',p:['rodar \\(90^\\circ\\)','refletir no eixo \\(x\\)'],r:'a reflexão na reta \\(y=-x\\)'},ts:{a:RF,b:RT,d:[1,1],n:'T\\circ S',m:'\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}\\begin{bmatrix}1&0\\\\0&-1\\end{bmatrix}=\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}',p:['refletir no eixo \\(x\\)','rodar \\(90^\\circ\\)'],r:'a reflexão na reta \\(y=x\\)'}};
   function dr(){const o=O[k],m1=interpM(o.a,Math.min(1,t)),m=t>1?mulM(interpM(o.b,t-1),o.a):m1;P.clear();if(t>1.98)P.line(o.d,'stroke:var(--purple);stroke-width:2;stroke-dasharray:7 5');casa(P,p=>p,'var(--muted)',0,true);if(t>1)casa(P,p=>apM(o.a,p),'var(--teal)',0,true);casa(P,p=>apM(m,p),t>1?'var(--blue)':'var(--teal)',.16);P.arrow([0,0],apM(m,[1,0]),'var(--accent)',4);P.arrow([0,0],apM(m,[0,1]),'var(--teal)',4)}
-  function txt(){const o=O[k];setTeX(ro,'\\('+o.n+'\\): primeiro '+o.p[0]+', depois '+o.p[1]+'.\\['+o.m+'\\]É '+o.r+', a tracejado.')}
+  function txt(){const o=O[k];setTeX(ro,'\\('+o.n+'\\): primeiro '+o.p[0]+' e depois '+o.p[1]+'.\\['+o.m+'\\]É '+o.r+', a tracejado.')}
   function play(){stop&&stop();stop=animate(3000,x=>{t=x<.45?ease(x/.45):x<.55?1:1+ease((x-.55)/.45);dr()},()=>{t=2;dr()})}
   segBtns($('[data-out=pre]',s),[['st','\\(S\\circ T\\): primeiro \\(T\\)'],['ts','\\(T\\circ S\\): primeiro \\(S\\)']],q=>{k=q;txt();play()},'st');$('[data-act=play]',s).addEventListener('click',play);dr();txt();s._leave=()=>{stop&&stop();t=2;dr()}}};
 
 /* o núcleo vai parar à origem */
-W.nucleo={init(s){const svg=$('svg.pl',s),P=Plane(svg,4),ro=$('[data-out=ro]',s),rt=$('[data-in=t]',s);
-  const MS={a:{l:'\\((x+2y,\\ x+2y)\\)',m:[1,2,1,2],k:[-2,1],r:'O plano é esmagado numa reta, e a reta vermelha vai toda parar à origem: \\(\\mathcal N(T)=L(\\{(-2,1)\\})\\).'},b:{l:'\\((2x+y,\\ -x+y)\\)',m:[2,1,-1,1],k:null,r:'O quadrado continua a ter área. Só o vetor nulo vai para a origem: \\(\\mathcal N(T)=\\{\\mathbf 0\\}\\).'}};
+W.nucleo={init(s){const svg=$('svg.pl',s),P=Plane(svg,4),ro=$('[data-out=ro]',s),rs=$('[data-out=res]',s),rt=$('[data-in=t]',s);
+  const MS={a:{e:'<b>Passo 1.</b> \\(T(x,y)=(0,0)\\) corresponde ao sistema\\[\\begin{cases}x+2y=0\\\\x+2y=0\\end{cases}\\iff x=-2y\\]<b>Passo 2.</b> \\((x,y)=(-2y,y)=y\\,(-2,1)\\), logo\\[\\mathcal N(T)=L(\\{(-2,1)\\}).\\]',l:'\\((x+2y,\\ x+2y)\\)',m:[1,2,1,2],k:[-2,1],r:'A imagem do plano é uma reta. Todos os vetores da reta vermelha, \\(L(\\{(-2,1)\\})\\), têm imagem \\(\\mathbf 0\\).'},b:{e:'<b>Passo 1.</b> \\(T(x,y)=(0,0)\\) corresponde ao sistema\\[\\begin{cases}2x+y=0\\\\-x+y=0\\end{cases}\\iff\\begin{cases}x=0\\\\y=0\\end{cases}\\]<b>Passo 2.</b> O sistema só tem a solução nula, logo\\[\\mathcal N(T)=\\{\\mathbf 0\\}.\\]',l:'\\((2x+y,\\ -x+y)\\)',m:[2,1,-1,1],k:null,r:'A imagem do quadrado tem área diferente de zero. Só o vetor \\(\\mathbf 0\\) tem imagem \\(\\mathbf 0\\).'}};
   let c=MS.a,t=0,stop=null;
   function draw(){P.clear();const M=lerpM([1,0,0,1],c.m,t);P.grid(M);P.poly([[0,0],apM(M,[1,0]),apM(M,[1,1]),apM(M,[0,1])],'sq');
     if(c.k){const L=Math.hypot(...c.k),u=[c.k[0]/L,c.k[1]/L];P.seg([-3*P.R*u[0],-3*P.R*u[1]],[3*P.R*u[0],3*P.R*u[1]],'','stroke:var(--red);stroke-width:2.2;stroke-dasharray:7 6;opacity:'+(1-.6*t).toFixed(2));
       for(let j=-3;j<=3;j++){if(!j)continue;const q=apM(M,[j*c.k[0]*.5,j*c.k[1]*.5]);S('circle',{cx:P.X(q[0]).toFixed(1),cy:P.Y(q[1]).toFixed(1),r:5.5,style:'fill:var(--red)'},P.dyn)}}
     P.arrow(apM(M,[1,0]),'var(--accent)',2.6,'');P.arrow(apM(M,[0,1]),'var(--teal)',2.6,'')}
   function play(){stop&&stop();const t1=t>0.99?0:t;t=t1;stop=animate(1800*(1-t1)+200,u=>{t=t1+(1-t1)*ease(u);rt.value=Math.round(t*1000);draw()})}
-  segBtns($('[data-out=mseg]',s),Object.keys(MS).map(q=>[q,MS[q].l]),q=>{c=MS[q];stop&&stop();t=0;rt.value=0;setTeX(ro,c.r);draw();play()});
-  rt.addEventListener('input',()=>{stop&&stop();t=rt.value/1000;draw()});$('[data-act=play]',s).addEventListener('click',play);setTeX(ro,c.r);draw();s._leave=()=>{stop&&stop()}}};
+  segBtns($('[data-out=mseg]',s),Object.keys(MS).map(q=>[q,MS[q].l]),q=>{c=MS[q];stop&&stop();t=0;rt.value=0;setTeX(ro,c.r);setTeX(rs,c.e);draw();play()});
+  rt.addEventListener('input',()=>{stop&&stop();t=rt.value/1000;draw()});$('[data-act=play]',s).addEventListener('click',play);setTeX(ro,c.r);setTeX(rs,c.e);draw();s._leave=()=>{stop&&stop()}}};
 
 /* partida e chegada em R³: retas paralelas ao núcleo */
 W.nuc3={init(s){const[a,b]=$$('svg',s),bt=$('[data-act=spin]',s),V=View3D(a,78,{btn:bt,az:-2.3,el:.35}),Z=View3D(b,62,{btn:bt,az:-2.3,el:.35}),K=$('[data-in=k]',s),ro=$('[data-out=ro]',s),d=[1,-1,1],H={a:[0,1,0],b:[1,0,0],c:[0,0,1],z:[0,0,0]};let k='a';
@@ -1423,20 +1216,20 @@ W.nuc3={init(s){const[a,b]=$$('svg',s),bt=$('[data-act=spin]',s),V=View3D(a,78,{
   V.draw=()=>{V.clear();V.axes(2.2);Object.keys(H).forEach(q=>{const c=q==='z'?'var(--red)':q===k?'var(--blue)':'var(--muted)',p=H[q];V.ln(add3(p,mul3(-1.35,d)),add3(p,mul3(1.35,d)),'stroke:'+c+';stroke-width:'+(q===k||q==='z'?4:2)+';stroke-linecap:round;opacity:'+(q===k||q==='z'?.6:.45))});if(k!=='z'){V.arr(H[k],'var(--muted)',2,'u₀');V.dot(H[k],'var(--muted)',4)}V.arr(u(),'var(--ink)',3.4,'u')};
   Z.draw=()=>{Z.clear();Z.axes(2.2);plano3(Z,[1,1,-1,0],2.1,'var(--blue)',.16);Object.keys(H).forEach(q=>{if(q!==k)Z.dot(Tf(H[q]),q==='z'?'var(--red)':'var(--muted)',5)});const w=Tf(u());if(k!=='z')Z.arr(w,'var(--ink)',3.4,'T(u)');Z.dot(w,k==='z'?'var(--red)':'var(--blue)',7)};
   const pl=()=>{V.draw();Z.draw()};
-  function txt(){const t=+K.value,p=u();setTeX(ro,(k==='z'?'\\(u='+(t===0?'0\\,':coefD(t,'',true).replace(/\\,$/,'')) +vecT(d)+'='+ptT(p)+'\\)':'\\(u=u_0'+(t===0?'+0\\,':coefD(t,'').replace(/\\,$/,''))+vecT(d)+'='+ptT(p)+'\\)')+'<br>\\(T(u)='+ptT(Tf(p))+'\\)<br>'+(k==='z'?'<b class="bad">Toda a reta do núcleo vai para a origem.</b>':'<b class="good">\\(T(u)\\) não muda quando se muda \\(k\\).</b>'))}
-  segBtns($('[data-out=pre]',s),[['a','\\(u_0=(0,1,0)\\)'],['b','\\(u_0=(1,0,0)\\)'],['c','\\(u_0=(0,0,1)\\)'],['z','no núcleo']],q=>{k=q;pl();txt()});K.addEventListener('input',()=>{pl();txt()});pl();txt();s._enter=()=>{V.start();Z.start()};s._leave=()=>{V.stop();Z.stop()}}};
+  function txt(){const t=+K.value,p=u();setTeX(ro,(k==='z'?'\\(u='+(t===0?'0\\,':coefD(t,'',true).replace(/\\,$/,'')) +vecT(d)+'='+ptT(p)+'\\)':'\\(u=u_0'+(t===0?'+0\\,':coefD(t,'').replace(/\\,$/,''))+vecT(d)+'='+ptT(p)+'\\)')+'<br>\\(T(u)='+ptT(Tf(p))+'\\)<br>'+(k==='z'?'<b class="bad">Todos os vetores do núcleo têm imagem zero.</b>':'<b class="good">\\(T(u)\\) não muda quando se muda \\(k\\).</b>'))}
+  segBtns($('[data-out=pre]',s),[['a','\\(u_0=(0,1,0)\\)'],['b','\\(u_0=(1,0,0)\\)'],['c','\\(u_0=(0,0,1)\\)'],['z','\\(u_0=\\mathbf 0\\)']],q=>{k=q;pl();txt()});K.addEventListener('input',()=>{pl();txt()});pl();txt();s._enter=()=>{V.start();Z.start()};s._leave=()=>{V.stop();Z.stop()}}};
 
 /* teorema da dimensão: os vetores de uma base de V */
-W.dims={init(s){const svg=$('svg',s),A=$('[data-in=v]',s),B=$('[data-in=w]',s),N=$('[data-in=n]',s),ro=$('[data-out=ro]',s),g=S('g',{},svg);
-  function dr(){const n=+A.value,m=+B.value,mn=Math.max(0,n-m);let k=+N.value;k=clamp(k,mn,n);N.value=k;const r=n-k;g.innerHTML='';
+W.dims={init(s){const svg=$('svg',s),A=$('[data-in=v]',s),B=$('[data-in=w]',s),N=$('[data-in=n]',s),ro=$('[data-out=ro]',s),lv=$('[data-out=livre]',s),g=S('g',{},svg);
+  function dr(){const n=+A.value,m=+B.value,mn=Math.max(0,n-m);N.min=mn;N.max=n;const k=clamp(+N.value,mn,n);N.value=k;const r=n-k;g.innerHTML='';
     [[92,'V'],[328,'W']].forEach(([x,l])=>{S('ellipse',{cx:x,cy:172,rx:66,ry:146,style:'fill:var(--soft);stroke:var(--line);stroke-width:1.5'},g);T(g,x,16,l,'m',{'text-anchor':'middle','font-size':'20'})});
     const yv=i=>52+i*240/Math.max(6,n-1)+(n<7?(6-(n-1))*20:0),ym=i=>44+i*196/Math.max(6,m-1)+(m<7?(6-(m-1))*16:0),z=[328,284],cor=(i)=>i<r?'var(--blue)':'var(--red)';
     const seta=(x1,y1,x2,y2,c,ds)=>{const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;S('line',{x1:(x1+ux*12).toFixed(1),y1:(y1+uy*12).toFixed(1),x2:(x2-ux*16).toFixed(1),y2:(y2-uy*16).toFixed(1),style:'stroke:'+c+';stroke-width:2;opacity:.75'},g);const h=S('path',{d:AH,style:'fill:'+c},g);arrowAt(h,x2-ux*11,y2-uy*11,Math.atan2(uy,ux)*180/Math.PI)};
     for(let i=0;i<n;i++)i<r?seta(92,yv(i),328,ym(i),'var(--blue)'):seta(92,yv(i),z[0],z[1],'var(--red)');
     for(let i=0;i<n;i++)S('circle',{cx:92,cy:yv(i).toFixed(1),r:8,style:'fill:'+cor(i)},g);for(let i=0;i<m;i++)S('circle',{cx:328,cy:ym(i).toFixed(1),r:8,style:i<r?'fill:var(--blue)':'fill:var(--surface);stroke:var(--muted);stroke-width:1.6;stroke-dasharray:3 3'},g);
     S('circle',{cx:z[0],cy:z[1],r:5,style:'fill:var(--ink)'},g);T(g,z[0]+16,z[1]+6,'0','m',{'font-size':'18'});
-    const pl=(q,a,b)=>q===1?a:b;setTeX(ro,'\\(\\dim(V)='+n+'\\), \\(\\ \\nul(T)='+k+'\\), \\(\\ \\car(T)='+n+'-'+k+'='+r+'\\)<br>'+(k===0?'Nenhum vetor da base vai para zero.':pl(k,'Um vetor da base vai',k+' vetores da base vão')+' para zero.')+' '+(r===0?'A imagem é só \\(\\{\\mathbf 0\\}\\).':pl(r,'A imagem do outro é',(k?'As imagens dos outros '+r+' são':'As '+r+' imagens são'))+' uma base de \\(\\im(T)\\).')+'<br>'+(r===m?'<b>A imagem é todo o \\(W\\).</b>':'Em \\(W\\) '+pl(m-r,'fica uma dimensão','ficam '+(m-r)+' dimensões')+' por preencher.')+(mn>0&&k===mn?'<br><span class="small">Aqui \\(\\nul(T)\\) não pode ser menor: \\('+n+'-'+m+'='+mn+'\\).</span>':''))}
-  const PR={a:[4,3,2],b:[7,6,3],c:[3,2,1],d:[2,3,0]};segBtns($('[data-out=pre]',s),[['a','Exemplo'],['b','\\(P_6\\to M_{3\\times2}\\)'],['c','\\(\\R^3\\to\\R^2\\)'],['d','\\(\\R^2\\to\\R^3\\)']],q=>{[A.value,B.value,N.value]=PR[q];dr()});
+    const pl=(q,a,b)=>q===1?a:b;setTeX(ro,'\\(\\dim(V)='+n+'\\), \\(\\ \\nul(T)='+k+'\\), \\(\\ \\car(T)='+n+'-'+k+'='+r+'\\)<br>'+(k===0?'Nenhum vetor da base de \\(V\\) tem imagem zero.':pl(k,'Um vetor da base de \\(V\\) tem',k+' vetores da base de \\(V\\) têm')+' imagem zero.')+' '+(r===0?'A imagem é só \\(\\{\\mathbf 0\\}\\).':pl(r,'A imagem do outro é',(k?'As imagens dos outros '+r+' são':'As '+r+' imagens são'))+' uma base de \\(\\im(T)\\).')+'<br>'+(r===m?'\\(\\car(T)=\\dim(W)\\): a imagem é \\(W\\).':'\\(\\car(T)='+r+'\\) e \\(\\dim(W)='+m+'\\): a imagem não é todo o \\(W\\).')+(mn>0&&k===mn?'<br><span class="small">\\(\\nul(T)\\) não pode ser menor, porque \\(\\car(T)\\leq\\dim(W)='+m+'\\).</span>':''))}
+  const PR={a:[4,3,2],b:[7,6,3],c:[3,2,1],d:[2,3,0]};segBtns($('[data-out=pre]',s),[['a','\\(\\R^4\\to\\R^3\\)'],['b','\\(P_6\\to M_{3\\times2}\\)'],['c','\\(\\R^3\\to\\R^2\\)'],['d','\\(\\R^2\\to\\R^3\\)'],['x','Outras dimensões']],q=>{lv.style.visibility=q==='x'?'':'hidden';if(q!=='x'){[A.value,B.value]=PR[q];N.max=PR[q][0];N.min=0;N.value=PR[q][2]}dr()});lv.style.visibility='hidden';
   [A,B,N].forEach(i=>i.addEventListener('input',dr));dr()}};
 
 /* coordenadas homogéneas */
@@ -1454,15 +1247,15 @@ const RR=n=>n===1?'\\R':'\\R^'+n;
 const GEO=[['a reflexão no eixo \\(x\\)',['1','0'],['0','-1']],['a reflexão no eixo \\(y\\)',['-1','0'],['0','1']],['a reflexão na reta \\(y=x\\)',['0','1'],['1','0']],['a reflexão na reta \\(y=-x\\)',['0','-1'],['-1','0']],['a rotação de \\(90^\\circ\\) no sentido contrário ao dos ponteiros do relógio',['0','1'],['-1','0']],['a rotação de \\(90^\\circ\\) no sentido dos ponteiros do relógio',['0','-1'],['1','0']],['a rotação de \\(180^\\circ\\)',['-1','0'],['0','-1']],
   ['a projeção no eixo \\(x\\)',['1','0'],['0','0']],['a projeção no eixo \\(y\\)',['0','0'],['0','1']],['a dilatação que multiplica todos os vetores por \\(3\\)',['3','0'],['0','3']],['a contração que multiplica todos os vetores por \\(\\frac12\\)',['\\frac12','0'],['0','\\frac12']]].concat([30,45,60,120,135].map(d=>['a rotação de \\('+d+'^\\circ\\) no sentido contrário ao dos ponteiros do relógio',[cosX(d),senX(d)],[negX(senX(d)),cosX(d)],d]));
 let geoF=[];
-W.exmat={init(s){exAleat(s,[['f','Pela fórmula'],['i','Por duas imagens'],['g','Geométricas']],tp=>{
-  if(tp==='g'){if(!geoF.length)geoF=shuf([...GEO.keys()]);const g=GEO[geoF.pop()],[n,a,b,d]=g,int=[...a,...b].every(x=>/^-?\d$/.test(x)),u=[nz(4),nz(4)];let h=XS('1. Para onde vai \\((1,0)\\)?','\\(T(1,0)=('+a.join(',')+')\\)'+(d?', que é \\((\\cos'+d+'^\\circ,\\ \\text{sen}\\,'+d+'^\\circ)\\).':'.'))+XS('2. E \\((0,1)\\)?','\\(T(0,1)=('+b.join(',')+')\\)'+(d?', que é \\((-\\text{sen}\\,'+d+'^\\circ,\\ \\cos'+d+'^\\circ)\\).':'.'));
+W.exmat={init(s){exAleat(s,[['f','A partir da expressão'],['i','A partir de duas imagens'],['g','Transformações geométricas']],tp=>{
+  if(tp==='g'){if(!geoF.length)geoF=shuf([...GEO.keys()]);const g=GEO[geoF.pop()],[n,a,b,d]=g,int=[...a,...b].every(x=>/^-?\d$/.test(x)),u=[nz(4),nz(4)];let h=XS('1. Imagem de \\((1,0)\\)','\\(T(1,0)=('+a.join(',')+')\\)'+(d?', que é \\((\\cos'+d+'^\\circ,\\ \\text{sen}\\,'+d+'^\\circ)\\).':'.'))+XS('2. Imagem de \\((0,1)\\)','\\(T(0,1)=('+b.join(',')+')\\)'+(d?', que é \\((-\\text{sen}\\,'+d+'^\\circ,\\ \\cos'+d+'^\\circ)\\).':'.'));
     h+=XS('Resultado','As duas imagens em colunas:\\[A=\\begin{bmatrix}'+a[0]+'&'+b[0]+'\\\\'+a[1]+'&'+b[1]+'\\end{bmatrix}\\]'+(int?'\\(T'+vecT(u)+'='+vecT([+a[0]*u[0]+ +b[0]*u[1],+a[1]*u[0]+ +b[1]*u[1]])+'\\).':''),true);return{en:'<p>Determine a matriz, em relação à base canónica de \\(\\R^2\\), que representa '+n+'.'+(int?' Qual é a imagem de \\('+vecT(u)+'\\)?':'')+'</p>',h:h}}
   if(tp==='i'){for(let t=0;t<500;t++){const A=matR(2,2,4),v=[randV(2,3),randV(2,3)],D=idet(v);if(!cheia(A,1)||zeros(v)>1||![1,-1,2,-2].includes(D))continue;const w=v.map(x=>imv(A,x));if(maxAbs(w)>12||w.some(x=>x.every(y=>!y)))continue;
       const al=[Q(v[1][1],D),Q(-v[1][0],D)],be=[Q(-v[0][1],D),Q(v[0][0],D)],X=['x','y'],M=[[v[0][0],v[1][0]],[v[0][1],v[1][1]]];
-      let h=XS('1. Escrever \\((x,y)\\) à custa dos dois vetores','\\[(x,y)=\\alpha'+vecT(v[0])+'+\\beta'+vecT(v[1])+'\\]\\[\\begin{cases}'+lcT(M[0],GR)+'=x\\\\'+lcT(M[1],GR)+'=y\\end{cases}\\]')+XS('2. Resolver','\\(\\alpha='+lcT(al,X)+'\\) e \\(\\ \\beta='+lcT(be,X)+'\\).')+XS('3. Aplicar \\(T\\)','\\[T(x,y)=\\alpha\\,T'+vecT(v[0])+'+\\beta\\,T'+vecT(v[1])+'=\\alpha'+vecT(w[0])+'+\\beta'+vecT(w[1])+'\\]')+XS('Resultado','\\[T(x,y)='+exprT(A,X)+'\\]<span class="small">Confirme: \\(T'+vecT(v[0])+'='+vecT(w[0])+'\\) e \\(T'+vecT(v[1])+'='+vecT(w[1])+'\\).</span>',true);
+      let h=XS('1. Escrever \\((x,y)\\) como combinação linear dos dois vetores','\\[(x,y)=c_1'+vecT(v[0])+'+c_2'+vecT(v[1])+'\\]\\[\\begin{cases}'+lcT(M[0],GR)+'=x\\\\'+lcT(M[1],GR)+'=y\\end{cases}\\]')+XS('2. Resolver o sistema','\\(c_1='+lcT(al,X)+'\\) e \\(\\ c_2='+lcT(be,X)+'\\).')+XS('3. Aplicar \\(T\\)','\\[T(x,y)=c_1T'+vecT(v[0])+'+c_2T'+vecT(v[1])+'=c_1'+vecT(w[0])+'+c_2'+vecT(w[1])+'\\]')+XS('Resultado','\\[T(x,y)='+exprT(A,X)+'\\]<span class="small">Verificação: \\(T'+vecT(v[0])+'='+vecT(w[0])+'\\) e \\(T'+vecT(v[1])+'='+vecT(w[1])+'\\).</span>',true);
       return{en:'<p>\\(T\\colon\\R^2\\to\\R^2\\) é linear, com \\(T'+vecT(v[0])+'='+vecT(w[0])+'\\) e \\(T'+vecT(v[1])+'='+vecT(w[1])+'\\). Determine \\(T(x,y)\\).</p>',h:h}}return null}
   for(let t=0;t<300;t++){const[m,n]=pick([[2,3],[3,2],[3,3],[2,2],[3,4],[4,2]]),A=matR(n,m,4);if(!cheia(A,Math.floor(n*m/3)))continue;const v=varsN(m),u=randV(m,3);if(u.filter(x=>x).length<2)continue;const w=imv(A,u);
-    return{en:'<p>Determine a matriz de \\(T\\colon\\R^'+m+'\\to\\R^'+n+'\\) em relação às bases canónicas e use-a para calcular \\(T'+vecT(u)+'\\).</p>\\['+exprD('T('+v.join(',')+')',A,v)+'\\]',h:XS('1. Dimensão','Parte de \\(\\R^'+m+'\\) e chega a \\(\\R^'+n+'\\): a matriz é \\('+n+'\\times'+m+'\\).')+XS('2. Imagens da base canónica',trM(A).map((c,i)=>'\\(T'+canT(m,i)+'='+vecT(c)+'\\)').join(', &nbsp;'))+XS('3. Em colunas','\\[A='+matT(A)+'\\]<span class="small">Confirme pelas linhas: são os coeficientes de cada entrada.</span>')+XS('Resultado','\\[T'+vecT(u)+'='+matT(A)+colT(u)+'='+colT(w)+'\\]',true)}}return null})}};
+    return{en:'<p>Determine a matriz de \\(T\\colon\\R^'+m+'\\to\\R^'+n+'\\) em relação às bases canónicas e use-a para calcular \\(T'+vecT(u)+'\\).</p>\\['+exprD('T('+v.join(',')+')',A,v)+'\\]',h:XS('1. Dimensão','Parte de \\(\\R^'+m+'\\) e chega a \\(\\R^'+n+'\\): a matriz é \\('+n+'\\times'+m+'\\).')+XS('2. Imagens da base canónica',trM(A).map((c,i)=>'\\(T'+canT(m,i)+'='+vecT(c)+'\\)').join(', &nbsp;'))+XS('3. Em colunas','\\[A='+matT(A)+'\\]<span class="small">Verificação: cada linha tem os coeficientes de uma entrada de \\(T\\).</span>')+XS('Resultado','\\[T'+vecT(u)+'='+matT(A)+colT(u)+'='+colT(w)+'\\]',true)}}return null})}};
 
 /* polinómios: listas de coeficientes 1, x, x², … */
 const pDer=p=>p.slice(1).map((c,i)=>c*(i+1)),pMul=(p,q)=>{const r=Array(p.length+q.length-1).fill(0);p.forEach((a,i)=>q.forEach((b,j)=>{r[i+j]+=a*b}));return r},pSum=(p,q)=>[...Array(Math.max(p.length,q.length))].map((_,i)=>(p[i]||0)+(q[i]||0)),pT=p=>lcT(p,['','x','x^2','x^3'].slice(0,p.length)),pFix=(p,n)=>[...Array(n+1)].map((_,i)=>p[i]||0);
@@ -1474,18 +1267,18 @@ W.exbases={init(s){exAleat(s,[['b','Mesma base'],['c','Bases B e C'],['p','Polin
     return{en:'<p>\\(T\\colon P_'+F.a+'\\to P_'+F.b+'\\) é dada por \\(T(p)='+F.t+'\\). Determine a matriz de \\(T\\) em relação às bases canónicas \\(B='+bs(F.a)+'\\) e \\(C='+bs(F.b)+'\\), e use-a para calcular \\(T('+pT(c)+')\\).</p>',h:XS('1. Imagens dos vetores de \\(B\\)',im.map((p,i)=>'\\(T('+nm[i]+')='+pT(p)+'\\)').join('<br>'))+XS('2. Coordenadas em \\(C\\)','Pela ordem \\('+nm.slice(0,F.b+1).join(',\\ ')+'\\): '+im.map(p=>'\\('+vecT(p)+'\\)').join(', ')+'.')+XS('3. Em colunas','\\[T_{CB}='+matT(M)+'\\]')+XS('Resultado','\\['+matT(M)+colT(c)+'='+colT(R)+'\\]\\(T('+pT(c)+')='+pT(R)+'\\).',true)}}
   for(let t=0;t<4000;t++){const m=tp==='b'?2:pick([2,3]),A=matR(2,m,3);if(!cheia(A,1))continue;let B,C;if(m===2)B=[randV(2,2),randV(2,2)];else B=trM(randUni(3,3));const D=idet(B);if(!D||zeros(B)>(m===2?1:6)||B.some(v=>v.every(x=>!x))||maxAbs(B)>2)continue;C=tp==='b'?B:[randV(2,3),randV(2,3)];const d=idet(C);if(!d||Math.abs(d)>3||zeros(C)>1)continue;
     if(tp==='c'&&JSON.stringify(B)===JSON.stringify(C))continue;const w=B.map(v=>imv(A,v));if(maxAbs(w)>12||w.some(v=>v.every(x=>!x)))continue;const co=w.map(p=>[Q(p[0]*C[1][1]-p[1]*C[1][0],d),Q(C[0][0]*p[1]-C[0][1]*p[0],d)]);if(!co.every(INT)||maxAbs(co.map(c=>c.map(x=>x.n)))>9)continue;const M=trM(co),v=varsN(m),n=tp==='b'?'B':'C';
-    const L=[[C[0][0],C[1][0]],[C[0][1],C[1][1]]];let h=XS('1. Imagens dos vetores de \\(B\\)',B.map((x,i)=>'\\(T'+vecT(x)+'='+vecT(w[i])+'\\)').join('<br>'));w.forEach((p,i)=>{h+=XS((i+2)+'. Coordenadas de \\('+vecT(p)+'\\) em \\('+n+'\\)','\\['+vecT(p)+'=\\alpha'+vecT(C[0])+'+\\beta'+vecT(C[1])+'\\]\\[\\begin{cases}'+lcT(L[0],GR)+'='+p[0]+'\\\\'+lcT(L[1],GR)+'='+p[1]+'\\end{cases}\\quad\\alpha='+qT(co[i][0])+',\\ \\beta='+qT(co[i][1])+'\\]')});
-    h+=XS('Resultado','\\[T_{'+(tp==='b'?'BB':'CB')+'}='+matT(M)+'\\]<span class="small">Confirmar a 1.ª coluna: \\('+combT(co[0],C)+'='+vecT(w[0])+'\\).</span>',true);
+    const L=[[C[0][0],C[1][0]],[C[0][1],C[1][1]]];let h=XS('1. Imagens dos vetores de \\(B\\)',B.map((x,i)=>'\\(T'+vecT(x)+'='+vecT(w[i])+'\\)').join('<br>'));w.forEach((p,i)=>{h+=XS((i+2)+'. Coordenadas de \\('+vecT(p)+'\\) em \\('+n+'\\)','\\['+vecT(p)+'=c_1'+vecT(C[0])+'+c_2'+vecT(C[1])+'\\]\\[\\begin{cases}'+lcT(L[0],GR)+'='+p[0]+'\\\\'+lcT(L[1],GR)+'='+p[1]+'\\end{cases}\\iff\\begin{cases}c_1='+qT(co[i][0])+'\\\\c_2='+qT(co[i][1])+'\\end{cases}\\]')});
+    h+=XS('Resultado','\\[T_{'+(tp==='b'?'BB':'CB')+'}='+matT(M)+'\\]<span class="small">Verificação da 1.ª coluna: \\('+combT(co[0],C)+'='+vecT(w[0])+'\\).</span>',true);
     return{en:'<p>\\(T\\colon\\R^'+m+'\\to\\R^2\\) é dada por \\(T('+v.join(',')+')='+exprT(A,v)+'\\). Determine a matriz de \\(T\\) em relação '+(tp==='b'?'à base \\(B\\), na partida e na chegada.</p>\\[B='+Bset(B)+'\\]':'à base \\(B\\) (partida) e à base \\(C\\) (chegada).</p>\\[B='+Bset(B)+'\\]\\[C='+Bset(C)+'\\]'),h:h}}return null})}};
 
-W.excomp={init(s){exAleat(s,[['m','Composição'],['d','Que composições existem?'],['l','Somas e múltiplos']],tp=>{
+W.excomp={init(s){exAleat(s,[['m','Composição'],['d','Dimensões'],['l','Somas e múltiplos']],tp=>{
   if(tp==='d'){const a=2+rnd(3),b=2+rnd(3),mo=rnd(4);let c,d;if(mo===0){c=b;d=a}else if(mo===1){c=b;d=2+rnd(3);if(d===a)d=a===4?2:a+1}else if(mo===2){d=a;c=2+rnd(3);if(c===b)c=b===4?2:b+1}else{c=2+rnd(3);d=2+rnd(3);if(c===b)c=b===4?2:b+1;if(d===a)d=a===4?2:a+1}
-    const e1=c===b,e2=d===a,L=(ok,n,i,o,mi,mj)=>ok?'\\('+n+'\\) existe: \\(\\R^'+i+'\\to\\R^'+o+'\\), com matriz \\('+o+'\\times'+i+'\\).':'\\('+n+'\\) não existe: chega-se a \\(\\R^'+mi+'\\) e era preciso partir de \\(\\R^'+mj+'\\).';
+    const e1=c===b,e2=d===a,L=(ok,n,i,o,mi,mj)=>ok?'\\('+n+'\\) existe: \\(\\R^'+i+'\\to\\R^'+o+'\\), com matriz \\('+o+'\\times'+i+'\\).':'\\('+n+'\\) não existe: a primeira chega a \\(\\R^'+mi+'\\) e a segunda parte de \\(\\R^'+mj+'\\).';
     return{en:'<p>\\(T\\colon\\R^'+a+'\\to\\R^'+b+'\\) e \\(S\\colon\\R^'+c+'\\to\\R^'+d+'\\) são lineares. Existem \\(S\\circ T\\) e \\(T\\circ S\\)? Qual é a dimensão das suas matrizes?</p>',h:XS('1. As matrizes','A de \\(T\\) é \\('+b+'\\times'+a+'\\) e a de \\(S\\) é \\('+d+'\\times'+c+'\\).')+XS('2. Primeiro \\(T\\), depois \\(S\\)',L(e1,'S\\circ T',a,d,b,c))+XS('3. Primeiro \\(S\\), depois \\(T\\)',L(e2,'T\\circ S',c,b,d,a))+XS('Conclusão',e1&&e2?'Existem as duas.':e1?'Só existe \\(S\\circ T\\).':e2?'Só existe \\(T\\circ S\\).':'Não existe nenhuma.',true)}}
   for(let t=0;t<400;t++){if(tp==='l'){const m=pick([2,2,3]),n=pick([2,3]),A=matR(n,m,3),B=matR(n,m,3),p=pick([2,3,-1,-2]),q=pick([2,-2,3,-3,-1]);if(!cheia(A,2)||!cheia(B,3))continue;const M=A.map((r,i)=>r.map((x,j)=>p*x+q*B[i][j])),v=varsN(m),n1=lcT([p,q],['T','S']),co=(k,X,f)=>(k===1?(f?'':'+'):k===-1?'-':(k>0&&!f?'+':'')+k)+X;
       return{en:'<p>\\(T,S\\colon\\R^'+m+'\\to\\R^'+n+'\\), com</p>\\['+exprD('T('+v.join(',')+')',A,v)+'\\]\\['+exprD('S('+v.join(',')+')',B,v)+'\\]<p>Determine a matriz e a expressão de \\('+n1+'\\).</p>',h:XS('1. As duas matrizes','\\[T:\\ '+matT(A)+'\\qquad S:\\ '+matT(B)+'\\]')+XS('2. A mesma conta com as matrizes','\\['+co(p,matT(A),true)+co(q,matT(B))+'='+matT(M)+'\\]')+XS('Resultado','\\['+exprD('('+n1+')('+v.join(',')+')',M,v,40)+'\\]',true)}}
     const[a,b,c]=pick([[2,2,2],[2,3,2],[3,2,2],[2,2,3],[3,2,3],[2,3,3],[3,3,2]]),A=matR(b,a,3),B=matR(c,b,3);if(!cheia(A,Math.floor(a*b/3))||!cheia(B,Math.floor(b*c/3)))continue;const M=imul(B,A),v=varsN(a),w=varsN(b);
-    return{en:'<p>Determine a matriz e a expressão de \\(S\\circ T\\), com</p>\\['+exprD('T('+v.join(',')+')',A,v)+'\\]\\['+exprD('S('+w.join(',')+')',B,w)+'\\]',h:XS('1. Dimensões','\\[\\R^'+a+'\\xrightarrow{\\ T\\ }\\R^'+b+'\\xrightarrow{\\ S\\ }\\R^'+c+'\\]A matriz de \\(S\\circ T\\) é \\('+c+'\\times'+a+'\\).')+XS('2. As duas matrizes','\\[T:\\ '+matT(A)+'\\qquad S:\\ '+matT(B)+'\\]')+XS('3. Produto','Primeiro atua \\(T\\): fica à direita.\\['+matT(B)+matT(A)+'='+matT(M)+'\\]')+XS('Resultado','\\['+exprD('(S\\circ T)('+v.join(',')+')',M,v,40)+'\\]',true)}}return null})}};
+    return{en:'<p>Determine a matriz e a expressão de \\(S\\circ T\\), com</p>\\['+exprD('T('+v.join(',')+')',A,v)+'\\]\\['+exprD('S('+w.join(',')+')',B,w)+'\\]',h:XS('1. Dimensões','\\[\\R^'+a+'\\xrightarrow{\\ T\\ }\\R^'+b+'\\xrightarrow{\\ S\\ }\\R^'+c+'\\]A matriz de \\(S\\circ T\\) é \\('+c+'\\times'+a+'\\).')+XS('2. As duas matrizes','\\[T:\\ '+matT(A)+'\\qquad S:\\ '+matT(B)+'\\]')+XS('3. Produto','\\(T\\) aplica-se primeiro e fica à direita.\\['+matT(B)+matT(A)+'='+matT(M)+'\\]')+XS('Resultado','\\['+exprD('(S\\circ T)('+v.join(',')+')',M,v,40)+'\\]',true)}}return null})}};
 
 /* espaços com nome e dimensão */
 const ESP=()=>{const q=rnd(3);if(q===0){const n=2+rnd(7);return{t:'\\R^'+n,d:n}}if(q===1){const n=1+rnd(7);return{t:'P_'+n,d:n+1}}const[a,b]=pick([[2,2],[2,3],[3,2],[3,3],[2,4]]);return{t:'M_{'+a+'\\times'+b+'}',d:a*b}};
@@ -1493,26 +1286,26 @@ W.exnuc={init(s){exAleat(s,[['n','Em ℝⁿ'],['p','Com polinómios'],['d','Só 
   if(tp==='d'){for(let t=0;t<99;t++){const V=ESP(),U=ESP(),n=V.d,m=U.d,q=rnd(4),mn=Math.max(0,n-m);if(V.t===U.t)continue;const c='\\(\\dim('+V.t+')='+n+'\\) e \\(\\dim('+U.t+')='+m+'\\).',T0='\\(T\\colon '+V.t+'\\to '+U.t+'\\)';
       if(q===0){const k=mn+rnd(n-mn+1),r=n-k;if(k===n)continue;return{en:'<p>'+T0+' é linear e o seu núcleo tem dimensão \\('+k+'\\). Qual é a dimensão da imagem? \\(T\\) é injetiva? E sobrejetiva?</p>',h:XS('1. Dimensões',c)+XS('2. Teorema da dimensão','\\('+n+'='+k+'+\\car(T)\\), logo \\(\\car(T)='+r+'\\).')+XS('3. Injetiva?',k?'\\(\\nul(T)='+k+'\\neq0\\): <b>não</b> é injetiva.':'\\(\\nul(T)=0\\): <b>é</b> injetiva.')+XS('4. Sobrejetiva?',r===m?'\\(\\car(T)='+m+'=\\dim('+U.t+')\\): <b>é</b> sobrejetiva.':'\\(\\car(T)='+r+'\\neq'+m+'\\): <b>não</b> é sobrejetiva.')+XS('Resultado','A imagem tem dimensão \\('+r+'\\). \\(T\\) '+(k===0&&r===m?'é injetiva e sobrejetiva.':k===0?'é injetiva, mas não é sobrejetiva.':r===m?'é sobrejetiva, mas não é injetiva.':'não é injetiva nem sobrejetiva.'),true)}}
       if(q===1){if(n<m)continue;return{en:'<p>'+T0+' é linear e <b>sobrejetiva</b>. Qual é a dimensão do núcleo?</p>',h:XS('1. Dimensões',c)+XS('2. Sobrejetiva','\\(\\car(T)=\\dim('+U.t+')='+m+'\\).')+XS('Resultado','\\(\\nul(T)='+n+'-'+m+'='+(n-m)+'\\).'+(n===m?' Também é injetiva.':''),true)}}
-      if(q===2){return{en:'<p>'+T0+' é linear. Pode ser <b>injetiva</b>? Se puder, qual é nesse caso a dimensão da imagem?</p>',h:XS('1. Dimensões',c)+XS('2. O que é preciso','Injetiva quer dizer \\(\\nul(T)=0\\), ou seja, \\(\\car(T)=\\dim('+V.t+')='+n+'\\).')+XS('3. Cabe?','A imagem está dentro de \\('+U.t+'\\), que tem dimensão \\('+m+'\\): \\(\\ '+n+(n<=m?'\\leq':'>')+m+'\\).')+XS('Conclusão',n<=m?'<b>Pode</b> ser injetiva (depende de \\(T\\)). Nesse caso a imagem tem dimensão \\('+n+'\\).':'<b>Não pode</b>: \\(\\nul(T)\\geq'+n+'-'+m+'='+(n-m)+'\\).',true)}}
+      if(q===2){return{en:'<p>'+T0+' é linear. Pode ser <b>injetiva</b>? Se puder, qual é nesse caso a dimensão da imagem?</p>',h:XS('1. Dimensões',c)+XS('2. O que é preciso','Injetiva quer dizer \\(\\nul(T)=0\\), ou seja, \\(\\car(T)=\\dim('+V.t+')='+n+'\\).')+XS('3. É possível?','A imagem é um subespaço de \\('+U.t+'\\), que tem dimensão \\('+m+'\\). '+(n<=m?'Como \\('+n+'\\leq'+m+'\\), é possível.':'Como \\('+n+'>'+m+'\\), não é possível.'))+XS('Conclusão',n<=m?'<b>Pode</b> ser injetiva (depende de \\(T\\)). Nesse caso a imagem tem dimensão \\('+n+'\\).':'<b>Não pode</b>: \\(\\nul(T)\\geq'+n+'-'+m+'='+(n-m)+'\\).',true)}}
       const mx=Math.min(n,m);return{en:'<p>'+T0+' é linear. Que valores pode ter \\(\\nul(T)\\)?</p>',h:XS('1. Dimensões',c)+XS('2. A característica','A imagem é um subespaço de \\('+U.t+'\\) e é gerada por \\('+n+'\\) vetores: \\(\\ 0\\leq\\car(T)\\leq'+mx+'\\).')+XS('3. Teorema da dimensão','\\(\\nul(T)='+n+'-\\car(T)\\).')+XS('Resultado','\\(\\nul(T)\\) está entre \\('+(n-mx)+'\\) e \\('+n+'\\). (É \\('+n+'\\) só para a transformação nula.)',true)}}return null}
   const pol=tp==='p',f=pol?pick([[3,3,2],[3,3,2],[2,3,2],[3,3,3]]):pick([[3,3,2],[3,3,2],[3,3,3],[2,3,2],[3,2,2],[3,4,2],[4,3,2],[2,2,1]]),g=gerCar(...f,pol?5:6);if(!g)return null;const A=g.A,e=g.e,[n,m]=f,r=e.piv.length,v=pol?['a','b','c']:varsN(m),G=solGer(e.R,e.piv,m,v),P0=['','x','x^2'];
   const nome=w=>pol?lcT(w,P0):vecT(w),im=e.piv.map(c=>A.map(l=>l[c])),dom=pol?'P_2':'\\R^'+m,ch=pol?'P_'+(n-1):'\\R^'+n,tot=n===r;
   const ex=pol?A.map((l,i)=>{const t=lcT(l,v);return i===0?'('+t+')':(t==='0'?'':(i===1?'\\\\&\\quad':'')+'+('+t+')'+P0[i])}).join(''):'';
   let h=XS('1. A matriz',(pol?'Nas bases canónicas, com os coeficientes pela ordem \\(1,x,x^2\\):':'')+'\\[A='+matT(A)+'\\]')+XS('2. Gauss–Jordan',e.ch.length>1?cadH(e.ch,0,e.piv):'Já está na forma reduzida.');
   const Lc=G.free.length?'\\('+G.eqs.join('\\), \\(\\ ')+'\\), com '+listaT(G.free.map(q=>'\\('+v[q]+'\\)'))+(G.free.length>1?' livres':' livre')+'.\\['+uT(v)+'='+G.free.map((q,i)=>v[q]+vecT(G.dirs[i])).join('+')+'\\]'+(pol?'Em polinómios: '+G.dirs.map(d=>'\\('+nome(d)+'\\)').join(', ')+'.':''):'Há pivot em todas as colunas: só a solução nula.';
-  h+=XS('3. Núcleo',Lc)+XS('4. Imagem','Pivots na'+(r>1?'s colunas ':' coluna ')+listaT(e.piv.map(c=>String(c+1)))+': '+(r>1?'servem essas colunas':'serve essa coluna')+' <b>de \\(A\\)</b>'+(pol?', lidas como polinómios':'')+'.');
+  h+=XS('3. Núcleo',Lc)+XS('4. Imagem','Pivots na'+(r>1?'s colunas ':' coluna ')+listaT(e.piv.map(c=>String(c+1)))+': '+'uma base é formada por '+(r>1?'essas colunas':'essa coluna')+' <b>de \\(A\\)</b>'+(pol?', escritas como polinómios':'')+'.');
   h+=XS('Resultado','\\(\\mathcal N(T)='+(G.free.length?'L(\\{'+G.dirs.map(nome).join(',\\,')+'\\})':'\\{\\mathbf 0\\}')+'\\) e \\(\\nul(T)='+(m-r)+'\\).<br>\\(\\im(T)=L(\\{'+im.map(nome).join(',\\,')+'\\})\\) e \\(\\car(T)='+r+'\\).<br><span class="small">\\('+(m-r)+'+'+r+'='+m+'=\\dim('+dom+')\\). '+(m===r?'É injetiva':'Não é injetiva')+(tot?(m===r?' e':', mas')+' é sobrejetiva.':(m===r?', mas':' e')+' não é sobrejetiva.')+'</span>',true);
   return{en:'<p>Determine uma base do núcleo e uma base da imagem de \\(T\\colon '+dom+'\\to '+ch+'\\), a nulidade e a característica.</p>\\['+(pol?'\\begin{aligned}&T(a+bx+cx^2)='+ex+'\\end{aligned}':exprD('T('+v.join(',')+')',A,v))+'\\]',h:h}})}};
 
-W.exinvt={init(s){exAleat(s,[['i','Inversa em ℝ²'],['q','É invertível?'],['k','Com parâmetro']],tp=>{for(let t=0;t<2000;t++){
+W.exinvt={init(s){exAleat(s,[['i','Inversa em ℝ²'],['q','Verificar se é invertível'],['k','Com parâmetro']],tp=>{for(let t=0;t<2000;t++){
   if(tp==='i'){const A=matR(2,2,5),d=idet(A);if(!d||Math.abs(d)>5||zeros(A)>1)continue;const J=[[A[1][1],-A[0][1]],[-A[1][0],A[0][0]]].map(r=>r.map(x=>x===0?0:x)),I=J.map(r=>r.map(x=>Q(x,d))),u=[nz(3),nz(3)],w=imv(A,u);if(maxAbs([w])>15)continue;
-    return{en:'<p>\\(T\\colon\\R^2\\to\\R^2\\), com \\(T(x,y)='+exprT(A,['x','y'])+'\\). Verifique que \\(T\\) é invertível e determine a expressão de \\(T^{-1}\\).</p>',h:XS('1. Matriz e determinante','\\[A='+matT(A)+'\\qquad\\det(A)='+d+'\\]Não é zero: \\(T\\) é invertível.')+XS('2. Matriz inversa','\\[A^{-1}='+(d===1?'':d===-1?'-':(d<0?'-':'')+'\\frac1{'+Math.abs(d)+'}')+matT(J)+(d===1?'':'='+matT(I))+'\\]')+XS('Resultado','\\[T^{-1}(x,y)=\\left('+I.map(r=>lcT(r,['x','y'])).join(',\\ ')+'\\right)\\]<span class="small">Confirmar: \\(T'+vecT(u)+'='+vecT(w)+'\\) e \\(T^{-1}'+vecT(w)+'='+vecT(u)+'\\).</span>',true)}}
+    return{en:'<p>\\(T\\colon\\R^2\\to\\R^2\\), com \\(T(x,y)='+exprT(A,['x','y'])+'\\). Verifique que \\(T\\) é invertível e determine a expressão de \\(T^{-1}\\).</p>',h:XS('1. Matriz e determinante','\\[A='+matT(A)+'\\qquad\\det(A)='+d+'\\]Não é zero: \\(T\\) é invertível.')+XS('2. Matriz inversa','\\[A^{-1}='+(d===1?'':d===-1?'-':(d<0?'-':'')+'\\frac1{'+Math.abs(d)+'}')+matT(J)+(d===1?'':'='+matT(I))+'\\]')+XS('Resultado','\\[T^{-1}(x,y)=\\left('+I.map(r=>lcT(r,['x','y'])).join(',\\ ')+'\\right)\\]<span class="small">Verificação: \\(T'+vecT(u)+'='+vecT(w)+'\\) e \\(T^{-1}'+vecT(w)+'='+vecT(u)+'\\).</span>',true)}}
   if(tp==='k'){const a=rnd(7)-3,d=rnd(7)-3,r1=rnd(9)-4,r2=a+d-r1,b=nz(3),c=(a*d-r1*r2)/b;if(r1>=r2||!Number.isInteger(c)||!c||Math.abs(c)>8||Math.abs(r2)>6)continue;const km=x=>x===0?'k':'k'+(x>0?'-'+x:'+'+(-x)),kp=(x,z)=>x===0?'k'+z:'('+km(x)+')'+z,sg=(x,z)=>(x>0?'+':'-')+(Math.abs(x)===1?'':Math.abs(x))+z,S1=r1+r2,P1=r1*r2,fk=x=>x===0?'k':'('+km(x)+')',bc=-b*c;
     return{en:'<p>Para que valores de \\(k\\) é que \\(T\\colon\\R^2\\to\\R^2\\) é invertível?</p>\\[T(x,y)=\\big('+kp(a,'x')+sg(b,'y')+',\\ '+(c<0?'-':'')+(Math.abs(c)===1?'':Math.abs(c))+'x+'+kp(d,'y')+'\\big)\\]',h:XS('1. Matriz','\\[A=\\begin{bmatrix}'+km(a)+'&'+b+'\\\\'+c+'&'+km(d)+'\\end{bmatrix}\\]')+XS('2. Determinante','\\[\\begin{aligned}\\det(A)&='+(a===d&&a!==0?fk(a)+'^2':a===d?'k^2':fk(a)+fk(d))+(bc>0?'+'+bc:bc)+'\\\\&=k^2'+(S1===0?'':(S1>0?'-':'+')+(Math.abs(S1)===1?'':Math.abs(S1))+'k')+(P1===0?'':(P1>0?'+':'')+P1)+'='+(r1===0||r2===0?'k':'')+[r1,r2].filter(x=>x!==0).map(fk).join('')+'\\end{aligned}\\]')+XS('3. Quando é zero?','\\(\\det(A)=0\\) para \\(k='+r1+'\\) e para \\(k='+r2+'\\).')+XS('Conclusão','\\(T\\) é invertível se e só se \\(k\\neq'+r1+'\\) e \\(k\\neq'+r2+'\\).',true)}}
-  if(Math.random()<.25){const V=ESP(),U=ESP();if(V.d<=U.d)continue;return{en:'<p>\\(T\\colon '+V.t+'\\to '+U.t+'\\) é uma transformação linear. Pode ser invertível?</p>',h:XS('1. Dimensões','\\(\\dim('+V.t+')='+V.d+'\\) e \\(\\dim('+U.t+')='+U.d+'\\).')+XS('2. Teorema da dimensão','\\(\\nul(T)='+V.d+'-\\car(T)\\geq'+V.d+'-'+U.d+'='+(V.d-U.d)+'\\).')+XS('Conclusão','O núcleo nunca é só \\(\\{\\mathbf 0\\}\\): <b>não pode</b> ser invertível.',true)}}
+  if(Math.random()<.25){const V=ESP(),U=ESP();if(V.d<=U.d)continue;return{en:'<p>\\(T\\colon '+V.t+'\\to '+U.t+'\\) é uma transformação linear. Pode ser invertível?</p>',h:XS('1. Dimensões','\\(\\dim('+V.t+')='+V.d+'\\) e \\(\\dim('+U.t+')='+U.d+'\\).')+XS('2. Teorema da dimensão','\\(\\nul(T)='+V.d+'-\\car(T)\\geq'+V.d+'-'+U.d+'='+(V.d-U.d)+'\\).')+XS('Conclusão','\\(\\mathcal N(T)\\neq\\{\\mathbf 0\\}\\): \\(T\\) <b>não pode</b> ser invertível.',true)}}
   const sing=Math.random()<.5,v=['x','y','z'];let A;if(sing){const g=gerCar(3,3,2,5);if(!g)continue;A=g.A}else A=matR(3,3,3);if(!cheia(A,4))continue;const d=idet(A);if((d===0)!==sing||Math.abs(d)>20)continue;let h=XS('1. Matriz e determinante','\\[\\det(A)='+detT(A)+'='+d+'\\]');
-  if(sing){const e=elim(A,{jordan:true}),w=primV(solGer(e.R,e.piv,3,v).dirs[0]);h+=XS('2. O que quer dizer','O determinante é zero: há vetores não nulos no núcleo. Por exemplo, \\(T'+vecT(w)+'=(0,0,0)\\).')+XS('Conclusão','\\(\\mathcal N(T)\\neq\\{\\mathbf 0\\}\\): \\(T\\) <b>não</b> é invertível.',true)}
-  else h+=XS('2. O que quer dizer','O determinante não é zero: \\(AX=\\mathbf 0\\) só tem a solução nula.')+XS('Conclusão','\\(\\mathcal N(T)=\\{\\mathbf 0\\}\\): \\(T\\) <b>é</b> invertível.',true);
+  if(sing){const e=elim(A,{jordan:true}),w=primV(solGer(e.R,e.piv,3,v).dirs[0]);h+=XS('2. Núcleo','O determinante é zero, logo há vetores não nulos no núcleo. Por exemplo, \\(T'+vecT(w)+'=(0,0,0)\\).')+XS('Conclusão','\\(\\mathcal N(T)\\neq\\{\\mathbf 0\\}\\): \\(T\\) <b>não</b> é invertível.',true)}
+  else h+=XS('2. Núcleo','O determinante não é zero, logo \\(AX=\\mathbf 0\\) só tem a solução nula.')+XS('Conclusão','\\(\\mathcal N(T)=\\{\\mathbf 0\\}\\): \\(T\\) <b>é</b> invertível.',true);
   return{en:'<p>\\(T\\colon\\R^3\\to\\R^3\\) é invertível?</p>\\['+exprD('T(x,y,z)',A,v)+'\\]',h:h}}return null})}};
 
 start();
