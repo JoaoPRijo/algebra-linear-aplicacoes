@@ -45,7 +45,7 @@ const urlTema=(n,id)=>SITE+'slides/'+TEMAS[n-1][0]+'/index.html'+(id?'#'+id:'');
     +'<button class="nbtn" id="bFs" aria-label="Ecrã inteiro">'+ic('M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3')+'<span class="lb">Ecrã inteiro</span></button></div></nav>'
     +'<div class="idx" id="idx" hidden><div class="idx-in" role="dialog" aria-label="Índice"><div class="idx-top"><h3>Índice</h3><button class="btn" id="idxClose">Fechar</button></div>'
     +'<div class="temas" aria-label="Temas">'+TEMAS.map((t,i)=>i+1===TEMA?'<span aria-current="page" title="'+t[1]+'">Tema '+(i+1)+'</span>':'<a href="'+urlTema(i+1)+'" title="'+t[1]+'">Tema '+(i+1)+'</a>').join('')+'<a href="'+SITE+'index.html">Todos</a></div>'
-    +'<div id="idxList"></div></div></div><div class="toast" id="toast"></div><div class="blank" id="blank" hidden></div>');
+    +'<div id="idxList"></div></div></div><div class="toast" id="toast"></div>');
   if(TEMA){
     const cartao=(n,rot,cor)=>'<a class="card linkcard" style="--c:var(--'+cor+')" href="'+urlTema(n)+'"><p class="kicker">'+rot+'</p><h3>Tema '+n+' · '+TEMAS[n-1][1]+'</h3></a>';
     document.getElementById('stage').insertAdjacentHTML('beforeend',
@@ -164,13 +164,11 @@ $('#bIdx').addEventListener('click',()=>idx.hidden?openIdx():closeIdx());
 $('#bStudy').addEventListener('click',()=>{setStudy(!study);toast(study?'Modo estudo: todos os passos visíveis.':'Modo aula: os passos aparecem um a um.')});
 $('#bFs').addEventListener('click',fullscreen);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail>0)b.blur();const g=e.target.closest('[data-go]');if(g){e.preventDefault();const i=idxOf(g.dataset.go);if(i>=0)go(i,'start')}});
-/* teclado e apontadores de apresentação (que costumam enviar PageDown/PageUp ou ↓/↑, por vezes F5/Esc e B/.) */
-const blank=$('#blank');const setBlank=v=>{if(blank)blank.hidden=!v};if(blank)blank.addEventListener('click',()=>setBlank(false));
+/* teclado e apontadores de apresentação (que costumam enviar PageDown/PageUp ou ↓/↑, por vezes F5/Esc) */
 const NEXTK=['ArrowRight','ArrowDown','PageDown'],PREVK=['ArrowLeft','ArrowUp','PageUp'];
 document.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey)return;
   const k=e.key,tg=e.target;
-  if(blank&&!blank.hidden){if(k==='b'||k==='B'||k==='.'||k==='Escape'||NEXTK.includes(k)||PREVK.includes(k)){e.preventDefault();setBlank(false)}return}
   if(tg.closest&&tg.closest('input,textarea,select')){if(k==='Escape'){tg.blur();return}
     if(k==='PageDown'||k==='PageUp'||k==='ArrowDown'||k==='ArrowUp'){tg.blur()}else return}
   if(!idx.hidden){if(k==='Escape'||k==='i'||k==='I'){closeIdx();e.preventDefault()}return}
@@ -179,7 +177,6 @@ document.addEventListener('keydown',e=>{
   else if(PREVK.includes(k)||(k===' '&&e.shiftKey&&!onBtn)){e.preventDefault();prev()}
   else if(k==='Home'){e.preventDefault();go(0,'start')}else if(k==='End'){e.preventDefault();go(slides.length-1,'start')}
   else if(k==='F5'){e.preventDefault();if(!document.fullscreenElement)fullscreen()}
-  else if(k==='b'||k==='B'||k==='.'){e.preventDefault();setBlank(true)}
   else if(k==='f'||k==='F'){fullscreen()}else if(k==='e'||k==='E'){$('#bStudy').click()}else if(k==='i'||k==='I'){openIdx()}
 });
 /* gestos */

@@ -72,5 +72,5 @@ preciso ligação à internet.
 ## Atalhos nos slides
 
 `→` / `↓` / `PageDown` avançar · `←` / `↑` / `PageUp` recuar (funciona com o apontador) · `I` índice ·
-`E` modo estudo (mostra todos os passos; é o modo por omissão no telemóvel) · `F` ecrã inteiro ·
-`B` ecrã preto. Cada slide tem endereço próprio, por exemplo `slides/valores-vetores-proprios/#flashcards`.
+`E` modo estudo (mostra todos os passos; é o modo por omissão no telemóvel) · `F` ecrã inteiro.
+Cada slide tem endereço próprio, por exemplo `slides/valores-vetores-proprios/#flashcards`.
