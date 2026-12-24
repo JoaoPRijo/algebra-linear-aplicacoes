@@ -1434,7 +1434,7 @@ W.exesc={init(s){const en=$('[data-out=enun]',s),ops=$('[data-out=opts]',s),fb=$
     ops.innerHTML='';O.forEach((o,j)=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.addEventListener('click',()=>resp(j,b));ops.appendChild(b)});
     fb.innerHTML='<span class="muted small">Escolha uma opção.</span>';setTeX(en,'<p>Esta matriz está em escada de linhas, em escada de linhas reduzida ou em nenhuma das duas formas?</p>\\['+matT(M)+'\\]');
     const pv=M.map(r=>r.findIndex(x=>x));let h=XS('1. Marcar os pivots','\\['+barT(M,0,pv)+'\\]Está em <b>'+(id===2?'nenhuma das duas formas':O[id])+'</b>. '+ex);
-    if(id===2)h+=XS('2. Levar à escada de linhas',cadH(e.ch,0,e.piv));
+    if(id===2)h+=XS('2. Obter a escada de linhas',cadH(e.ch,0,e.piv));
     h+=XS('Característica','Há '+k+(k===1?' pivot':' pivots')+' na matriz em escada de linhas. A característica é <b>\\('+k+'\\)</b>.',true);sp.set(h)}
   function resp(j,b){if(it.feito)return;it.feito=true;tot++;const c=j===it.id;if(c)ok++;$$('button',ops).forEach((x,i)=>{x.disabled=true;if(i===it.id)x.classList.add('right')});if(!c)b.classList.add('wrong');
     setTeX(fb,(c?'<span class="good">Certo!</span> ':'<span class="bad">Não está certo.</span> ')+it.ex+' E qual é a característica?');sc.textContent='acertos: '+ok+' / '+tot}

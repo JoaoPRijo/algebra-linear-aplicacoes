@@ -270,8 +270,7 @@
 <section class="slide" data-id="det-zero" data-title="Exemplo: determinantes iguais a zero" data-sec="Propriedades">
 <div class="wrap">
   <h2>Exemplo: determinantes iguais a zero</h2>
-<div class="box erro"><span class="k">Enunciado</span>Explique, sem fazer cálculos, porque é que estes quatro determinantes são iguais a zero:
-\[\text{a) }\begin{vmatrix}1&4&-2\\0&0&0\\3&5&7\end{vmatrix}\qquad\text{b) }\begin{vmatrix}2&-1&3\\5&0&1\\2&-1&3\end{vmatrix}\qquad\text{c) }\begin{vmatrix}1&-2&3\\4&1&0\\-2&4&-6\end{vmatrix}\qquad\text{d) }\begin{vmatrix}1&0&2\\0&1&5\\2&1&9\end{vmatrix}\]</div>
+<div class="box erro"><span class="k">Enunciado</span>Explique, sem fazer cálculos, porque é que estes quatro determinantes são iguais a zero:<div class="cad" style="justify-content:center;gap:.3em 2em;margin:.2em 0 0"><span>\(\text{a) }\begin{vmatrix}1&4&-2\\0&0&0\\3&5&7\end{vmatrix}\)</span><span>\(\text{b) }\begin{vmatrix}2&-1&3\\5&0&1\\2&-1&3\end{vmatrix}\)</span><span>\(\text{c) }\begin{vmatrix}1&-2&3\\4&1&0\\-2&4&-6\end{vmatrix}\)</span><span>\(\text{d) }\begin{vmatrix}1&0&2\\0&1&5\\2&1&9\end{vmatrix}\)</span></div></div>
 <div class="cols">
 <div>
 <div class="box ex step"><span class="k">Resolução</span><p class="step">a) A 2.ª linha é nula.</p>
@@ -707,17 +706,16 @@ Escolhendo a coluna <span class="nw">\(j\),</span>
 <section class="slide" data-id="parametros" data-title="Exemplo: valores do parâmetro para os quais uma matriz é invertível" data-sec="Determinante e matriz inversa">
 <div class="wrap">
   <h2>Exemplo: valores do parâmetro para os quais uma matriz é invertível</h2>
-<div class="box erro"><span class="k">Enunciado</span>Para que valores de \(k\in\R\) é que cada uma das matrizes é invertível?
-\[A=\begin{bmatrix}k-1&k\\0&k+3\end{bmatrix}\qquad B=\begin{bmatrix}k&-2\\1&k\end{bmatrix}\qquad C=\begin{bmatrix}1&k&0\\3&4&1\\k&0&2\end{bmatrix}\]</div>
+<div class="box erro"><span class="k">Enunciado</span>Para que valores de \(k\in\R\) é que cada uma das matrizes é invertível?<div class="cad" style="justify-content:center;gap:.3em 2.4em;margin:.2em 0 0"><span>\(A=\begin{bmatrix}k-1&k\\0&k+3\end{bmatrix}\)</span><span>\(B=\begin{bmatrix}k&-2\\1&k\end{bmatrix}\)</span><span>\(C=\begin{bmatrix}1&k&0\\3&4&1\\k&0&2\end{bmatrix}\)</span></div></div>
 <div class="cols">
 <div>
-<div class="box prop step"><span class="k">O que vamos fazer</span><ol><li>Calcular o determinante em função de <span class="nw">\(k\).</span></li><li>Determinar os valores de \(k\) para os quais o determinante é zero.</li><li>A matriz é invertível para todos os <b>outros</b> valores de <span class="nw">\(k\).</span></li></ol></div>
+<div class="box prop step"><span class="k">Passos</span><ol><li>Calcular o determinante em função de <span class="nw">\(k\).</span></li><li>Determinar os valores de \(k\) para os quais o determinante é zero.</li><li>A matriz é invertível para todos os <b>outros</b> valores de <span class="nw">\(k\).</span></li></ol></div>
 <div class="box ex step"><span class="k">Matriz \(A\)</span><p class="step">\(\det(A)=(k-1)(k+3)\), que é zero se \(k=1\) ou <span class="nw">\(k=-3\).</span></p>
 <p class="step">\(A\) é invertível se e só se \(k\neq1\) e <span class="nw">\(k\neq-3\).</span></p></div>
-<div class="box ex step"><span class="k">Matriz \(B\)</span><p class="step">\(\det(B)=k^2+2\), que é sempre positivo.</p>
-<p class="step">\(B\) é invertível para todo o <span class="nw">\(k\in\R\).</span></p></div>
 </div>
 <div>
+<div class="box ex step"><span class="k">Matriz \(B\)</span><p class="step">\(\det(B)=k^2+2\), que é sempre positivo.</p>
+<p class="step">\(B\) é invertível para todo o <span class="nw">\(k\in\R\).</span></p></div>
 <div class="box ex step"><span class="k">Matriz \(C\)</span><p class="step">Pela regra de Laplace, com a 1.ª linha:</p>
 <p class="step">\(\det(C)=1\begin{vmatrix}4&1\\0&2\end{vmatrix}\pv{-}\,k\begin{vmatrix}3&1\\k&2\end{vmatrix}+0\)</p>
 <p class="step">\(\phantom{\det(C)}=8-k(6-k)=k^2-6k+8\)</p>
@@ -957,8 +955,8 @@ em que \(A_i\) é a matriz que se obtém de \(A\) substituindo a <b>coluna \(i\)
 <div class="panel nosw">
 <div class="ctrl" style="margin:0"><div class="seg" data-out="pre"></div><button class="btn" data-act="new">↻ Novo sistema</button></div>
 <div data-out="sis" style="min-height:5em;text-align:center"></div>
-<div class="painel-m" style="min-height:10em"><span class="ig"><i>A</i> =</span><div data-out="A"></div><span class="ig"><i>b</i> =</span><div data-out="b"></div><span class="ig" data-out="lb"></span><div data-out="Ai"></div></div>
-<div data-out="ct" style="min-height:4.6em;text-align:center"></div>
+<div class="painel-m" style="min-height:8em"><span class="ig"><i>A</i> =</span><div data-out="A"></div><span class="ig"><i>b</i> =</span><div data-out="b"></div><span class="ig" data-out="lb"></span><div data-out="Ai"></div></div>
+<div data-out="ct" style="min-height:4em;text-align:center"></div>
 <div class="seg" data-out="inc"></div>
 </div>
 <div class="cols">
@@ -1462,7 +1460,7 @@ function par22(){
   if(t===0){const a=nz(4),b=nz(4),c=nz(4);/* [k a; b c] */if((a*b)%c)return null;r=[a*b/c];D=polK([c,-a*b],v);en='\\begin{bmatrix}k&'+a+'\\\\'+b+'&'+c+'\\end{bmatrix}';h='k\\cdot '+ppT(c)+'-'+ppT(a)+'\\cdot '+ppT(b)+'='+D}
   else if(t===1){const p=pick([1,2,3,4]),q=pick([1,-1]);const m=p*p;const a=pick([1,p*p,p]);const b=m/a;/* [k a; b k] → k²-m ou k²+m */en='\\begin{bmatrix}k&'+a+'\\\\'+(q*b)+'&k\\end{bmatrix}';D=polK([1,0,-q*m],v);h='k\\cdot k-'+a+'\\cdot '+ppT(q*b)+'='+D;r=q>0?[p,-p]:[]}
   else{const r1=nz(3);let r2=nz(3);if(r2===r1)r2=-r1;/* (k)(k+s)-t : k²-(r1+r2)k+r1r2 */const S1=-(r1+r2),P=r1*r2;if(!S1)return null;const a=pick([1,-1]);en='\\begin{bmatrix}k&'+(-P*a)+'\\\\'+a+'&'+polK([1,S1],v)+'\\end{bmatrix}';D=polK([1,S1,P],v);h='k('+polK([1,S1],v)+')-'+ppT(-P*a)+'\\cdot '+ppT(a)+'='+D;r=[r1,r2].sort((x,y)=>x-y)}
-  let H=XS('1. Determinante','\\[\\det(A)='+h+'\\]');H+=XS('2. Quando é zero?',r.length?'\\['+D+'=0\\ \\Leftrightarrow\\ '+r.map(x=>'k='+x).join('\\ \\text{ ou }\\ ')+'\\]':'\\(k^2\\) nunca é negativo, por isso \\('+D+'\\gt0\\) para todo o \\(k\\).');
+  let H=XS('1. Determinante','\\[\\det(A)='+h+'\\]');H+=XS('2. Valores que anulam o determinante',r.length?'\\['+D+'=0\\ \\Leftrightarrow\\ '+r.map(x=>'k='+x).join('\\ \\text{ ou }\\ ')+'\\]':'\\(k^2\\) nunca é negativo, por isso \\('+D+'\\gt0\\) para todo o \\(k\\).');
   H+=XS('Conclusão',r.length?'\\(A\\) é invertível se e só se '+r.map(x=>'\\(k\\neq'+x+'\\)').join(' e ')+'.':'\\(A\\) é invertível para <b>qualquer</b> \\(k\\in\\R\\).',true);return{en:'<p>Para que valores de \\(k\\) é que a matriz é invertível?</p>\\[A='+en+'\\]',h:H}}
 
 /* propriedades: det de uma expressão em A e B */
@@ -1472,7 +1470,7 @@ W.exprops={init(s){exAleat(s,[['p','Calcular'],['v','Verdadeiro ou falso'],['x',
   const kn=Q(Math.pow(k,n)),R=qmul(qmul(pw(da,ea),pw(db,eb)),comk?kn:Q(1));if(Math.abs(R.n)>999)return null;const kx=k===-1?'-':k,tex='\\det\\big('+(comk?kx:'')+ex+'\\big)';
   const dt=(X,e,d)=>e===-1?'\\frac1{'+d+'}':e===2?ppT(d)+'^2':ppT(d);let h='';
   if(tp==='x'){const X=pick([['A^TB',1],['AB^{-1}',-1],['BA',1],['B^TA^T',1],['B^{-1}A',-1]]),m=pick([2,3]),k2=pick([2,3,-2]);const val=qmul(qmul(Q(Math.pow(k2,m)),Q(da)),pw(db,X[1]));if(val.d!==1||Math.abs(val.n)>300)return null;
-    h=XS('1. Tirar o número para fora','\\(A\\) e \\(B\\) são \\('+m+'\\times'+m+'\\): \\(\\ \\det('+k2+X[0]+')='+ppT(k2)+'^'+m+'\\det('+X[0]+')\\).');h+=XS('2. Separar',X[1]>0?'\\['+qT(val)+'='+Math.pow(k2,m)+'\\cdot\\det(A)\\cdot '+ppT(db)+'\\]':'\\['+qT(val)+'='+Math.pow(k2,m)+'\\cdot\\det(A)\\cdot\\frac1{'+db+'}\\]');h+=XS('Resultado','\\[\\det(A)='+da+'\\]',true);
+    h=XS('1. Usar a propriedade do múltiplo','\\(A\\) e \\(B\\) são \\('+m+'\\times'+m+'\\): \\(\\ \\det('+k2+X[0]+')='+ppT(k2)+'^'+m+'\\det('+X[0]+')\\).');h+=XS('2. Separar',X[1]>0?'\\['+qT(val)+'='+Math.pow(k2,m)+'\\cdot\\det(A)\\cdot '+ppT(db)+'\\]':'\\['+qT(val)+'='+Math.pow(k2,m)+'\\cdot\\det(A)\\cdot\\frac1{'+db+'}\\]');h+=XS('Resultado','\\[\\det(A)='+da+'\\]',true);
     return{en:'<p>\\(A\\) e \\(B\\) são matrizes \\('+m+'\\times'+m+'\\), com \\(\\det(B)='+db+'\\) e</p>\\[\\det('+k2+X[0]+')='+qT(val)+'.\\]<p>Quanto vale \\(\\det(A)\\)?</p>',h:h}}
   const dad='<p>\\(A\\) e \\(B\\) são matrizes \\('+n+'\\times'+n+'\\), com \\(\\det(A)='+da+'\\) e \\(\\det(B)='+db+'\\).</p>';let i=1;
   if(comk)h+=XS(i++ +'. Tirar o número para fora','A dimensão é \\(n='+n+'\\): o fator é \\('+ppT(k)+'^'+n+'='+Math.pow(k,n)+'\\).');
@@ -1481,7 +1479,7 @@ W.exprops={init(s){exAleat(s,[['p','Calcular'],['v','Verdadeiro ou falso'],['x',
   const pr=(comk?ppT(Math.pow(k,n))+'\\cdot ':'')+(jun?'\\frac1{'+ppT(da)+'\\cdot '+ppT(db)+'}':ex.startsWith('A')?dt('A',ea,da)+'\\cdot '+dt('B',eb,db):dt('B',eb,db)+'\\cdot '+dt('A',ea,da));
   if(tp==='p'){h+=XS('Resultado','\\['+tex+'='+pr+'='+qT(R)+'\\]',true);return{en:dad+'<p>Calcule</p>\\['+tex+'.\\]',h:h}}
   const ver=Math.random()<.4;const errs=[comk?qmul(R,qdiv(Q(k),kn)):qn(R),qn(R),ea<0||eb<0?qmul(qmul(ea<0?Q(da*da):Q(1),eb<0?Q(db*db):Q(1)),R):qn(R)].filter(x=>!qeq(x,R));if(!ver&&!errs.length)return null;const W2=ver?R:pick(errs);if(Math.abs(W2.n)>999)return null;
-  h+=XS('Valor certo','\\['+tex+'='+pr+'='+qT(R)+'\\]');h+=XS('Conclusão','A afirmação é <b>'+(ver?'verdadeira':'falsa')+'</b>.'+(!ver&&comk&&qeq(W2,qmul(R,qdiv(Q(k),kn)))?' O valor dado esquece o expoente \\(n='+n+'\\).':''),true);
+  h+=XS('Valor correto','\\['+tex+'='+pr+'='+qT(R)+'\\]');h+=XS('Conclusão','A afirmação é <b>'+(ver?'verdadeira':'falsa')+'</b>.'+(!ver&&comk&&qeq(W2,qmul(R,qdiv(Q(k),kn)))?' O valor dado esquece o expoente \\(n='+n+'\\).':''),true);
   return{en:dad+'<p>Verdadeiro ou falso?</p>\\['+tex+'='+qT(W2)+'\\]',h:h}})}};
 
 /* determinante por três métodos */
@@ -1517,7 +1515,7 @@ W.exadj={init(s){exAleat(s,[['2','Inversa 2 × 2'],['a','Inversa 3 × 3'],['c','
   if(tp==='a'){const N=M.map((r,i)=>r.map((_,j)=>detN(menor(M,i,j))));let h=XS('1. Determinante','\\(\\det(A)='+D+'\\neq0\\): é invertível.');h+=XS('2. Determinantes dos menores','\\['+matT(N)+'\\]<span class="small">Por exemplo, \\(\\det(A_{11})='+detT(menor(M,0,0))+'='+N[0][0]+'\\).</span>');h+=XS('3. Matriz dos cofatores','\\[C='+matT(C)+'\\]');h+=XS('4. Matriz adjunta','\\[\\adj(A)='+matT(A)+'\\]');
     h+=XS('Resultado','\\[A^{-1}='+(D===1?'':D===-1?'-':(D<0?'-':'')+'\\frac1{'+Math.abs(D)+'}')+matT(A)+'\\]',true);return{en:'<p>Calcule a matriz adjunta e a inversa de</p>\\[A='+matT(M)+'\\]',h:h}}
   const i=rnd(3),j=rnd(3);if(tp==='c'){const m=menor(M,i,j),d=detN(m),sn=(i+j)%2;let h=XS('1. Menor','Apaga-se a linha '+(i+1)+' e a coluna '+(j+1)+':\\[A_{'+(i+1)+(j+1)+'}='+matT(m)+'\\]');h+=XS('2. Sinal','\\((-1)^{'+(i+1)+'+'+(j+1)+'}='+(sn?-1:1)+'\\)');h+=XS('Resultado','\\[C_{'+(i+1)+(j+1)+'}='+(sn?'-':'')+detT(m)+'='+(sn?'-'+ppT(d)+'=':'')+C[i][j]+'\\]',true);return{en:'<p>Calcule o cofator \\(C_{'+(i+1)+(j+1)+'}\\) da matriz</p>\\[A='+matT(M)+'\\]',h:h}}
-  const m=menor(M,j,i),sn=(i+j)%2;let h=XS('1. Determinante','\\(\\det(A)='+D+'\\)');h+=XS('2. Que cofator?','A entrada \\(('+(i+1)+','+(j+1)+')\\) da adjunta é \\(C_{'+(j+1)+(i+1)+'}\\), porque a adjunta é a <b>transposta</b> de \\(C\\).');h+=XS('3. Cofator','Apaga-se a linha '+(j+1)+' e a coluna '+(i+1)+':\\[C_{'+(j+1)+(i+1)+'}='+(sn?'-':'')+detT(m)+'='+C[j][i]+'\\]');h+=XS('Resultado','\\[(A^{-1})_{'+(i+1)+(j+1)+'}=\\frac{'+C[j][i]+'}{'+D+'}'+(D===1||Q(C[j][i],D).d!==Math.abs(D)||D<0?'='+qT(Q(C[j][i],D)):'')+'\\]',true);
+  const m=menor(M,j,i),sn=(i+j)%2;let h=XS('1. Determinante','\\(\\det(A)='+D+'\\)');h+=XS('2. Escolher o cofator','A entrada \\(('+(i+1)+','+(j+1)+')\\) da adjunta é \\(C_{'+(j+1)+(i+1)+'}\\), porque a adjunta é a <b>transposta</b> de \\(C\\).');h+=XS('3. Cofator','Apaga-se a linha '+(j+1)+' e a coluna '+(i+1)+':\\[C_{'+(j+1)+(i+1)+'}='+(sn?'-':'')+detT(m)+'='+C[j][i]+'\\]');h+=XS('Resultado','\\[(A^{-1})_{'+(i+1)+(j+1)+'}=\\frac{'+C[j][i]+'}{'+D+'}'+(D===1||Q(C[j][i],D).d!==Math.abs(D)||D<0?'='+qT(Q(C[j][i],D)):'')+'\\]',true);
   return{en:'<p>Sem calcular a inversa toda, determine a entrada \\(('+(i+1)+','+(j+1)+')\\) de \\(A^{-1}\\), com</p>\\[A='+matT(M)+'\\]',h:h}})}};
 
 /* Cramer */

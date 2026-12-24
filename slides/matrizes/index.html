@@ -1223,9 +1223,9 @@ W.cnot={init(s){let ini=true;exAleat(s,[['p','\\((AB)^2\\) e \\(A^2B^2\\)'],['s'
     const AB=imul(A,B),BA=imul(B,A),A2=imul(A,A),B2=imul(B,B),e=tp==='p'?imul(AB,AB):imul(mais(A,B),mais(A,B)),f=tp==='p'?imul(A2,B2):mais(A2,AB,AB,B2);
     if(JSON.stringify(e)===JSON.stringify(f)||maxAbs(e)>60||maxAbs(f)>60||A.flat().concat(B.flat()).filter(x=>!x).length>2)return null;ini=false;let h;
     if(tp==='p'){h=XS('1. Calcular \\((AB)^2\\)','\\[AB='+matT(AB)+'\\qquad(AB)^2='+matT(AB)+matT(AB)+'='+matT(e)+'\\]')+XS('2. Calcular \\(A^2B^2\\)','\\[A^2='+matT(A2)+'\\qquad B^2='+matT(B2)+'\\qquad A^2B^2='+matT(f)+'\\]')+XS('Conclusão','\\((AB)^2\\neq A^2B^2\\)',true)
-      +XS('Porque é que são diferentes?','\\[(AB)^2=A\\,\\pv{BA}\\,B\\qquad\\qquad A^2B^2=A\\,\\vn{AB}\\,B\\]O produto de matrizes não é comutativo: em geral, \\(\\pv{BA}\\neq\\vn{AB}\\).')}
+      +XS('Justificação','\\[(AB)^2=A\\,\\pv{BA}\\,B\\qquad\\qquad A^2B^2=A\\,\\vn{AB}\\,B\\]O produto de matrizes não é comutativo: em geral, \\(\\pv{BA}\\neq\\vn{AB}\\).')}
     else{h=XS('1. Calcular \\((A+B)^2\\)','\\[A+B='+matT(mais(A,B))+'\\qquad(A+B)^2='+matT(e)+'\\]')+XS('2. Calcular \\(A^2+2AB+B^2\\)','\\['+matT(A2)+'+2'+matT(AB)+'+'+matT(B2)+'='+matT(f)+'\\]')+XS('Conclusão','\\((A+B)^2\\neq A^2+2AB+B^2\\)',true)
-      +XS('Porque é que são diferentes?','\\[(A+B)^2=(A+B)(A+B)=A^2+AB+\\pv{BA}+B^2\\]O produto de matrizes não é comutativo: em geral, \\(\\pv{BA}\\neq AB\\), por isso não podemos substituir \\(AB+\\pv{BA}\\) por \\(2AB\\).')}
+      +XS('Justificação','\\[(A+B)^2=(A+B)(A+B)=A^2+AB+\\pv{BA}+B^2\\]O produto de matrizes não é comutativo: em geral, \\(\\pv{BA}\\neq AB\\), por isso não podemos substituir \\(AB+\\pv{BA}\\) por \\(2AB\\).')}
     return{en:'<p>Verifique se \\('+(tp==='p'?'(AB)^2=A^2B^2':'(A+B)^2=A^2+2AB+B^2')+'\\), com</p>\\[A='+matT(A)+'\\qquad B='+matT(B)+'\\]',h:h}})}};
 
 /* expressões e equações com somas */
@@ -1234,10 +1234,10 @@ W.exexpr={init(s){exAleat(s,[['c','Calcular'],['x','Resolver em ordem a X']],tp=
     const comb=(a,b)=>mOp(A,B,(x,y)=>qadd(qmul(toQ(a),Q(x)),qmul(toQ(b),Q(y))));
     if(tp==='c'){const a=nz(3),b=pick([2,3,-2]),c=nz(3),d=pick([2,-2,3]);const ca=a+b-d,cb=b*c+d;if(!ca||!cb||Math.abs(ca)>6||Math.abs(cb)>8)return null;
       const ex=cX(a,'A',true)+cX(b,'(A'+cX(c,'B')+')')+cX(d,'(B-A)');
-      let h=XS('1. Tirar os parênteses','\\['+cX(a,'A',true)+cX(b,'A')+cX(b*c,'B')+cX(d,'B')+cX(-d,'A')+'\\]');h+=XS('2. Juntar os termos','\\['+cX(ca,'A',true)+cX(cb,'B')+'\\]');
+      let h=XS('1. Eliminar os parênteses','\\['+cX(a,'A',true)+cX(b,'A')+cX(b*c,'B')+cX(d,'B')+cX(-d,'A')+'\\]');h+=XS('2. Juntar os termos','\\['+cX(ca,'A',true)+cX(cb,'B')+'\\]');
       h+=XS('3. Substituir','\\['+(ca===1?'':ca===-1?'-':ca)+matT(A)+(cb<0?'-':'+')+(Math.abs(cb)===1?'':Math.abs(cb))+matT(B)+'\\]');h+=XS('Resultado','\\['+matT(comb(ca,cb))+'\\]',true);return{en:'<p>Calcule \\(\\ '+ex+'\\), em que</p>'+dad,h:h}}
     const p=pick([3,4,5,2]),q=pick([1,2,3]);const df=p-q;if(![1,2,-1,-2].includes(df))return null;const a=nz(3),b=pick([1,2,-1]);/* pX + aA = q(X + bB) */
-    const ca=Q(-a,df),cb=Q(q*b,df);let h=XS('1. Tirar os parênteses','\\['+cX(p,'X',true)+cX(a,'A')+'='+cX(q,'X',true)+cX(q*b,'B')+'\\]');h+=XS('2. Isolar o \\(X\\)','\\['+cX(df,'X',true)+'='+cX(q*b,'B',true)+cX(-a,'A')+(df===1?'':'\\ \\Leftrightarrow\\ X='+(df===-1?'-('+cX(q*b,'B',true)+cX(-a,'A')+')':'\\tfrac1{'+df+'}('+cX(q*b,'B',true)+cX(-a,'A')+')'))+'\\]');
+    const ca=Q(-a,df),cb=Q(q*b,df);let h=XS('1. Eliminar os parênteses','\\['+cX(p,'X',true)+cX(a,'A')+'='+cX(q,'X',true)+cX(q*b,'B')+'\\]');h+=XS('2. Isolar o \\(X\\)','\\['+cX(df,'X',true)+'='+cX(q*b,'B',true)+cX(-a,'A')+(df===1?'':'\\ \\Leftrightarrow\\ X='+(df===-1?'-('+cX(q*b,'B',true)+cX(-a,'A')+')':'\\tfrac1{'+df+'}('+cX(q*b,'B',true)+cX(-a,'A')+')'))+'\\]');
     h+=XS('Resultado','\\[X='+matT(comb(ca,cb))+'\\]',true);return{en:'<p>Resolva em ordem a \\(X\\): \\(\\ '+cX(p,'X',true)+cX(a,'A')+'='+cX(q,'(X'+cX(b,'B')+')',true)+'\\), com</p>'+dad,h:h}})}};
 
 /* matriz inversa por Gauss–Jordan */
