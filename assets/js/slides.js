@@ -86,7 +86,12 @@ function fixWide(root){juntarVisto(root);
   /* grupos sem quebra que não cabem na linha: deixam de estar presos */
   $$('.nw',root).forEach(n=>{n.style.whiteSpace='';let p=n.parentElement;while(p&&getComputedStyle(p).display==='inline')p=p.parentElement;if(p&&p.clientWidth&&n.getBoundingClientRect().right>p.getBoundingClientRect().right+1)n.style.whiteSpace='normal'})}
 function typeset(els){mjQ=mjQ.then(mjReady).then(()=>{if(window.MathJax&&MathJax.typesetPromise)return MathJax.typesetPromise(els)}).then(()=>{(els||[document]).forEach(e=>fixWide(e))}).catch(e=>console.warn('MathJax',e));return mjQ}
-function setTeX(el,html){try{if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear([el])}catch(e){}el.innerHTML=html;return typeset([el])}
+/* a pontuação a seguir a uma fórmula não pode passar sozinha para a linha seguinte */
+const PONT=/(^|[^\\])(\\\((?:[^\\]|\\[^)])*\\\)[.,;:?!)»]+)/g;
+const colaP=h=>h.replace(PONT,'$1<span class="nw">$2</span>');
+function colaDOM(raiz){const w=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode()){const n=w.currentNode;if(n.nodeValue.includes('\\)')&&!/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)&&!n.parentNode.classList.contains('nw'))L.push(n)}
+  L.forEach(n=>{const v=n.nodeValue;let k=0,f=null;v.replace(PONT,(m,a,b,p)=>{f=f||document.createDocumentFragment();f.append(v.slice(k,p+a.length));const e=document.createElement('span');e.className='nw';e.textContent=b;f.append(e);k=p+m.length});if(f){f.append(v.slice(k));n.replaceWith(f)}})}
+function setTeX(el,html){html=colaP(html);try{if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear([el])}catch(e){}el.innerHTML=html;return typeset([el])}
 
 /* ---------- números ---------- */
 function fx(x,d){if(d==null)d=4;if(!isFinite(x))return '—';if(Math.abs(x)<0.5*Math.pow(10,-d))x=0;return x.toFixed(d).replace('-','−').replace('.',',')}
@@ -362,6 +367,19 @@ function View3D(svg,U,opt){opt=opt||{};let az=opt.az!=null?opt.az:-2.3,el=opt.el
   if(opt.btn){opt.btn.addEventListener('click',V.toggleSpin);V.setSpin(spin)}
   return V}
 
+/* diagramas: setas entre as caixas [data-n], a partir das indicadas em data-de; a seta desenha-se quando a caixa aparece */
+W.diag={init(s){const D=$('[data-diag]',s),sv=$('svg.lig',D),qu=D.classList.contains('quadro'),N={},L=[];$$('[data-n]',D).forEach(e=>{N[e.dataset.n]=e});
+  $$('[data-de]',D).forEach(e=>e.dataset.de.split(' ').forEach(a=>L.push({a:N[a],b:e,g:S('g',{class:'li'},sv)})));
+  const R=e=>({x:e.offsetLeft,y:e.offsetTop,w:e.offsetWidth,h:e.offsetHeight,c:e.offsetLeft+e.offsetWidth/2});
+  function sync(){const st=document.body.classList.contains('study');L.forEach(l=>l.g.classList.toggle('on',st||!l.b.classList.contains('step')||l.b.classList.contains('on')))}
+  function dr(){if(!D.offsetWidth)return;sv.setAttribute('viewBox','0 0 '+D.offsetWidth+' '+D.offsetHeight);L.forEach(({a,b,g})=>{const p=R(a),q=R(b);let d,x=q.c,y=q.y-3,an=90,lx,ly;
+      if(!qu){const e=Math.sign(q.c-p.c),x0=p.c+e*p.w*.22,y0=p.y+p.h+4;x=q.c-e*q.w*.18;d='M'+x0+' '+y0+'L'+x+' '+y;an=Math.atan2(y-y0,x-x0)*180/Math.PI}
+      else if(q.c>p.x&&q.c<p.x+p.w)d='M'+q.c+' '+(p.y+p.h)+'V'+y;
+      else{const e=q.c<p.x,x0=e?p.x:p.x+p.w,y0=p.y+p.h/2;d='M'+x0+' '+y0+'H'+q.c+'V'+y;lx=(x0+q.c)/2;ly=y0-6}
+      g.innerHTML='';S('path',{class:'fio',d:d,pathLength:1},g);const h=S('path',{class:'pt',d:AH},g);arrowAt(h,x,y,an);if(b.dataset.r&&lx)T(g,lx,ly,b.dataset.r,'',{'text-anchor':'middle'})})}
+  sync();dr();new MutationObserver(sync).observe(D,{attributes:true,subtree:true,attributeFilter:['class']});new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+  if(window.ResizeObserver){const o=new ResizeObserver(dr);o.observe(D);Object.values(N).forEach(e=>o.observe(e))}}};
+
 /* ======================================================================
    Widgets genéricos: perguntas rápidas e flashcards
    ====================================================================== */
@@ -587,7 +605,7 @@ function plano3(V,p,r,cor,op){const[a,b,c,d]=p,E=[],K=[-r,r];
   return V.poly(E,'fill:'+cor+';fill-opacity:'+(op||.16)+';stroke:'+cor+';stroke-width:1.4;stroke-opacity:.7')}
 
 /* ---------- arranque: chamar no fim do script de cada baralho ---------- */
-function start(){buildIdx();buildSecs();bindSegs();
+function start(){colaDOM($('#stage')||document.body);buildIdx();buildSecs();bindSegs();
   slides.forEach(s=>{const k=s.dataset.w;if(k&&W[k]){try{W[k].init(s)}catch(e){console.error('widget '+k,e)}}else if(k)console.error('widget em falta: '+k)});
   setStudy(study);const i0=idxOf(location.hash.slice(1));go(i0>=0?i0:0,'start');
   setTimeout(()=>{const l=$('#loading');if(l)l.classList.add('off')},9000);

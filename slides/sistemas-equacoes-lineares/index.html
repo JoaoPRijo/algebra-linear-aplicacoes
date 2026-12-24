@@ -1496,19 +1496,6 @@ W.duassol={init(s){const P=PlaneB($('svg',s),[-3,7,-3,7]),t=$('[data-in=t]',s),r
     ro.innerHTML='Ponto verde: <b>('+nf(p[0])+'; '+nf(p[1])+')</b><br>x + 2y = '+nf(p[0])+' + 2 · '+(p[1]<0?'('+nf(p[1])+')':nf(p[1]))+' = 6 ✓'}
   t.addEventListener('input',dr);dr()}};
 
-/* diagramas: setas entre as caixas [data-n], a partir das indicadas em data-de; a seta desenha-se quando a caixa aparece */
-W.diag={init(s){const D=$('[data-diag]',s),sv=$('svg.lig',D),qu=D.classList.contains('quadro'),N={},L=[];$$('[data-n]',D).forEach(e=>{N[e.dataset.n]=e});
-  $$('[data-de]',D).forEach(e=>e.dataset.de.split(' ').forEach(a=>L.push({a:N[a],b:e,g:S('g',{class:'li'},sv)})));
-  const R=e=>({x:e.offsetLeft,y:e.offsetTop,w:e.offsetWidth,h:e.offsetHeight,c:e.offsetLeft+e.offsetWidth/2});
-  function sync(){const st=document.body.classList.contains('study');L.forEach(l=>l.g.classList.toggle('on',st||!l.b.classList.contains('step')||l.b.classList.contains('on')))}
-  function dr(){if(!D.offsetWidth)return;sv.setAttribute('viewBox','0 0 '+D.offsetWidth+' '+D.offsetHeight);L.forEach(({a,b,g})=>{const p=R(a),q=R(b);let d,x=q.c,y=q.y-3,an=90,lx,ly;
-      if(!qu){const e=Math.sign(q.c-p.c),x0=p.c+e*p.w*.22,y0=p.y+p.h+4;x=q.c-e*q.w*.18;d='M'+x0+' '+y0+'L'+x+' '+y;an=Math.atan2(y-y0,x-x0)*180/Math.PI}
-      else if(q.c>p.x&&q.c<p.x+p.w)d='M'+q.c+' '+(p.y+p.h)+'V'+y;
-      else{const e=q.c<p.x,x0=e?p.x:p.x+p.w,y0=p.y+p.h/2;d='M'+x0+' '+y0+'H'+q.c+'V'+y;lx=(x0+q.c)/2;ly=y0-6}
-      g.innerHTML='';S('path',{class:'fio',d:d,pathLength:1},g);const h=S('path',{class:'pt',d:AH},g);arrowAt(h,x,y,an);if(b.dataset.r&&lx)T(g,lx,ly,b.dataset.r,'',{'text-anchor':'middle'})})}
-  sync();dr();new MutationObserver(sync).observe(D,{attributes:true,subtree:true,attributeFilter:['class']});new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
-  if(window.ResizeObserver){const o=new ResizeObserver(dr);o.observe(D);Object.values(N).forEach(e=>o.observe(e))}}};
-
 /* parábola por três pontos */
 W.interp={init(s){const P=PlaneB($('svg',s),[-5,5,-4,6]),tx=$('[data-out=sis]',s),ro=$('[data-out=ro]',s),p=[[-1,4],[1,0],[3,4]];
   function dr(){P.clear();const A=p.map(q=>[1,q[0],q[0]*q[0],q[1]]),e=elim(A,{cols:3,jordan:true}),r=e.piv.length,imp=e.R.some((l,i)=>i>=r&&!qz(l[3]));let t;
