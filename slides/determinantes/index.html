@@ -1,0 +1,1539 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Álgebra Linear e Aplicações, Iscte Sintra: determinante de uma matriz quadrada, área e volume, propriedades, regra de Sarrus, regra de Laplace, eliminação de Gauss, matriz adjunta, matriz inversa e regra de Cramer. Slides interativos com exemplos resolvidos, exercícios aleatórios passo a passo e flashcards.">
+<title>3. Determinantes · ALA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-tema="3">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 3 · Licenciatura em MATD</p>
+      <h1>Determinantes</h1>
+      <p class="lead">Um número que indica se uma matriz é invertível e que mede áreas e volumes.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+      <svg class="pl cv" viewBox="0 0 400 400" aria-label="Paralelogramo gerado por dois vetores, com a área igual ao valor absoluto do determinante"></svg>
+      <figcaption><span data-out="cap" style="display:block;min-height:4.2em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-det"><span><b>O que é o determinante</b><span class="small muted">Matrizes 2×2, área de um paralelogramo e volume de um paralelepípedo.</span></span></li>
+      <li data-go="sec-props"><span><b>Propriedades</b><span class="small muted">Definição, matrizes diagonais, propriedades das linhas e das colunas, produto e inversa.</span></span></li>
+      <li data-go="sec-calculo"><span><b>Cálculo de determinantes</b><span class="small muted">Regra de Sarrus, regra de Laplace e eliminação de Gauss.</span></span></li>
+      <li data-go="sec-adjunta"><span><b>Determinante e matriz inversa</b><span class="small muted">Invertibilidade, parâmetros, matriz adjunta e fórmula para a matriz inversa.</span></span></li>
+      <li data-go="sec-cramer"><span><b>Regra de Cramer</b><span class="small muted">Enunciado, exemplos e quando não se pode usar.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Área de triângulos, interpretação da regra de Cramer e demonstrações.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> é preciso saber fazer a <a href="../sistemas-equacoes-lineares/index.html#sec-gauss">eliminação de Gauss</a> (Tema 1), o <a href="../matrizes/index.html#produto-def">produto de matrizes</a> e calcular a <a href="../matrizes/index.html#sec-inversa">matriz inversa</a> (Tema 2).</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.1: O QUE É O DETERMINANTE -->
+<section class="slide secao" data-id="sec-det" data-title="O que é o determinante" data-sec="O que é o determinante">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.1</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 1 de 7</p>
+      <h1>O que é o determinante</h1>
+      <p class="lead">Um número real que se calcula a partir de uma matriz quadrada. Começamos pelas matrizes 2×2 e pela interpretação geométrica.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="determinante" data-title="O que é o determinante" data-sec="O que é o determinante">
+<div class="wrap">
+  <h2>O que é o determinante</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Ideia</span>O <b>determinante</b> é um número real que se calcula a partir de uma matriz <b>quadrada</b>.
+\[A=\begin{bmatrix}2&1\\4&5\end{bmatrix}\ \xrightarrow{\ \det\ }\ 6\qquad\qquad B=\begin{bmatrix}5&8&0\\3&5&-1\\-1&-3&5\end{bmatrix}\ \xrightarrow{\ \det\ }\ -2\]</div>
+<div class="box def step"><span class="k">Notação</span>O determinante de \(A\) representa-se por \(\det(A)\) ou por <span class="nw">\(|A|\).</span> Quando se escreve a matriz, trocam-se os parênteses por barras verticais:
+\[\det\begin{bmatrix}2&1\\4&5\end{bmatrix}=\begin{vmatrix}2&1\\4&5\end{vmatrix}\]</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Atenção</span><ul><li>Só as matrizes quadradas têm determinante.</li><li>Aqui, as barras não representam o módulo: o determinante pode ser um número <b>negativo</b>.</li></ul></div>
+<div class="box nota step"><span class="k">Relação com a invertibilidade</span>Vamos ver que o determinante está relacionado com a <b>invertibilidade</b> de uma matriz: é igual a zero se e só se a matriz não for invertível.</div>
+<div class="box ideia step"><span class="k">Por onde começar</span>Primeiro, vamos calcular determinantes de matrizes <span class="nw">\(2\times2\).</span> As matrizes maiores ficam para depois.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="det2" data-title="Determinante de uma matriz 2×2" data-sec="O que é o determinante">
+<div class="wrap">
+  <h2>Determinante de uma matriz 2×2</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Fórmula</span>
+\[\begin{vmatrix}\vn{a}&\pv{b}\\\pv{c}&\vn{d}\end{vmatrix}=\vn{a}\,\vn{d}-\pv{b}\,\pv{c}\]
+É o produto das entradas da <b class="cn">diagonal principal</b> menos o produto das entradas da <b class="pvt">outra diagonal</b>.</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule o determinante de cada uma das matrizes:
+\[A=\begin{bmatrix}2&1\\4&5\end{bmatrix}\quad B=\begin{bmatrix}-3&0\\2&3\end{bmatrix}\quad C=\begin{bmatrix}2&-4\\-1&2\end{bmatrix}\quad D=\begin{bmatrix}-1&-5\\2&0\end{bmatrix}\]</div>
+<div class="box ex step"><span class="k">Resolução</span><p class="step">\(\det(A)=\vn{2}\cdot\vn{5}-\pv{1}\cdot\pv{4}=6\)</p>
+<p class="step">\(\det(B)=\vn{(-3)}\cdot\vn{3}-\pv{0}\cdot\pv{2}=-9\)</p>
+<p class="step">\(\det(C)=\vn{2}\cdot\vn{2}-\pv{(-4)}\cdot\pv{(-1)}=0\)</p>
+<p class="step">\(\det(D)=\vn{(-1)}\cdot\vn{0}-\pv{(-5)}\cdot\pv{2}=10\)</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-2x2" data-title="Exercício aleatório: determinante de uma matriz 2×2" data-sec="O que é o determinante" data-w="ex22">
+<div class="wrap">
+  <h2>Exercício aleatório: determinante de uma matriz 2×2</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="tiny muted">Diagonal principal menos a outra diagonal. Atenção aos sinais.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="area" data-title="Interpretação geométrica: área de um paralelogramo" data-sec="O que é o determinante" data-w="area">
+<div class="wrap">
+  <h2>Interpretação geométrica: área de um paralelogramo</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box prop"><span class="k">Área</span>Se as linhas de \(A\) são os vetores \(u\) e <span class="nw">\(v\),</span> então
+\[|\det(A)|=\text{área do paralelogramo de lados }u\text{ e }v.\]</div>
+<div class="box ideia step"><span class="k">Sinal do determinante</span>É <b>positivo</b> se, para ir de \(u\) para \(v\) pelo ângulo menor, se roda no sentido <b>contrário</b> ao dos ponteiros do relógio, e <b>negativo</b> se for no outro sentido.</div>
+<div class="box ideia step"><span class="k">Determinante igual a zero</span>Os dois vetores estão na mesma reta, por isso a área é zero.</div>
+<div class="readout" data-out="ro" style="min-height:7em"></div>
+</div>
+<div class="panel nosw">
+<svg class="pl" style="--plw:50vh" viewBox="0 0 400 400" aria-label="Paralelogramo com lados u e v, que se podem arrastar"></svg>
+<div class="ctrl"><button class="btn" data-act="troca">Trocar \(u\) e \(v\)</button><button class="btn" data-act="zero">Exemplo com det = 0</button><button class="btn" data-act="reset">Repor</button></div>
+<p class="tiny muted">Arraste as pontas dos vetores \(u\) e <span class="nw">\(v\).</span></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="det-n" data-title="Interpretação geométrica: volume de um paralelepípedo" data-sec="O que é o determinante" data-w="volume">
+<div class="wrap">
+  <h2>Interpretação geométrica: volume de um paralelepípedo</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box def"><span class="k">Definição informal</span>O <b>determinante</b> de uma matriz \(n\times n\) é um número cujo <b>valor absoluto</b> é o volume (em dimensão <span class="nw">\(n\))</span> do paralelepípedo gerado pelas linhas da matriz.</div>
+<div class="box ex step"><span class="k">Exemplo</span>As linhas da matriz são \(u\) (azul), \(v\) (laranja) e \(w\) (verde):
+\[A=\begin{bmatrix}2&0&0\\1&2&0\\0&1&k\end{bmatrix}.\]
+<p class="small">A base tem área <span class="nw">\(4\).</span> O valor de \(k\) é a altura de <span class="nw">\(w\),</span> por isso o volume é <span class="nw">\(4|k|\).</span></p></div>
+<div class="box ideia step"><span class="k">Determinante igual a zero</span>Com <span class="nw">\(k=0\),</span> os três vetores ficam no mesmo plano. O volume é zero e o determinante também.</div>
+<div class="readout" data-out="ro" style="min-height:3.4em"></div>
+</div>
+<div class="panel nosw">
+<svg class="pl" style="--plw:50vh" viewBox="0 0 400 400" aria-label="Paralelepípedo gerado pelas três linhas da matriz"></svg>
+<div class="ctrl"><label>altura \(k\) <input type="range" min="-2" max="2" step="0.25" value="1.5" data-in="k" aria-label="Altura k do vetor w"></label><button class="btn" data-act="spin" aria-pressed="true">Rodar</button><span class="tiny muted">Arraste para ver de outro lado.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.2: PROPRIEDADES -->
+<section class="slide secao" data-id="sec-props" data-title="Propriedades" data-sec="Propriedades">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.2</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 2 de 7</p>
+      <h1>Propriedades</h1>
+      <p class="lead">A definição de determinante e as propriedades referentes às linhas, às colunas e ao produto de matrizes.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="definicao-formal" data-title="Definição de determinante" data-sec="Propriedades">
+<div class="wrap">
+  <h2>Definição de determinante</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>O <b>determinante</b> é a única função que a cada matriz \(n\times n\) associa um número real e que satisfaz as três condições seguintes:
+<ol><li>é <b>multilinear</b> sobre as linhas, ou seja, é linear em cada linha quando as outras ficam fixas;</li><li>se \(A\) tem duas linhas <b>iguais</b>, então <span class="nw">\(\det(A)=0\);</span></li><li>\(\det(\Id)=1\).</li></ol></div>
+<div class="box nota step"><span class="k">Como vamos usar esta definição</span>A definição não diz como se calcula o determinante, mas todas as propriedades e todos os métodos de cálculo são consequência destas três condições.</div>
+</div>
+<div>
+<div class="box ideia step"><span class="k">Interpretação com áreas e volumes</span><ol><li>Se multiplicarmos um dos lados por um número positivo, o volume fica multiplicado por esse número.</li><li>Se dois lados forem iguais, o volume é zero.</li><li>O cubo de lado 1 tem volume 1.</li></ol></div>
+<div class="box nota step"><span class="k">A fórmula das matrizes 2×2</span>A fórmula \(ad-bc\) obtém-se destas três condições. A demonstração está em <a data-go="demo-2x2" href="#demo-2x2">Explorar em casa</a>.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="linear-linha" data-title="Multilinearidade do determinante" data-sec="Propriedades">
+<div class="wrap">
+  <h2>Multilinearidade do determinante</h2>
+<div class="box prop"><span class="k">Linear em cada linha</span>Escrevemos a matriz por linhas, \(v_1,\dots,v_n\). Se só a linha destacada muda e as outras ficam iguais, então
+<div class="painel-m" style="margin:.5em 0 .2em"><span class="ig">\(\det\)</span><div class="hm lin"><span class="v">\(v_1\)</span><span>\(\vdots\)</span><span class="v uw">\(\alpha\,\vn{u}+\beta\,\vm{w}\)</span><span>\(\vdots\)</span><span class="v">\(v_n\)</span></div><span class="ig">\(=\ \alpha\,\det\)</span><div class="hm lin"><span class="v">\(v_1\)</span><span>\(\vdots\)</span><span class="v u">\(\vn{u}\)</span><span>\(\vdots\)</span><span class="v">\(v_n\)</span></div><span class="ig">\(+\ \beta\,\det\)</span><div class="hm lin"><span class="v">\(v_1\)</span><span>\(\vdots\)</span><span class="v w">\(\vm{w}\)</span><span>\(\vdots\)</span><span class="v">\(v_n\)</span></div></div></div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Dois casos particulares</span><p class="step">Um número que multiplica uma linha pode passar para fora:</p>
+<p class="step">\(\begin{vmatrix}3\cdot\vn{1}&3\cdot\vn{2}\\5&7\end{vmatrix}=3\begin{vmatrix}\vn{1}&\vn{2}\\5&7\end{vmatrix}\)</p>
+<p class="step">Se uma linha é uma soma, o determinante separa-se em dois:</p>
+<p class="step">\(\begin{vmatrix}\vn{1}+\vm{4}&\vn{2}+\vm{0}\\5&7\end{vmatrix}=\begin{vmatrix}\vn{1}&\vn{2}\\5&7\end{vmatrix}+\begin{vmatrix}\vm{4}&\vm{0}\\5&7\end{vmatrix}\)</p></div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Atenção</span>Em geral, <span class="nw">\(\det(A+B)\neq\det(A)+\det(B)\).</span> A propriedade só se aplica a <b>uma linha de cada vez</b>. Por exemplo, \(\det(\Id_2+\Id_2)=4\) e <span class="nw">\(\det(\Id_2)+\det(\Id_2)=2\).</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="linear-linha-exemplo" data-title="Exemplo: usar a multilinearidade" data-sec="Propriedades" data-w="lin3">
+<div class="wrap">
+  <h2>Exemplo: usar a multilinearidade</h2>
+<div class="box nota"><span class="k">Nota</span>Mais à frente vamos aprender a calcular determinantes de matrizes <span class="nw">\(3\times3\).</span> Neste exemplo, dois determinantes são dados e só mudam na 3.ª linha: a partir deles podemos obter outros sem fazer novos cálculos.</div>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="det-diagonal" data-title="Determinante de uma matriz diagonal" data-sec="Propriedades">
+<div class="wrap">
+  <h2>Determinante de uma matriz diagonal</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Calcule o determinante de <span class="nw">\(A=\begin{bmatrix}2&0&0\\0&5&0\\0&0&-3\end{bmatrix}\).</span></div>
+<div class="box ex step"><span class="k">Resolução</span><p class="step">Usamos a linearidade em cada uma das linhas:</p>
+<p class="alto step">\(\begin{vmatrix}\pv{2}&0&0\\0&5&0\\0&0&-3\end{vmatrix}=\pv{2}\,\begin{vmatrix}1&0&0\\0&5&0\\0&0&-3\end{vmatrix}\)</p>
+<p class="alto step">\(\phantom{\det(A)}=2\cdot\pv{5}\,\begin{vmatrix}1&0&0\\0&1&0\\0&0&-3\end{vmatrix}\)</p>
+<p class="alto step">\(\phantom{\det(A)}=2\cdot5\cdot(\pv{-3})\,\begin{vmatrix}1&0&0\\0&1&0\\0&0&1\end{vmatrix}\)</p>
+<p class="step">Como <span class="nw">\(\det(\Id)=1\),</span> <span class="nw">\(\det(A)=2\cdot5\cdot(-3)=-30\).</span></p></div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Caso geral</span>O determinante de uma matriz diagonal é o <b>produto das entradas da diagonal principal</b>:
+\[\begin{vmatrix}d_1&0&\cdots&0\\0&d_2&\cdots&0\\\vdots&\vdots&\ddots&\vdots\\0&0&\cdots&d_n\end{vmatrix}=d_1d_2\cdots d_n\]</div>
+<div class="box ex step"><span class="k">Exemplos</span><p class="alto step">\(\begin{vmatrix}3&0&0&0\\0&-4&0&0\\0&0&\frac12&0\\0&0&0&-3\end{vmatrix}=3\cdot(-4)\cdot\tfrac12\cdot(-3)=18\)</p>
+<p class="alto step">\(\begin{vmatrix}7&0&0\\0&0&0\\0&0&2\end{vmatrix}=7\cdot0\cdot2=0\)</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="linhas-props" data-title="Propriedades do determinante referentes às linhas" data-sec="Propriedades">
+<div class="wrap">
+  <h2>Propriedades do determinante referentes às linhas</h2>
+<div class="box prop"><span class="k">Seja \(A\) uma matriz \(n\times n\)</span>
+<table class="vals"><tr><th>Propriedade</th><th>Exemplo</th></tr><tr><td>O determinante é <b>multilinear</b> sobre as linhas.</td><td>\(\begin{vmatrix}3&6\\5&7\end{vmatrix}=3\begin{vmatrix}1&2\\5&7\end{vmatrix}\)</td></tr><tr class="step"><td>Se \(A\) tem <b>duas linhas iguais</b>, então <span class="nw">\(\det(A)=0\).</span></td><td>\(\begin{vmatrix}1&2\\1&2\end{vmatrix}=0\)</td></tr><tr class="step"><td>Se uma linha é <b>múltipla</b> de outra, então <span class="nw">\(\det(A)=0\).</span></td><td>\(\begin{vmatrix}1&2\\3&6\end{vmatrix}=0\)</td></tr><tr class="step"><td>Se \(A\) tem uma <b>linha nula</b>, então <span class="nw">\(\det(A)=0\).</span></td><td>\(\begin{vmatrix}1&2\\0&0\end{vmatrix}=0\)</td></tr><tr class="step"><td><b>Trocar duas linhas</b> muda o sinal do determinante.</td><td>\(\begin{vmatrix}2&5\\1&3\end{vmatrix}=1\ \) e \(\ \begin{vmatrix}1&3\\2&5\end{vmatrix}=-1\)</td></tr><tr class="step"><td><b>Somar a uma linha um múltiplo de outra</b> linha não altera o determinante.</td><td>\(\begin{vmatrix}1&3\\2&5\end{vmatrix}=-1\ \) e \(\ \begin{vmatrix}1&3\\2+4\cdot1&5+4\cdot3\end{vmatrix}=17-18=-1\)</td></tr></table></div>
+<p class="small muted step">As justificações destas propriedades estão em <a data-go="demo-linhas" href="#demo-linhas">Explorar em casa</a>.</p>
+</div>
+</section>
+
+<section class="slide" data-id="det-zero" data-title="Exemplo: determinantes iguais a zero" data-sec="Propriedades">
+<div class="wrap">
+  <h2>Exemplo: determinantes iguais a zero</h2>
+<div class="box erro"><span class="k">Enunciado</span>Explique, sem fazer cálculos, porque é que estes quatro determinantes são iguais a zero:<div class="cad" style="justify-content:center;gap:.3em 2em;margin:.2em 0 0"><span>\(\text{a) }\begin{vmatrix}1&4&-2\\0&0&0\\3&5&7\end{vmatrix}\)</span><span>\(\text{b) }\begin{vmatrix}2&-1&3\\5&0&1\\2&-1&3\end{vmatrix}\)</span><span>\(\text{c) }\begin{vmatrix}1&-2&3\\4&1&0\\-2&4&-6\end{vmatrix}\)</span><span>\(\text{d) }\begin{vmatrix}1&0&2\\0&1&5\\2&1&9\end{vmatrix}\)</span></div></div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Resolução</span><p class="step">a) A 2.ª linha é nula.</p>
+<p class="step">b) A 1.ª e a 3.ª linhas são iguais.</p>
+<p class="step">c) A 3.ª linha é múltipla da 1.ª: <span class="nw">\(L_3=-2L_1\).</span></p>
+<p class="step">d) A 3.ª linha é uma soma de múltiplos das outras: <span class="nw">\(L_3=2L_1+L_2\).</span> Com a operação \(L_3-2L_1-L_2\) obtemos uma linha nula, sem alterar o determinante.</p></div>
+</div>
+<div>
+<div class="box nota step"><span class="k">Ter zeros não é suficiente</span>Uma matriz pode ter muitos zeros e ter determinante diferente de zero. Por exemplo, <span class="nw">\(\begin{vmatrix}0&1\\1&0\end{vmatrix}=-1\).</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="transposta" data-title="Determinante da matriz transposta" data-sec="Propriedades">
+<div class="wrap">
+  <h2>Determinante da matriz transposta</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Teorema</span>Se \(A\) é uma matriz <span class="nw">\(n\times n\),</span> então
+\[\det(A^T)=\det(A).\]</div>
+<div class="box ex step"><span class="k">Verificar com matrizes 2×2</span>
+\[\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc\qquad\begin{vmatrix}a&c\\b&d\end{vmatrix}=ad-cb\]</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Propriedades referentes às colunas</span>As linhas de \(A^T\) são as colunas de <span class="nw">\(A\),</span> por isso todas as propriedades referentes às <b class="cn">linhas</b> são também válidas para as <b class="cm">colunas</b>:<ul><li>o determinante é multilinear sobre as <b class="cm">colunas</b>;</li><li>se \(A\) tem duas <b class="cm">colunas</b> iguais, ou uma <b class="cm">coluna</b> múltipla de outra, ou uma <b class="cm">coluna</b> nula, então <span class="nw">\(\det(A)=0\);</span></li><li>trocar duas <b class="cm">colunas</b> muda o sinal do determinante;</li><li>somar a uma <b class="cm">coluna</b> um múltiplo de outra <b class="cm">coluna</b> não altera o determinante.</li></ul></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="transposta-exemplo" data-title="Exemplo: propriedades das linhas e das colunas" data-sec="Propriedades">
+<div class="wrap">
+  <h2>Exemplo: propriedades das linhas e das colunas</h2>
+<div class="box erro"><span class="k">Enunciado</span>Sabendo que <span class="nw">\(\begin{vmatrix}a&b&c\\d&e&f\\g&h&i\end{vmatrix}=-4\),</span> calcule os cinco determinantes seguintes.</div>
+<div class="box ex par"><span class="k">Resolução</span>
+<p class="alto step">\(\begin{vmatrix}a&b&c\\g&h&i\\d&e&f\end{vmatrix}=4\) <span class="small muted">uma troca de linhas</span></p>
+<p class="alto step">\(\begin{vmatrix}c&a&b\\f&d&e\\i&g&h\end{vmatrix}=-4\) <span class="small muted">duas trocas de colunas</span></p>
+<p class="alto step">\(\begin{vmatrix}a&b&c\\d+a&e+b&f+c\\g&h&i\end{vmatrix}=-4\) <span class="small muted">\(L_2+L_1\)</span></p>
+<p class="alto step">\(\begin{vmatrix}a&3b&2c\\d&3e&2f\\g&3h&2i\end{vmatrix}=3\cdot2\cdot(-4)=-24\) <span class="small muted">\(3C_2\) e \(2C_3\)</span></p>
+<p class="alto step">\(\begin{vmatrix}a&c&b\\d&f&e\\2g&2i&2h\end{vmatrix}=-2\cdot(-4)=8\) <span class="small muted">uma troca de colunas e \(2L_3\)</span></p>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-letras" data-title="Exercício aleatório: propriedades das linhas e das colunas" data-sec="Propriedades" data-w="banco" data-set="letras">
+<div class="wrap">
+  <h2>Exercício aleatório: propriedades das linhas e das colunas</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="qf" data-out="q" style="min-height:5.5em"></div>
+      <div class="opts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Passos</span>Descubra que operações transformam a primeira matriz na segunda. Depois multiplique:
+<ul><li>por \(-1\) por cada troca;</li><li>por \(\alpha\) por cada linha ou coluna multiplicada por <span class="nw">\(\alpha\);</span></li><li>por \(1\) por cada <span class="nw">\(L_i+\alpha L_j\).</span></li></ul></div>
+<div class="box erro"><span class="k">Atenção</span>Em \(2L_2+L_1\) há <b>duas</b> operações: multiplicar \(L_2\) por \(2\) (o determinante duplica) e somar \(L_1\) (não muda). No total, duplica.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="det-multiplo" data-title="Determinante de um múltiplo de uma matriz" data-sec="Propriedades">
+<div class="wrap">
+  <h2>Determinante de um múltiplo de uma matriz</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Propriedade</span>Se \(A\) é uma matriz \(\vn{n}\times\vn{n}\) e <span class="nw">\(\pv{\alpha}\in\R\),</span>
+\[\det(\pv{\alpha}A)=\pv{\alpha}^{\vn{n}}\det(A).\]</div>
+<div class="box ideia step"><span class="k">Justificação</span>Multiplicar a matriz por \(\pv{\alpha}\) é multiplicar por \(\pv{\alpha}\) cada uma das \(\vn{n}\) linhas. Pela linearidade, sai um fator \(\pv{\alpha}\) de <b>cada linha</b>.</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Exemplo</span>Seja <span class="nw">\(A=\begin{bmatrix}1&3\\2&5\end{bmatrix}\),</span> com <span class="nw">\(\det(A)=-1\).</span>
+<p class="step">\(\det(\pv{2}A)=\begin{vmatrix}\pv{2}\cdot1&\pv{2}\cdot3\\\pv{2}\cdot2&\pv{2}\cdot5\end{vmatrix}=\pv{2}\cdot\pv{2}\begin{vmatrix}1&3\\2&5\end{vmatrix}=\pv{2}^{\vn{2}}\cdot(-1)=-4\)</p></div>
+<div class="box erro step"><span class="k">Atenção</span>Em geral, \(\det(2A)\neq2\det(A)\). A igualdade só é verdadeira para matrizes não invertíveis ou para matrizes <span class="nw">\(1\times1\).</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="det-multiplo-desafios" data-title="Exemplos: determinante de um múltiplo de uma matriz" data-sec="Propriedades">
+<div class="wrap">
+  <h2>Exemplos: determinante de um múltiplo de uma matriz</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Enunciado</span>\(A\) é uma matriz \(\vn{5}\times\vn{5}\) e <span class="nw">\(\det(A)=3\).</span> Qual é o valor de <span class="nw">\(\det(\pv{2}A)\)?</span></div>
+<div class="box ex step"><span class="k">Resolução</span>
+\[\det(\pv{2}A)=\pv{2}^{\vn{5}}\det(A)=32\cdot3=96\]</div>
+<div class="box erro step"><span class="k">2. Enunciado</span>\(A\) é uma matriz <span class="nw">\(\vn{n}\times\vn{n}\).</span> Qual é a relação entre \(\det(-A)\) e <span class="nw">\(\det(A)\)?</span></div>
+<div class="box ex step"><span class="k">Resolução</span><p class="step">\(\det(-A)=(\pv{-1})^{\vn{n}}\det(A)\)</p>
+<p class="step">Se \(n\) é par, são iguais. Se \(n\) é ímpar, são simétricos.</p></div>
+</div>
+<div>
+<div class="box erro step"><span class="k">3. Enunciado</span>\(A\) é uma matriz <span class="nw">\(\vn{n}\times\vn{n}\)</span> tal que \(\det(A)=3\) e <span class="nw">\(\det(\pv{2}A)=24\,576\).</span> Qual é o valor de <span class="nw">\(\vn{n}\)?</span></div>
+<div class="box ex step"><span class="k">Resolução</span><p class="step">\(\det(\pv{2}A)=\pv{2}^{\vn{n}}\cdot3=24\,576\)</p>
+<p class="step">\(\pv{2}^{\vn{n}}=8192=2^{13}\)</p>
+<p class="step">Logo, <span class="nw">\(\vn{n}=13\).</span></p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="det-produto" data-title="Determinante do produto e da matriz inversa" data-sec="Propriedades">
+<div class="wrap">
+  <h2>Determinante do produto e da matriz inversa</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Teorema</span>Se \(A\) e \(B\) são matrizes <span class="nw">\(n\times n\),</span>
+\[\det(AB)=\det(A)\det(B).\]</div>
+<div class="box prop step"><span class="k">Consequências</span><ul><li>\(\det(A^p)=\big(\det(A)\big)^p\)</li><li>Se \(A\) é invertível, então \(\det(A)\neq0\) e <span class="nw">\(\det(A^{-1})=\dfrac1{\det(A)}\).</span></li></ul></div>
+<div class="box ideia step"><span class="k">Justificação da segunda</span><p class="step">Se \(A\) é invertível, <span class="nw">\(AA^{-1}=\Id\).</span></p>
+<p class="step">Pelo teorema, <span class="nw">\(\det(A)\det(A^{-1})=\det(\Id)=1\).</span></p></div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>\(A\) e \(B\) são matrizes \(2\times2\) invertíveis, com \(\det(A)=-5\) e <span class="nw">\(\det(B)=2\).</span> Calcule:<div class="alineas"><span>a) \(\det(A^2B^T)\)</span><span>b) \(\det\big(3(AB)^{-1}\big)\)</span><span>c) \(\det\big(B^3(A^T)^{-1}\big)\)</span></div></div>
+<div class="box ex step"><span class="k">Resolução</span><p class="step">a) \(\det(A)^2\det(B)=(-5)^2\cdot2=50\)</p>
+<p class="step">b) \(3^2\cdot\dfrac1{\det(A)\det(B)}=\dfrac9{-5\cdot2}=-\dfrac9{10}\)</p>
+<p class="step">c) \(\det(B)^3\cdot\dfrac1{\det(A)}=\dfrac{2^3}{-5}=-\dfrac85\)</p></div>
+<div class="box nota step"><span class="k">\(AB\) e \(BA\)</span>Em geral \(AB\) e \(BA\) são matrizes diferentes, mas têm o mesmo determinante: <span class="nw">\(\det(A)\det(B)\).</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-props" data-title="Exercício aleatório: determinante do produto e da inversa" data-sec="Propriedades" data-w="exprops">
+<div class="wrap">
+  <h2>Exercício aleatório: determinante do produto e da inversa</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="tiny muted">Não é preciso conhecer as matrizes. Tenha em atenção a dimensão <span class="nw">\(n\).</span></p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-props" data-title="Perguntas rápidas: propriedades" data-sec="Propriedades" data-w="mcq" data-set="pro">
+<div class="wrap">
+  <h2>Perguntas rápidas: propriedades</h2>
+  <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.3: COMO SE CALCULA -->
+<section class="slide secao" data-id="sec-calculo" data-title="Cálculo de determinantes" data-sec="Cálculo de determinantes">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.3</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 3 de 7</p>
+      <h1>Cálculo de determinantes</h1>
+      <p class="lead">Regra de Sarrus, regra de Laplace e eliminação de Gauss.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="sarrus" data-title="Regra de Sarrus para matrizes 3×3" data-sec="Cálculo de determinantes" data-w="sarrus">
+<div class="wrap">
+  <h2>Regra de Sarrus para matrizes 3×3</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box prop"><span class="k">Passos</span>
+<ol><li>Copiam-se as duas primeiras colunas para a direita da matriz.</li><li>Somam-se os produtos das três diagonais <b class="gr">descendentes</b>.</li><li>Subtraem-se os produtos das três diagonais <b style="color:var(--accent)">ascendentes</b>.</li></ol></div>
+<div class="readout" data-out="ro" style="min-height:8.5em"></div>
+<div class="box erro step"><span class="k">Só para matrizes 3×3</span>Em matrizes \(4\times4\) ou maiores a regra de Sarrus dá um resultado <b>errado</b>. Nas \(2\times2\) usa-se <span class="nw">\(ad-bc\).</span></div>
+</div>
+<div class="panel nosw">
+<svg class="fig" viewBox="0 0 440 270" aria-label="Matriz com as duas primeiras colunas repetidas e as seis diagonais"></svg>
+<div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Diagonal seguinte →</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Outra matriz</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="laplace-exemplo" data-title="Introdução à regra de Laplace" data-sec="Cálculo de determinantes" data-w="lapex">
+<div class="wrap">
+  <h2>Introdução à regra de Laplace</h2>
+<div class="cols c46">
+<div class="box def"><span class="k">Regra de Laplace</span>Permite calcular o determinante de <b>qualquer matriz quadrada</b>. Consiste em escrever o determinante de uma matriz através de determinantes de <b>matrizes mais pequenas</b>.</div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule o determinante da matriz \(A\) com a regra de Laplace. Escolha uma linha ou uma coluna:<div class="seg" data-out="lc" style="margin:.4em 0 0"></div></div>
+</div>
+<div class="cols c46 step">
+<div class="panel sticky nosw">
+<div class="painel-m gr"><span class="ig"><i>A</i> =</span><div data-out="A"></div></div>
+<div style="text-align:center"><span class="small muted">Sinais das posições</span>\[\begin{bmatrix}\vm{+}&\pv{-}&\vm{+}\\\pv{-}&\vm{+}&\pv{-}\\\vm{+}&\pv{-}&\vm{+}\end{bmatrix}\]</div>
+</div>
+<div class="panel nosw">
+<div class="stagebar" data-out="sb"></div>
+<div data-out="st" style="min-height:12.4em"></div>
+<div class="ctrl"><button class="btn" data-act="prev">← Passo anterior</button><button class="btn primary" data-act="next">Passo seguinte →</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="laplace" data-title="Regra de Laplace" data-sec="Cálculo de determinantes">
+<div class="wrap">
+  <h2>Regra de Laplace</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Menor</span>O <b>menor-\(i,j\)</b> de \(A\) representa-se por \(A_{ij}\) e é a matriz que se obtém de \(A\) eliminando a <b>linha \(i\)</b> e a <b>coluna \(j\)</b>.</div>
+<div class="box teo step"><span class="k">Regra de Laplace</span>Seja \(A\) uma matriz <span class="nw">\(n\times n\).</span> Escolhendo a linha <span class="nw">\(i\),</span>
+\[\det(A)=\sum_{j=1}^{n}(-1)^{i+j}\,a_{ij}\det(A_{ij}).\]
+Escolhendo a coluna <span class="nw">\(j\),</span>
+\[\det(A)=\sum_{i=1}^{n}(-1)^{i+j}\,a_{ij}\det(A_{ij}).\]</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Os sinais</span>O sinal \((-1)^{i+j}\) só depende da posição da entrada:
+\[\begin{bmatrix}\vm{+}&\pv{-}&\vm{+}&\pv{-}\\\pv{-}&\vm{+}&\pv{-}&\vm{+}\\\vm{+}&\pv{-}&\vm{+}&\pv{-}\\\pv{-}&\vm{+}&\pv{-}&\vm{+}\end{bmatrix}\]</div>
+<div class="box nota step"><span class="k">Escolha da linha ou da coluna</span>O resultado é o mesmo, seja qual for a escolha. Convém escolher a linha ou a coluna com <b>mais zeros</b>, porque esses termos são iguais a zero.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="laplace-passos" data-title="Regra de Laplace: escolher a linha ou a coluna" data-sec="Cálculo de determinantes" data-w="laplace">
+<div class="wrap">
+  <h2>Regra de Laplace: escolher a linha ou a coluna</h2>
+<div class="cols c46 mid">
+<div class="panel nosw">
+<div class="ctrl" style="margin:0"><div class="seg" data-out="pre"></div><button class="btn" data-act="new">↻ Nova matriz</button></div>
+<div class="painel-m gr" style="min-height:9em"><span class="ig"><i>A</i> =</span><div data-out="A"></div></div>
+<div class="seg" data-out="lc"></div>
+<p class="tiny muted">Escolha uma linha ou uma coluna e compare os cálculos.</p>
+</div>
+<div>
+<div class="readout" data-out="ro" style="min-height:13em"></div>
+<div class="box nota step"><span class="k">Dois sinais diferentes</span>O sinal da posição <b>multiplica</b> a entrada. Se a entrada \((2,3)\) for <span class="nw">\(-1\),</span> o termo correspondente é <span class="nw">\(\pv{-}(-1)\det(A_{23})=+\det(A_{23})\).</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="laplace-zeros" data-title="Exemplo: regra de Laplace em matrizes com zeros" data-sec="Cálculo de determinantes">
+<div class="wrap">
+  <h2>Exemplo: regra de Laplace em matrizes com zeros</h2>
+<div class="box erro"><span class="k">Enunciado</span>Calcule os determinantes, escolhendo a linha ou a coluna com mais zeros:
+\[\text{a) }\begin{vmatrix}1&-1&2\\2&2&3\\0&4&0\end{vmatrix}\qquad\qquad\text{b) }\begin{vmatrix}1&2&-3&5\\0&2&0&3\\0&0&0&-2\\2&1&4&-1\end{vmatrix}\]</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">a) Pela 3.ª linha</span><p class="step">Só a entrada \((3,2)\) é diferente de zero e o seu sinal é <span class="nw">\(\pv{-}\):</span></p>
+<p class="step">\(+0\;\pv{-}\,4\begin{vmatrix}1&2\\2&3\end{vmatrix}+0\)</p>
+<p class="step">\(=\pv{-}\,4\cdot(3-4)=4\)</p></div>
+</div>
+<div>
+<div class="box ex step"><span class="k">b) Pela 3.ª linha e depois pela 2.ª linha</span><p class="step">Só a entrada \((3,4)\) é diferente de zero e o seu sinal é <span class="nw">\(\pv{-}\):</span></p>
+<p class="alto step">\(\pv{-}\,(-2)\begin{vmatrix}1&2&-3\\0&2&0\\2&1&4\end{vmatrix}\)</p>
+<p class="step">Nesta matriz \(3\times3\) escolhemos a 2.ª linha, em que o sinal é <span class="nw">\(+\):</span></p>
+<p class="step">\(=2\cdot2\begin{vmatrix}1&-3\\2&4\end{vmatrix}=4\cdot(4+6)=40\)</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="operacoes-linhas" data-title="Eliminação de Gauss: efeito das operações no determinante" data-sec="Cálculo de determinantes" data-w="opger">
+<div class="wrap">
+  <h2>Eliminação de Gauss: efeito das operações no determinante</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box ideia"><span class="k">Ideia</span>Também podemos usar a eliminação de Gauss para calcular determinantes. Já sabemos o que acontece ao determinante em cada operação:</div>
+<div class="box prop step"><span class="k">Efeito de cada operação</span>
+<table class="vals"><tr><th>Operação</th><th>Determinante</th></tr><tr><td>Somar um múltiplo de outra linha: <span class="nw">\(L_i+\beta L_j\)</span></td><td><b>não se altera</b></td></tr><tr><td>Multiplicar uma linha: <span class="nw">\(\pv{\alpha} L_i\)</span></td><td><b>multiplica por \(\pv{\alpha}\)</b></td></tr><tr><td>Trocar duas linhas: <span class="nw">\(L_i\leftrightarrow L_j\)</span></td><td><b>muda de sinal</b></td></tr></table>
+<p class="small">Na operação <span class="nw">\(\pv{\alpha}L_i+\beta L_j\)</span> a linha \(i\) é multiplicada por <span class="nw">\(\pv{\alpha}\),</span> por isso o determinante também é multiplicado por <span class="nw">\(\pv{\alpha}\).</span></p></div>
+<div class="readout" data-out="ro" style="min-height:5.2em"></div>
+</div>
+<div class="panel nosw">
+<div class="seg" data-out="pre"></div>
+<svg class="pl" style="--plw:46vh" viewBox="0 0 400 400" aria-label="Paralelogramo antes e depois da operação"></svg>
+<div class="ctrl"><label data-out="lb">\(\alpha\) <input type="range" min="-2" max="2" step="0.25" value="1" data-in="k" aria-label="Valor de alfa"></label><span class="tiny muted">Paralelogramo com lados \(L_1\) e <span class="nw">\(L_2\).</span></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="triangular" data-title="Determinante de uma matriz triangular" data-sec="Cálculo de determinantes">
+<div class="wrap">
+  <h2>Determinante de uma matriz triangular</h2>
+<div class="cols">
+<div>
+<div class="box ideia"><span class="k">No fim da eliminação de Gauss</span>Quando aplicamos a eliminação de Gauss a uma matriz quadrada, obtemos uma matriz <b>triangular superior</b>. O determinante dessa matriz é fácil de calcular.</div>
+<div class="box prop step"><span class="k">Proposição</span>O determinante de uma matriz triangular é igual ao <b>produto das entradas da diagonal principal</b>.</div>
+<div class="box ex step"><span class="k">Exemplos</span><p class="alto step">\(\begin{vmatrix}\vn{2}&-3&0&1\\0&\vn{5}&2&-9\\0&0&\vn{-1}&6\\0&0&0&\vn{4}\end{vmatrix}=2\cdot5\cdot(-1)\cdot4=-40\)</p>
+<p class="alto step">\(\begin{vmatrix}\vn{2}&0&0\\-6&\vn{0}&0\\-3&4&\vn{-5}\end{vmatrix}=2\cdot0\cdot(-5)=0\)</p></div>
+</div>
+<div>
+<div class="box ideia step"><span class="k">Justificação, com a regra de Laplace</span><p class="step">Na 1.ª coluna de uma matriz triangular superior só a primeira entrada pode ser diferente de zero. Pela regra de Laplace, aplicada à 1.ª coluna,</p>
+<p class="alto step">\(\begin{vmatrix}\vn{a_{11}}&a_{12}&a_{13}\\0&\vn{a_{22}}&a_{23}\\0&0&\vn{a_{33}}\end{vmatrix}=\vn{a_{11}}\begin{vmatrix}\vn{a_{22}}&a_{23}\\0&\vn{a_{33}}\end{vmatrix}\)</p>
+<p class="step">\(=\vn{a_{11}}\,\vn{a_{22}}\,\vn{a_{33}}\)</p>
+<p class="step">Numa matriz \(n\times n\) repete-se o mesmo argumento até ficar só um número.</p>
+<p class="step">Se a matriz for triangular inferior, usa-se a 1.ª linha em vez da 1.ª coluna.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="det-gauss" data-title="Exemplo: determinante pela eliminação de Gauss" data-sec="Cálculo de determinantes">
+<div class="wrap">
+  <h2>Exemplo: determinante pela eliminação de Gauss</h2>
+<div class="box erro"><span class="k">Enunciado</span>Calcule o determinante de \(A=\begin{bmatrix}-2&4&1\\1&-2&1\\2&-2&8\end{bmatrix}\) usando a eliminação de Gauss.</div>
+<div class="box ex"><span class="k">Resolução</span><p class="alto step">\(\begin{bmatrix}-2&4&1\\1&-2&1\\2&-2&8\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\(\pv{2}L_2+L_1)\\(L_3+L_1)\end{array}}\longrightarrow\begin{bmatrix}-2&4&1\\0&0&3\\0&2&9\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2\pv{\leftrightarrow}L_3)\\\phantom{(L_1)}\end{array}}\longrightarrow\begin{bmatrix}\vn{-2}&4&1\\0&\vn{2}&9\\0&0&\vn{3}\end{bmatrix}=B\)</p></div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Efeito das operações</span><p class="step">A operação \(\pv{2}L_2+L_1\) multiplica o determinante por <span class="nw">\(\pv{2}\).</span></p>
+<p class="step">A operação \(L_3+L_1\) não altera o determinante.</p>
+<p class="step">A troca \(L_2\pv{\leftrightarrow}L_3\) multiplica o determinante por <span class="nw">\(\pv{-1}\).</span></p>
+<p class="step">Logo, <span class="nw">\(\det(B)=\pv{2}\cdot(\pv{-1})\cdot\det(A)=\pv{-2}\det(A)\).</span></p></div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Determinante</span><p class="step">\(B\) é triangular superior: <span class="nw">\(\det(B)=\vn{-2}\cdot\vn{2}\cdot\vn{3}=-12\).</span></p>
+<p class="step">\(\det(A)=\dfrac{\det(B)}{\pv{-2}}=\dfrac{-12}{-2}=6\)</p></div>
+<div class="box nota step"><span class="k">Como evitar fatores</span>Se só usarmos trocas de linhas e operações <span class="nw">\(L_i+\beta L_j\),</span> basta contar as trocas.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="criar-zeros" data-title="Combinar operações nas linhas com a regra de Laplace" data-sec="Cálculo de determinantes">
+<div class="wrap">
+  <h2>Combinar operações nas linhas com a regra de Laplace</h2>
+<div class="box ideia"><span class="k">Ideia</span>Com operações \(L_i+\beta L_j\), que não alteram o determinante, obtemos uma coluna (ou uma linha) com <b>um só</b> número diferente de zero. Depois aplicamos a regra de Laplace a essa coluna.</div>
+<div class="cols">
+<div>
+<div class="box erro step"><span class="k">1. Enunciado</span>Calcule <span class="nw">\(\det(A)=\begin{vmatrix}5&8&0\\3&5&-1\\-1&-3&5\end{vmatrix}\).</span></div>
+<div class="box ex step"><span class="k">Resolução</span><p class="step">A 3.ª coluna já tem um zero. Com \(L_3+5L_2\) obtemos outro:</p>
+<p class="alto step">\(\det(A)=\begin{vmatrix}5&8&0\\3&5&-1\\14&22&0\end{vmatrix}\)</p>
+<p class="step">Pela 3.ª coluna, em que o sinal da posição \((2,3)\) é <span class="nw">\(\pv{-}\):</span></p>
+<p class="step">\(\det(A)=\pv{-}(-1)\begin{vmatrix}5&8\\14&22\end{vmatrix}=110-112=-2\)</p></div>
+</div>
+<div>
+<div class="box erro step"><span class="k">2. Enunciado</span>Calcule, em função de <span class="nw">\(k\),</span> <span class="nw">\(\det(B)=\begin{vmatrix}1&2&k\\1&k&2\\1&2&3\end{vmatrix}\).</span></div>
+<div class="box ex step"><span class="k">Resolução</span><p class="step">Na 1.ª coluna, com \(L_2-L_1\) e <span class="nw">\(L_3-L_1\):</span></p>
+<p class="alto step">\(\det(B)=\begin{vmatrix}1&2&k\\0&k-2&2-k\\0&0&3-k\end{vmatrix}\)</p>
+<p class="step">Pela 1.ª coluna:</p>
+<p class="step">\(\det(B)=1\begin{vmatrix}k-2&2-k\\0&3-k\end{vmatrix}=(k-2)(3-k)\)</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-det" data-title="Exercício aleatório: calcular um determinante" data-sec="Cálculo de determinantes" data-w="exdet">
+<div class="wrap">
+  <h2>Exercício aleatório: calcular um determinante</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="tiny muted">A resolução usa o método escolhido. Pode sempre confirmar o resultado com outro.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="que-metodo" data-title="Escolha do método de cálculo" data-sec="Cálculo de determinantes">
+<div class="wrap">
+  <h2>Escolha do método de cálculo</h2>
+<table class="vals">
+<tr><th>Matriz</th><th>Método</th></tr>
+<tr><td>\(2\times2\)</td><td>Fórmula \(ad-bc\)</td></tr>
+<tr class="step"><td>Com uma linha (ou coluna) nula ou múltipla de outra</td><td>O determinante é \(0\)</td></tr>
+<tr class="step"><td>Diagonal ou triangular</td><td>Produto das entradas da diagonal principal</td></tr>
+<tr class="step"><td>\(3\times3\) sem zeros</td><td>Regra de Sarrus</td></tr>
+<tr class="step"><td>\(3\times3\) com zeros ou com parâmetros</td><td>Regra de Laplace, pela linha ou coluna com mais zeros</td></tr>
+<tr class="step"><td>\(4\times4\) ou maior</td><td>Eliminação de Gauss, ou obter zeros com operações nas linhas e aplicar a regra de Laplace</td></tr>
+</table>
+<div class="box nota step"><span class="k">Na resolução</span>Todos os métodos dão o mesmo resultado. Indique sempre a regra que está a usar e, na regra de Laplace, a linha ou a coluna que escolheu.</div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-calc" data-title="Perguntas rápidas: calcular determinantes" data-sec="Cálculo de determinantes" data-w="mcq" data-set="cal">
+<div class="wrap">
+  <h2>Perguntas rápidas: calcular determinantes</h2>
+  <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.4: DETERMINANTE E MATRIZ INVERSA -->
+<section class="slide secao" data-id="sec-adjunta" data-title="Determinante e matriz inversa" data-sec="Determinante e matriz inversa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.4</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 4 de 7</p>
+      <h1>Determinante e matriz inversa</h1>
+      <p class="lead">O determinante indica se uma matriz é invertível e dá uma fórmula para a matriz inversa.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="det-invertivel" data-title="Determinante e invertibilidade" data-sec="Determinante e matriz inversa">
+<div class="wrap">
+  <h2>Determinante e invertibilidade</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Teorema</span>Uma matriz quadrada \(A\) é invertível <b>se e só se</b> <span class="nw">\(\det(A)\neq0\).</span></div>
+<div class="box ideia step"><span class="k">Justificação</span><p class="step">A eliminação de Gauss transforma \(A\) numa matriz triangular superior <span class="nw">\(B\).</span></p>
+<p class="step">Cada operação multiplica o determinante por um número <b>diferente de zero</b>. Logo, \(\det(A)\neq0\) se e só se <span class="nw">\(\det(B)\neq0\).</span></p>
+<p class="step">\(\det(B)\) é o produto da diagonal principal: é diferente de zero se e só se houver \(n\) pivots, ou seja, se e só se \(A\) for invertível.</p></div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Afirmações equivalentes</span>Para uma matriz \(A\) de dimensão <span class="nw">\(n\times n\):</span><ul><li>\(\det(A)\neq0\)</li><li>\(A\) é <a href="../matrizes/index.html#sec-inversa">invertível</a></li><li>\(\car(A)=n\)</li><li>o sistema \(AX=b\) é possível determinado, para qualquer \(b\)</li><li>o sistema \(AX=\mathbf 0\) só tem a solução \(X=\mathbf 0\)</li></ul></div>
+<div class="box ex step"><span class="k">Exemplo</span>\(A=\begin{bmatrix}3&-6\\1&-2\end{bmatrix}\) não é invertível, porque <span class="nw">\(\det(A)=-6+6=0\).</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="parametros" data-title="Exemplo: valores do parâmetro para os quais uma matriz é invertível" data-sec="Determinante e matriz inversa">
+<div class="wrap">
+  <h2>Exemplo: valores do parâmetro para os quais uma matriz é invertível</h2>
+<div class="box erro"><span class="k">Enunciado</span>Para que valores de \(k\in\R\) é que cada uma das matrizes é invertível?<div class="cad" style="justify-content:center;gap:.3em 2.4em;margin:.2em 0 0"><span>\(A=\begin{bmatrix}k-1&k\\0&k+3\end{bmatrix}\)</span><span>\(B=\begin{bmatrix}k&-2\\1&k\end{bmatrix}\)</span><span>\(C=\begin{bmatrix}1&k&0\\3&4&1\\k&0&2\end{bmatrix}\)</span></div></div>
+<div class="cols">
+<div>
+<div class="box prop step"><span class="k">Passos</span><ol><li>Calcular o determinante em função de <span class="nw">\(k\).</span></li><li>Determinar os valores de \(k\) para os quais o determinante é zero.</li><li>A matriz é invertível para todos os <b>outros</b> valores de <span class="nw">\(k\).</span></li></ol></div>
+<div class="box ex step"><span class="k">Matriz \(A\)</span><p class="step">\(\det(A)=(k-1)(k+3)\), que é zero se \(k=1\) ou <span class="nw">\(k=-3\).</span></p>
+<p class="step">\(A\) é invertível se e só se \(k\neq1\) e <span class="nw">\(k\neq-3\).</span></p></div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Matriz \(B\)</span><p class="step">\(\det(B)=k^2+2\), que é sempre positivo.</p>
+<p class="step">\(B\) é invertível para todo o <span class="nw">\(k\in\R\).</span></p></div>
+<div class="box ex step"><span class="k">Matriz \(C\)</span><p class="step">Pela regra de Laplace, com a 1.ª linha:</p>
+<p class="step">\(\det(C)=1\begin{vmatrix}4&1\\0&2\end{vmatrix}\pv{-}\,k\begin{vmatrix}3&1\\k&2\end{vmatrix}+0\)</p>
+<p class="step">\(\phantom{\det(C)}=8-k(6-k)=k^2-6k+8\)</p>
+<p class="step">\(k^2-6k+8=0\ \Leftrightarrow\ k=\dfrac{6\pm\sqrt{36-32}}2\ \Leftrightarrow\ k=2\ \text{ou}\ k=4\)</p>
+<p class="step">\(C\) é invertível se e só se \(k\neq2\) e <span class="nw">\(k\neq4\).</span></p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-parametro" data-title="Exercício aleatório: invertibilidade com parâmetros" data-sec="Determinante e matriz inversa" data-w="expar">
+<div class="wrap">
+  <h2>Exercício aleatório: invertibilidade com parâmetros</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="tiny muted">Calcule primeiro o determinante em função de <span class="nw">\(k\).</span></p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="adjunta" data-title="Cofatores e matriz adjunta" data-sec="Determinante e matriz inversa">
+<div class="wrap">
+  <h2>Cofatores e matriz adjunta</h2>
+<div class="cols">
+<div>
+<div class="box ideia"><span class="k">Objetivo</span>Se <span class="nw">\(\det(A)\neq0\),</span> a matriz \(A\) é invertível. Vamos obter uma <b>fórmula para a matriz inversa</b>, usando determinantes. Para isso, precisamos da matriz adjunta.</div>
+<div class="box def step"><span class="k">Definições</span>Seja \(A\) uma matriz <span class="nw">\(n\times n\).</span><ul><li class="step">O <b>menor-\(i,j\)</b>, <span class="nw">\(A_{ij}\),</span> é a matriz que se obtém de \(A\) eliminando a linha \(i\) e a coluna <span class="nw">\(j\).</span></li><li class="step">O <b>cofator-\(i,j\)</b> é o número <span class="nw">\(C_{ij}=(-1)^{i+j}\det(A_{ij})\).</span></li><li class="step">A <b>matriz dos cofatores</b>, <span class="nw">\(C\),</span> é a matriz \(n\times n\) cuja entrada \((i,j)\) é o cofator <span class="nw">\(C_{ij}\).</span></li><li class="step">A <b>matriz adjunta</b> de \(A\) é <span class="nw">\(\adj(A)=C^T\).</span></li></ul></div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule o cofator \(C_{12}\) da matriz <span class="nw">\(A=\begin{bmatrix}5&8&0\\3&5&-1\\-1&-3&5\end{bmatrix}\).</span></div>
+<div class="box ex step"><span class="k">Resolução</span><p class="step">Eliminamos a 1.ª linha e a 2.ª coluna: <span class="nw">\(A_{12}=\begin{bmatrix}3&-1\\-1&5\end{bmatrix}\).</span></p>
+<p class="step">\(\det(A_{12})=15-1=14\)</p>
+<p class="step">O sinal da posição \((1,2)\) é <span class="nw">\((-1)^{1+2}=\pv{-1}\).</span></p>
+<p class="step">\(C_{12}=\pv{-}14\)</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="adjunta-exemplo" data-title="Exemplo: matriz adjunta em 5 passos" data-sec="Determinante e matriz inversa" data-w="adjex">
+<div class="wrap">
+  <h2>Exemplo: matriz adjunta em 5 passos</h2>
+<div class="box erro"><span class="k">Enunciado</span>Determine a matriz adjunta de <span class="nw">\(A=\begin{bmatrix}5&8&0\\3&5&-1\\-1&-3&5\end{bmatrix}\).</span></div>
+<div class="panel nosw">
+<div class="stagebar" data-out="sb"></div>
+<div data-out="st" style="min-height:17em"></div>
+<div class="ctrl"><button class="btn" data-act="prev">← Passo anterior</button><button class="btn primary" data-act="next">Passo seguinte →</button></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="adjunta-resumo" data-title="Quadro-resumo: da matriz A à matriz adjunta" data-sec="Determinante e matriz inversa">
+<div class="wrap">
+  <h2>Quadro-resumo: da matriz A à matriz adjunta</h2>
+<div class="linha5"><div><i>1</i><b>Matriz \(A\)</b>\[\begin{bmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{bmatrix}\]<span>matriz quadrada <span class="nw">\(n\times n\)</span></span></div><div class="step"><i>2</i><b>Menores \(A_{ij}\)</b>\[\begin{bmatrix}a_{11}&\pv{a_{12}}&a_{13}\\\pv{a_{21}}&\pv{a_{22}}&\pv{a_{23}}\\a_{31}&\pv{a_{32}}&a_{33}\end{bmatrix}\]<span>eliminar a linha \(i\) e a coluna \(j\) de \(A\)</span></div><div class="step"><i>3</i><b>Cofatores \(C_{ij}\)</b>\[\begin{bmatrix}\vn{+}&\pv{-}&\vn{+}\\\pv{-}&\vn{+}&\pv{-}\\\vn{+}&\pv{-}&\vn{+}\end{bmatrix}\]<span>determinante do menor-\(i,j\) com o sinal da posição</span></div><div class="step"><i>4</i><b>Matriz dos cofatores</b>\[C=\begin{bmatrix}\vn{C_{11}}&\vn{C_{12}}&\vn{C_{13}}\\C_{21}&C_{22}&C_{23}\\C_{31}&C_{32}&C_{33}\end{bmatrix}\]<span>uma entrada para cada cofator</span></div><div class="step"><i>5</i><b>Matriz adjunta</b>\[C^T=\begin{bmatrix}\vn{C_{11}}&C_{21}&C_{31}\\\vn{C_{12}}&C_{22}&C_{32}\\\vn{C_{13}}&C_{23}&C_{33}\end{bmatrix}\]<span>transposta da matriz \(C\)</span></div></div>
+<div class="box prop step" style="text-align:center"><span class="k">Resumo</span>\(A\ \longrightarrow\ \text{menores }A_{ij}\ \longrightarrow\ \text{cofatores }C_{ij}\ \longrightarrow\ \text{matriz dos cofatores }C\ \longrightarrow\ \adj(A)=C^T\)</div>
+</div>
+</section>
+
+<section class="slide" data-id="adjunta-passos" data-title="Exercício aleatório: calcular a matriz adjunta" data-sec="Determinante e matriz inversa" data-w="adj">
+<div class="wrap">
+  <h2>Exercício aleatório: calcular a matriz adjunta</h2>
+<div class="panel nosw">
+<div class="ctrl" style="margin:0"><button class="btn" data-act="new">↻ Nova matriz</button><span class="small muted" data-out="fase"></span></div>
+<div class="painel-m gr" style="min-height:10em"><span class="ig"><i>A</i> =</span><div data-out="A"></div><span class="ig"><i>C</i> =</span><div data-out="C"></div><span class="ig" data-out="lD">adj(<i>A</i>) =</span><div data-out="D"></div></div>
+<div data-out="ct" style="min-height:4.6em;text-align:center"></div>
+<div class="ctrl"><button class="btn" data-act="prev">← Passo anterior</button><button class="btn primary" data-act="next">Passo seguinte →</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="reset">Recomeçar</button></div>
+</div>
+<div class="box nota step"><span class="k">O que está destacado</span>Em \(A\), a linha e a coluna que se <b>eliminam</b> ficam sombreadas. O elemento \(a_{ij}\) fica a <b class="gr">verde</b> se o sinal da sua posição é \(\vm{+}\) e a <b style="color:var(--red)">vermelho</b> se é \(\pv{-}\). No fim, transpõe-se: cada linha de \(C\) passa a coluna da matriz adjunta.</div>
+</div>
+</section>
+
+<section class="slide" data-id="adjunta-produto" data-title="Produto de uma matriz pela sua adjunta" data-sec="Determinante e matriz inversa">
+<div class="wrap">
+  <h2>Produto de uma matriz pela sua adjunta</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Com a matriz \(A\) do exemplo anterior, calcule \(A\cdot\adj(A)\) e <span class="nw">\(\adj(A)\cdot A\).</span></div>
+<div class="box ex step"><span class="k">Resolução</span><p class="alto step">\(A\cdot\adj(A)=\begin{bmatrix}5&8&0\\3&5&-1\\-1&-3&5\end{bmatrix}\begin{bmatrix}22&-40&-8\\-14&25&5\\-4&7&1\end{bmatrix}=\begin{bmatrix}-2&0&0\\0&-2&0\\0&0&-2\end{bmatrix}\)</p>
+<p class="alto step">\(\adj(A)\cdot A=\begin{bmatrix}22&-40&-8\\-14&25&5\\-4&7&1\end{bmatrix}\begin{bmatrix}5&8&0\\3&5&-1\\-1&-3&5\end{bmatrix}=\begin{bmatrix}-2&0&0\\0&-2&0\\0&0&-2\end{bmatrix}\)</p>
+<p class="step">Os dois produtos são iguais a <span class="nw">\(-2\,\Id\),</span> e <span class="nw">\(\det(A)=-2\).</span></p></div>
+</div>
+<div>
+<div class="box teo step"><span class="k">Teorema</span>Para qualquer matriz quadrada <span class="nw">\(A\),</span>
+\[A\cdot\adj(A)=\adj(A)\cdot A=\det(A)\,\Id.\]</div>
+<div class="box ideia step"><span class="k">Justificação</span><p class="step"><b>Na diagonal</b> do produto \(A\cdot\adj(A)\) está cada linha de \(A\) multiplicada pelos seus cofatores. Pela regra de Laplace, o resultado é <span class="nw">\(\det(A)\).</span></p>
+<p class="step"><b>Fora da diagonal</b> está uma linha de \(A\) multiplicada pelos cofatores de outra linha. É a regra de Laplace para uma matriz com duas linhas iguais, por isso o resultado é <span class="nw">\(0\).</span></p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="adjunta-inversa" data-title="Fórmula para a matriz inversa" data-sec="Determinante e matriz inversa">
+<div class="wrap">
+  <h2>Fórmula para a matriz inversa</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Fórmula</span>Se <span class="nw">\(\det(A)\neq0\),</span> então \(A\) é invertível e
+\[A^{-1}=\frac1{\det(A)}\adj(A).\]</div>
+<div class="box ideia step"><span class="k">Porquê?</span><p class="step">Vimos que <span class="nw">\(A\cdot\adj(A)=\det(A)\,\Id\).</span></p>
+<p class="step">Dividindo por <span class="nw">\(\det(A)\neq0\):</span> <span class="nw">\(A\cdot\dfrac1{\det(A)}\adj(A)=\Id\).</span></p></div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule a inversa da matriz <span class="nw">\(A=\begin{bmatrix}5&8&0\\3&5&-1\\-1&-3&5\end{bmatrix}\).</span></div>
+<div class="box ex step"><span class="k">Resolução</span><p class="step">Já calculámos \(\det(A)=-2\) e a matriz adjunta. Logo,</p>
+<p class="alto step">\(A^{-1}=-\dfrac12\begin{bmatrix}22&-40&-8\\-14&25&5\\-4&7&1\end{bmatrix}=\begin{bmatrix}-11&20&4\\7&-\frac{25}2&-\frac52\\2&-\frac72&-\frac12\end{bmatrix}\)</p></div>
+<div class="box nota step"><span class="k">Quando usar</span>Para matrizes \(3\times3\) é uma alternativa ao método de Gauss–Jordan. Para matrizes maiores, o método de Gauss–Jordan é mais rápido.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="inversa-2x2" data-title="Inversa de uma matriz 2×2" data-sec="Determinante e matriz inversa">
+<div class="wrap">
+  <h2>Inversa de uma matriz 2×2</h2>
+<div class="cols">
+<div>
+<div class="box ideia"><span class="k">Aplicar a fórmula</span><p class="step">Seja <span class="nw">\(A=\begin{bmatrix}a&b\\c&d\end{bmatrix}\),</span> com <span class="nw">\(\det(A)=ad-bc\neq0\).</span></p>
+<p class="step">Os menores são matrizes <span class="nw">\(1\times1\).</span> A matriz dos cofatores é <span class="nw">\(C=\begin{bmatrix}d&-c\\-b&a\end{bmatrix}\).</span></p>
+<p class="step">A matriz adjunta é <span class="nw">\(\adj(A)=C^T=\begin{bmatrix}d&-b\\-c&a\end{bmatrix}\).</span></p></div>
+<div class="box teo step"><span class="k">Inversa de uma matriz 2×2</span>
+\[\begin{bmatrix}\vn{a}&b\\c&\vn{d}\end{bmatrix}^{-1}=\frac1{ad-bc}\begin{bmatrix}\vn{d}&\pv{-}b\\\pv{-}c&\vn{a}\end{bmatrix}\]
+<p class="small">Trocam-se as entradas da diagonal principal, mudam-se os sinais das outras duas e divide-se pelo determinante.</p></div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule, se existir, a inversa de cada uma das matrizes:
+\[A=\begin{bmatrix}2&-5\\3&-7\end{bmatrix}\qquad B=\begin{bmatrix}4&2\\-4&0\end{bmatrix}\qquad C=\begin{bmatrix}2&-4\\-1&2\end{bmatrix}\]</div>
+<div class="box ex step"><span class="k">Resolução</span><p class="step">\(\det(A)=-14+15=1\), logo \(A^{-1}=\begin{bmatrix}-7&5\\-3&2\end{bmatrix}\)</p>
+<p class="step">\(\det(B)=0+8=8\), logo \(B^{-1}=\dfrac18\begin{bmatrix}0&-2\\4&4\end{bmatrix}=\begin{bmatrix}0&-\frac14\\\frac12&\frac12\end{bmatrix}\)</p>
+<p class="step">\(\det(C)=4-4=0\), logo \(C\) não é invertível.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-adjunta" data-title="Exercício aleatório: matriz inversa com determinantes" data-sec="Determinante e matriz inversa" data-w="exadj">
+<div class="wrap">
+  <h2>Exercício aleatório: matriz inversa com determinantes</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="tiny muted">Comece por calcular o determinante.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-inv" data-title="Perguntas rápidas: determinante e inversa" data-sec="Determinante e matriz inversa" data-w="mcq" data-set="inv">
+<div class="wrap">
+  <h2>Perguntas rápidas: determinante e inversa</h2>
+  <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.5: REGRA DE CRAMER -->
+<section class="slide secao" data-id="sec-cramer" data-title="Regra de Cramer" data-sec="Regra de Cramer">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.5</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 5 de 7</p>
+      <h1>Regra de Cramer</h1>
+      <p class="lead">A solução de um sistema escrita com determinantes.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="cramer-2x2" data-title="Sistemas 2×2: a solução com determinantes" data-sec="Regra de Cramer">
+<div class="wrap">
+  <h2>Sistemas 2×2: a solução com determinantes</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Resolva, em ordem a \(x\) e a <span class="nw">\(y\),</span> o sistema
+\[\begin{cases}ax+by=\vm{e}\\cx+dy=\vm{f}\end{cases}\]
+em que \(a,b,c,d,e,f\) são números reais quaisquer.</div>
+<div class="box ex step"><span class="k">Resolução</span><p class="step">Para eliminar <span class="nw">\(y\),</span> fazemos <span class="nw">\(d\,L_1-b\,L_2\):</span></p>
+<p class="step">\((ad-bc)\,x=\vm{e}d-b\vm{f}\)</p>
+<p class="step">Para eliminar <span class="nw">\(x\),</span> fazemos <span class="nw">\(a\,L_2-c\,L_1\):</span></p>
+<p class="step">\((ad-bc)\,y=a\vm{f}-\vm{e}c\)</p></div>
+</div>
+<div>
+<div class="box ideia step"><span class="k">São todos determinantes</span><p class="step">Se <span class="nw">\(ad-bc\neq0\),</span> podemos dividir. Cada expressão é o determinante de uma matriz <span class="nw">\(2\times2\):</span></p>
+<p class="step">\(x=\dfrac{\vm{e}d-b\vm{f}}{ad-bc}=\dfrac{\begin{vmatrix}\vm{e}&b\\\vm{f}&d\end{vmatrix}}{\begin{vmatrix}a&b\\c&d\end{vmatrix}}\)</p>
+<p class="step">\(y=\dfrac{a\vm{f}-\vm{e}c}{ad-bc}=\dfrac{\begin{vmatrix}a&\vm{e}\\c&\vm{f}\end{vmatrix}}{\begin{vmatrix}a&b\\c&d\end{vmatrix}}\)</p>
+<p class="step">No denominador está o determinante da matriz do sistema. No numerador, a coluna da incógnita foi substituída pela coluna dos <b class="cm">termos independentes</b>.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="cramer" data-title="Regra de Cramer" data-sec="Regra de Cramer">
+<div class="wrap">
+  <h2>Regra de Cramer</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Regra de Cramer</span>Seja \(AX=\vm{b}\) um sistema com \(n\) equações e \(n\) incógnitas. Se <span class="nw">\(\det(A)\neq0\),</span> o sistema é possível determinado e a solução é dada por
+\[x_i=\frac{\det(A_i)}{\det(A)},\qquad i=1,\dots,n,\]
+em que \(A_i\) é a matriz que se obtém de \(A\) substituindo a <b>coluna \(i\)</b> pela <b class="cm">coluna \(b\)</b>.</div>
+<div class="box erro step"><span class="k">Enunciado</span>Resolva o sistema pela regra de Cramer:
+\[\begin{cases}\begin{alignedat}{4}3x&{}+{}&2y&{}-{}&z&{}={}&\vm{5}\\5x&{}+{}&3y&&&{}={}&\vm{9}\\-x&{}-{}&3y&{}+{}&4z&{}={}&\vm{3}\end{alignedat}\end{cases}\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Resolução</span><p class="alto step">\(\det(A)=\begin{vmatrix}3&2&-1\\5&3&0\\-1&-3&4\end{vmatrix}=8\neq0\), logo podemos usar a regra.</p>
+<p class="alto step">\(x=\dfrac18\begin{vmatrix}\vm{5}&2&-1\\\vm{9}&3&0\\\vm{3}&-3&4\end{vmatrix}=\dfrac{24}8=3\)</p>
+<p class="alto step">\(y=\dfrac18\begin{vmatrix}3&\vm{5}&-1\\5&\vm{9}&0\\-1&\vm{3}&4\end{vmatrix}=\dfrac{-16}8=-2\)</p>
+<p class="alto step">\(z=\dfrac18\begin{vmatrix}3&2&\vm{5}\\5&3&\vm{9}\\-1&-3&\vm{3}\end{vmatrix}=\dfrac08=0\)</p>
+<p class="step">A solução é <span class="nw">\((x,y,z)=(3,-2,0)\).</span></p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="cramer-passos" data-title="Regra de Cramer: substituir uma coluna de cada vez" data-sec="Regra de Cramer" data-w="cramer">
+<div class="wrap">
+  <h2>Regra de Cramer: substituir uma coluna de cada vez</h2>
+<div class="panel nosw">
+<div class="ctrl" style="margin:0"><div class="seg" data-out="pre"></div><button class="btn" data-act="new">↻ Novo sistema</button></div>
+<div data-out="sis" style="min-height:5em;text-align:center"></div>
+<div class="painel-m" style="min-height:8em"><span class="ig"><i>A</i> =</span><div data-out="A"></div><span class="ig"><i>b</i> =</span><div data-out="b"></div><span class="ig" data-out="lb"></span><div data-out="Ai"></div></div>
+<div data-out="ct" style="min-height:4em;text-align:center"></div>
+<div class="seg" data-out="inc"></div>
+</div>
+<div class="cols">
+<div class="box nota step"><span class="k">Uma coluna de cada vez</span>Em cada incógnita só se substitui <b>uma coluna</b> da matriz inicial <span class="nw">\(A\).</span> As outras colunas ficam iguais.</div>
+<div class="box erro step"><span class="k">Verificar primeiro</span>Comece por calcular <span class="nw">\(\det(A)\).</span> Se for igual a <span class="nw">\(0\),</span> não se pode usar a regra de Cramer.</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="cramer-falha" data-title="Exemplo: quando não se pode usar a regra de Cramer" data-sec="Regra de Cramer">
+<div class="wrap">
+  <h2>Exemplo: quando não se pode usar a regra de Cramer</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Pode usar-se a regra de Cramer para resolver este sistema? Classifique o sistema.
+\[\begin{cases}\begin{alignedat}{4}x&{}+{}&y&{}-{}&z&{}={}&3\\-x&&&{}-{}&2z&{}={}&1\\2x&{}+{}&y&{}+{}&z&{}={}&2\end{alignedat}\end{cases}\]</div>
+<div class="box ex step"><span class="k">Resolução</span><p class="alto step">Pela 2.ª linha: \(\begin{vmatrix}1&1&-1\\-1&0&-2\\2&1&1\end{vmatrix}=\pv{-}(-1)\begin{vmatrix}1&-1\\1&1\end{vmatrix}+0\;\pv{-}\,(-2)\begin{vmatrix}1&1\\2&1\end{vmatrix}\)</p>
+<p class="step">\(=2+2\cdot(-1)=0\)</p>
+<p class="step">Como <span class="nw">\(\det(A)=0\),</span> <b>não se pode usar</b> a regra de Cramer. Sabemos que o sistema <b>não</b> é possível determinado, mas pode ser impossível ou indeterminado.</p></div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Classificar com a eliminação de Gauss</span><p class="alto step">\(\left[\begin{array}{rrr|r}1&1&-1&3\\-1&0&-2&1\\2&1&1&2\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2+L_1)\\(L_3-2L_1)\end{array}}\) \(\longrightarrow\left[\begin{array}{rrr|r}1&1&-1&3\\0&1&-3&4\\0&-1&3&-4\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3+L_2)\end{array}}\)</p>
+<p class="alto step">\(\longrightarrow\left[\begin{array}{rrr|r}1&1&-1&3\\0&1&-3&4\\0&0&0&0\end{array}\right]\)</p>
+<p class="step">Há dois pivots e três incógnitas: o sistema é <b>possível indeterminado</b>.</p></div>
+<div class="box nota step"><span class="k">Sistemas com matriz não quadrada</span>Se o número de equações for diferente do número de incógnitas, a matriz do sistema não é quadrada e não tem determinante. Também não se pode usar a regra de Cramer.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-cramer" data-title="Exercício aleatório: regra de Cramer" data-sec="Regra de Cramer" data-w="excramer">
+<div class="wrap">
+  <h2>Exercício aleatório: regra de Cramer</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="tiny muted">Comece por confirmar que o determinante não é zero.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="comparar" data-title="Métodos para resolver um sistema" data-sec="Regra de Cramer">
+<div class="wrap">
+  <h2>Métodos para resolver um sistema</h2>
+<table class="vals">
+<tr><th></th><th>Gauss–Jordan</th><th>Matriz inversa</th><th>Cramer</th></tr>
+<tr class="step"><th>Quando se pode usar</th><td>Sempre</td><td>\(A\) quadrada com \(\det(A)\neq0\)</td><td>\(A\) quadrada com \(\det(A)\neq0\)</td></tr>
+<tr class="step"><th>Como</th><td>\([A\mid b]\) até à escada de linhas reduzida</td><td>\(X=A^{-1}b\)</td><td>\(x_i=\dfrac{\det(A_i)}{\det(A)}\)</td></tr>
+<tr class="step"><th>Quando compensa</th><td>quase sempre</td><td>há vários sistemas com a mesma matriz \(A\)</td><td>só interessa uma das incógnitas, ou a matriz tem parâmetros</td></tr>
+<tr class="step"><th>Desvantagem</th><td>nenhuma</td><td>é preciso calcular a inversa</td><td>são \(n+1\) determinantes</td></tr>
+</table>
+<div class="cols">
+<div class="box ideia step"><span class="k">Verificar o resultado</span>Calcular uma das incógnitas por um segundo método permite verificar o resultado.</div>
+<div class="box nota step"><span class="k">Se o determinante for zero</span>Se <span class="nw">\(\det(A)=0\),</span> só a eliminação de Gauss diz se o sistema é <a href="../sistemas-equacoes-lineares/index.html#classificacao">indeterminado ou impossível</a>.</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-cramer" data-title="Perguntas rápidas: regra de Cramer" data-sec="Regra de Cramer" data-w="mcq" data-set="cra">
+<div class="wrap">
+  <h2>Perguntas rápidas: regra de Cramer</h2>
+  <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.6: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.6</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 6 de 7</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=\ ?\)</div></div><div class="fc-b"><div>\(ad-bc\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que mede <span class="nw">\(|\det(A)|\)?</span></div></div><div class="fc-b"><div>A área (2×2) ou o volume (3×3) gerado pelas linhas de <span class="nw">\(A\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a inversa de <span class="nw">\(\begin{bmatrix}a&b\\c&d\end{bmatrix}\)?</span></div></div><div class="fc-b"><div><span class="nw">\(\dfrac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}\),</span> se <span class="nw">\(ad-bc\neq0\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que efeito tem \(L_i+\alpha L_j\) no determinante?</div></div><div class="fc-b"><div>Nenhum.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>E trocar duas linhas? E <span class="nw">\(\alpha L_i\)?</span></div></div><div class="fc-b"><div>A troca muda o sinal. \(\alpha L_i\) multiplica o determinante por <span class="nw">\(\alpha\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div><span class="nw">\(\det(\alpha A)=\ ?\ \),</span> com \(A\) \(n\times n\)</div></div><div class="fc-b"><div>\(\alpha^n\det(A)\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div><span class="nw">\(\det(AB)\),</span> \(\det(A^T)\) e <span class="nw">\(\det(A^{-1})\)?</span></div></div><div class="fc-b"><div><span class="nw">\(\det(A)\det(B)\),</span> \(\det(A)\) e <span class="nw">\(\dfrac1{\det(A)}\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Determinante de uma matriz triangular?</div></div><div class="fc-b"><div>Produto da diagonal principal.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que sinal tem a entrada \((i,j)\) na regra de Laplace?</div></div><div class="fc-b"><div><span class="nw">\((-1)^{i+j}\):</span> um tabuleiro de xadrez que começa com <span class="nw">\(+\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é a matriz adjunta?</div></div><div class="fc-b"><div>A transposta da matriz dos cofatores. <span class="nw">\(A^{-1}=\frac1{\det(A)}\adj(A)\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que \(A\) é invertível?</div></div><div class="fc-b"><div>Quando <span class="nw">\(\det(A)\neq0\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Regra de Cramer?</div></div><div class="fc-b"><div><span class="nw">\(x_i=\dfrac{\det(A_i)}{\det(A)}\),</span> com a coluna \(i\) de \(A\) trocada por <span class="nw">\(b\).</span></div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>O que é</h3><p class="small"><span class="nw">\(2\times2\):</span> <span class="nw">\(ad-bc\).</span> O valor absoluto é uma área (ou um volume). Só existe para matrizes quadradas.</p></div>
+<div class="card" style="--c:var(--blue)"><h3>Operações</h3><p class="small"><span class="nw">\(L_i+\alpha L_j\):</span> não muda. Troca: muda o sinal. <span class="nw">\(\alpha L_i\):</span> multiplica por <span class="nw">\(\alpha\).</span> O mesmo para colunas.</p></div>
+<div class="card" style="--c:var(--green)"><h3>Propriedades</h3><p class="small"><span class="nw">\(\det(\alpha A)=\alpha^n\det(A)\),</span> <span class="nw">\(\det(AB)=\det(A)\det(B)\),</span> <span class="nw">\(\det(A^T)=\det(A)\),</span> <span class="nw">\(\det(A^{-1})=\frac1{\det(A)}\).</span></p></div>
+<div class="card" style="--c:var(--green)"><h3>Cálculo</h3><p class="small">Triangular: produto da diagonal. <span class="nw">\(3\times3\):</span> Sarrus. Com zeros: Laplace. <span class="nw">\(4\times4\):</span> Gauss.</p></div>
+<div class="card" style="--c:var(--accent)"><h3>Inversa</h3><p class="small">\(A\) é invertível <span class="nw">\(\Leftrightarrow\det(A)\neq0\).</span> <span class="nw">\(A^{-1}=\frac1{\det(A)}\adj(A)\),</span> com \(\adj(A)=C^T\) e <span class="nw">\(C_{ij}=(-1)^{i+j}\det(A_{ij})\).</span></p></div>
+<div class="card" style="--c:var(--purple)"><h3>Cramer</h3><p class="small">Se <span class="nw">\(\det(A)\neq0\),</span> <span class="nw">\(x_i=\frac{\det(A_i)}{\det(A)}\).</span> Se <span class="nw">\(\det(A)=0\),</span> usa-se Gauss.</p></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Calcular determinantes</span>Calcule, escolhendo o método mais rápido:
+\[\begin{vmatrix}3&-1&2\\2&0&1\\1&4&-2\end{vmatrix}\qquad\begin{vmatrix}2&-1&0&7&0\\0&1&0&0&-1\\0&2&0&1&3\\2&5&3&-6&-1\\0&-3&0&0&-2\end{vmatrix}\]</div>
+<div class="box erro"><span class="k">2. Propriedades</span>\(A\) e \(B\) são <span class="nw">\(4\times4\),</span> com \(\det(A)=-2\) e <span class="nw">\(\det(B)=3\).</span> Calcule <span class="nw">\(\det(AB^{-1})\),</span> \(\det(2A^T)\) e <span class="nw">\(\det(A^2B)\).</span></div>
+<div class="box erro"><span class="k">3. Regra de Cramer</span>
+\[\begin{cases}x+2y-z=-1\\2x+y+z=4\\-x+y+2z=-1\end{cases}\]
+<p class="small">Calcule o determinante da matriz e, pela regra de Cramer, o valor de <span class="nw">\(y\).</span></p></div>
+</div>
+<div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<p class="small">1. \(-1\) e <span class="nw">\(30\).</span></p>
+<p class="small">2. <span class="nw">\(-\frac23\),</span> \(2^4\cdot(-2)=-32\) e <span class="nw">\(4\cdot3=12\).</span></p>
+<p class="small">3. <span class="nw">\(\det(A)=-12\),</span> \(\det(A_2)=12\) e <span class="nw">\(y=-1\).</span> A solução completa é <span class="nw">\((2,-1,1)\).</span></p></div>
+<div class="box ideia"><span class="k">Exercícios aleatórios</span><a data-go="aleatorio-det" href="#aleatorio-det">Calcular determinantes</a>, <a data-go="aleatorio-props" href="#aleatorio-props">propriedades</a>, <a data-go="aleatorio-parametro" href="#aleatorio-parametro">parâmetros</a> e <a data-go="aleatorio-cramer" href="#aleatorio-cramer">Cramer</a> geram sempre exemplos novos.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">4. Operações nas linhas</span>Sabe-se que <span class="nw">\(\begin{vmatrix}a&b&c\\d&e&f\\g&h&i\end{vmatrix}=5\).</span> Calcule <p style="margin:.3em 0 0" class="alto">a) <span class="nw">\(\begin{vmatrix}2a&2b&2c\\g&h&i\\d&e&f\end{vmatrix}\)</span> &nbsp; b) <span class="nw">\(\begin{vmatrix}a&b&c\\d+3a&e+3b&f+3c\\-g&-h&-i\end{vmatrix}\)</span></p></div>
+<div class="box erro"><span class="k">5. Parâmetro</span>Para que valores de \(k\) é invertível a matriz <span class="nw">\(\begin{bmatrix}1&k&0\\k&1&1\\0&1&1\end{bmatrix}\)?</span></div>
+<div class="box erro"><span class="k">6. Inversa pela adjunta</span>Calcule \(\det(A)\) e <span class="nw">\(A^{-1}\),</span> com <span class="nw">\(A=\begin{bmatrix}1&2&0\\0&1&1\\1&0&1\end{bmatrix}\).</span></div>
+</div>
+<div>
+<div class="box erro"><span class="k">7. Regra de Cramer</span>Resolva \(\begin{cases}kx+y=1\\x+ky=1\end{cases}\) para os valores de \(k\) em que o sistema é possível determinado.</div>
+<div class="box erro"><span class="k">8. Área</span>Calcule a área do paralelogramo de lados \((3,1)\) e <span class="nw">\((1,2)\).</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span><ol start="4"><li>a) <span class="nw">\(-10\):</span> um fator \(2\) e uma troca de linhas. b) <span class="nw">\(-5\):</span> somar \(3L_1\) a \(L_2\) não muda o determinante, e a 3.ª linha tem um fator <span class="nw">\(-1\).</span></li><li>O determinante é <span class="nw">\(-k^2\):</span> é invertível para <span class="nw">\(k\neq0\).</span></li><li>\(\det(A)=3\) e <span class="nw">\(A^{-1}=\dfrac13\begin{bmatrix}1&-2&2\\1&1&-1\\-1&2&1\end{bmatrix}\).</span></li><li>O determinante é <span class="nw">\(k^2-1\).</span> Para \(k\neq1\) e <span class="nw">\(k\neq-1\),</span> <span class="nw">\(x=y=\dfrac{k-1}{k^2-1}=\dfrac1{k+1}\).</span></li><li><span class="nw">\(|3\cdot2-1\cdot1|=5\)</span></li></ol></div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.7: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.7</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 7 de 7</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: áreas de triângulos, a interpretação geométrica da regra de Cramer e algumas demonstrações.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="triangulo" data-title="Aplicação: área de um triângulo" data-sec="Explorar em casa" data-w="tri">
+<div class="wrap">
+  <h2>Aplicação: área de um triângulo</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box prop"><span class="k">Metade de um paralelogramo</span>O triângulo com vértices <span class="nw">\(P\),</span> \(Q\) e \(R\) é metade do paralelogramo de lados \(\vec{PQ}\) e <span class="nw">\(\vec{PR}\):</span>
+\[\text{área}=\frac12\left|\det\begin{bmatrix}\vec{PQ}\\\vec{PR}\end{bmatrix}\right|.\]</div>
+<div class="box ideia step"><span class="k">Aplicação</span>Para calcular a área só precisamos das coordenadas dos vértices. Os programas de desenho e os mapas digitais calculam assim a área de uma figura: dividem-na em triângulos.</div>
+<div class="readout" data-out="ro" style="min-height:9em"></div>
+</div>
+<div class="panel nosw">
+<svg class="pl" style="--plw:54vh" viewBox="0 0 400 400" aria-label="Triângulo com vértices que se podem arrastar"></svg>
+<p class="tiny muted">Arraste os vértices. Quando estão os três na mesma reta, a área é <span class="nw">\(0\).</span></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="cramer-desenho" data-title="Interpretação geométrica da regra de Cramer" data-sec="Explorar em casa" data-w="cramergeo">
+<div class="wrap">
+  <h2>Interpretação geométrica da regra de Cramer</h2>
+<div class="cols c46">
+<div>
+<div class="box ideia"><span class="k">Objetivo</span>Ver num desenho porque é que, num sistema \(2\times2\) com <span class="nw">\(\det(A)\neq0\),</span> \(x\) é um quociente de dois determinantes.</div>
+<div class="box nota step"><span class="k">1. O sistema em vetores</span>Sejam \(a_1\) e \(a_2\) as colunas de <span class="nw">\(A\).</span> O sistema \(AX=b\) escreve-se <span class="nw">\(x\,a_1+y\,a_2=b\).</span></div>
+<div class="box nota step"><span class="k">2. Dois paralelogramos com o lado \(a_2\)</span>O <b class="cn">azul</b> tem lados \(a_1\) e <span class="nw">\(a_2\).</span> O <b style="color:var(--accent)">laranja</b> tem lados \(b\) e <span class="nw">\(a_2\).</span></div>
+<div class="box nota step"><span class="k">3. Deslocar o vetor \(b\)</span>Subtrair a \(b\) um múltiplo de \(a_2\) não altera o determinante. Com \(b-y\,a_2=x\,a_1\) obtemos
+\[\det[\,b\ \ a_2\,]=\det[\,x\,a_1\ \ a_2\,]=x\det[\,a_1\ \ a_2\,].\]</div>
+<div class="box prop step"><span class="k">4. Conclusão</span>\(x=\dfrac{\det[\,b\ \ a_2\,]}{\det[\,a_1\ \ a_2\,]}\), que é a regra de Cramer.</div>
+</div>
+<div class="panel nosw sticky">
+<svg class="pl" style="--plw:46vh" viewBox="0 0 400 400" aria-label="Paralelogramos com o lado a2 em comum"></svg>
+<div class="ctrl"><button class="btn primary" data-act="play">Deslocar b até x a₁</button><button class="btn" data-act="reset">Repor</button><span class="tiny muted">Pode arrastar a ponta de <span class="nw">\(b\).</span></span></div>
+<div class="readout" data-out="ro" style="min-height:6em"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-2x2" data-title="Demonstração: determinante de uma matriz 2×2" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: determinante de uma matriz 2×2</h2>
+<div class="box ideia"><span class="k">Objetivo</span>Mostrar que \(\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc\) usando só a definição de determinante e as propriedades referentes às linhas.</div>
+<div class="box ex step"><span class="k">Demonstração</span>
+<table class="vals notac"><tr><td>\(\begin{vmatrix}a&b\\c&d\end{vmatrix}=\begin{vmatrix}a&0\\c&d\end{vmatrix}+\begin{vmatrix}0&b\\c&d\end{vmatrix}\)</td><td class="small muted">linearidade na 1.ª linha: \((a,b)=(a,0)+(0,b)\)</td></tr><tr class="step"><td>\(=\begin{vmatrix}a&0\\c&0\end{vmatrix}+\begin{vmatrix}a&0\\0&d\end{vmatrix}+\begin{vmatrix}0&b\\c&0\end{vmatrix}+\begin{vmatrix}0&b\\0&d\end{vmatrix}\)</td><td class="small muted">linearidade na 2.ª linha: \((c,d)=(c,0)+(0,d)\)</td></tr><tr class="step"><td>\(=0+\begin{vmatrix}a&0\\0&d\end{vmatrix}+\begin{vmatrix}0&b\\c&0\end{vmatrix}+0\)</td><td class="small muted">no primeiro e no último, uma linha é múltipla da outra</td></tr><tr class="step"><td>\(=\begin{vmatrix}a&0\\0&d\end{vmatrix}\pv{-}\begin{vmatrix}c&0\\0&b\end{vmatrix}\)</td><td class="small muted">troca de linhas no segundo</td></tr><tr class="step"><td>\(=ad-bc\)</td><td class="small muted">determinante de matrizes diagonais</td></tr></table></div>
+<div class="box nota step"><span class="k">Matrizes 3×3</span>Com matrizes \(3\times3\), o mesmo processo deixa seis determinantes diferentes de zero: são as seis diagonais da <a data-go="sarrus" href="#sarrus">regra de Sarrus</a>.</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-linhas" data-title="Justificação das propriedades referentes às linhas" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Justificação das propriedades referentes às linhas</h2>
+<div class="cols">
+<div>
+<div class="box nota"><span class="k">Notação</span><p class="small">\(D(\vn{u},\vm{w})\) é o determinante da matriz com \(\vn{u}\) numa linha e \(\vm{w}\) noutra. As restantes linhas são sempre as mesmas.</p></div>
+<div class="box prop step"><span class="k">Linha múltipla de outra</span><p class="step">\(D(\alpha\vn{u},\vn{u})=\alpha\,D(\vn{u},\vn{u})\) &ensp;<span class="small muted">(linearidade)</span></p>
+<p class="step">\(\phantom{D(\alpha\vn{u},\vn{u})}=\alpha\cdot0=0\) &ensp;<span class="small muted">(duas linhas iguais)</span></p></div>
+<div class="box prop step"><span class="k">Linha nula</span>Uma linha nula é múltipla de qualquer outra linha: \(\mathbf 0=0\cdot\vn{u}\). Pelo ponto anterior, o determinante é zero.</div>
+<div class="box prop step"><span class="k">Somar um múltiplo de outra linha</span><p class="step">\(D(\vn{u},\vm{w}+\alpha\vn{u})=D(\vn{u},\vm{w})+\alpha\,D(\vn{u},\vn{u})\)</p>
+<p class="step">\(\phantom{D(\vn{u},\vm{w}+\alpha\vn{u})}=D(\vn{u},\vm{w})\)</p></div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Trocar duas linhas muda o sinal</span><p class="step"><b>1.</b> Consideremos a matriz que tem \(\vn{u}+\vm{w}\) nas duas linhas. Como tem duas linhas iguais,
+\[D(\vn{u}+\vm{w},\vn{u}+\vm{w})=0.\]</p>
+<p class="step"><b>2.</b> Pela linearidade na primeira dessas linhas,
+\[D(\vn{u},\vn{u}+\vm{w})+D(\vm{w},\vn{u}+\vm{w})=0.\]</p>
+<p class="step"><b>3.</b> Pela linearidade na segunda,
+\[\underbrace{D(\vn{u},\vn{u})}_{0}+D(\vn{u},\vm{w})+D(\vm{w},\vn{u})+\underbrace{D(\vm{w},\vm{w})}_{0}=0.\]</p>
+<p class="step"><b>4.</b> Sobra \(D(\vn{u},\vm{w})+D(\vm{w},\vn{u})=0\), ou seja,
+\[D(\vm{w},\vn{u})=-D(\vn{u},\vm{w}).\]</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-produto" data-title="Demonstração: determinante do produto" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: determinante do produto</h2>
+<div class="cols">
+<div>
+<div class="box ideia"><span class="k">Objetivo</span>Mostrar que <span class="nw">\(\det(AB)=\det(A)\det(B)\).</span></div>
+<div class="box nota step"><span class="k">Matrizes elementares</span>No <a href="../matrizes/index.html#elementares">Tema 2</a> vimos que fazer uma operação nas linhas de \(B\) é multiplicar \(B\) à esquerda por uma matriz elementar <span class="nw">\(E\).</span> Pelo efeito de cada operação no determinante,
+\[\det(EB)=\det(E)\det(B):\]
+\(\det(E)\) é <span class="nw">\(1\),</span> \(-1\) ou <span class="nw">\(\alpha\),</span> conforme a operação.</div>
+<div class="box teo step"><span class="k">\(A\) invertível</span>Então \(A\) é um produto de matrizes elementares, <span class="nw">\(A=E_1E_2\cdots E_p\),</span> e
+\[\det(AB)=\det(E_1)\cdots\det(E_p)\det(B)=\det(A)\det(B).\]</div>
+</div>
+<div>
+<div class="box teo step"><span class="k">\(A\) não invertível</span>Então <span class="nw">\(\det(A)=0\).</span> E \(AB\) também não é invertível: se fosse, com <span class="nw">\(C=(AB)^{-1}\),</span> tínhamos \(A(BC)=\Id\) e \(A\) era invertível. Logo <span class="nw">\(\det(AB)=0=\det(A)\det(B)\).</span></div>
+<div class="box nota step"><span class="k">Determinante da transposta</span>Demonstra-se da mesma forma: \(\det(E^T)=\det(E)\) para cada matriz elementar, e <span class="nw">\(A^T=E_p^T\cdots E_1^T\).</span></div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* perguntas rápidas: [enunciado, opções, índice da certa, explicação] */
+Object.assign(MCQS,{
+ pro:[
+  ["Se \\(A\\) é \\(3\\times3\\) e \\(\\det(A)=-2\\), então \\(\\det(3A)\\) é igual a…", ["\\(-6\\)", "\\(-18\\)", "\\(-54\\)", "\\(54\\)"], 2, "\\(\\det(3A)=3^3\\det(A)=27\\cdot(-2)=-54\\)."],
+  ["Seja \\(A=\\begin{bmatrix}-1&-2\\\\2&a\\end{bmatrix}\\) e \\(B\\), \\(2\\times2\\), com \\(\\det(B)=3\\) e \\(\\det(AB)=9\\). O valor de \\(a\\) é…", ["\\(3\\)", "\\(-2\\)", "\\(1\\)", "\\(0\\)"], 2, "\\(\\det(A)=9:3=3\\) e \\(\\det(A)=-a+4\\). Logo \\(a=1\\)."],
+  ["Se trocarmos a 1.ª com a 2.ª linha de \\(A\\) e depois a 2.ª com a 3.ª, o determinante…", ["fica igual", "muda de sinal", "passa a zero", "depende da matriz"], 0, "São duas trocas: \\((-1)\\cdot(-1)=1\\)."],
+  ["Se \\(\\det(A)=4\\), então \\(\\det(A^{-1}A^TA)\\) é igual a…", ["\\(1\\)", "\\(4\\)", "\\(16\\)", "\\(64\\)"], 1, "\\(\\frac14\\cdot4\\cdot4=4\\)."],
+  ["Se \\(A\\) e \\(B\\) são \\(2\\times2\\), qual destas igualdades pode falhar?", ["\\(\\det(AB)=\\det(BA)\\)", "\\(\\det(A^T)=\\det(A)\\)", "\\(\\det(A+B)=\\det(A)+\\det(B)\\)", "\\(\\det(-A)=\\det(A)\\)"], 2, "Por exemplo, \\(\\det(\\Id+\\Id)=4\\) e \\(1+1=2\\). A última é verdadeira porque \\((-1)^2=1\\)."],
+  ["Fez-se \\(3L_2-L_1\\) numa matriz \\(A\\). O determinante da nova matriz é…", ["\\(\\det(A)\\)", "\\(3\\det(A)\\)", "\\(-\\det(A)\\)", "\\(\\frac13\\det(A)\\)"], 1, "Multiplicar \\(L_2\\) por \\(3\\) multiplica o determinante por \\(3\\). Subtrair \\(L_1\\) não muda nada."],
+  ["\\(\\begin{vmatrix}1&2&3\\\\4&5&6\\\\5&7&9\\end{vmatrix}\\) é igual a…", ["\\(0\\)", "\\(1\\)", "\\(-3\\)", "\\(9\\)"], 0, "A 3.ª linha é a soma das outras duas."]],
+ cal:[
+  ["A regra de Sarrus pode usar-se em matrizes…", ["de qualquer dimensão", "\\(2\\times2\\) e \\(3\\times3\\)", "\\(3\\times3\\), só", "\\(3\\times3\\) e \\(4\\times4\\)"], 2, "A regra de Sarrus só é válida para matrizes \\(3\\times3\\)."],
+  ["\\(\\begin{vmatrix}3&7&-2\\\\0&-1&5\\\\0&0&2\\end{vmatrix}\\) é igual a…", ["\\(6\\)", "\\(-6\\)", "\\(4\\)", "\\(0\\)"], 1, "É triangular: \\(3\\cdot(-1)\\cdot2=-6\\)."],
+  ["Na regra de Laplace, que sinal tem a entrada \\((3,2)\\)?", ["\\(+\\)", "\\(-\\)", "depende da entrada", "depende da dimensão"], 1, "\\((-1)^{3+2}=-1\\)."],
+  ["Para calcular \\(\\begin{vmatrix}2&0&1\\\\5&3&-4\\\\1&0&2\\end{vmatrix}\\) pela regra de Laplace, a melhor escolha é…", ["a 1.ª linha", "a 3.ª linha", "a 2.ª coluna", "a 3.ª coluna"], 2, "Só tem um número diferente de zero: \\(+3\\begin{vmatrix}2&1\\\\1&2\\end{vmatrix}=3\\cdot3=9\\)."],
+  ["Com duas trocas de linhas e várias operações \\(L_i+\\alpha L_j\\), \\(A\\) ficou triangular, com diagonal \\(1,-2,5\\). Então \\(\\det(A)\\) é…", ["\\(-10\\)", "\\(10\\)", "\\(-20\\)", "\\(4\\)"], 0, "Duas trocas dão \\((-1)^2=1\\), por isso \\(\\det(A)=1\\cdot(-2)\\cdot5\\)."],
+  ["De \\(A\\) passou-se para uma matriz triangular \\(B\\) com uma única operação, \\(2L_3-L_1\\). Se \\(\\det(B)=12\\), então \\(\\det(A)\\) é…", ["\\(12\\)", "\\(24\\)", "\\(6\\)", "\\(-6\\)"], 2, "\\(\\det(B)=2\\det(A)\\)."],
+  ["\\(\\begin{vmatrix}0&0&3\\\\0&5&1\\\\2&4&7\\end{vmatrix}\\) é igual a…", ["\\(30\\)", "\\(-30\\)", "\\(0\\)", "\\(21\\)"], 1, "Pela 1.ª linha: \\(+3\\begin{vmatrix}0&5\\\\2&4\\end{vmatrix}=3\\cdot(0-10)=-30\\). Não é uma matriz triangular, por isso não basta multiplicar \\(3\\cdot5\\cdot2\\)."]],
+ inv:[
+  ["A matriz \\(\\begin{bmatrix}2&k\\\\3&6\\end{bmatrix}\\) não é invertível quando…", ["\\(k=0\\)", "\\(k=-4\\)", "\\(k=4\\)", "\\(k\\neq4\\)"], 2, "\\(\\det=12-3k=0\\Leftrightarrow k=4\\)."],
+  ["Qual das opções é verdadeira para \\(A=\\begin{bmatrix}5&-3\\\\3&-2\\end{bmatrix}\\)?", ["\\(\\det(A)=1\\)", "\\(A^{-1}=\\begin{bmatrix}2&-3\\\\3&-5\\end{bmatrix}\\)", "\\(A^T=\\begin{bmatrix}-3&5\\\\-2&3\\end{bmatrix}\\)", "\\(\\tr(A)=0\\)"], 1, "\\(\\det(A)=-10+9=-1\\) e \\(A^{-1}=\\frac1{-1}\\begin{bmatrix}-2&3\\\\-3&5\\end{bmatrix}=\\begin{bmatrix}2&-3\\\\3&-5\\end{bmatrix}\\)."],
+  ["O cofator \\(C_{21}\\) de \\(\\begin{bmatrix}1&4\\\\3&7\\end{bmatrix}\\) é…", ["\\(4\\)", "\\(-4\\)", "\\(3\\)", "\\(-3\\)"], 1, "Apaga-se a linha 2 e a coluna 1: fica \\(4\\). O sinal da posição \\((2,1)\\) é \\(-\\)."],
+  ["Se \\(A\\) é \\(3\\times3\\) e \\(\\det(A)=5\\), então \\(A\\cdot\\adj(A)\\) é igual a…", ["\\(\\Id\\)", "\\(5\\,\\Id\\)", "\\(\\frac15\\Id\\)", "\\(125\\,\\Id\\)"], 1, "É sempre \\(\\det(A)\\,\\Id\\)."],
+  ["Se \\(\\det(A)=0\\), então o sistema \\(AX=\\mathbf 0\\)…", ["é impossível", "tem uma só solução", "tem infinitas soluções", "pode ser impossível"], 2, "Um sistema homogéneo é sempre possível. Se \\(\\det(A)=0\\), a solução não é única."],
+  ["Se \\(A\\) é \\(3\\times3\\) com \\(\\det(A)=2\\), então \\(\\det(\\adj(A))\\) é igual a…", ["\\(2\\)", "\\(4\\)", "\\(8\\)", "\\(\\frac12\\)"], 1, "\\(\\det(A)\\det(\\adj(A))=\\det(2\\,\\Id)=2^3=8\\), logo \\(\\det(\\adj(A))=8:2=4\\)."]],
+ cra:[
+  ["Na regra de Cramer, para calcular \\(z\\) num sistema com incógnitas \\(x,y,z\\), substitui-se por \\(b\\)…", ["a 3.ª linha de \\(A\\)", "a 3.ª coluna de \\(A\\)", "a coluna com mais zeros", "todas as colunas"], 1, "A coluna da incógnita que se quer calcular."],
+  ["No sistema \\(2x+y=1\\), \\(\\ 5x+3y=2\\), o valor de \\(x\\) é…", ["\\(\\begin{vmatrix}2&1\\\\5&2\\end{vmatrix}\\)", "\\(\\begin{vmatrix}1&1\\\\2&3\\end{vmatrix}\\)", "\\(-\\begin{vmatrix}1&1\\\\2&3\\end{vmatrix}\\)", "\\(\\begin{vmatrix}1&2\\\\2&5\\end{vmatrix}\\)"], 1, "\\(\\det(A)=6-5=1\\) e \\(x=\\begin{vmatrix}1&1\\\\2&3\\end{vmatrix}=3-2=1\\)."],
+  ["Um sistema \\(3\\times3\\) tem \\(\\det(A)=0\\). Então…", ["é impossível", "é possível indeterminado", "não é possível determinado", "a solução é \\((0,0,0)\\)"], 2, "Pode ser impossível ou indeterminado. É preciso fazer a eliminação de Gauss."],
+  ["Num sistema \\(3\\times3\\), \\(\\det(A)=4\\) e o vetor \\(b\\) é igual à 2.ª coluna de \\(A\\). A solução \\((x,y,z)\\) é…", ["\\((1,1,1)\\)", "\\((0,4,0)\\)", "\\((0,1,0)\\)", "não se pode saber"], 2, "Para \\(x\\) e para \\(z\\) aparecem matrizes com duas colunas iguais, com determinante \\(0\\). Para \\(y\\), a matriz não muda: \\(\\frac44=1\\)."],
+  ["Para resolver um sistema \\(3\\times3\\) pela regra de Cramer calculam-se quantos determinantes \\(3\\times3\\)?", ["\\(3\\)", "\\(4\\)", "\\(9\\)", "\\(6\\)"], 1, "O de \\(A\\) e um por cada incógnita."]]});
+
+const nz=m=>{let x=0;while(!x)x=rnd(2*m+1)-m;return x};
+const mAl=(n,m,k)=>[...Array(n)].map(()=>[...Array(m)].map(()=>rnd(2*k+1)-k));
+const det2v=(u,v)=>u[0]*v[1]-u[1]*v[0];
+const menor=(M,i,j)=>M.filter((_,p)=>p!==i).map(r=>r.filter((_,q)=>q!==j));
+const detN=M=>M.length===1?M[0][0]:M.length===2?M[0][0]*M[1][1]-M[0][1]*M[1][0]:M[0].reduce((s,x,j)=>s+(j%2?-1:1)*x*(x?detN(menor(M,0,j)):0),0);
+const COR=d=>d>1e-9?'var(--green)':d<-1e-9?'var(--accent)':'var(--muted)';
+/* paralelogramo de lados u e v num PlaneB */
+const paral=(P,u,v,cor,op,o)=>{o=o||[0,0];return P.path([o,[o[0]+u[0],o[1]+u[1]],[o[0]+u[0]+v[0],o[1]+u[1]+v[1]],[o[0]+v[0],o[1]+v[1]]],'fill:'+cor+';fill-opacity:'+(op||.18)+';stroke:'+cor+';stroke-width:1.6;stroke-dasharray:5 4',null,true)};
+/* soma de termos já escritos em TeX, com sinais */
+const somaT=ts=>ts.map((t,i)=>i&&t[0]!=='-'?'+'+t:t).join('');
+const sg=x=>x<0?String(x):'+'+x;
+
+/* capa: v anda e a área muda; passa pelo zero */
+W.capa={init(s){const P=PlaneB($('svg',s),[-2,8,-3,7]),cap=$('[data-out=cap]',s),u=[4,1],F=[[1,3],[3,3],[4,1],[4,-2]];let k=0,stop=null,tm=0,v=F[0];
+  const TX=['As linhas da matriz são os lados do paralelogramo. O determinante é \\(4\\cdot3-1\\cdot1=11\\), e a área também.','Aproximando os dois lados, a área diminui: o determinante é agora \\(4\\cdot3-1\\cdot3=9\\).','Com os lados na mesma reta, a área é zero: \\(4\\cdot1-1\\cdot4=0\\). Nestes casos a matriz <b>não</b> é invertível.','Agora a área é \\(12\\) e o determinante é \\(-12\\): o sinal indica de que lado está o segundo vetor.'];
+  function dr(w){v=w;P.clear();const d=det2v(u,v);paral(P,u,v,COR(d),.22);P.arrow([0,0],u,'var(--blue)',3.2,'u');P.arrow([0,0],v,'var(--accent)',3.2,'v',null,[0,v[1]<0?6:-4]);P.txt([-1.6,-2.4],'det = '+nf(Math.round(d*10)/10).replace('.',','),'var(--ink)',0,0,null,'')}
+  function passo(){const n=(k+1)%4,a=F[k],b=F[n];stop=animate(1500,x=>{const e=ease(x);dr([a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e])},()=>{k=n;setTeX(cap,TX[k]);tm=setTimeout(passo,4200)})}
+  dr(F[0]);setTeX(cap,TX[0]);s._enter=()=>{clearTimeout(tm);if(!RM)tm=setTimeout(passo,3600)};s._leave=()=>{clearTimeout(tm);stop&&stop();k=0;dr(F[0]);setTeX(cap,TX[0])}}};
+
+/* área com sinal */
+W.area={init(s){const P=PlaneB($('svg',s),[-3,5,-3,5]),ro=$('[data-out=ro]',s);let u=[3,1],v=[1,2],fat=1;
+  function dr(){P.clear();const d=det2v(u,v),c=COR(d);paral(P,u,v,c,.2);P.arrow([0,0],u,'var(--blue)',3.2,'u');P.arrow([0,0],v,'var(--accent)',3.2,'v');P.handle(u);P.handle(v);
+    if(Math.abs(d)>1e-9){const a=Math.atan2(u[1],u[0]),b=Math.atan2(v[1],v[0]);if(d>0)P.arc(a,b,34,c);else P.arc(b,a,34,c)}
+    const D=Math.round(d*100)/100,q=x=>dT(Math.round(x*100)/100,2).replace(/\{,\}?0+$/,'').replace(/(\{,\}\d*?)0+$/,'$1');
+    setTeX(ro,'\\(\\det\\begin{bmatrix}'+q(u[0])+'&'+q(u[1])+'\\\\'+q(v[0])+'&'+q(v[1])+'\\end{bmatrix}='+q(D)+'\\)<br>Área do paralelogramo: <b>'+q(Math.abs(D)).replace('{,}',',')+'</b>. '+(d>1e-9?'De <i>u</i> para <i>v</i> roda-se no sentido contrário ao dos ponteiros: sinal <b>+</b>.':d<-1e-9?'De <i>u</i> para <i>v</i> roda-se no sentido dos ponteiros: sinal <b>−</b>.':'Os dois vetores estão na mesma reta: a área é zero.'))}
+  dragPts(P,[{get:()=>u,set:p=>{u=p}},{get:()=>v,set:p=>{v=p}}],dr,.5);
+  $('[data-act=troca]',s).addEventListener('click',()=>{const t=u;u=v;v=t;dr()});$('[data-act=zero]',s).addEventListener('click',()=>{u=[4,2];v=[-2,-1];dr()});$('[data-act=reset]',s).addEventListener('click',()=>{u=[3,1];v=[1,2];dr()});dr()}};
+
+/* volume do paralelepípedo */
+W.volume={init(s){const V=View3D($('svg',s),82,{btn:$('[data-act=spin]',s),az:-2.15,el:.32}),I=$('[data-in=k]',s),ro=$('[data-out=ro]',s),u=[2,0,0],v=[1,2,0];const O=[-1.5,-1.2,-.5];
+  V.draw=()=>{V.clear();const k=+I.value,w=[0,1,k],a=(...x)=>x.reduce(add3,O),c=k>0?'var(--green)':k<0?'var(--accent)':'var(--muted)';
+    const st=(o)=>'fill:'+c+';fill-opacity:'+o+';stroke:'+c+';stroke-width:1.2;stroke-opacity:.8';
+    [[O,u,v],[a(w),u,v],[O,u,w],[a(v),u,w],[O,v,w],[a(u),v,w]].map(([o,p,q])=>({ps:[o,add3(o,p),add3(add3(o,p),q),add3(o,q)]})).sort((A,B)=>V.depth(mul3(.25,A.ps.reduce(add3)))-V.depth(mul3(.25,B.ps.reduce(add3)))).forEach(f=>V.poly(f.ps,st(.11)));
+    V.arr(a(u),'var(--blue)',3.2,'u',O);V.arr(a(v),'var(--accent)',3.2,'v',O);V.arr(a(w),'var(--green)',3.2,'w',O)};
+  function txt(){const k=+I.value,t=dT(k,2).replace(/0+$/,'').replace(/\{,\}$/,''),d=dT(4*k,2).replace(/0+$/,'').replace(/\{,\}$/,'');setTeX(ro,'\\(k='+(k===0?'0':t)+'\\): \\(\\ \\det(A)='+(k===0?'0':d)+'\\)<br>'+(k===0?'Os três vetores estão no mesmo plano: o volume é zero.':'Volume: <b>'+String(Math.abs(4*k)).replace('.',',')+'</b>'+(k<0?', com sinal negativo porque <i>w</i> aponta para baixo.':'.')))}
+  I.addEventListener('input',()=>{V.draw();txt()});V.draw();txt();s._enter=()=>V.start();s._leave=()=>V.stop()}};
+
+/* efeito geométrico das operações */
+W.opger={init(s){const P=PlaneB($('svg',s),[-6,8,-5,9]),I=$('[data-in=k]',s),lb=$('[data-out=lb]',s),ro=$('[data-out=ro]',s),u=[3,1],v=[1,2];let op='s';
+  function dr(){const k=+I.value,kt=dT(k,2).replace(/0+$/,'').replace(/\{,\}$/,'')||'0';P.clear();let a=u,b=v,t;paral(P,u,v,'var(--muted)',.1);
+    if(op==='s'){b=[v[0]+k*u[0],v[1]+k*u[1]];P.line(u,'stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 5',null,v);t='\\(L_2+\\alpha L_1\\) com \\(\\alpha='+kt+'\\): \\(\\ L_2\\) desloca-se numa reta paralela a \\(L_1\\). A base e a altura são as mesmas e o determinante continua a ser <b>5</b>.'}
+    else if(op==='m'){a=[k*u[0],k*u[1]];const d=5*k;t='\\(\\alpha L_1\\) com \\(\\alpha='+kt+'\\): um dos lados fica multiplicado por \\(\\alpha\\). Determinante: \\('+(k<0?'('+kt+')':kt)+'\\cdot5='+(dT(d,2).replace(/0+$/,'').replace(/\{,\}$/,'')||'0')+'\\).'+(k===0?' (Por isso não se pode usar \\(\\alpha=0\\) na eliminação.)':'')}
+    else{a=v;b=u;t='\\(L_1\\leftrightarrow L_2\\): o paralelogramo é o mesmo, mas a ordem dos lados mudou. Determinante: \\(-5\\).'}
+    const d=det2v(a,b);paral(P,a,b,COR(d),.22);P.arrow([0,0],a,'var(--blue)',3.2,'L₁',null,[op==='m'&&k<0?-8:0,0]);P.arrow([0,0],b,'var(--accent)',3.2,'L₂');
+    setTeX(ro,t+'<br><span class="muted">A cinzento, o paralelogramo inicial, com \\(L_1=(3,1)\\), \\(L_2=(1,2)\\) e determinante 5.</span>')}
+  segBtns($('[data-out=pre]',s),[['s','\\(L_2+\\alpha L_1\\)'],['m','\\(\\alpha L_1\\)'],['t','\\(L_1\\leftrightarrow L_2\\)']],k=>{op=k;lb.style.visibility=k==='t'?'hidden':'';I.value=k==='m'?1.5:1;dr()});
+  I.addEventListener('input',dr);dr()}};
+
+/* transformações da matriz de letras */
+BANCOS.letras={gen(){const d0=pick([2,3,-2,5,-4,-3]),L=[['a','b','c'],['d','e','f'],['g','h','i']];let M=L.map(r=>r.slice()),f=1,ex=[];const mult=(k,t)=>k===1?t:k===-1?'-'+t:/[+-]/.test(t.slice(1))?k+'('+t+')':k+t;
+  const tr=()=>M[0].map((_,j)=>M.map(r=>r[j])),tipo=shuf(['t','m','s','T','x']).slice(0,pick([1,2,2])),col=Math.random()<.4;const nm=i=>(col?'C':'L')+'_'+(i+1);if(col)M=tr();
+  tipo.sort((a,b)=>'tTmsx'.indexOf(a)-'tTmsx'.indexOf(b)).forEach(t=>{const i=rnd(3),j=(i+1+rnd(2))%3;
+    if(t==='t'){const x=M[i];M[i]=M[j];M[j]=x;f*=-1;ex.push('uma troca de '+(col?'colunas':'linhas')+' (fator \\(-1\\))')}
+    else if(t==='m'&&!ex.some(e=>/duplic/.test(e))){const k=pick([2,3,-1,-2]);M[i]=M[i].map(x=>mult(k,x));f*=k;ex.push((col?'uma coluna':'uma linha')+' multiplicada por \\('+k+'\\)')}
+    else if(t==='s'){const r=M[j].slice(),b=M[i].slice();if(b.some(x=>x.length>2)||r.some(x=>x.length>1))return;const k=pick([1,2,-1]);M[i]=b.map((x,q)=>x+(k===1?'+'+r[q]:k===-1?'-'+r[q]:'+'+k+r[q]));ex.push('soma de um múltiplo de outra '+(col?'coluna':'linha')+' (não muda)')}
+    else if(t==='x'&&tipo.length===1){const k=2;M=M.map(r=>r.map(x=>k+x));f*=8;ex.push('a matriz toda multiplicada por \\(2\\): cada uma das três linhas contribui com um fator \\(2\\), e \\(2^3=8\\)')}
+    else if(t==='T'){M=tr();ex.push('transposição (não muda)');}});
+  if(!ex.length)return BANCOS.letras.gen();if(col)M=tr();const r=d0*f,E=shuf([...new Set([d0,-d0,2*d0,-2*d0,3*d0,8*d0,-3*d0,r*2,-r])].filter(x=>x!==r)).slice(0,3),O=shuf([r].concat(E));
+  const mt=A=>'\\begin{vmatrix}'+A.map(l=>l.join('&')).join('\\\\')+'\\end{vmatrix}';
+  return['<p>Se \\('+mt(L)+'='+d0+'\\), então \\('+mt(M)+'\\) é igual a…</p>',O.indexOf(r),'Houve '+ex.join(' e ')+'. O determinante é \\('+(f===1?'':(f<0?'('+f+')':f)+'\\cdot')+(d0<0&&f!==1?'('+d0+')':d0)+(f===1?'':'='+r)+'\\).',O.map(x=>'\\('+x+'\\)')]}};
+
+/* Sarrus */
+W.sarrus={init(s){const svg=$('svg',s),ro=$('[data-out=ro]',s),g=S('g',{},svg);let M=[[-2,4,1],[1,-2,1],[2,-2,8]],k=0;
+  const X=j=>62+j*79,Y=i=>58+i*77;
+  function dr(){g.innerHTML='';const E=i=>i<3?[[0,i],[1,i+1],[2,i+2]]:[[2,i-3],[1,i-2],[0,i-1]];
+    S('rect',{x:X(0)-34,y:Y(0)-38,width:X(2)-X(0)+68,height:Y(2)-Y(0)+76,rx:12,style:'fill:none;stroke:var(--line);stroke-width:2'},g);
+    for(let i=0;i<k;i++){const e=E(i),c=i<3?'var(--green)':'var(--accent)',a=e[0],b=e[2],at=i===k-1&&k<=6;const p=[X(a[1]),Y(a[0])],q=[X(b[1]),Y(b[0])];const L=Math.hypot(q[0]-p[0],q[1]-p[1]),ux=(q[0]-p[0])/L,uy=(q[1]-p[1])/L;
+      S('line',{x1:p[0]-ux*24,y1:p[1]-uy*24,x2:q[0]+ux*24,y2:q[1]+uy*24,style:'stroke:'+c+';stroke-width:'+(at?30:3)+';stroke-linecap:round;opacity:'+(at?.28:.45)},g)}
+    for(let i=0;i<3;i++)for(let j=0;j<5;j++){const t=T(g,X(j),Y(i)+9,nf(M[i][j%3]),'',{'text-anchor':'middle',style:'font-size:27px;fill:'+(j>2?'var(--muted)':'var(--ink)')})}
+    const pr=i=>E(i).map(([r,c])=>M[r][c%3]),v=i=>pr(i).reduce((a,b)=>a*b,1),ts=i=>pr(i).map(ppT).join('\\cdot ');let h='';
+    if(k===0)h='<p>Carregue em «Diagonal seguinte» para ver os produtos, um de cada vez.</p>';
+    else{const pos=[0,1,2].filter(i=>i<k).map(v),neg=[3,4,5].filter(i=>i<k).map(v),som=a=>a.map((x,i)=>i&&x>=0?'+'+x:String(x)).join('');
+      h='<p>Diagonal: \\('+ts(k-1)+'='+v(k-1)+'\\)</p><p>Descendentes: \\('+som(pos)+(pos.length===3?'='+pos.reduce((a,b)=>a+b,0):'')+'\\)</p>';
+      if(neg.length)h+='<p>Ascendentes: \\('+som(neg)+(neg.length===3?'='+neg.reduce((a,b)=>a+b,0):'')+'\\)</p>';
+      if(k===6){const a=pos.reduce((x,y)=>x+y,0),b=neg.reduce((x,y)=>x+y,0);h+='<p><b>\\(\\det(A)='+a+'-'+ppT(b)+'='+(a-b)+'\\)</b></p>'}}
+    setTeX(ro,h)}
+  $('[data-act=next]',s).addEventListener('click',()=>{k=Math.min(6,k+1);dr()});$('[data-act=prev]',s).addEventListener('click',()=>{k=Math.max(0,k-1);dr()});$('[data-act=all]',s).addEventListener('click',()=>{k=6;dr()});
+  $('[data-act=new]',s).addEventListener('click',()=>{do M=mAl(3,3,5);while(M.flat().filter(x=>!x).length>2);k=0;dr()});dr()}};
+
+/* regra de Laplace pela linha (lin) ou coluna i: ts = termos em TeX, ct = os mesmos com os determinantes calculados, v = valor.
+   Os sinais da posição ficam sempre à vista (negativos a vermelho); com z, os termos nulos escrevem-se por extenso. */
+function laplaceT(M,lin,i,z){const n=M.length,ts=[],ct=[];let v=0,nn=0;for(let j=0;j<n;j++){const r=lin?i:j,c=lin?j:i,x=M[r][c],sn=(r+c)%2?'\\pv{-}\\,':'+\\,',m=menor(M,r,c),d=detN(m);
+    if(!x&&!z){ts.push(sn+'0');ct.push(sn+'0');continue}if(x)nn++;ts.push(sn+ppT(x)+detT(m));ct.push(sn+ppT(x)+'\\cdot '+ppT(d));v+=((r+c)%2?-1:1)*x*d}
+  return{ts:ts,T:ts.join('\\;'),C:ct.join('\\;'),v:v,n:nn}}
+/* exemplo passo a passo pela linha ou coluna escolhida: a linha e a coluna eliminadas ficam a cinzento, a entrada tem a cor do sinal */
+W.lapex={init(s){const M=[[5,8,0],[3,5,-1],[-1,-3,5]],c=hMat($('[data-out=A]',s),M),st=$('[data-out=st]',s),barra=$('[data-out=sb]',s),bP=$('[data-act=prev]',s),bN=$('[data-act=next]',s);let lin=true,n=0,k=0,sb;
+  const pos=j=>lin?[n,j]:[j,n],par=(r,q)=>(r+q)%2===0,cor=(r,q,t)=>(par(r,q)?'\\vm{':'\\pv{')+t+'}',nome=()=>(n+1)+'.ª '+(lin?'linha':'coluna');
+  function termos(f,ate){let t='';for(let j=0;j<ate;j++){const [r,q]=pos(j),x=M[r][q],m=menor(M,r,q);t+=(j||!par(r,q)?cor(r,q,par(r,q)?'+':'-')+'\\,':'')+f(x,m,r,q)}return t}
+  const soma=a=>'\\[\\det(A)='+termos((x,m,r,q)=>cor(r,q,ppT(x))+detT(m),a)+(a<3?'\\;+\\cdots':'')+'\\]';
+  function texto(i){const z=[0,1,2].filter(j=>{const [r,q]=pos(j);return !M[r][q]}).length;
+    if(i===0)return'<p><b>Escolher uma linha ou uma coluna.</b></p><p>Escolhemos a <b>'+nome()+'</b>, com os números '+[0,1,2].map(j=>'\\('+M[pos(j)[0]][pos(j)[1]]+'\\)').join(', ').replace(/, ([^,]*)$/,' e $1')+'.</p><p>Cada um destes números vai ser multiplicado por um determinante \\(2\\times2\\), com o sinal da sua posição.</p>';
+    if(i<4){const [r,q]=pos(i-1);return'<p>Na posição \\(('+(r+1)+','+(q+1)+')\\) está o número \\('+cor(r,q,M[r][q])+'\\) e o sinal é \\('+cor(r,q,par(r,q)?'+':'-')+'\\).</p><p>Eliminamos a '+(r+1)+'.ª linha e a '+(q+1)+'.ª coluna. Fica o determinante \\('+detT(menor(M,r,q))+'\\).</p>'+soma(i)}
+    return'<p><b>Calcular os determinantes \\(2\\times2\\).</b></p>'+soma(3)+'\\[='+termos((x,m)=>ppT(x)+'\\cdot'+ppT(detN(m)),3)+'\\]\\[='+termos((x,m)=>ppT(x*detN(m)),3)+'='+detN(M)+'\\]<p class="small muted">'+(z?'O termo com o \\(0\\) é igual a zero: não era necessário calcular esse determinante.':'Não há zeros: foi necessário calcular os três determinantes.')+' O resultado é o mesmo com qualquer linha ou coluna.</p>'}
+  function ver(i){k=i;bP.disabled=!i;bN.disabled=i===4;setTeX(st,texto(i));const P=i>0&&i<4?pos(i-1):null;
+    c.forEach((r,p)=>r.forEach((x,q)=>x.className=P?(p===P[0]&&q===P[1]?(par(p,q)?'mais':'menos'):p===P[0]||q===P[1]?'el':''):(lin?p===n:q===n)?'h1':''))}
+  function escolhe(t){lin=t[0]==='l';n=+t[1];barra.innerHTML='';sb=stageBar(barra,['1. '+(lin?'Linha':'Coluna')].concat([0,1,2].map(j=>(j+2)+'. Número '+nf(M[pos(j)[0]][pos(j)[1]])),['5. Resultado']),ver);sb.set(0)}
+  bN.addEventListener('click',()=>sb.set(Math.min(4,k+1)));bP.addEventListener('click',()=>sb.set(Math.max(0,k-1)));
+  segBtns($('[data-out=lc]',s),[0,1,2].map(i=>['l'+i,'Linha '+(i+1)]).concat([0,1,2].map(i=>['c'+i,'Coluna '+(i+1)])),escolhe,'l0');escolhe('l0')}};
+/* escolher a linha ou a coluna, com matrizes aleatórias */
+W.laplace={init(s){const ro=$('[data-out=ro]',s),seg=$('[data-out=lc]',s);let M=[[2,0,-1],[3,4,1],[-2,5,3]],sel='l0',tp='3';
+  function bt(){seg.innerHTML='';const n=M.length,o=[];for(let i=0;i<n;i++)o.push(['l'+i,'Linha '+(i+1)]);for(let i=0;i<n;i++)o.push(['c'+i,'Coluna '+(i+1)]);segBtns(seg,o,k=>{sel=k;dr()},sel)}
+  function dr(){const lin=sel[0]==='l',i=+sel[1],n=M.length;hMat($('[data-out=A]',s),M).forEach((r,p)=>r.forEach((c,q)=>{c.className=(lin?p===i:q===i)?'h1':''}));
+    const L=laplaceT(M,lin,i,true),z=n-L.n;setTeX(ro,'<p>Pela <b>'+(i+1)+'.ª '+(lin?'linha':'coluna')+'</b>:</p><div class="cad"><span>\\(\\det(A)='+L.ts.join('\\)</span><span>\\(')+'\\)</span></div><p>\\(\\phantom{\\det(A)}='+L.C+'\\)</p><p><b>\\(\\phantom{\\det(A)}='+L.v+'\\)</b></p><p class="muted">'+(z?(z===1?'Um dos termos é zero: não era preciso calcular esse determinante.':z+' dos termos são zero: não era preciso calcular esses determinantes.'):'Não há zeros: é preciso calcular os '+n+' determinantes.')+'</p>')}
+  function nova(){const n=+tp;for(;;){M=mAl(n,n,n===3?5:3);const z=M.flat().filter(x=>!x).length,b=melhor(M)[2];if(n===3?z>=1&&z<=3&&b<3:z>=5&&z<=8&&b>=2&&b<4)break}sel='l0';bt();dr()}
+  segBtns($('[data-out=pre]',s),[['3','3 × 3'],['4','4 × 4']],k=>{tp=k;nova()});$('[data-act=new]',s).addEventListener('click',nova);bt();dr()}};
+
+/* cofatores e adjunta */
+const cofM=M=>M.map((r,i)=>r.map((_,j)=>((i+j)%2?-1:1)*detN(menor(M,i,j))));
+const trM=M=>M[0].map((_,j)=>M.map(r=>r[j]));
+/* exemplo em 5 passos: menores, determinantes, cofatores, matriz dos cofatores, adjunta */
+W.adjex={init(s){const M=[[5,8,0],[3,5,-1],[-1,-3,5]],C=cofM(M),st=$('[data-out=st]',s),I=[0,1,2],ij=(i,j)=>'_{'+(i+1)+(j+1)+'}',grelha=f=>'\\[\\begin{array}{l@{\\qquad\\quad}l@{\\qquad\\quad}l}'+I.map(i=>I.map(j=>f(i,j)).join('&')).join('\\\\[.6em]')+'\\end{array}\\]',cor=['\\class{pp}{','\\op{','\\rx{'];
+  const TX=['<p><b>Determinar os menores.</b> \\(A_{ij}\\) é a matriz que se obtém eliminando a linha \\(i\\) e a coluna \\(j\\) de \\(A\\).</p>'+grelha((i,j)=>'A'+ij(i,j)+'='+matT(menor(M,i,j))),
+    '<p><b>Calcular os determinantes dos menores.</b></p>'+grelha((i,j)=>'\\det(A'+ij(i,j)+')='+detT(menor(M,i,j))+'='+detN(menor(M,i,j))),
+    '<p><b>Calcular os cofatores.</b> \\(C_{ij}=(-1)^{i+j}\\det(A_{ij})\\): o sinal muda nas posições em que \\(i+j\\) é ímpar.</p>'+grelha((i,j)=>'C'+ij(i,j)+'='+((i+j)%2?'\\pv{-}'+ppT(detN(menor(M,i,j)))+(C[i][j]>0?'='+C[i][j]:''):C[i][j])),
+    '<p><b>Escrever a matriz dos cofatores.</b></p>\\[C=\\begin{bmatrix}'+I.map(i=>I.map(j=>'C'+ij(i,j)).join('&')).join('\\\\')+'\\end{bmatrix}='+matT(C)+'\\]',
+    '<p><b>Escrever a matriz adjunta,</b> que é a transposta de \\(C\\): cada linha de \\(C\\) passa a coluna.</p>\\[C=\\begin{bmatrix}'+C.map((r,i)=>r.map(x=>cor[i]+x+'}').join('&')).join('\\\\')+'\\end{bmatrix}\\qquad\\longrightarrow\\qquad\\adj(A)=C^T=\\begin{bmatrix}'+I.map(j=>I.map(i=>cor[i]+C[i][j]+'}').join('&')).join('\\\\')+'\\end{bmatrix}\\]'];
+  let k=0;const bP=$('[data-act=prev]',s),bN=$('[data-act=next]',s),sb=stageBar($('[data-out=sb]',s),['1. Menores','2. Determinantes','3. Cofatores','4. Matriz dos cofatores','5. Matriz adjunta'],i=>{k=i;bP.disabled=!i;bN.disabled=i===4;setTeX(st,TX[i])});
+  bN.addEventListener('click',()=>sb.set(Math.min(4,k+1)));bP.addEventListener('click',()=>sb.set(Math.max(0,k-1)));sb.set(0)}};
+/* cofator a cofator; a adjunta só aparece no fim (k = 9) */
+W.adj={init(s){const ct=$('[data-out=ct]',s),D=$('[data-out=D]',s),lD=$('[data-out=lD]',s),fase=$('[data-out=fase]',s);const sg=(p,q)=>(p+q)%2===0;let M=[[1,-1,0],[2,1,2],[0,1,1]],C,a,c,k=-1;
+  function dr(){const i=Math.floor(k/3),j=k%3,m9=k===9;fase.innerHTML=k<0?'':m9?'2.ª parte: transpor a matriz dos cofatores':'1.ª parte: matriz dos cofatores ('+(k+1)+' de 9)';
+    a.forEach((r,p)=>r.forEach((x,q)=>{const on=k>=0&&!m9;x.className=on?(p===i&&q===j?(sg(p,q)?'mais':'menos'):p===i||q===j?'el':''):''}));
+    c.forEach((r,p)=>r.forEach((x,q)=>{const v=p*3+q;x.className=m9?['t1','t2','t3'][p]:v===k?(sg(p,q)?'mais':'menos'):'';x.innerHTML=v<=k?nf(C[p][q]):'·'}));D.style.visibility=lD.style.visibility=m9?'':'hidden';
+    $('[data-act=prev]',s).disabled=k<0;$('[data-act=next]',s).disabled=m9;if(k<0)return setTeX(ct,'Carregue em «Passo seguinte» para calcular o primeiro cofator.');
+    if(m9)return setTeX(ct,'\\(\\adj(A)=C^T\\): cada linha de \\(C\\) passa a coluna de \\(\\adj(A)\\).');
+    const m=menor(M,i,j),dd=detN(m),s1=(i+j)%2;setTeX(ct,'\\(C_{'+(i+1)+(j+1)+'}='+(s1?'\\pv{':'\\vm{')+'(-1)^{'+(i+1)+'+'+(j+1)+'}}'+detT(m)+'='+(s1?'\\pv{-}'+ppT(dd)+(dd<=0?'='+C[i][j]:''):C[i][j])+'\\)')}
+  function nova(X){M=X;C=cofM(M);k=-1;a=hMat($('[data-out=A]',s),M);c=hMat($('[data-out=C]',s),C);const e=hMat(D,trM(C));e.forEach(r=>r.forEach((x,q)=>x.className=['t1','t2','t3'][q]));c.concat(e).flat().forEach(x=>x.style.minWidth='2.4em');dr()}
+  $('[data-act=new]',s).addEventListener('click',()=>{let X;do X=mAl(3,3,3);while(!detN(X)||X.flat().filter(x=>!x).length>2);nova(X)});
+  $('[data-act=next]',s).addEventListener('click',()=>{k=Math.min(9,k+1);dr()});$('[data-act=prev]',s).addEventListener('click',()=>{k=Math.max(-1,k-1);dr()});$('[data-act=all]',s).addEventListener('click',()=>{k=9;dr()});$('[data-act=reset]',s).addEventListener('click',()=>nova(M));nova(M)}};
+
+/* regra de Cramer passo a passo */
+W.cramer={init(s){const ct=$('[data-out=ct]',s),lb=$('[data-out=lb]',s),seg=$('[data-out=inc]',s);let M,b,k=0,tp='3';
+  function dr(){const n=M.length,vs=varsN(n),Ai=M.map((r,i)=>r.map((x,j)=>j===k?b[i]:x)),D=detN(M),d=detN(Ai);
+    hMat($('[data-out=A]',s),M).forEach(r=>r.forEach((x,j)=>{x.className=j===k?'h1':''}));hMat($('[data-out=b]',s),b.map(x=>[x])).forEach(r=>r[0].className='h3');hMat($('[data-out=Ai]',s),Ai).forEach(r=>r.forEach((x,j)=>{x.className=j===k?'h3':''}));
+    lb.innerHTML='<i>A</i><sub>'+(k+1)+'</sub> =';setTeX(ct,'Para calcular \\('+vs[k]+'\\), a coluna '+(k+1)+' de \\(A\\) é substituída pela <b class="cm">coluna \\(b\\)</b>:<br>\\('+vs[k]+'=\\dfrac{\\det(A_'+(k+1)+')}{\\det(A)}=\\dfrac{'+d+'}{'+D+'}'+(D===1?'':'='+qT(Q(d,D)))+'\\)')}
+  function nova(m,v){M=m;b=v;k=0;setTeX($('[data-out=sis]',s),'\\['+sisT(M.map((r,i)=>r.concat([b[i]])),varsN(M.length))+'\\]');seg.innerHTML='';segBtns(seg,varsN(M.length).map((v,i)=>[i,'\\('+v+'\\)']),i=>{k=i;dr()});dr()}
+  function al(){const n=+tp;for(;;){const X=mAl(n,n,n===2?5:3),D=detN(X),z=X.flat().filter(q=>!q).length;if(!D||Math.abs(D)>9||z>n-2)continue;const x=[...Array(n)].map(()=>rnd(7)-3),v=imv(X,x);if(maxAbs([v])>15||v.every(q=>!q))continue;return nova(X,v)}}
+  segBtns($('[data-out=pre]',s),[['2','2 × 2'],['3','3 × 3']],q=>{tp=q;al()},'3');$('[data-act=new]',s).addEventListener('click',al);nova([[1,2,-1],[2,1,1],[-1,1,2]],[-1,4,-1])}};
+
+/* triângulo */
+W.tri={init(s){const P=PlaneB($('svg',s),[-5,5,-5,5]),ro=$('[data-out=ro]',s);const V=[[-3,-3],[2,-2],[-1,2]],N=['P','Q','R'];
+  function dr(){P.clear();const u=[V[1][0]-V[0][0],V[1][1]-V[0][1]],v=[V[2][0]-V[0][0],V[2][1]-V[0][1]],d=det2v(u,v);paral(P,u,v,'var(--muted)',.08,V[0]);P.path(V,'fill:var(--teal);fill-opacity:.25;stroke:var(--teal);stroke-width:2.4',null,true);
+    P.arrow(V[0],V[1],'var(--blue)',2.6);P.arrow(V[0],V[2],'var(--accent)',2.6);const ct=[(V[0][0]+V[1][0]+V[2][0])/3,(V[0][1]+V[1][1]+V[2][1])/3];V.forEach((p,i)=>{P.handle(p);const dx=p[0]-ct[0],dy=p[1]-ct[1],L=Math.hypot(dx,dy)||1;P.txt(p,N[i],'var(--ink)',dx/L*24-7,-dy/L*24+7)});
+    const q=x=>dT(Math.round(x*100)/100,2).replace(/0+$/,'').replace(/\{,\}$/,'')||'0',Z=x=>q(x)==='-'?'0':q(x);
+    setTeX(ro,'\\(\\vec{PQ}=('+Z(u[0])+';\\,'+Z(u[1])+')\\), \\(\\ \\vec{PR}=('+Z(v[0])+';\\,'+Z(v[1])+')\\)<br>\\(\\det\\begin{bmatrix}'+Z(u[0])+'&'+Z(u[1])+'\\\\'+Z(v[0])+'&'+Z(v[1])+'\\end{bmatrix}='+Z(d)+'\\)<br>Área do triângulo: \\(\\ \\frac12\\cdot '+Z(Math.abs(d))+'=\\) <b>'+Z(Math.abs(d)/2).replace('{,}',',')+'</b>')}
+  dragPts(P,V.map((_,i)=>({get:()=>V[i],set:p=>{V[i]=p}})),dr,1);dr()}};
+
+/* Cramer em desenho: b desliza até x·a1 */
+W.cramergeo={init(s){const P=PlaneB($('svg',s),[-3,9,-4,8]),ro=$('[data-out=ro]',s),a1=[2,1],a2=[-1,2];let b=[5,5],t=0,stop=null;
+  function dr(){P.clear();const D=det2v(a1,a2),x=det2v(b,a2)/D,y=det2v(a1,b)/D,c=[b[0]-t*y*a2[0],b[1]-t*y*a2[1]],xa=[x*a1[0],x*a1[1]];
+    P.line(a2,'stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 5',null,b);P.line(a1,'stroke:var(--muted);stroke-width:1;stroke-dasharray:3 5');
+    paral(P,a1,a2,'var(--blue)',.18);paral(P,c,a2,'var(--accent)',.16);P.arrow([0,0],xa,'var(--teal)',2.6,t>.97?'':'x a₁',null,[2,18]);P.arrow([0,0],a1,'var(--blue)',3.2,'a₁',null,[-6,18]);P.arrow([0,0],a2,'var(--blue)',3.2,'a₂');P.arrow([0,0],c,'var(--accent)',3.2,t>.97?'x a₁':t<.03?'b':'');if(t<.03)P.handle(b);
+    const q=v=>dT(Math.round(v*100)/100,2).replace(/0+$/,'').replace(/\{,\}$/,'').replace(/^-?$/,'0');
+    setTeX(ro,'Azul: \\(\\det[\\,a_1\\ \\ a_2\\,]=5\\). Laranja: \\(\\det[\\,b\\ \\ a_2\\,]='+q(det2v(b,a2))+'\\).<br>\\(x=\\dfrac{'+q(det2v(b,a2))+'}{5}='+q(x)+'\\)<br>'+(t>.97?'A base e a altura do paralelogramo laranja são as mesmas: a área não se alterou.':'<span class="muted">\\(a_1=(2,1)\\), \\(a_2=(-1,2)\\), \\(b=('+q(b[0])+';\\,'+q(b[1])+')\\)</span>'))}
+  dragPts(P,[{get:()=>b,set:p=>{b=p},off:()=>t>.03}],dr,1);
+  $('[data-act=play]',s).addEventListener('click',()=>{stop&&stop();const a=t>.97?0:t;stop=animate(1500,u=>{t=a+(1-a)*ease(u);dr()},()=>{t=1;dr()})});$('[data-act=reset]',s).addEventListener('click',()=>{stop&&stop();t=0;b=[5,5];dr()});
+  s._leave=()=>{stop&&stop()};dr()}};
+
+/* ---------- exercícios aleatórios ---------- */
+/* multilinearidade: a 3.ª linha pedida obtém-se de duas linhas com determinante conhecido */
+W.lin3={init(s){const R=[[-1,5,0],[0,3,3]],u=[1,-2,4],w=[-1,3,-5],ini={a:[2,0],b:[1,1],c:[3,1]},cr=(v,c)=>v.map(x=>c?'\\'+c+'{'+x+'}':x).join('&'),dt=(v,c)=>'\\begin{vmatrix}'+R.map(r=>cr(r)).join('\\\\')+'\\\\'+cr(v,c)+'\\end{vmatrix}',cf=(a,t,p)=>(a<0?'-':p?'':'+')+(Math.abs(a)===1?'':Math.abs(a))+t;
+  exAleat(s,[['a','Um múltiplo'],['b','Uma soma'],['c','Uma soma de múltiplos']],tp=>{let p=ini[tp];ini[tp]=null;if(!p){if(tp==='a')p=rnd(2)?[pick([3,4,5,-1,-2,-3]),0]:[0,pick([2,3,-1,-2])];else if(tp==='b')p=pick([[1,-1],[-1,1],[1,1]]);else{p=[nz(4),nz(3)];if(Math.abs(p[0])===1&&Math.abs(p[1])===1)return null}}
+    const[a,b]=p,v=u.map((x,i)=>a*x+b*w[i]),jn=(x,y)=>(a?cf(a,x,true):'')+(b?cf(b,y,!a):''),val=-3*a+9*b,ct=(a?ppT(a)+'\\cdot(-3)':'')+(b?(a?'+':'')+ppT(b)+'\\cdot9':'');
+    let h=XS('1. Escrever a 3.ª linha com as linhas dadas','\\['+vecT(v)+'='+jn('\\vn{'+vecT(u)+'}','\\vm{'+vecT(w)+'}')+'\\]')+XS('2. Usar a linearidade na 3.ª linha','\\['+dt(v)+'='+jn(dt(u,'vn'),dt(w,'vm'))+'\\]')+XS('Resultado','\\['+dt(v)+'='+ct+'='+val+'\\]',true);
+    return{en:'<p>Sabendo que</p>\\['+dt(u,'vn')+'=-3\\]\\['+dt(w,'vm')+'=9\\]<p>calcule</p>\\['+dt(v)+'.\\]',h:h}})}};
+/* polinómio em k: [c2,c1,c0] → TeX */
+const polK=(c,v)=>{const n=c.length-1;let t='';c.forEach((a,i)=>{const e=n-i;if(!a)return;const ab=Math.abs(a);t+=(a<0?'-':(t?'+':''))+(e===0?ab:(ab===1?'':ab)+v+(e>1?'^'+e:''))});return t||'0'};
+/* só o determinante de uma matriz 2×2 */
+W.ex22={init(s){exAleat(s,[['n','Com números'],['k','Com um parâmetro']],tp=>{let a,b,c,e,D;
+  if(tp==='n'){const A=mAl(2,2,9);if(A.flat().filter(x=>!x).length>1)return null;[[a,b],[c,e]]=A;D=String(a*e-b*c)}
+  else{const p=nz(5),q=nz(5),r=nz(4),x=nz(4),t=rnd(3);if(t===0){a='k';b=p;c=q;e=r;D=polK([r,-p*q],'k')}else if(t===1){a='k';b=p;c=q;e='k';D=polK([1,0,-p*q],'k')}else{a='k';b=p;c=q;e=polK([1,x],'k');D=polK([1,x,-p*q],'k')}}
+  const f=y=>typeof y==='number'?ppT(y):/[+-]/.test(y)?'('+y+')':y,az=y=>'\\vn{'+y+'}',vm=y=>'\\pv{'+y+'}';
+  const h=XS('1. Aplicar a fórmula','\\[\\det(A)='+az(f(a))+'\\cdot'+az(f(e))+'-'+vm(f(b))+'\\cdot'+vm(f(c))+'\\]')+XS('Resultado','\\[\\det(A)='+(tp==='n'?(a*e)+'-'+ppT(b*c)+'=':'')+D+'\\]',true);
+  return{en:'<p>Calcule o determinante da matriz</p>\\[A=\\begin{bmatrix}'+a+'&'+b+'\\\\'+c+'&'+e+'\\end{bmatrix}\\]',h:h}})}};
+/* inversa de uma matriz 2×2 pela fórmula */
+function inv22(){let A;do A=mAl(2,2,6);while(A.flat().filter(x=>!x).length>1||isPar(A[0],A[1])&&Math.random()<.8||Math.abs(idet(A))>12);const[a,b]=A[0],[c,d]=A[1],D=idet(A);
+    let h=XS('1. Determinante','\\[\\det(A)='+ppT(a)+'\\cdot '+ppT(d)+'-'+ppT(b)+'\\cdot '+ppT(c)+'='+D+'\\]');if(!D){h+=XS('Conclusão','O determinante é zero: \\(A\\) <b>não é invertível</b>. (Uma linha é múltipla da outra.)',true)}
+    else{const B=[[d,-b],[-c,a]].map(r=>r.map(x=>x===0?0:x));h+=XS('2. Trocar a diagonal e os sinais da outra','\\['+matT(B)+'\\]');h+=XS('Resultado','\\[A^{-1}='+(D===1?'':(D===-1?'-':(D<0?'-':'')+'\\frac1{'+Math.abs(D)+'}'))+matT(B)+(D===1?'':'='+matT(B.map(r=>r.map(x=>Q(x,D)))))+'\\]',true)}
+    return{en:'<p>Calcule, se existir, a inversa da matriz</p>\\[A='+matT(A)+'\\]',h:h}
+}
+/* para que valores de k é invertível uma matriz 2×2 */
+function par22(){
+  const t=pick([0,1,2]);let en,D,h,r;const v='k';
+  if(t===0){const a=nz(4),b=nz(4),c=nz(4);/* [k a; b c] */if((a*b)%c)return null;r=[a*b/c];D=polK([c,-a*b],v);en='\\begin{bmatrix}k&'+a+'\\\\'+b+'&'+c+'\\end{bmatrix}';h='k\\cdot '+ppT(c)+'-'+ppT(a)+'\\cdot '+ppT(b)+'='+D}
+  else if(t===1){const p=pick([1,2,3,4]),q=pick([1,-1]);const m=p*p;const a=pick([1,p*p,p]);const b=m/a;/* [k a; b k] → k²-m ou k²+m */en='\\begin{bmatrix}k&'+a+'\\\\'+(q*b)+'&k\\end{bmatrix}';D=polK([1,0,-q*m],v);h='k\\cdot k-'+a+'\\cdot '+ppT(q*b)+'='+D;r=q>0?[p,-p]:[]}
+  else{const r1=nz(3);let r2=nz(3);if(r2===r1)r2=-r1;/* (k)(k+s)-t : k²-(r1+r2)k+r1r2 */const S1=-(r1+r2),P=r1*r2;if(!S1)return null;const a=pick([1,-1]);en='\\begin{bmatrix}k&'+(-P*a)+'\\\\'+a+'&'+polK([1,S1],v)+'\\end{bmatrix}';D=polK([1,S1,P],v);h='k('+polK([1,S1],v)+')-'+ppT(-P*a)+'\\cdot '+ppT(a)+'='+D;r=[r1,r2].sort((x,y)=>x-y)}
+  let H=XS('1. Determinante','\\[\\det(A)='+h+'\\]');H+=XS('2. Valores que anulam o determinante',r.length?'\\['+D+'=0\\ \\Leftrightarrow\\ '+r.map(x=>'k='+x).join('\\ \\text{ ou }\\ ')+'\\]':'\\(k^2\\) nunca é negativo, por isso \\('+D+'\\gt0\\) para todo o \\(k\\).');
+  H+=XS('Conclusão',r.length?'\\(A\\) é invertível se e só se '+r.map(x=>'\\(k\\neq'+x+'\\)').join(' e ')+'.':'\\(A\\) é invertível para <b>qualquer</b> \\(k\\in\\R\\).',true);return{en:'<p>Para que valores de \\(k\\) é que a matriz é invertível?</p>\\[A='+en+'\\]',h:H}}
+
+/* propriedades: det de uma expressão em A e B */
+W.exprops={init(s){exAleat(s,[['p','Calcular'],['v','Verdadeiro ou falso'],['x','Determinar det(A)']],tp=>{const n=pick([2,3,3,4]),da=nz(4),db=nz(4),k=pick([2,3,-1,-2,2]);const F=[];/* fatores: [TeX, expoente de det A, expoente de det B] */
+  const at=[['A',1,0],['A^T',1,0],['A^{-1}',-1,0],['A^2',2,0]],bt=[['B',0,1],['B^T',0,1],['B^{-1}',0,-1],['B^2',0,2]];const a=pick(at),b=pick(bt);let ex=Math.random()<.5?a[0]+b[0]:b[0]+a[0],ea=a[1],eb=b[2],jun='';
+  if(Math.random()<.3){ex='(AB)^{-1}';ea=eb=-1;jun='\\det\\big((AB)^{-1}\\big)=\\frac1{\\det(A)\\det(B)}'}const comk=k!==1&&Math.random()<.75;const pw=(d,e)=>e>0?Q(Math.pow(d,e)):Q(1,Math.pow(d,-e));
+  const kn=Q(Math.pow(k,n)),R=qmul(qmul(pw(da,ea),pw(db,eb)),comk?kn:Q(1));if(Math.abs(R.n)>999)return null;const kx=k===-1?'-':k,tex='\\det\\big('+(comk?kx:'')+ex+'\\big)';
+  const dt=(X,e,d)=>e===-1?'\\frac1{'+d+'}':e===2?ppT(d)+'^2':ppT(d);let h='';
+  if(tp==='x'){const X=pick([['A^TB',1],['AB^{-1}',-1],['BA',1],['B^TA^T',1],['B^{-1}A',-1]]),m=pick([2,3]),k2=pick([2,3,-2]);const val=qmul(qmul(Q(Math.pow(k2,m)),Q(da)),pw(db,X[1]));if(val.d!==1||Math.abs(val.n)>300)return null;
+    h=XS('1. Usar a propriedade do múltiplo','\\(A\\) e \\(B\\) são \\('+m+'\\times'+m+'\\): \\(\\ \\det('+k2+X[0]+')='+ppT(k2)+'^'+m+'\\det('+X[0]+')\\).');h+=XS('2. Separar',X[1]>0?'\\['+qT(val)+'='+Math.pow(k2,m)+'\\cdot\\det(A)\\cdot '+ppT(db)+'\\]':'\\['+qT(val)+'='+Math.pow(k2,m)+'\\cdot\\det(A)\\cdot\\frac1{'+db+'}\\]');h+=XS('Resultado','\\[\\det(A)='+da+'\\]',true);
+    return{en:'<p>\\(A\\) e \\(B\\) são matrizes \\('+m+'\\times'+m+'\\), com \\(\\det(B)='+db+'\\) e</p>\\[\\det('+k2+X[0]+')='+qT(val)+'.\\]<p>Quanto vale \\(\\det(A)\\)?</p>',h:h}}
+  const dad='<p>\\(A\\) e \\(B\\) são matrizes \\('+n+'\\times'+n+'\\), com \\(\\det(A)='+da+'\\) e \\(\\det(B)='+db+'\\).</p>';let i=1;
+  if(comk)h+=XS(i++ +'. Tirar o número para fora','A dimensão é \\(n='+n+'\\): o fator é \\('+ppT(k)+'^'+n+'='+Math.pow(k,n)+'\\).');
+  h+=XS(i++ +'. Separar o produto',jun?'\\['+jun+'\\]':'\\['+'\\det('+ex+')='+(ex.startsWith('A')?dtN(a,b,'A','B'):dtN(b,a,'B','A'))+'\\]');
+  function dtN(p,q,x,y){const g=(z,e)=>e===-1?'\\frac1{\\det('+z+')}':e===2?'\\det('+z+')^2':'\\det('+z+')';return g(x,p[x==='A'?1:2])+'\\cdot '+g(y,q[y==='A'?1:2])}
+  const pr=(comk?ppT(Math.pow(k,n))+'\\cdot ':'')+(jun?'\\frac1{'+ppT(da)+'\\cdot '+ppT(db)+'}':ex.startsWith('A')?dt('A',ea,da)+'\\cdot '+dt('B',eb,db):dt('B',eb,db)+'\\cdot '+dt('A',ea,da));
+  if(tp==='p'){h+=XS('Resultado','\\['+tex+'='+pr+'='+qT(R)+'\\]',true);return{en:dad+'<p>Calcule</p>\\['+tex+'.\\]',h:h}}
+  const ver=Math.random()<.4;const errs=[comk?qmul(R,qdiv(Q(k),kn)):qn(R),qn(R),ea<0||eb<0?qmul(qmul(ea<0?Q(da*da):Q(1),eb<0?Q(db*db):Q(1)),R):qn(R)].filter(x=>!qeq(x,R));if(!ver&&!errs.length)return null;const W2=ver?R:pick(errs);if(Math.abs(W2.n)>999)return null;
+  h+=XS('Valor correto','\\['+tex+'='+pr+'='+qT(R)+'\\]');h+=XS('Conclusão','A afirmação é <b>'+(ver?'verdadeira':'falsa')+'</b>.'+(!ver&&comk&&qeq(W2,qmul(R,qdiv(Q(k),kn)))?' O valor dado esquece o expoente \\(n='+n+'\\).':''),true);
+  return{en:dad+'<p>Verdadeiro ou falso?</p>\\['+tex+'='+qT(W2)+'\\]',h:h}})}};
+
+/* determinante por três métodos */
+const sarT=M=>{const p=[0,1,2].map(i=>[M[0][i],M[1][(i+1)%3],M[2][(i+2)%3]]),q=[0,1,2].map(i=>[M[2][i],M[1][(i+1)%3],M[0][(i+2)%3]]),v=a=>a.map(t=>t[0]*t[1]*t[2]),tx=a=>a.map(t=>t.map(ppT).join('\\cdot ')).join('+'),st=a=>a.map((x,i)=>i&&x>=0?'+'+x:String(x)).join(''),sm=a=>a.reduce((x,y)=>x+y,0);return{p:tx(p),q:tx(q),vp:v(p),vq:v(q),sp:st(v(p)),sq:st(v(q)),P:sm(v(p)),Q:sm(v(q))}};
+const melhor=M=>{let b=['l',0,-1];const n=M.length;for(let i=0;i<n;i++){const z=M[i].filter(x=>!x).length,w=M.filter(r=>!r[i]).length;if(z>b[2])b=['l',i,z];if(w>b[2])b=['c',i,w]}return b};
+function gerDet(tp){for(let t=0;t<3000;t++){let M;if(tp==='s'){M=mAl(3,3,5);if(M.flat().filter(x=>!x).length>1)continue}
+    else if(tp==='l'){const n=pick([3,3,4]);M=mAl(n,n,4);const i=rnd(n),lin=rnd(2),kp=rnd(n);for(let j=0;j<n;j++)if(j!==kp&&(n===4||Math.random()<.75))lin?M[i][j]=0:M[j][i]=0;if(!(lin?M[i][kp]:M[kp][i]))continue;if(n===4){let i2=(i+1)%4;const k2=(kp+1+rnd(2))%4;for(let j=0;j<4;j++)if(j!==k2&&Math.random()<.7)lin?M[i2][j]=0:M[j][i2]=0}if(melhor(M)[2]<n-2)continue}
+    else{const n=pick([3,3,4]);M=mAl(n,n,n===3?4:3);const e=elim(M,{det:true});if(!e.ch.every(c=>c.M.every(r=>r.every(x=>x.d<=2&&Math.abs(x.n)<=30)))||e.ch.length<3)continue;if(M.flat().filter(x=>!x).length>n)continue}
+    if(M.some(r=>r.every(x=>!x))||trM(M).some(r=>r.every(x=>!x)))continue;const d=detN(M);if(Math.abs(d)>150||(!d&&Math.random()<.85))continue;return M}return null}
+/* resolução por Laplace, recursiva até 3×3 */
+function lapH(M,h,i0){const n=M.length,b=melhor(M),L=laplaceT(M,b[0]==='l',b[1]);const nom=(b[0]==='l'?'linha ':'coluna ')+(b[1]+1);return XS(i0+'. Escolher a linha ou a coluna','A '+nom+' é a que tem mais zeros'+(b[2]===1?' (um)':' ('+b[2]+')')+'.')+XS((i0+1)+'. Regra de Laplace','\\[\\det(A)='+L.T+'\\]')+(n===3?XS((i0+2)+'. Determinantes \\(2\\times2\\)','\\[='+L.C+'\\]'):XS((i0+2)+'. Determinantes \\(3\\times3\\)','<span class="small">Pela regra de Laplace ou pela regra de Sarrus:</span>\\[='+L.C+'\\]'))+XS('Resultado','\\[\\det(A)='+L.v+'\\]',true)}
+W.exdet={init(s){exAleat(s,[['s','Regra de Sarrus'],['l','Regra de Laplace'],['g','Eliminação de Gauss']],tp=>{const M=gerDet(tp);if(!M)return null;const D=detN(M);let h='';
+  if(tp==='s'){const r=sarT(M);h=XS('1. Diagonais descendentes','\\['+r.p+'\\]\\[='+r.sp+'='+r.P+'\\]')+XS('2. Diagonais ascendentes','\\['+r.q+'\\]\\[='+r.sq+'='+r.Q+'\\]')+XS('Resultado','\\[\\det(A)='+r.P+'-'+ppT(r.Q)+'='+D+'\\]',true)}
+  else if(tp==='l')h=lapH(M,'',1);
+  else{const e=elim(M,{det:true}),n=M.length;h=XS('1. Só com trocas e \\(L_i+\\alpha L_j\\)',cadH(e.ch,0));if(e.piv.length<n)h+=XS('2. Uma linha nula','Apareceu uma linha de zeros, logo o determinante é zero.')+XS('Resultado','\\[\\det(A)=0\\]',true);
+    else{const dg=e.R.map((r,i)=>r[i]),p=dg.reduce((a,b)=>qmul(a,b),Q(1));h+=XS('2. Trocas','Houve '+(e.trocas===0?'zero trocas: o sinal mantém-se.':e.trocas===1?'<b>uma</b> troca: o determinante muda de sinal.':'<b>'+e.trocas+'</b> trocas: o sinal '+(e.trocas%2?'muda.':'mantém-se.')));h+=XS('Resultado','\\[\\det(A)='+(e.trocas%2?'-\\left('+dg.map(ppT).join('\\cdot ')+'\\right)':dg.map(ppT).join('\\cdot '))+'='+D+'\\]',true)}}
+  return{en:'<p>Calcule o determinante de</p>\\[A='+matT(M)+'\\]',h:h}})}};
+
+/* parâmetros em matrizes 3×3 */
+const mTx=M=>'\\begin{bmatrix}'+M.map(r=>r.join('&')).join('\\\\')+'\\end{bmatrix}',vTx=M=>'\\begin{vmatrix}'+M.map(r=>r.join('&')).join('\\\\')+'\\end{vmatrix}';
+W.expar={init(s){exAleat(s,[['2','Matriz 2 × 2'],['3','Matriz 3 × 3'],['p','Sistema']],tp=>{if(tp==='2')return par22();/* bloco 2×2 [k a; b k+s] numa matriz com uma linha ou coluna com dois zeros */
+  const r1=nz(4),r2=rnd(9)-4;if(r1===r2)return null;const S1=-(r1+r2),P=r1*r2,f=pick([1,2,-1,3,-2]),a=pick([1,-1,1]),q=-P*a;const kk=polK([1,S1],'k');let B=[['k',String(q)],[String(a),kk]];
+  const lin=rnd(2),i=rnd(3),j=rnd(3),sg1=(i+j)%2?-1:1,x=rnd(7)-3,y=rnd(7)-3;const M=[...Array(3)].map(()=>Array(3).fill('0'));const R=[0,1,2].filter(p=>p!==i),C=[0,1,2].filter(p=>p!==j);R.forEach((p,u)=>C.forEach((c,v)=>{M[p][c]=B[u][v]}));M[i][j]=String(f);
+  if(lin){M[R[0]][j]=String(x);M[R[1]][j]=String(y)}else{M[i][C[0]]=String(x);M[i][C[1]]=String(y)}
+  const D=polK([1,S1,P],'k'),fs=f*sg1,rs=[r1,r2].sort((u,v)=>u-v),fat=r=>r===0?'k':'(k'+(r>0?'-'+r:'+'+(-r))+')',Ft=(fs===1?'':fs===-1?'-':fs)+rs.slice().sort((u,v)=>(v===0)-(u===0)||u-v).map(fat).join('');
+  let h=XS('1. Escolher a '+(lin?'linha ':'coluna ')+((lin?i:j)+1),'Só tem um número diferente de zero, na posição \\(('+(i+1)+','+(j+1)+')\\), com sinal \\('+(sg1>0?'+':'-')+'\\):\\[\\det(A)='+(sg1<0?'-':'')+(sg1<0&&f<0?'('+f+')':f)+vTx(B)+'\\]');
+  h+=XS('2. Determinante \\(2\\times2\\)','\\['+(sg1<0?'-':'')+(sg1<0&&f<0?'('+f+')':f)+'\\cdot('+D+')\\]');h+=XS('3. Zeros','\\['+D+'=0\\ \\Leftrightarrow\\ k='+rs[0]+'\\ \\text{ ou }\\ k='+rs[1]+'\\]<span class="small">Fatorizado: \\(\\det(A)='+Ft+'\\).</span>');
+  h+=XS('Conclusão',(tp==='3'?'\\(A\\) é invertível se e só se ':'O sistema é possível determinado, para qualquer \\(b\\), se e só se ')+'\\(k\\neq'+rs[0]+'\\) e \\(k\\neq'+rs[1]+'\\).',true);
+  return{en:(tp==='3'?'<p>Para que valores de \\(k\\) é que a matriz é invertível?</p>':'<p>Para que valores de \\(k\\) é que \\(AX=b\\) é possível determinado, seja qual for \\(b\\)?</p>')+'\\[A='+mTx(M)+'\\]',h:h}})}};
+
+/* adjunta e inversa 3×3 */
+W.exadj={init(s){exAleat(s,[['2','Inversa 2 × 2'],['a','Inversa 3 × 3'],['c','Um cofator'],['e','Uma entrada da inversa']],tp=>{if(tp==='2')return inv22();let M,D;for(let t=0;t<500;t++){M=mAl(3,3,4);D=detN(M);if(D&&Math.abs(D)<=9&&M.flat().filter(x=>!x).length<=3&&M.flat().filter(x=>!x).length>0)break;D=0}if(!D)return null;const C=cofM(M),A=trM(C);
+  if(tp==='a'){const N=M.map((r,i)=>r.map((_,j)=>detN(menor(M,i,j))));let h=XS('1. Determinante','\\(\\det(A)='+D+'\\neq0\\): é invertível.');h+=XS('2. Determinantes dos menores','\\['+matT(N)+'\\]<span class="small">Por exemplo, \\(\\det(A_{11})='+detT(menor(M,0,0))+'='+N[0][0]+'\\).</span>');h+=XS('3. Matriz dos cofatores','\\[C='+matT(C)+'\\]');h+=XS('4. Matriz adjunta','\\[\\adj(A)='+matT(A)+'\\]');
+    h+=XS('Resultado','\\[A^{-1}='+(D===1?'':D===-1?'-':(D<0?'-':'')+'\\frac1{'+Math.abs(D)+'}')+matT(A)+'\\]',true);return{en:'<p>Calcule a matriz adjunta e a inversa de</p>\\[A='+matT(M)+'\\]',h:h}}
+  const i=rnd(3),j=rnd(3);if(tp==='c'){const m=menor(M,i,j),d=detN(m),sn=(i+j)%2;let h=XS('1. Menor','Apaga-se a linha '+(i+1)+' e a coluna '+(j+1)+':\\[A_{'+(i+1)+(j+1)+'}='+matT(m)+'\\]');h+=XS('2. Sinal','\\((-1)^{'+(i+1)+'+'+(j+1)+'}='+(sn?-1:1)+'\\)');h+=XS('Resultado','\\[C_{'+(i+1)+(j+1)+'}='+(sn?'-':'')+detT(m)+'='+(sn?'-'+ppT(d)+'=':'')+C[i][j]+'\\]',true);return{en:'<p>Calcule o cofator \\(C_{'+(i+1)+(j+1)+'}\\) da matriz</p>\\[A='+matT(M)+'\\]',h:h}}
+  const m=menor(M,j,i),sn=(i+j)%2;let h=XS('1. Determinante','\\(\\det(A)='+D+'\\)');h+=XS('2. Escolher o cofator','A entrada \\(('+(i+1)+','+(j+1)+')\\) da adjunta é \\(C_{'+(j+1)+(i+1)+'}\\), porque a adjunta é a <b>transposta</b> de \\(C\\).');h+=XS('3. Cofator','Apaga-se a linha '+(j+1)+' e a coluna '+(i+1)+':\\[C_{'+(j+1)+(i+1)+'}='+(sn?'-':'')+detT(m)+'='+C[j][i]+'\\]');h+=XS('Resultado','\\[(A^{-1})_{'+(i+1)+(j+1)+'}=\\frac{'+C[j][i]+'}{'+D+'}'+(D===1||Q(C[j][i],D).d!==Math.abs(D)||D<0?'='+qT(Q(C[j][i],D)):'')+'\\]',true);
+  return{en:'<p>Sem calcular a inversa toda, determine a entrada \\(('+(i+1)+','+(j+1)+')\\) de \\(A^{-1}\\), com</p>\\[A='+matT(M)+'\\]',h:h}})}};
+
+/* Cramer */
+W.excramer={init(s){exAleat(s,[['2','2 × 2'],['3','3 × 3'],['u','Só uma incógnita']],tp=>{const n=tp==='2'?2:3;let M,D,x,b;for(let t=0;t<800;t++){M=mAl(n,n,n===2?5:3);D=detN(M);const z=M.flat().filter(q=>!q).length;if(!D||Math.abs(D)>12||z>(n===2?0:3)||(n===3&&z<1)){D=0;continue}x=[...Array(n)].map(()=>rnd(9)-4);b=imv(M,x);if(maxAbs([b])>20||b.every(q=>!q)||x.filter(q=>!q).length>1){D=0;continue}break}if(!D)return null;
+  const v=varsN(n),S=M.map((r,i)=>r.concat([b[i]])),sub=k=>M.map((r,i)=>r.map((q,j)=>j===k?b[i]:q)),k0=rnd(n),ks=tp==='u'?[k0]:[...Array(n).keys()];
+  let h=XS('1. Determinante de \\(A\\)','\\[\\det(A)='+detT(M)+'='+D+'\\neq0\\]');ks.forEach((k,i)=>{const Ai=sub(k),d=detN(Ai),mt='\\begin{vmatrix}'+Ai.map(r=>r.map((q,j)=>j===k?'\\vm{'+q+'}':q).join('&')).join('\\\\')+'\\end{vmatrix}';h+=XS((i+2)+'. Cálculo de \\('+v[k]+'\\)','\\['+v[k]+'='+(Math.abs(D)===1?(D<0?'-':''):(D<0?'-':'')+'\\frac1{'+Math.abs(D)+'}')+mt+'='+(D===1?'':'\\frac{'+d+'}{'+D+'}=')+x[k]+'\\]')});
+  h+=XS('Resultado',tp==='u'?'\\('+v[k0]+'='+x[k0]+'\\)':'\\(('+v.join(',')+')='+vecT(x)+'\\)',true);return{en:'<p>'+(tp==='u'?'Use a regra de Cramer para calcular só o valor de \\('+v[k0]+'\\):':'Resolva pela regra de Cramer:')+'</p>\\['+sisT(S,v)+'\\]',h:h}})}};
+
+start();
+</script>
+</body>
+</html>

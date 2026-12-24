@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Álgebra Linear e Aplicações, Iscte Sintra: tipos de matrizes, traço, operações, transposta, produto de matrizes, potências, matriz inversa por Gauss–Jordan e equações matriciais. Slides interativos com exemplos resolvidos, exercícios aleatórios passo a passo e flashcards.">
+<title>2. Matrizes · ALA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-tema="2">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 2 · Licenciatura em MATD</p>
+      <h1>Matrizes</h1>
+      <p class="lead">Somar e multiplicar matrizes, e calcular a matriz inversa quando ela existe.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+      <div class="painel-m"><div data-out="A"></div><div data-out="B"></div><span class="ig">=</span><div data-out="C"></div></div>
+      <figcaption><span data-out="cap" style="display:block;min-height:3.2em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-matriz"><span><b>O que é uma matriz</b><span class="small muted">Dimensão, entradas e tipos de matrizes: quadradas, triangulares, diagonais e identidade.</span></span></li>
+      <li data-go="sec-operacoes"><span><b>Operações e transposta</b><span class="small muted">Soma, produto por um número, traço, transposta e matrizes simétricas.</span></span></li>
+      <li data-go="sec-produto"><span><b>Produto de matrizes</b><span class="small muted">Definição, dimensões, propriedades, potências e forma matricial de um sistema.</span></span></li>
+      <li data-go="sec-inversa"><span><b>Matriz inversa</b><span class="small muted">Definição, matrizes não singulares, método de Gauss–Jordan, propriedades e equações matriciais.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Aplicações do produto e da inversa, matrizes elementares e algumas demonstrações.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> para a matriz inversa é preciso saber fazer a <a href="../sistemas-equacoes-lineares/index.html#sec-gauss">eliminação de Gauss–Jordan</a> e contar <a href="../sistemas-equacoes-lineares/index.html#caracteristica">pivots</a> (Tema 1).</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.1: O QUE É UMA MATRIZ -->
+<section class="slide secao" data-id="sec-matriz" data-title="O que é uma matriz" data-sec="O que é uma matriz">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.1</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 1 de 6</p>
+      <h1>O que é uma matriz</h1>
+      <p class="lead">A definição de matriz, a notação das entradas e os nomes de alguns tipos de matrizes.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="tabelas" data-title="Definição de matriz" data-sec="O que é uma matriz">
+<div class="wrap">
+  <h2>Definição de matriz</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>Uma <b>matriz</b> é uma tabela retangular de números reais. Se tem \(\nn\) <b class="cn">linhas</b> e \(\mm\) <b class="cm">colunas</b>, a sua <b>dimensão</b> é <span class="nw">\(\nn\times\mm\).</span> O conjunto das matrizes \(\nn\times\mm\) representa-se por <span class="nw">\(M_{\nn\times\mm}\).</span></div>
+<div class="box def step"><span class="k">Entradas</span>O número que está na linha \(i\) e na coluna \(j\) da matriz \(A\) é a <b>entrada</b> \((i,j)\) e escreve-se <span class="nw">\(a_{ij}\).</span> Vem sempre <b>primeiro a linha</b> e depois a coluna.</div>
+<div class="box nota step"><span class="k">Relembrar</span>As matrizes representam-se por letras maiúsculas (\(A\), \(B\), \(C\), …) e as entradas pela letra minúscula correspondente.</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Exemplo</span>
+\[A=\begin{bmatrix}3&-1&4&\class{pp}{0}&2&5\\0&2&-3&1&7&-2\\5&0&\op{1}&-4&6&3\\\rx{-2}&3&0&2&-1&4\end{bmatrix}\]
+<p class="step">\(A\) tem 4 linhas e 6 colunas, logo é uma matriz <span class="nw">\(4\times6\).</span></p>
+<p class="step"><span class="nw">\(a_{14}=\class{pp}{0}\)</span> &ensp;<span class="small muted">(1.ª linha, 4.ª coluna)</span></p>
+<p class="step"><span class="nw">\(a_{33}=\op{1}\)</span> &ensp;<span class="small muted">(3.ª linha, 3.ª coluna)</span></p>
+<p class="step"><span class="nw">\(a_{41}=\rx{-2}\)</span> &ensp;<span class="small muted">(4.ª linha, 1.ª coluna)</span></p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="definicao" data-title="Matrizes iguais, vetores linha e vetores coluna" data-sec="O que é uma matriz">
+<div class="wrap">
+  <h2>Matrizes iguais, vetores linha e vetores coluna</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Matrizes iguais</span>\(A=B\) quando as duas matrizes têm a <b>mesma dimensão</b> e <b>todas as entradas iguais</b>.</div>
+<div class="box ex step"><span class="k">Exemplos</span>
+<p class="step">\(\begin{bmatrix}1&2\end{bmatrix}\neq\begin{bmatrix}1\\2\end{bmatrix}\) &ensp;<span class="small muted">(as dimensões são diferentes)</span></p>
+<p class="step">\(\begin{bmatrix}1&2\\3&\class{pp}{4}\end{bmatrix}\neq\begin{bmatrix}1&2\\3&\class{pp}{5}\end{bmatrix}\) &ensp;<span class="small muted">(há uma entrada diferente)</span></p></div>
+</div>
+<div>
+<div class="box def step"><span class="k">Vetor linha</span>É uma matriz com <b>uma só linha</b>:
+\[\begin{bmatrix}1&-2&5\end{bmatrix}\]</div>
+<div class="box def step"><span class="k">Vetor coluna</span>É uma matriz com <b>uma só coluna</b>:
+\[\begin{bmatrix}4\\2\end{bmatrix}\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="especiais" data-title="Matrizes quadradas e triangulares" data-sec="O que é uma matriz">
+<div class="wrap">
+  <h2>Matrizes quadradas e triangulares</h2>
+<div class="box def"><span class="k">Matriz quadrada</span>Tem o mesmo número de linhas e de colunas. As entradas \(a_{11},a_{22},\dots,a_{nn}\) formam a <b>diagonal principal</b>.</div>
+<div class="cols">
+<div>
+<div class="box def step"><span class="k">Triangular superior</span>Só zeros <b>abaixo</b> da diagonal principal.
+\[\begin{bmatrix}\mathbf{2}&-3&0&1\\0&\mathbf{5}&2&-9\\0&0&\mathbf{-1}&6\\0&0&0&\mathbf{4}\end{bmatrix}\]</div>
+</div>
+<div>
+<div class="box def step"><span class="k">Triangular inferior</span>Só zeros <b>acima</b> da diagonal principal.
+\[\begin{bmatrix}\mathbf{2}&0&0&0\\-6&\mathbf{0}&0&0\\-3&4&\mathbf{-5}&0\\1&-7&0&\mathbf{3}\end{bmatrix}\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="diagonal-identidade" data-title="Matriz diagonal e matriz identidade" data-sec="O que é uma matriz">
+<div class="wrap">
+  <h2>Matriz diagonal e matriz identidade</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Diagonal</span>Só zeros <b>fora</b> da diagonal principal. É ao mesmo tempo triangular superior e triangular inferior.
+\[\begin{bmatrix}\mathbf{3}&0&0\\0&\mathbf{-1}&0\\0&0&\mathbf{0}\end{bmatrix}\]</div>
+</div>
+<div>
+<div class="box def step"><span class="k">Identidade</span>Matriz diagonal com <b>uns</b> na diagonal. Representa-se por <span class="nw">\(\Id_n\),</span> ou só <span class="nw">\(\Id\).</span>
+\[\Id_2=\begin{bmatrix}1&0\\0&1\end{bmatrix}\qquad\Id_3=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}\]</div>
+</div>
+</div>
+<div class="box nota step"><span class="k">Zeros na diagonal principal</span>As definições de matriz triangular e de matriz diagonal só dizem respeito às entradas <b>fora</b> da diagonal principal. Na diagonal pode estar qualquer número, incluindo <span class="nw">\(0\).</span></div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-tipos" data-title="Exercício aleatório: tipos de matrizes" data-sec="O que é uma matriz" data-w="banco" data-set="tip">
+<div class="wrap">
+  <h2>Exercício aleatório: tipos de matrizes</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="qf" data-out="q" style="min-height:5.5em"></div>
+      <div class="opts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Passos</span><ol><li>Tem tantas linhas como colunas? Se não, não é nenhum destes tipos.</li><li>Há algum número diferente de zero <b>abaixo</b> da diagonal? Então não é triangular superior.</li><li>Há algum <b>acima</b>? Então não é triangular inferior.</li><li>Não há em nenhum dos lados? É diagonal.</li></ol></div>
+<div class="box ideia"><span class="k">Atenção</span>Uma matriz diagonal também é triangular superior e inferior. Aqui escolha sempre o nome <b>mais preciso</b>.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.2: OPERAÇÕES E TRANSPOSTA -->
+<section class="slide secao" data-id="sec-operacoes" data-title="Operações e transposta" data-sec="Operações e transposta">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.2</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 2 de 6</p>
+      <h1>Operações e transposta</h1>
+      <p class="lead">Somar matrizes, multiplicar uma matriz por um número, calcular o traço e trocar linhas com colunas.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="soma" data-title="Soma e produto por um número" data-sec="Operações e transposta">
+<div class="wrap">
+  <h2>Soma e produto por um número</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Soma</span>Só se somam matrizes com a <b>mesma dimensão</b>, entrada a entrada:
+\[\begin{bmatrix}1&2&3\\4&-2&0\end{bmatrix}+\begin{bmatrix}6&1&0\\-2&2&-1\end{bmatrix}=\begin{bmatrix}7&3&3\\2&0&-1\end{bmatrix}\]</div>
+<div class="box prop step"><span class="k">Propriedades</span>
+<ul><li>\(A+B=B+A\)</li><li>\(A+(B+C)=(A+B)+C\)</li><li><span class="nw">\(A+\mathbf 0=A\),</span> em que \(\mathbf 0\) é a <b>matriz nula</b>, com todas as entradas iguais a zero</li><li>\(A+(-A)=\mathbf 0\)</li></ul></div>
+</div>
+<div>
+<div class="box def step"><span class="k">Produto por um número (escalar)</span>Multiplicam-se <b>todas</b> as entradas:
+\[4\begin{bmatrix}1&2&3\\4&-2&0\end{bmatrix}=\begin{bmatrix}4&8&12\\16&-8&0\end{bmatrix}\]</div>
+<div class="box prop step"><span class="k">Propriedades</span>
+<ul><li>\(\alpha(\beta A)=(\alpha\beta)A\)</li><li>\(\alpha(A+B)=\alpha A+\alpha B\)</li><li>\((\alpha+\beta)A=\alpha A+\beta A\)</li><li>\((-1)A=-A\) e \(0A=\mathbf 0\)</li></ul></div>
+<div class="box ideia step"><span class="k">Resumo</span>Nas somas e nos produtos por números, as regras são as mesmas que usamos com os números: podemos pôr em evidência, juntar termos iguais e passar termos para o outro membro.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="expressoes" data-title="Exemplo: expressões com matrizes" data-sec="Operações e transposta">
+<div class="wrap">
+  <h2>Exemplo: expressões com matrizes</h2>
+<div class="box erro"><span class="k">Enunciado</span>Sejam \(A=\begin{bmatrix}1&2&0\\-1&3&4\end{bmatrix},\ B=\begin{bmatrix}2&-1&3\\0&5&1\end{bmatrix}\) e <span class="nw">\(C=\begin{bmatrix}1&0&2\\3&-2&1\end{bmatrix}\).</span>
+<ol style="list-style:lower-alpha"><li>Calcule <span class="nw">\(3A+2(A-2B+2C)-4(C-A)\).</span></li><li>Resolva a equação \(2X+A=3B\) em ordem a <span class="nw">\(X\).</span></li></ol></div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">a) Primeiro simplificar, depois calcular</span>
+<p class="step">\(3A+2(A-2B+2C)-4(C-A)\)</p>
+<p class="step">\(=3A+2A-4B+4C-4C+4A\)</p>
+<p class="step">\(=9A-4B\)</p>
+<p class="step">\(=\begin{bmatrix}9&18&0\\-9&27&36\end{bmatrix}-\begin{bmatrix}8&-4&12\\0&20&4\end{bmatrix}=\begin{bmatrix}1&22&-12\\-9&7&32\end{bmatrix}\)</p></div>
+</div>
+<div>
+<div class="box ex step"><span class="k">b) Isolar o \(X\)</span>
+<p class="step">\(2X+A=3B\)</p>
+<p class="step">\(2X=3B-A\)</p>
+<p class="step">\(X=\tfrac12(3B-A)\)</p>
+<p class="step">\(X=\dfrac12\begin{bmatrix}5&-5&9\\1&12&-1\end{bmatrix}\)</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-expressoes" data-title="Exercício aleatório: expressões com matrizes" data-sec="Operações e transposta" data-w="exexpr">
+<div class="wrap">
+  <h2>Exercício aleatório: expressões com matrizes</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="tiny muted">Simplifique a expressão antes de efetuar as operações com números.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="traco" data-title="Traço de uma matriz quadrada" data-sec="Operações e transposta">
+<div class="wrap">
+  <h2>Traço de uma matriz quadrada</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>O <b>traço</b> de uma matriz quadrada \(A\) é a soma das entradas da diagonal principal:
+\[\tr(A)=a_{11}+a_{22}+\dots+a_{nn}.\]</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+\[A=\begin{bmatrix}\pv{2}&1&0\\-1&\pv{3}&4\\0&5&\pv{-1}\end{bmatrix}\qquad\tr(A)=\pv{2}+\pv{3}+(\pv{-1})=4\]</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Propriedades</span>Se \(A\) e \(B\) são matrizes quadradas com a mesma dimensão, então
+<ul><li>\(\tr(A+B)=\tr(A)+\tr(B)\)</li><li>\(\tr(\alpha A)=\alpha\tr(A)\)</li></ul></div>
+<div class="box erro step"><span class="k">Enunciado</span>Sabendo que \(\tr(A)=-3\) e <span class="nw">\(\tr(B)=2\),</span> calcule <span class="nw">\(\tr(5A+3B)\).</span></div>
+<div class="box ex step"><span class="k">Resolução</span>
+\[\tr(5A+3B)=5\tr(A)+3\tr(B)=5\cdot(-3)+3\cdot2=-9\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="transposta" data-title="Matriz transposta" data-sec="Operações e transposta">
+<div class="wrap">
+  <h2>Matriz transposta</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>A <b>transposta</b> de uma matriz \(A\) de dimensão \(\nn\times\mm\) é a matriz <span class="nw">\(A^T\),</span> de dimensão <span class="nw">\(\mm\times\nn\),</span> que se obtém escrevendo as <b>linhas de \(A\) como colunas</b>:
+\[(A^T)_{ij}=a_{ji}.\]</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+\[A=\begin{bmatrix}\class{pp}{1}&\class{pp}{2}&\class{pp}{0}\\\op{-1}&\op{3}&\op{4}\end{bmatrix}\qquad A^T=\begin{bmatrix}\class{pp}{1}&\op{-1}\\\class{pp}{2}&\op{3}\\\class{pp}{0}&\op{4}\end{bmatrix}\]
+<p class="step small">A 1.ª linha de \(A\) é a 1.ª coluna de <span class="nw">\(A^T\)</span> e a 2.ª linha de \(A\) é a 2.ª coluna de <span class="nw">\(A^T\).</span> \(A\) é \(2\times3\) e \(A^T\) é <span class="nw">\(3\times2\).</span></p></div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Propriedades</span>
+<ul><li>\((A^T)^T=A\)</li><li>\((A+B)^T=A^T+B^T\)</li><li>\((\alpha A)^T=\alpha A^T\)</li><li><span class="nw">\(\tr(A^T)=\tr(A)\),</span> se \(A\) for quadrada</li></ul></div>
+<div class="box nota step"><span class="k">Matrizes quadradas</span>Se \(A\) for quadrada, a diagonal principal de \(A^T\) é igual à de <span class="nw">\(A\),</span> por isso o traço não muda.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-transposta" data-title="Exercício aleatório: matriz transposta" data-sec="Operações e transposta" data-w="banco" data-set="trp">
+<div class="wrap">
+  <h2>Exercício aleatório: matriz transposta</h2>
+<div class="cols mid">
+    <div class="panel">
+      <div class="q" data-out="q"></div>
+      <div class="opts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Passos</span><ol><li>A 1.ª linha da matriz dada passa a 1.ª coluna, a 2.ª linha passa a 2.ª coluna, e assim sucessivamente.</li><li>Verifique a dimensão: a transposta de uma matriz \(\nn\times\mm\) é uma matriz <span class="nw">\(\mm\times\nn\).</span></li></ol></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="simetricas" data-title="Matrizes simétricas" data-sec="Operações e transposta">
+<div class="wrap">
+  <h2>Matrizes simétricas</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>Uma matriz quadrada \(A\) é <b>simétrica</b> se <span class="nw">\(A^T=A\),</span> isto é, se \(a_{ij}=a_{ji}\) para todos os valores de \(i\) e <span class="nw">\(j\).</span></div>
+<div class="box ex step"><span class="k">Exemplos</span>
+<p class="alto step">\(\begin{bmatrix}1&\class{pp}{4}&\op{-2}\\\class{pp}{4}&0&\rx{5}\\\op{-2}&\rx{5}&3\end{bmatrix}\) é simétrica</p>
+<p class="step small">A diagonal principal funciona como um espelho.</p>
+<p class="step">\(\begin{bmatrix}1&\class{pp}{4}\\\class{pp}{-4}&2\end{bmatrix}\) não é simétrica, porque <span class="nw">\(4\neq-4\)</span></p></div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Propriedade</span>Se \(A\) é uma matriz quadrada, então \(A+A^T\) é simétrica.</div>
+<div class="box ideia step"><span class="k">Justificação</span>Usamos as propriedades da transposta:
+<p class="step">\((A+A^T)^T=A^T+(A^T)^T\)</p>
+<p class="step">\(\phantom{(A+A^T)^T}=A^T+A=A+A^T\)</p></div>
+<div class="box nota step"><span class="k">Mais à frente</span>As matrizes simétricas têm propriedades importantes, que vamos estudar no <a href="../matrizes-simetricas-formas-quadraticas/index.html">Tema 8</a>.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-op" data-title="Perguntas rápidas: operações e transposta" data-sec="Operações e transposta" data-w="mcq" data-set="ope">
+<div class="wrap">
+  <h2>Perguntas rápidas: operações e transposta</h2>
+  <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.3: PRODUTO DE MATRIZES -->
+<section class="slide secao" data-id="sec-produto" data-title="Produto de matrizes" data-sec="Produto de matrizes">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.3</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 3 de 6</p>
+      <h1>Produto de matrizes</h1>
+      <p class="lead">Uma operação nova: o produto não se faz entrada a entrada, a ordem dos fatores importa e algumas propriedades dos números deixam de ser válidas.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="produto-motivo" data-title="Produto de matrizes: compatibilidade das dimensões" data-sec="Produto de matrizes">
+<div class="wrap">
+  <h2>Produto de matrizes: compatibilidade das dimensões</h2>
+<div class="cols">
+<div>
+<div class="box ideia"><span class="k">Uma nova operação</span>Já sabemos somar matrizes e multiplicar uma matriz por um número. Vamos agora introduzir uma operação nova e muito importante: <b>multiplicar duas matrizes</b>.</div>
+<div class="box nota step"><span class="k">Linha por coluna</span>O produto <b>não</b> se faz entrada a entrada. Cada entrada do resultado obtém-se com uma <b class="cn">linha</b> da primeira matriz e uma <b class="cm">coluna</b> da segunda: multiplicam-se os números correspondentes e somam-se os resultados.</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Uma linha por uma coluna</span>
+\[\begin{bmatrix}\vn{2}&\vn{0}&\vn{1}\end{bmatrix}\begin{bmatrix}\vm{3}\\\vm{1}\\\vm{4}\end{bmatrix}\ \longrightarrow\ \vn{2}\cdot\vm{3}+\vn{0}\cdot\vm{1}+\vn{1}\cdot\vm{4}=10\]</div>
+<div class="box ex step"><span class="k">Nem sempre é possível</span>
+\[\begin{bmatrix}\vn{2}&\vn{0}&\vn{1}\end{bmatrix}\begin{bmatrix}\vm{3}\\\vm{1}\end{bmatrix}\ \longrightarrow\ \vn{2}\cdot\vm{3}+\vn{0}\cdot\vm{1}+\vn{1}\cdot\pv{?}\]
+A linha tem 3 números e a coluna só tem 2.</div>
+</div>
+</div>
+<div class="box prop step"><span class="k">Compatibilidade entre as dimensões</span>Para multiplicar duas matrizes, cada linha da primeira tem de ter tantos números como cada coluna da segunda. Ou seja, o <b>número de colunas da primeira</b> matriz tem de ser igual ao <b>número de linhas da segunda</b>.</div>
+</div>
+</section>
+
+<section class="slide" data-id="produto-def" data-title="Definição de produto de matrizes" data-sec="Produto de matrizes">
+<div class="wrap">
+  <h2>Definição de produto de matrizes</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Produto interno de dois vetores</span>
+\[(u_1,\dots,u_k)\cdot(v_1,\dots,v_k)=u_1v_1+\dots+u_kv_k\]</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+\[(\vn{1},\vn{3},\vn{-1})\cdot(\vm{1},\vm{2},\vm{7})=\vn{1}\cdot\vm{1}+\vn{3}\cdot\vm{2}+(\vn{-1})\cdot\vm{7}=0\]</div>
+</div>
+<div>
+<div class="box def step"><span class="k">Produto de matrizes</span>Sejam \(A\) uma matriz \(\nn\times k\) e \(B\) uma matriz <span class="nw">\(k\times\mm\).</span> O <b>produto</b> \(AB\) é a matriz \(\nn\times\mm\) cuja entrada \((i,j)\) é o produto interno da <b class="cn">linha \(i\) de \(A\)</b> pela <b class="cm">coluna \(j\) de \(B\)</b>:
+\[(AB)_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\dots+a_{ik}b_{kj}.\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="produto-existe" data-title="Dimensões do produto" data-sec="Produto de matrizes">
+<div class="wrap">
+  <h2>Dimensões do produto</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Quando está definido o produto</span>
+\[\underset{\nn\,\times\,\boxed{k}}{A}\quad\underset{\boxed{k}\,\times\,\mm}{B}\ =\ \underset{\nn\,\times\,\mm}{AB}\]
+O número de colunas de \(A\) tem de ser igual ao número de linhas de <span class="nw">\(B\).</span> O resultado tem as linhas de \(A\) e as colunas de <span class="nw">\(B\).</span></div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>\(A\) é uma matriz <span class="nw">\(3\times2\),</span> \(B\) é \(2\times3\) e \(C\) é <span class="nw">\(3\times3\).</span> Quais destes produtos estão definidos? Qual é a dimensão de cada um?</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<table class="vals"><tr><th>\(AB\)</th><th>\(AC\)</th><th>\(BA\)</th><th>\(BC\)</th><th>\(CA\)</th><th>\(CB\)</th></tr><tr><td>\(3\times3\)</td><td><span class="bad">não</span></td><td>\(2\times2\)</td><td>\(2\times3\)</td><td>\(3\times2\)</td><td><span class="bad">não</span></td></tr></table></div>
+<div class="box nota step"><span class="k">Multiplicar uma matriz por ela própria</span>No exemplo, \(C^2=CC\) está definido, porque \(C\) é <span class="nw">\(3\times3\).</span> Mas <span class="nw">\(A^2=AA\)</span> não está: \(A\) tem 2 colunas e 3 linhas. Em geral, \(A^2\) só está definido se \(A\) for uma matriz <b>quadrada</b>.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="produto-passos" data-title="Exemplo: calcular um produto passo a passo" data-sec="Produto de matrizes" data-w="prod">
+<div class="wrap">
+  <h2>Exemplo: calcular um produto passo a passo</h2>
+<div class="panel nosw">
+<div class="ctrl" style="margin:0"><div class="seg" data-out="pre"></div><button class="btn" data-act="new">↻ Outras matrizes</button></div>
+<div class="painel-m gr" style="min-height:11.5em"><span class="ig"><i>AB</i> =</span><div data-out="A"></div><div data-out="B"></div><span class="ig">=</span><div data-out="C"></div></div>
+<div data-out="ct" style="min-height:3.4em;text-align:center"></div>
+<div class="ctrl"><button class="btn" data-act="prev">← Entrada anterior</button><button class="btn primary" data-act="next">Entrada seguinte →</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="reset">Recomeçar</button><span class="tiny muted">Também pode clicar numa entrada do resultado.</span></div>
+</div>
+<div class="cols">
+<div class="box nota step"><span class="k">Ordem dos cálculos</span>Fixa-se uma linha de \(A\) e percorrem-se todas as colunas de <span class="nw">\(B\).</span> Só depois se passa à linha seguinte.</div>
+<div class="box ideia step"><span class="k">Verificar a dimensão primeiro</span>Antes de efetuar as operações, escreva as dimensões e desenhe a matriz do resultado vazia, com o número certo de linhas e colunas.</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-produto" data-title="Exercício aleatório: calcular um produto" data-sec="Produto de matrizes" data-w="prodin">
+<div class="wrap">
+  <h2>Exercício aleatório: calcular um produto</h2>
+<div class="cols c64">
+<div class="panel">
+<div class="seg" data-out="pre"></div>
+<div class="painel-m" style="min-height:12em"><div data-out="A"></div><div data-out="B"></div><span class="ig">=</span><div data-out="C"></div></div>
+<div class="fb" data-out="fb" style="min-height:3.2em"></div>
+<div class="ctrl"><button class="btn primary" data-act="ver">Verificar</button><button class="btn" data-act="sol">Mostrar solução</button><button class="btn" data-act="new">↻ Novo produto</button></div>
+</div>
+<div>
+<div class="box nota"><span class="k">Instruções</span>Escreva o valor de cada entrada e carregue em <b>Verificar</b>. As entradas certas ficam a verde e as erradas a vermelho. Clique numa entrada errada para destacar a linha e a coluna que lhe correspondem.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-dimensoes" data-title="Exercício aleatório: dimensões do produto" data-sec="Produto de matrizes" data-w="banco" data-set="dim">
+<div class="wrap">
+  <h2>Exercício aleatório: dimensões do produto</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="qf" data-out="q" style="min-height:5.5em"></div>
+      <div class="opts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Regra</span>\[\underset{\nn\times k}{A}\ \underset{k\times\mm}{B}=\underset{\nn\times\mm}{AB}\] Os números do meio têm de ser iguais.</div>
+<div class="box ideia"><span class="k">Produto de três matrizes</span>Faz-se por partes: <span class="nw">\(ABC=(AB)C\).</span> Por exemplo, <span class="nw">\(2\times3\),</span> <span class="nw">\(3\times1\),</span> \(1\times4\) dá uma matriz <span class="nw">\(2\times4\).</span></div>
+<div class="box erro"><span class="k">Atenção à transposta</span>Se \(A\) é <span class="nw">\(\nn\times\mm\),</span> então \(A^T\) é <span class="nw">\(\mm\times\nn\).</span> Os produtos \(AA^T\) e \(A^TA\) estão sempre definidos.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="nao-comutativo" data-title="O produto de matrizes não é comutativo" data-sec="Produto de matrizes" data-w="nco">
+<div class="wrap">
+  <h2>O produto de matrizes não é comutativo</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Em geral, \(AB\neq BA\)</span>A ordem dos fatores importa. Há três situações em que \(AB\) e \(BA\) não são iguais: escolha uma e siga os cálculos.</div>
+</div>
+<div>
+<div class="box nota"><span class="k">Exceções</span>Há matrizes que comutam, por exemplo <span class="nw">\(A\,\Id=\Id A=A\),</span> mas são a exceção e não a regra.</div>
+</div>
+</div>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="propriedades-produto" data-title="Propriedades do produto de matrizes" data-sec="Produto de matrizes">
+<div class="wrap">
+  <h2>Propriedades do produto de matrizes</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Propriedades</span>
+<ul><li>\(A(BC)=(AB)C\)</li><li>\(A(B+C)=AB+AC\)</li><li>\((A+B)C=AC+BC\)</li><li>\(A\,\Id=A\) e \(\Id A=A\)</li><li>\(A\mathbf 0=\mathbf 0\) e \(\mathbf 0A=\mathbf 0\)</li><li>\(\alpha(AB)=(\alpha A)B=A(\alpha B)\)</li></ul></div>
+</div>
+<div>
+<div class="box nota step"><span class="k">A matriz nula</span>O símbolo \(\mathbf 0\) (zero em negrito) representa, normalmente, a matriz cujas entradas são todas iguais a zero, que se chama <b>matriz nula</b>. A sua dimensão depende do contexto.</div>
+<div class="box nota step"><span class="k">A matriz identidade</span>No produto de matrizes, \(\Id\) tem o papel que o número 1 tem no produto de números: multiplicar por \(\Id\) não altera a matriz.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="transposta-produto" data-title="Transposta e traço do produto" data-sec="Produto de matrizes">
+<div class="wrap">
+  <h2>Transposta e traço do produto</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Transposta do produto</span>Sempre que \(AB\) está definido,
+\[(AB)^T=B^TA^T.\]
+A transposta de um produto é o produto das transpostas, <b>pela ordem contrária</b>.</div>
+<div class="box prop step"><span class="k">Traço do produto</span>Se \(AB\) é uma matriz quadrada, então \(BA\) também é uma matriz quadrada e
+\[\tr(AB)=\tr(BA).\]
+<p class="small">Se \(A\) é \(\nn\times k\) e \(AB\) é quadrada, então \(B\) tem de ser <span class="nw">\(k\times\nn\).</span> Por isso, \(AB\) é \(\nn\times\nn\) e \(BA\) é <span class="nw">\(k\times k\).</span></p></div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Exemplo: \(A\) é \(2\times3\) e \(B\) é \(3\times2\)</span>
+<p class="alto">\(A=\begin{bmatrix}1&2&0\\-1&3&1\end{bmatrix}\qquad B=\begin{bmatrix}2&1\\1&-1\\0&3\end{bmatrix}\)</p>
+<p class="step">\(AB=\begin{bmatrix}\pv{4}&-1\\1&\pv{-1}\end{bmatrix}\) &ensp;<span class="small muted">(\(2\times2\))</span></p>
+<p class="alto step">\(BA=\begin{bmatrix}\pv{1}&7&1\\2&\pv{-1}&-1\\-3&9&\pv{3}\end{bmatrix}\) &ensp;<span class="small muted">(\(3\times3\))</span></p>
+<p class="step">\(\tr(AB)=4-1=3\) &ensp;e&ensp; \(\tr(BA)=1-1+3=3\)</p>
+<p class="step">\((AB)^T=\begin{bmatrix}4&1\\-1&-1\end{bmatrix}=B^TA^T\)</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="divisores-zero" data-title="Lei do anulamento do produto e lei do corte" data-sec="Produto de matrizes">
+<div class="wrap">
+  <h2>Lei do anulamento do produto e lei do corte</h2>
+<div class="cols">
+<div>
+<div class="box ex"><span class="k">Exemplo</span>O produto destas duas matrizes não nulas é a matriz nula:
+\[\begin{bmatrix}2&-1\\-4&2\end{bmatrix}\begin{bmatrix}1&3\\2&6\end{bmatrix}=\begin{bmatrix}0&0\\0&0\end{bmatrix}\]</div>
+<div class="box erro step"><span class="k">Lei do anulamento do produto</span>Nos números, se \(ab=0\) então \(a=0\) ou <span class="nw">\(b=0\).</span> Nas matrizes isto <b>não é verdade</b>: em geral, de \(AB=\mathbf 0\) não podemos concluir que \(A=\mathbf 0\) ou <span class="nw">\(B=\mathbf 0\).</span></div>
+<div class="box def step"><span class="k">Definição</span>Duas matrizes não nulas cujo produto é a matriz nula chamam-se <b>divisores de zero</b>.</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Lei do corte</span>Em geral, de \(AB=AC\) <b>não podemos concluir</b> que <span class="nw">\(B=C\).</span></div>
+<div class="box nota step"><span class="k">Caso em que se pode simplificar</span>Só podemos «cortar» a matriz \(A\) se ela for <b>invertível</b>. Vamos ver o que isto quer dizer na próxima secção.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="potencias" data-title="Potências de uma matriz" data-sec="Produto de matrizes">
+<div class="wrap">
+  <h2>Potências de uma matriz</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>Se \(A\) é uma matriz quadrada e \(n\) é um número natural,
+\[A^n=\underbrace{A\cdot A\cdots A}_{n\text{ vezes}}.\]
+Por convenção, <span class="nw">\(A^0=\Id\).</span></div>
+<div class="box prop step"><span class="k">Propriedades</span>
+<ul><li>\(A^nA^m=A^{n+m}\)</li><li>\((A^n)^m=A^{nm}\)</li><li>\((A^n)^T=(A^T)^n\)</li></ul></div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>\(A=\begin{bmatrix}1&-1\\2&0\end{bmatrix}\)</p>
+<p class="step">\(A^2=\begin{bmatrix}1&-1\\2&0\end{bmatrix}\begin{bmatrix}1&-1\\2&0\end{bmatrix}=\begin{bmatrix}-1&-1\\2&-2\end{bmatrix}\)</p>
+<p class="step">\(A^3=A^2A=\begin{bmatrix}-1&-1\\2&-2\end{bmatrix}\begin{bmatrix}1&-1\\2&0\end{bmatrix}=\begin{bmatrix}-3&1\\-2&-2\end{bmatrix}\)</p></div>
+<div class="box prop step"><span class="k">Matrizes diagonais</span>Para calcular a potência de uma matriz diagonal, basta elevar cada entrada da diagonal:
+\[\begin{bmatrix}2&0\\0&-1\end{bmatrix}^n=\begin{bmatrix}2^n&0\\0&(-1)^n\end{bmatrix}\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="potencias-cuidados" data-title="Potências do produto e casos notáveis" data-sec="Produto de matrizes" data-w="cnot">
+<div class="wrap">
+  <h2>Potências do produto e casos notáveis</h2>
+<div class="box erro"><span class="k">Atenção</span>Com números, \((ab)^2=a^2b^2\) e <span class="nw">\((a+b)^2=a^2+2ab+b^2\).</span> Com matrizes, estas igualdades <b>em geral não são válidas</b>.</div>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="sistema-matricial" data-title="Forma matricial de um sistema" data-sec="Produto de matrizes">
+<div class="wrap">
+  <h2>Forma matricial de um sistema</h2>
+<div class="cols">
+<div>
+<div class="box ex"><span class="k">Exemplo</span>
+\[\begin{cases}x+2y-z=1\\3x-y+2z=4\end{cases}\ \Longleftrightarrow\ \underbrace{\begin{bmatrix}1&2&-1\\3&-1&2\end{bmatrix}}_{A}\underbrace{\begin{bmatrix}x\\y\\z\end{bmatrix}}_{X}=\underbrace{\begin{bmatrix}1\\4\end{bmatrix}}_{b}\]</div>
+<div class="box prop step"><span class="k">Forma matricial</span>Qualquer sistema de equações lineares se pode escrever na forma <span class="nw">\(AX=b\),</span> em que \(A\) é a matriz dos coeficientes, \(X\) é a coluna das incógnitas e \(b\) é a coluna dos termos independentes.</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">O produto \(AX\) é uma soma das colunas de \(A\)</span>
+\[\begin{bmatrix}1&2&-1\\3&-1&2\end{bmatrix}\begin{bmatrix}x\\y\\z\end{bmatrix}=x\begin{bmatrix}1\\3\end{bmatrix}+y\begin{bmatrix}2\\-1\end{bmatrix}+z\begin{bmatrix}-1\\2\end{bmatrix}\]
+<p class="small">Vamos usar esta igualdade no <a href="../espacos-lineares/index.html">Tema 4</a>.</p></div>
+<div class="box ideia step"><span class="k">Pergunta</span>Com números, resolvemos \(ax=b\) (com <span class="nw">\(a\neq0\))</span> multiplicando por <span class="nw">\(a^{-1}\):</span> <span class="nw">\(x=a^{-1}b\).</span> Será que podemos fazer o mesmo com matrizes?</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-prod" data-title="Perguntas rápidas: produto de matrizes" data-sec="Produto de matrizes" data-w="mcq" data-set="pro">
+<div class="wrap">
+  <h2>Perguntas rápidas: produto de matrizes</h2>
+  <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.4: MATRIZ INVERSA -->
+<section class="slide secao" data-id="sec-inversa" data-title="Matriz inversa" data-sec="Matriz inversa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.4</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 4 de 6</p>
+      <h1>Matriz inversa</h1>
+      <p class="lead">O que é a inversa de uma matriz, que matrizes têm inversa e como se calcula.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="inversa-def" data-title="Matriz invertível" data-sec="Matriz inversa">
+<div class="wrap">
+  <h2>Matriz invertível</h2>
+<div class="cols">
+<div>
+<div class="box ideia"><span class="k">Nos números</span>Qualquer número \(a\neq0\) tem um inverso <span class="nw">\(a^{-1}\),</span> tal que <span class="nw">\(a\cdot a^{-1}=1\).</span> Dividir por \(a\) corresponde a multiplicar pelo inverso <span class="nw">\(a^{-1}\).</span></div>
+<div class="box def step"><span class="k">Definição</span>Uma matriz <b>quadrada</b> \(A\) é <b>invertível</b> se existir uma matriz \(B\) tal que
+\[AB=BA=\Id.\]
+Nesse caso, dizemos que \(B\) é uma matriz inversa de <span class="nw">\(A\).</span><br>Se não existir uma matriz \(B\) nestas condições, \(A\) diz-se <b>não invertível</b>.</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Exemplo</span>A matriz \(A=\begin{bmatrix}2&1\\5&3\end{bmatrix}\) é invertível. Com \(B=\begin{bmatrix}3&-1\\-5&2\end{bmatrix}\) temos:
+<p class="step">\(AB=\begin{bmatrix}2&1\\5&3\end{bmatrix}\begin{bmatrix}3&-1\\-5&2\end{bmatrix}=\begin{bmatrix}6-5&-2+2\\15-15&-5+6\end{bmatrix}=\begin{bmatrix}1&0\\0&1\end{bmatrix}\)</p>
+<p class="step">\(BA=\begin{bmatrix}3&-1\\-5&2\end{bmatrix}\begin{bmatrix}2&1\\5&3\end{bmatrix}=\begin{bmatrix}6-5&3-3\\-10+10&-5+6\end{bmatrix}=\begin{bmatrix}1&0\\0&1\end{bmatrix}\)</p>
+<p class="step">Logo, \(B\) é uma matriz inversa de <span class="nw">\(A\).</span></p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="inversa-unica" data-title="A matriz inversa é única" data-sec="Matriz inversa">
+<div class="wrap">
+  <h2>A matriz inversa é única</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Proposição</span>Se uma matriz \(A\) é invertível, então a matriz inversa é <b>única</b>.</div>
+<div class="box def step"><span class="k">Notação</span>Designamos a (única) matriz inversa de \(A\) por <span class="nw">\(A^{-1}\):</span>
+\[AA^{-1}=A^{-1}A=\Id.\]</div>
+<div class="box nota step"><span class="k">Não se escreve \(\dfrac{B}{A}\)</span>Como o produto não é comutativo, \(A^{-1}B\) e \(BA^{-1}\) são, em geral, matrizes diferentes.</div>
+</div>
+<div>
+<div class="box ideia step"><span class="k">Demonstração</span>
+<p class="step">Suponhamos que \(\vn{B}\) e \(\pv{C}\) são matrizes inversas de <span class="nw">\(A\).</span> Vamos mostrar que <span class="nw">\(\vn{B}=\pv{C}\).</span></p>
+<p class="step">Para isso, calculamos <span class="nw">\(\vn{B}A\pv{C}\).</span> Como o produto de matrizes é associativo,
+\[(\vn{B}A)\,\pv{C}=\vn{B}\,(A\pv{C}).\]</p>
+<p class="step">Como \(\vn{B}\) e \(\pv{C}\) são inversas de <span class="nw">\(A\),</span> sabemos que \(\vn{B}A=\Id\) e <span class="nw">\(A\pv{C}=\Id\).</span> Substituindo,
+\[\Id\,\pv{C}=\vn{B}\,\Id,\]</p>
+<p class="step">ou seja, <span class="nw">\(\pv{C}=\vn{B}\).</span></p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="inversa-sistema" data-title="Resolver um sistema com a matriz inversa" data-sec="Matriz inversa">
+<div class="wrap">
+  <h2>Resolver um sistema com a matriz inversa</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Se \(A\) é invertível</span>Para resolver o sistema <span class="nw">\(AX=b\),</span> multiplicamos os dois membros <b>à esquerda</b> por <span class="nw">\(A^{-1}\):</span>
+<p class="step">\(A^{-1}AX=A^{-1}b\)</p>
+<p class="step">\(\Id X=A^{-1}b\)</p>
+<p class="step">\(X=A^{-1}b\)</p></div>
+<div class="box nota step"><span class="k">Quando compensa</span>Para resolver um só sistema, a eliminação de Gauss é mais rápida. A matriz inversa compensa quando temos de resolver <b>vários sistemas com a mesma matriz</b> \(A\) e termos independentes diferentes.</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Sabendo que <span class="nw">\(\begin{bmatrix}2&1\\5&3\end{bmatrix}^{-1}=\begin{bmatrix}3&-1\\-5&2\end{bmatrix}\),</span> resolva o sistema
+\[\begin{cases}2x+y=3\\5x+3y=7\end{cases}\]</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Na forma matricial: \(\begin{bmatrix}2&1\\5&3\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}3\\7\end{bmatrix}\)</p>
+<p class="step">\(\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}3&-1\\-5&2\end{bmatrix}\begin{bmatrix}3\\7\end{bmatrix}=\begin{bmatrix}2\\-1\end{bmatrix}\)</p>
+<p class="step">A solução é \((x,y)=(2,-1)\).</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="nao-singular" data-title="Matrizes singulares e não singulares" data-sec="Matriz inversa">
+<div class="wrap">
+  <h2>Matrizes singulares e não singulares</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>Seja \(A\) uma matriz quadrada <span class="nw">\(n\times n\).</span><ul><li>Se <span class="nw">\(\car(A)=n\),</span> \(A\) diz-se <b>não singular</b>.</li><li>Se <span class="nw">\(\car(A)\lt n\),</span> \(A\) diz-se <b>singular</b>.</li></ul></div>
+<div class="box teo step"><span class="k">Teorema</span>Uma matriz quadrada é <b>invertível se e só se é não singular</b>.</div>
+<div class="box nota step"><span class="k">Como usar</span>Para saber se uma matriz quadrada é invertível, basta fazer a eliminação de Gauss e contar os pivots.</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>As matrizes \(A=\begin{bmatrix}1&3\\2&5\end{bmatrix}\) e \(B=\begin{bmatrix}1&3\\2&6\end{bmatrix}\) são invertíveis?</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\begin{bmatrix}1&3\\2&5\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-2L_1)\end{array}}\longrightarrow\begin{bmatrix}\pv{1}&3\\0&\pv{-1}\end{bmatrix}\)</p>
+<p class="step">Há dois pivots, logo <span class="nw">\(\car(A)=2\).</span> \(A\) é não singular, por isso <b>é invertível</b>.</p>
+<p class="step">\(\begin{bmatrix}1&3\\2&6\end{bmatrix}\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-2L_1)\end{array}}\longrightarrow\begin{bmatrix}\pv{1}&3\\0&0\end{bmatrix}\)</p>
+<p class="step">Há só um pivot, logo <span class="nw">\(\car(B)=1\lt2\).</span> \(B\) é singular, por isso <b>não é invertível</b>.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="gauss-jordan-inversa" data-title="Cálculo da inversa: método de Gauss–Jordan" data-sec="Matriz inversa">
+<div class="wrap">
+  <h2>Cálculo da inversa: método de Gauss–Jordan</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Método</span><ol><li class="step">Escreve-se a matriz identidade à direita de <span class="nw">\(A\).</span></li><li class="step">Faz-se a eliminação de Gauss. Se aparecer uma linha de zeros do lado esquerdo, \(A\) não é invertível e o método termina.</li><li class="step">Continua-se com a eliminação de Gauss–Jordan, até obter a identidade do lado esquerdo. A matriz que fica do lado direito é <span class="nw">\(A^{-1}\).</span></li></ol>
+<div class="step">\[[\,A\mid\Id\,]\ \longrightarrow\ [\,\Id\mid A^{-1}\,]\]</div></div>
+</div>
+<div>
+<div class="box ideia step"><span class="k">Justificação do método</span><p class="step">Procuramos uma matriz \(X\) tal que <span class="nw">\(AX=\Id\).</span></p><p class="step">Cada coluna de \(X\) é a solução de um sistema: a matriz dos coeficientes é sempre \(A\) e o termo independente é a coluna correspondente da identidade.</p><p class="step">Como a matriz dos coeficientes é sempre a mesma, resolvemos todos esses sistemas ao mesmo tempo.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="gauss-jordan-exemplo" data-title="Exemplo: calcular a matriz inversa" data-sec="Matriz inversa">
+<div class="wrap">
+  <h2>Exemplo: calcular a matriz inversa</h2>
+<div class="box erro"><span class="k">Enunciado</span>Determine se a matriz \(A=\begin{bmatrix}2&-1&-1\\4&-1&-2\\-5&2&3\end{bmatrix}\) é invertível e, em caso afirmativo, calcule <span class="nw">\(A^{-1}\).</span></div>
+<div class="box ex fluxo"><span class="k">Resolução</span>
+<p class="alto">\(\left[\begin{array}{rrr|rrr}2&-1&-1&1&0&0\\4&-1&-2&0&1&0\\-5&2&3&0&0&1\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2-2L_1)\\(2L_3+5L_1)\end{array}}\)</p>
+<p class="alto step">\(\longrightarrow\left[\begin{array}{rrr|rrr}2&-1&-1&1&0&0\\0&1&0&-2&1&0\\0&-1&1&5&0&2\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(L_3+L_2)\end{array}}\)</p>
+<p class="alto step">\(\longrightarrow\left[\begin{array}{rrr|rrr}2&-1&-1&1&0&0\\0&1&0&-2&1&0\\0&0&1&3&1&2\end{array}\right]\;\op{\begin{array}{l}(L_1+L_2+L_3)\\\phantom{(L_1)}\\\phantom{(L_1)}\end{array}}\) &ensp;<span class="small"><span class="nw">\(\car(A)=3\):</span> \(A\) é <b>invertível</b></span></p>
+<p class="alto step">\(\longrightarrow\left[\begin{array}{rrr|rrr}2&0&0&2&2&2\\0&1&0&-2&1&0\\0&0&1&3&1&2\end{array}\right]\;\op{\begin{array}{l}(\tfrac12L_1)\\\phantom{(L_1)}\\\phantom{(L_1)}\end{array}}\)</p>
+<p class="alto step">\(\longrightarrow\left[\begin{array}{rrr|rrr}1&0&0&1&1&1\\0&1&0&-2&1&0\\0&0&1&3&1&2\end{array}\right]\) logo \(A^{-1}=\begin{bmatrix}1&1&1\\-2&1&0\\3&1&2\end{bmatrix}\)</p>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="verificar-inversa" data-title="Verificar a matriz inversa" data-sec="Matriz inversa">
+<div class="wrap">
+  <h2>Verificar a matriz inversa</h2>
+<div class="cols">
+<div>
+<div class="box ideia"><span class="k">Verificar o resultado</span>Podemos <b>sempre</b> verificar se a resolução está correta: basta multiplicar \(A\) pela matriz obtida e confirmar que o resultado é a identidade.</div>
+<div class="box ex step"><span class="k">No exemplo anterior</span>
+<p class="alto step">\(AA^{-1}=\begin{bmatrix}2&-1&-1\\4&-1&-2\\-5&2&3\end{bmatrix}\begin{bmatrix}1&1&1\\-2&1&0\\3&1&2\end{bmatrix}=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}\)</p>
+<p class="alto step">\(A^{-1}A=\begin{bmatrix}1&1&1\\-2&1&0\\3&1&2\end{bmatrix}\begin{bmatrix}2&-1&-1\\4&-1&-2\\-5&2&3\end{bmatrix}=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}\)</p></div>
+</div>
+<div>
+<div class="box teo step"><span class="k">Proposição</span>Sejam \(A\) e \(B\) matrizes quadradas com a mesma dimensão. Se <span class="nw">\(AB=\Id\),</span> então também <span class="nw">\(BA=\Id\).</span></div>
+<div class="box nota step"><span class="k">Basta verificar um dos produtos</span>Por causa desta proposição, para verificar uma inversa só é preciso calcular um dos produtos, \(AA^{-1}\) ou <span class="nw">\(A^{-1}A\).</span> A demonstração está em <a data-go="um-dos-lados" href="#um-dos-lados">Explorar em casa</a>.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="nao-invertivel" data-title="Exemplo: uma matriz não invertível" data-sec="Matriz inversa">
+<div class="wrap">
+  <h2>Exemplo: uma matriz não invertível</h2>
+<div class="box erro"><span class="k">Enunciado</span>Determine se a matriz \(A=\begin{bmatrix}1&5&1\\-1&-7&3\\1&8&-5\end{bmatrix}\) é invertível e, em caso afirmativo, calcule <span class="nw">\(A^{-1}\).</span></div>
+<div class="box ex fluxo step"><span class="k">Resolução</span>
+<p class="alto">\(\left[\begin{array}{rrr|rrr}1&5&1&1&0&0\\-1&-7&3&0&1&0\\1&8&-5&0&0&1\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\(L_2+L_1)\\(L_3-L_1)\end{array}}\)</p>
+<p class="alto step">\(\longrightarrow\left[\begin{array}{rrr|rrr}1&5&1&1&0&0\\0&-2&4&1&1&0\\0&3&-6&-1&0&1\end{array}\right]\;\op{\begin{array}{l}\phantom{(L_1)}\\\phantom{(L_1)}\\(2L_3+3L_2)\end{array}}\)</p>
+<p class="alto step">\(\longrightarrow\left[\begin{array}{rrr|rrr}1&5&1&1&0&0\\0&-2&4&1&1&0\\0&0&0&1&3&2\end{array}\right]\)</p>
+<p class="step">Do lado esquerdo apareceu uma linha de zeros: <span class="nw">\(\car(A)=2\lt3\).</span> A matriz \(A\) é singular, logo <b>não é invertível</b>.</p></div>
+<div class="box nota step"><span class="k">Só para saber se é invertível</span>Se o enunciado só perguntar se \(A\) é invertível, basta fazer a eliminação de Gauss em <span class="nw">\(A\),</span> sem escrever a matriz identidade ao lado.</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-inversa" data-title="Exercício aleatório: calcular a matriz inversa" data-sec="Matriz inversa" data-w="exinv">
+<div class="wrap">
+  <h2>Exercício aleatório: calcular a matriz inversa</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="tiny muted">Escreva todas as operações. No fim, confirme que <span class="nw">\(AA^{-1}=\Id\).</span></p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="inversa-props" data-title="Propriedades da matriz inversa" data-sec="Matriz inversa">
+<div class="wrap">
+  <h2>Propriedades da matriz inversa</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Se \(A\) e \(B\) são invertíveis e \(\alpha\neq0\)</span>
+<ul><li>\((AB)^{-1}=B^{-1}A^{-1}\) &ensp;<span class="small">(a ordem <b>troca</b>)</span></li><li>\((A^{-1})^{-1}=A\)</li><li><span class="nw">\((A^p)^{-1}=(A^{-1})^p\),</span> que se escreve \(A^{-p}\)</li><li>\((\alpha A)^{-1}=\frac1\alpha A^{-1}\)</li><li>\((A^T)^{-1}=(A^{-1})^T\)</li></ul></div>
+<div class="box prop step"><span class="k">Matrizes diagonais</span>Uma matriz diagonal é invertível se <b>não tiver zeros na diagonal</b> principal. Basta inverter cada entrada da diagonal:
+\[\begin{bmatrix}2&0\\0&-5\end{bmatrix}^{-1}=\begin{bmatrix}\frac12&0\\0&-\frac15\end{bmatrix}\]</div>
+</div>
+<div>
+<div class="box ideia step"><span class="k">Justificação da troca da ordem</span>Basta verificar que o produto de \(AB\) por \(B^{-1}A^{-1}\) é a identidade:
+<p class="step">\((AB)(B^{-1}A^{-1})=A\,(BB^{-1})\,A^{-1}\)</p>
+<p class="step">\(\phantom{(AB)(B^{-1}A^{-1})}=A\,\Id\,A^{-1}\)</p>
+<p class="step">\(\phantom{(AB)(B^{-1}A^{-1})}=AA^{-1}=\Id\)</p></div>
+<div class="box erro step"><span class="k">Atenção à soma</span>Em geral, <span class="nw">\((A+B)^{-1}\neq A^{-1}+B^{-1}\).</span> A soma de duas matrizes invertíveis até pode não ser invertível: \(\Id\) e \(-\Id\) são invertíveis, mas a soma é a matriz nula.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="inversa-props-exemplos" data-title="Exemplo: usar as propriedades da inversa" data-sec="Matriz inversa">
+<div class="wrap">
+  <h2>Exemplo: usar as propriedades da inversa</h2>
+<div class="box erro"><span class="k">Enunciado</span>Sejam \(A=\begin{bmatrix}-3&1\\4&-2\end{bmatrix}\) e \(B\) uma matriz invertível tal que <span class="nw">\((AB)^{-1}=\begin{bmatrix}2&-1\\-1&3\end{bmatrix}\).</span> Determine <span class="nw">\(B^{-1}\).</span></div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Sabemos que <span class="nw">\((AB)^{-1}=B^{-1}A^{-1}\).</span></p>
+<p class="step">Para obter <span class="nw">\(B^{-1}\),</span> multiplicamos <b>à direita</b> por <span class="nw">\(A\):</span>
+\[(AB)^{-1}A=B^{-1}\underbrace{A^{-1}A}_{\Id}=B^{-1}\]</p>
+<p class="step">\(B^{-1}=\begin{bmatrix}2&-1\\-1&3\end{bmatrix}\begin{bmatrix}-3&1\\4&-2\end{bmatrix}=\begin{bmatrix}-10&4\\15&-7\end{bmatrix}\)</p></div>
+</div>
+<div>
+<div class="box nota step"><span class="k">Primeiro as propriedades, depois os cálculos</span>Não foi preciso calcular \(A^{-1}\) nem <span class="nw">\(B\).</span> Usar as propriedades antes de efetuar os cálculos poupa trabalho e evita erros.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="equacoes-matriciais" data-title="Equações matriciais" data-sec="Matriz inversa">
+<div class="wrap">
+  <h2>Equações matriciais</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Isolar o \(X\), com \(A\) e \(C\) invertíveis</span>
+<table class="vals"><tr><th>Equação</th><th>Multiplicar por</th><th>Solução</th></tr><tr><td>\(AX=B\)</td><td>\(A^{-1}\) à <b>esquerda</b></td><td>\(X=A^{-1}B\)</td></tr><tr><td>\(XA=B\)</td><td>\(A^{-1}\) à <b>direita</b></td><td>\(X=BA^{-1}\)</td></tr><tr><td>\(AXC=B\)</td><td>\(A^{-1}\) à esquerda e \(C^{-1}\) à direita</td><td>\(X=A^{-1}BC^{-1}\)</td></tr></table></div>
+<div class="box nota step"><span class="k">Multiplicar à esquerda ou à direita</span>Como o produto não é comutativo, multiplicar à esquerda não é o mesmo que multiplicar à direita. Os dois membros têm de ser multiplicados <b>do mesmo lado</b>.</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Resolva em ordem a \(X\) as equações:<ol style="list-style:lower-alpha"><li>\(AX+B=C\)</li><li>\(AX+X=B\)</li></ol></div>
+<div class="box ex step"><span class="k">a) Isolar o termo com \(X\)</span>
+<p class="step">\(AX=C-B\)</p>
+<p class="step">\(X=A^{-1}(C-B)\)</p></div>
+<div class="box ex step"><span class="k">b) Pôr \(X\) em evidência</span>
+<p class="step">\((A+\Id)X=B\) &ensp;<span class="small muted">(e não <span class="nw">\((A+1)X\):</span> não se soma um número a uma matriz)</span></p>
+<p class="step">\(X=(A+\Id)^{-1}B\)</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-equacao" data-title="Exercício aleatório: equações matriciais" data-sec="Matriz inversa" data-w="exeqm">
+<div class="wrap">
+  <h2>Exercício aleatório: equações matriciais</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="tiny muted">Decida primeiro de que lado se multiplica. Só depois calcule.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-inv" data-title="Perguntas rápidas: matriz inversa" data-sec="Matriz inversa" data-w="mcq" data-set="inv">
+<div class="wrap">
+  <h2>Perguntas rápidas: matriz inversa</h2>
+  <div class="panel" style="max-width:52em;margin:0 auto;width:100%">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.5: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.5</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 5 de 6</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que quer dizer que \(A\) é <span class="nw">\(3\times5\)?</span></div></div><div class="fc-b"><div>Que tem 3 linhas e 5 colunas. Primeiro as linhas, depois as colunas.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é a matriz identidade?</div></div><div class="fc-b"><div>A matriz diagonal com uns na diagonal. <span class="nw">\(A\Id=\Id A=A\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é o traço?</div></div><div class="fc-b"><div>A soma das entradas da diagonal principal de uma matriz quadrada.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que uma matriz é simétrica?</div></div><div class="fc-b"><div>Quando <span class="nw">\(A^T=A\),</span> ou seja, <span class="nw">\(a_{ij}=a_{ji}\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que \(AB\) está definido?</div></div><div class="fc-b"><div>Quando o número de colunas de \(A\) é igual ao número de linhas de <span class="nw">\(B\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula a entrada \((i,j)\) de <span class="nw">\(AB\)?</span></div></div><div class="fc-b"><div>Produto interno da linha \(i\) de \(A\) pela coluna \(j\) de <span class="nw">\(B\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\((AB)^T=\ ?\) e \((AB)^{-1}=\ ?\)</div></div><div class="fc-b"><div>\(B^TA^T\) e <span class="nw">\(B^{-1}A^{-1}\).</span> A ordem troca nos dois casos.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Se <span class="nw">\(AB=\mathbf 0\),</span> então \(A=\mathbf 0\) ou <span class="nw">\(B=\mathbf 0\)?</span></div></div><div class="fc-b"><div>Não. Há divisores de zero.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que uma matriz quadrada é invertível?</div></div><div class="fc-b"><div>Quando é não singular: <span class="nw">\(\car(A)=n\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula <span class="nw">\(A^{-1}\)?</span></div></div><div class="fc-b"><div>Gauss–Jordan: <span class="nw">\([A\mid\Id]\to[\Id\mid A^{-1}]\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se resolve <span class="nw">\(XA=B\)?</span></div></div><div class="fc-b"><div>Multiplicando por \(A^{-1}\) à direita: <span class="nw">\(X=BA^{-1}\).</span></div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se escreve um sistema com matrizes?</div></div><div class="fc-b"><div><span class="nw">\(AX=b\).</span> Se \(A\) for invertível, <span class="nw">\(X=A^{-1}b\).</span></div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Matrizes</h3><p class="small"><span class="nw">\(\nn\times\mm\):</span> \(\nn\) linhas e \(\mm\) colunas. Entrada <span class="nw">\(a_{ij}\):</span> linha <span class="nw">\(i\),</span> coluna <span class="nw">\(j\).</span> Quadradas: triangulares, diagonais, <span class="nw">\(\Id\).</span></p></div>
+<div class="card" style="--c:var(--blue)"><h3>Traço e transposta</h3><p class="small"><span class="nw">\(\tr(A+B)=\tr(A)+\tr(B)\),</span> <span class="nw">\(\tr(AB)=\tr(BA)\),</span> <span class="nw">\((AB)^T=B^TA^T\).</span> Simétrica: <span class="nw">\(A^T=A\).</span></p></div>
+<div class="card" style="--c:var(--green)"><h3>Produto</h3><p class="small"><span class="nw">\((\nn\times k)(k\times\mm)=\nn\times\mm\),</span> linha por coluna. Em geral <span class="nw">\(AB\neq BA\).</span></p></div>
+<div class="card" style="--c:var(--accent)"><h3>Cuidados</h3><p class="small">\(AB=\mathbf 0\) não obriga a \(A=\mathbf 0\) ou <span class="nw">\(B=\mathbf 0\).</span> Só se corta com matrizes invertíveis. \((A+B)^2\) tem quatro parcelas.</p></div>
+<div class="card" style="--c:var(--accent)"><h3>Inversa</h3><p class="small">Existe se e só se <span class="nw">\(\car(A)=n\).</span> Calcula-se com <span class="nw">\([A\mid\Id]\to[\Id\mid A^{-1}]\).</span> <span class="nw">\((AB)^{-1}=B^{-1}A^{-1}\).</span></p></div>
+<div class="card" style="--c:var(--purple)"><h3>Equações</h3><p class="small"><span class="nw">\(AX=B\Rightarrow X=A^{-1}B\).</span> <span class="nw">\(XA=B\Rightarrow X=BA^{-1}\).</span> Sistemas: <span class="nw">\(AX=b\Rightarrow X=A^{-1}b\).</span></p></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Produtos</span>Com <span class="nw">\(A=\begin{bmatrix}2&1\\0&-3\\1&-1\end{bmatrix}\),</span> \(B=\begin{bmatrix}-2&2&0\\1&-1&3\end{bmatrix}\) e <span class="nw">\(C=\begin{bmatrix}4&0&1\\-1&3&1\\2&-1&0\end{bmatrix}\),</span> calcule <span class="nw">\(AB\),</span> <span class="nw">\(BA\),</span> \(BC\) e <span class="nw">\(CA\).</span></div>
+<div class="box erro"><span class="k">2. Inversas</span>Calcule, se existirem, as inversas de
+<br><span class="nw">\(\begin{bmatrix}5&2\\-3&-1\end{bmatrix}\),</span> <span class="nw">\(\begin{bmatrix}-1&3\\2&-6\end{bmatrix}\),</span> <span class="nw">\(\begin{bmatrix}3&-5\\-2&4\end{bmatrix}\),</span> \(\begin{bmatrix}4&-1&-2\\1&3&2\\-9&3&5\end{bmatrix}\) e <span class="nw">\(\begin{bmatrix}2&1&1\\-3&-2&-2\\-1&1&-2\end{bmatrix}\).</span></div>
+<div class="box erro"><span class="k">3. Equações matriciais</span>Com \(A=\begin{bmatrix}5&2\\-3&-1\end{bmatrix}\) e <span class="nw">\(B=\begin{bmatrix}1&0\\2&-1\end{bmatrix}\),</span> resolva \(AX=B\) e <span class="nw">\(XA=B\).</span> As soluções são iguais?</div>
+</div>
+<div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<p class="alto small">1. <span class="nw">\(AB=\begin{bmatrix}-3&3&3\\-3&3&-9\\-3&3&-3\end{bmatrix}\),</span> <span class="nw">\(BA=\begin{bmatrix}-4&-8\\5&1\end{bmatrix}\),</span></p><p class="alto small"><span class="nw">\(BC=\begin{bmatrix}-10&6&0\\11&-6&0\end{bmatrix}\),</span> \(CA=\begin{bmatrix}9&3\\-1&-11\\4&5\end{bmatrix}\)</p>
+<p class="small">2. <span class="nw">\(\begin{bmatrix}-1&-2\\3&5\end{bmatrix}\),</span> não existe, <span class="nw">\(\frac12\begin{bmatrix}4&5\\2&3\end{bmatrix}\),</span></p><p class="alto small"><span class="nw">\(\begin{bmatrix}-9&1&-4\\23&-2&10\\-30&3&-13\end{bmatrix}\),</span> \(\frac13\begin{bmatrix}6&3&0\\-4&-3&1\\-5&-3&-1\end{bmatrix}\)</p>
+<p class="small">3. <span class="nw">\(AX=B\):</span> <span class="nw">\(\begin{bmatrix}-5&2\\13&-5\end{bmatrix}\).</span> <span class="nw">\(XA=B\):</span> <span class="nw">\(\begin{bmatrix}-1&-2\\-5&-9\end{bmatrix}\).</span> São diferentes.</p></div>
+<div class="box ideia"><span class="k">Exercícios aleatórios</span><a data-go="treino-produto" href="#treino-produto">Calcular um produto</a>, <a data-go="aleatorio-inversa" href="#aleatorio-inversa">calcular a inversa</a> e <a data-go="aleatorio-equacao" href="#aleatorio-equacao">equações matriciais</a> geram sempre exemplos novos.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">4. Transposta e traço</span>Com <span class="nw">\(A=\begin{bmatrix}1&2\\0&-1\\3&1\end{bmatrix}\),</span> calcule <span class="nw">\(A^TA\)</span> e <span class="nw">\(AA^T\).</span> São simétricas? Compare os dois traços.</div>
+<div class="box erro"><span class="k">5. Descobrir uma potência</span>Seja <span class="nw">\(A=\begin{bmatrix}1&1\\0&1\end{bmatrix}\).</span> Calcule <span class="nw">\(A^2\)</span> e <span class="nw">\(A^3\).</span> Qual será <span class="nw">\(A^n\)?</span></div>
+<div class="box erro"><span class="k">6. Parâmetro</span>Para que valores de \(k\) é invertível a matriz <span class="nw">\(\begin{bmatrix}1&2&1\\0&1&k\\1&3&2\end{bmatrix}\)?</span></div>
+</div>
+<div>
+<div class="box erro"><span class="k">7. Equação com \(X\) nos dois membros</span>Resolva <span class="nw">\(AX+B=X\),</span> com \(A=\begin{bmatrix}2&1\\1&1\end{bmatrix}\) e <span class="nw">\(B=\begin{bmatrix}1&0\\2&1\end{bmatrix}\).</span></div>
+<div class="box erro"><span class="k">8. Verdadeiro ou falso?</span>a) Se \(A\) e \(B\) são simétricas, \(A+B\) também é. b) Se <span class="nw">\(A^2=\mathbf 0\),</span> então <span class="nw">\(A=\mathbf 0\).</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span><ol start="4"><li>\(A^TA=\begin{bmatrix}10&5\\5&6\end{bmatrix}\) e <span class="nw">\(AA^T=\begin{bmatrix}5&-2&5\\-2&1&-1\\5&-1&10\end{bmatrix}\).</span> São simétricas e têm as duas traço <span class="nw">\(16\).</span></li><li><span class="nw">\(A^2=\begin{bmatrix}1&2\\0&1\end{bmatrix}\),</span> <span class="nw">\(A^3=\begin{bmatrix}1&3\\0&1\end{bmatrix}\)</span> e <span class="nw">\(A^n=\begin{bmatrix}1&n\\0&1\end{bmatrix}\).</span></li><li><span class="nw">\(k\neq1\):</span> a última linha da escada é <span class="nw">\((0,0,1-k)\).</span></li><li><span class="nw">\(X=(\Id-A)^{-1}B=\begin{bmatrix}0&-1\\-1&1\end{bmatrix}B=\begin{bmatrix}-2&-1\\1&1\end{bmatrix}\)</span></li><li>a) Verdadeiro: <span class="nw">\((A+B)^T=A^T+B^T=A+B\).</span> b) Falso: <span class="nw">\(\begin{bmatrix}0&1\\0&0\end{bmatrix}^2=\mathbf 0\).</span></li></ol></div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.6: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.6</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 6 de 6</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: aplicações do produto e da matriz inversa, e a justificação do método de Gauss–Jordan.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-precos" data-title="Aplicação do produto: comparar despesas" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação do produto: comparar despesas</h2>
+<div class="box erro"><span class="k">Enunciado</span>A Ana, o João e a Rita precisam de cadernos e de canetas. Há duas lojas, com preços diferentes. Em que loja deve comprar cada um?</div>
+<div class="cols">
+<div>
+<div class="box nota"><span class="k">Dados</span>
+<div class="par"><table class="vals"><tr><th>quantidades</th><th>cadernos</th><th>canetas</th></tr><tr><td>Ana</td><td>1</td><td>3</td></tr><tr><td>João</td><td>2</td><td>5</td></tr><tr><td>Rita</td><td>3</td><td>1</td></tr></table>
+<table class="vals"><tr><th>preços (€)</th><th>loja 1</th><th>loja 2</th></tr><tr><td>caderno</td><td>4</td><td>5</td></tr><tr><td>caneta</td><td>2</td><td>1</td></tr></table></div>
+<p class="step">Escrevem-se em duas matrizes, \(Q\) (quantidades) e \(P\) (preços):
+\[Q=\begin{bmatrix}1&3\\2&5\\3&1\end{bmatrix}\qquad P=\begin{bmatrix}4&5\\2&1\end{bmatrix}\]</p></div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Quanto gasta a Ana na loja 1?</span>
+\[\vn{1}\cdot\vm{4}+\vn{3}\cdot\vm{2}=10\]
+É a <b class="cn">linha da Ana</b> em \(Q\) pela <b class="cm">coluna da loja 1</b> em <span class="nw">\(P\).</span></div>
+<div class="box ex step"><span class="k">Todas as despesas de uma vez</span>
+\[QP=\begin{bmatrix}1&3\\2&5\\3&1\end{bmatrix}\begin{bmatrix}4&5\\2&1\end{bmatrix}=\begin{bmatrix}10&\pv{8}\\18&\pv{15}\\\pv{14}&16\end{bmatrix}\]
+Há uma <b class="cn">linha</b> por pessoa e uma <b class="cm">coluna</b> por loja.</div>
+<div class="box ideia step"><span class="k">Resposta</span>A Ana e o João devem comprar na loja 2 e a Rita na loja 1.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="grafo" data-title="Aplicação das potências: contar caminhos numa rede" data-sec="Explorar em casa" data-w="grafo">
+<div class="wrap">
+  <h2>Aplicação das potências: contar caminhos numa rede</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box nota"><span class="k">A matriz de uma rede</span>Põe-se \(a_{ij}=1\) se houver uma seta do ponto \(i\) para o ponto \(j\) e \(0\) se não houver. Clique numa entrada de \(A\) para ligar ou desligar uma seta.</div>
+<div class="box ideia step"><span class="k">Significado de \(A^k\)</span>A entrada \((i,j)\) de \(A^k\) é o <b>número de caminhos com \(k\) passos</b> de \(i\) para <span class="nw">\(j\).</span> Em <span class="nw">\(A^2\),</span> a parcela \(a_{i\ell}a_{\ell j}\) é igual a \(1\) exatamente quando se pode passar por <span class="nw">\(\ell\).</span></div>
+<div class="readout" data-out="ro" style="min-height:6.5em"></div>
+</div>
+<div class="panel nosw">
+<svg class="fig" viewBox="0 0 440 250" aria-label="Rede de quatro pontos com setas" style="max-height:34vh"></svg>
+<div class="painel-m sm"><span class="ig"><i>A</i> =</span><div data-out="A"></div><span class="ig" data-out="lk"></span><div data-out="P"></div></div>
+<div class="ctrl"><label>passos \(k\) <input type="range" min="1" max="5" step="1" value="2" data-in="k" aria-label="Número de passos"></label><span class="tiny muted">Clique numa entrada de \(A^k\) para ver os caminhos.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="cifra" data-title="Aplicação da inversa: mensagens cifradas" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação da inversa: mensagens cifradas</h2>
+<div class="box erro"><span class="k">Objetivo</span>Enviar uma mensagem que só possa ser lida por quem conhecer uma matriz secreta, a <b>chave</b> <span class="nw">\(K\).</span> Vamos cifrar a palavra «AULA» com a chave <span class="nw">\(K=\begin{bmatrix}2&1\\5&3\end{bmatrix}\).</span></div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Quem envia: cifrar</span>
+<p class="step"><b>1.</b> Troca cada letra pelo número da sua posição no alfabeto (A = 1, B = 2, …, Z = 26): AULA passa a 1, 21, 12, 1.</p>
+<p class="step"><b>2.</b> Escreve esses números numa matriz \(M\) com duas linhas:
+\[M=\begin{bmatrix}1&21\\12&1\end{bmatrix}\]</p>
+<p class="step"><b>3.</b> Multiplica à esquerda pela chave e envia o resultado <span class="nw">\(C\):</span>
+\[C=KM=\begin{bmatrix}2&1\\5&3\end{bmatrix}\begin{bmatrix}1&21\\12&1\end{bmatrix}=\begin{bmatrix}14&43\\41&108\end{bmatrix}\]</p></div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Quem recebe: decifrar</span>
+<p class="step"><b>4.</b> Conhece \(K\) e calcula <span class="nw">\(K^{-1}=\begin{bmatrix}3&-1\\-5&2\end{bmatrix}\).</span></p>
+<p class="step"><b>5.</b> Multiplica \(C\) à esquerda por <span class="nw">\(K^{-1}\).</span> Como <span class="nw">\(K^{-1}C=K^{-1}KM=M\),</span> recupera a matriz inicial:
+\[\begin{bmatrix}3&-1\\-5&2\end{bmatrix}\begin{bmatrix}14&43\\41&108\end{bmatrix}=\begin{bmatrix}1&21\\12&1\end{bmatrix}\]</p>
+<p class="step"><b>6.</b> Troca os números pelas letras: 1, 21, 12, 1 é AULA.</p></div>
+<div class="box nota step"><span class="k">A chave tem de ser invertível</span>Se \(K\) não fosse invertível, não existia \(K^{-1}\) e a mensagem não se podia recuperar.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="cifra-experimentar" data-title="Aplicação da inversa: cifrar uma mensagem" data-sec="Explorar em casa" data-w="cifra">
+<div class="wrap">
+  <h2>Aplicação da inversa: cifrar uma mensagem</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box nota"><span class="k">Instruções</span>Escreva uma mensagem com 12 letras, no máximo. O espaço corresponde ao número 0. Se o número de letras for ímpar, acrescenta-se um espaço no fim.</div>
+<div class="box nota"><span class="k">A chave</span>As chaves deste exemplo foram escolhidas de modo que \(K^{-1}\) só tenha números inteiros.</div>
+</div>
+<div class="panel">
+<div class="ctrl"><label>Mensagem: <input class="num" style="width:12em;text-align:left" maxlength="12" value="MATRIZES" data-in="t" aria-label="Mensagem"></label><button class="btn" data-act="k">↻ Outra chave</button></div>
+<div data-out="o" style="min-height:16em"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="elementares" data-title="Justificação do método de Gauss–Jordan" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Justificação do método de Gauss–Jordan</h2>
+<div class="cols">
+<div>
+<div class="box ideia"><span class="k">Uma operação é um produto</span>Fazer uma operação elementar nas linhas de \(A\) é o mesmo que multiplicar \(A\) à esquerda por uma matriz <span class="nw">\(E\),</span> que se obtém fazendo essa operação na identidade.</div>
+<div class="box ex step"><span class="k">Exemplo: \(L_2-2L_1\)</span>
+\[\underbrace{\begin{bmatrix}1&0\\-2&1\end{bmatrix}}_{E}\begin{bmatrix}1&3\\2&5\end{bmatrix}=\begin{bmatrix}1&3\\0&-1\end{bmatrix}\]</div>
+<div class="box def step"><span class="k">Matriz elementar</span>É uma matriz que se obtém de \(\Id\) com <b>uma</b> operação elementar. É sempre invertível, porque a operação se pode desfazer.</div>
+</div>
+<div>
+<div class="box teo step"><span class="k">Demonstração do método</span>Se a eliminação leva \(A\) até \(\Id\) com as operações <span class="nw">\(E_1,E_2,\dots,E_p\),</span> então
+\[E_p\cdots E_2E_1\,A=\Id.\]
+Logo <span class="nw">\(E_p\cdots E_2E_1=A^{-1}\).</span> As mesmas operações, feitas ao lado na identidade, dão
+\[E_p\cdots E_2E_1\,\Id=A^{-1}.\]</div>
+<div class="box nota step"><span class="k">Caso em que \(A\) é singular</span>A forma reduzida de \(A\) tem uma linha nula. Se existisse <span class="nw">\(A^{-1}\),</span> o sistema \(AX=\mathbf 0\) teria só a solução <span class="nw">\(X=A^{-1}\mathbf 0=\mathbf 0\).</span> Mas com menos de \(n\) pivots há variáveis livres e infinitas soluções. É uma contradição, por isso não há inversa.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="um-dos-lados" data-title="Demonstração: se AB = I, então BA = I" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: se \(AB=\Id\), então \(BA=\Id\)</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Proposição</span>Sejam \(A\) e \(B\) matrizes <span class="nw">\(n\times n\).</span> Se <span class="nw">\(AB=\Id\),</span> então <span class="nw">\(BA=\Id\).</span></div>
+<div class="box nota step"><span class="k">O que vamos usar</span><ul><li>Uma matriz quadrada é invertível se e só se tem característica <span class="nw">\(n\).</span></li><li>O sistema \(BX=\mathbf 0\) só tem a solução nula se e só se <span class="nw">\(\car(B)=n\).</span></li></ul></div>
+</div>
+<div>
+<div class="box ideia step"><span class="k">Demonstração</span>
+<p class="step"><b>1. \(B\) é invertível.</b> Se \(X\) é uma solução de <span class="nw">\(BX=\mathbf 0\),</span> então
+\[X=\Id X=(AB)X=A(BX)=A\mathbf 0=\mathbf 0.\]
+O sistema \(BX=\mathbf 0\) só tem a solução nula, logo \(\car(B)=n\) e \(B\) é invertível.</p>
+<p class="step"><b>2. \(A\) é a inversa de \(B\).</b> Multiplicando \(AB=\Id\) à direita por <span class="nw">\(B^{-1}\),</span>
+\[A=ABB^{-1}=\Id B^{-1}=B^{-1}.\]</p>
+<p class="step"><b>3. Conclusão.</b> <span class="nw">\(BA=BB^{-1}=\Id\).</span></p></div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* perguntas rápidas: [enunciado, opções, índice da certa, explicação] */
+Object.assign(MCQS,{
+ ope:[
+  ["Se \\(A\\) é \\(2\\times3\\) e \\(B\\) é \\(3\\times2\\), qual destas expressões está definida?", ["\\(A+B\\)", "\\(A+B^T\\)", "\\(A^T+B^T\\)", "\\(2A-3B\\)"], 1, "\\(B^T\\) é \\(2\\times3\\), a mesma dimensão de \\(A\\). Nas outras somam-se matrizes com dimensões diferentes."],
+  ["Se \\(A=\\begin{bmatrix}5&-3\\\\3&-2\\end{bmatrix}\\), qual é a transposta de \\(A\\)?", ["\\(\\begin{bmatrix}-3&5\\\\-2&3\\end{bmatrix}\\)", "\\(\\begin{bmatrix}-2&3\\\\-3&5\\end{bmatrix}\\)", "\\(\\begin{bmatrix}5&3\\\\-3&-2\\end{bmatrix}\\)", "\\(\\begin{bmatrix}5&-3\\\\3&-2\\end{bmatrix}\\)"], 2, "A 1.ª linha \\((5,-3)\\) passa a 1.ª coluna e a 2.ª linha \\((3,-2)\\) passa a 2.ª coluna. A diagonal não muda."],
+  ["Se \\(\\tr(A)=2\\) e \\(\\tr(B)=5\\), então \\(\\tr(3A-B^T)\\) é igual a…", ["\\(1\\)", "\\(11\\)", "\\(-1\\)", "\\(3\\)"], 0, "\\(\\tr(3A-B^T)=3\\tr(A)-\\tr(B^T)=6-5=1\\), porque a transposta tem o mesmo traço."],
+  ["Para que valor de \\(k\\) é que \\(\\begin{bmatrix}1&k\\\\2k-3&5\\end{bmatrix}\\) é simétrica?", ["\\(k=1\\)", "\\(k=0\\)", "\\(k=3\\)", "\\(k=-3\\)"], 2, "É preciso \\(k=2k-3\\), ou seja, \\(k=3\\)."],
+  ["Se \\(3X-A=2(X+B)\\), então \\(X\\) é igual a…", ["\\(2B-A\\)", "\\(A+2B\\)", "\\(\\frac15(A+2B)\\)", "\\(A+B\\)"], 1, "\\(3X-A=2X+2B\\Leftrightarrow X=A+2B\\)."],
+  ["Uma matriz ao mesmo tempo triangular superior e triangular inferior é…", ["a identidade", "a matriz nula", "diagonal", "impossível"], 2, "Não pode ter entradas não nulas nem abaixo nem acima da diagonal. A identidade e a matriz nula são dois exemplos."]],
+ pro:[
+  ["Se \\(A\\) é \\(2\\times3\\) e \\(B\\) é \\(3\\times2\\), então…", ["só \\(AB\\) está definido", "\\(AB\\) é \\(2\\times2\\) e \\(BA\\) é \\(3\\times3\\)", "\\(AB\\) e \\(BA\\) são ambos \\(2\\times2\\)", "\\(AB=BA\\)"], 1, "\\(2\\times3\\) por \\(3\\times2\\) dá \\(2\\times2\\), e \\(3\\times2\\) por \\(2\\times3\\) dá \\(3\\times3\\)."],
+  ["\\(\\begin{bmatrix}1&2\\\\0&1\\end{bmatrix}\\begin{bmatrix}3\\\\-1\\end{bmatrix}\\) é igual a…", ["\\(\\begin{bmatrix}1\\\\-1\\end{bmatrix}\\)", "\\(\\begin{bmatrix}3\\\\-1\\end{bmatrix}\\)", "\\(\\begin{bmatrix}3&-2\\\\0&-1\\end{bmatrix}\\)", "não está definido"], 0, "\\(1\\cdot3+2\\cdot(-1)=1\\ \\) e \\(\\ 0\\cdot3+1\\cdot(-1)=-1\\)."],
+  ["\\((AB)^T\\) é sempre igual a…", ["\\(A^TB^T\\)", "\\(B^TA^T\\)", "\\(BA\\)", "\\(AB^T\\)"], 1, "A transposta de um produto é o produto das transpostas pela ordem contrária."],
+  ["Se \\(A=\\begin{bmatrix}3&-6\\\\1&-2\\end{bmatrix}\\), então \\(A^2\\) é igual a…", ["\\(\\begin{bmatrix}9&36\\\\1&4\\end{bmatrix}\\)", "\\(\\mathbf 0\\)", "\\(A\\)", "\\(\\Id\\)"], 2, "\\(A^2=\\begin{bmatrix}9-6&-18+12\\\\3-2&-6+4\\end{bmatrix}=\\begin{bmatrix}3&-6\\\\1&-2\\end{bmatrix}=A\\). Não se elevam as entradas ao quadrado."],
+  ["Se \\(AB=AC\\) e \\(A\\neq\\mathbf 0\\), então…", ["\\(B=C\\)", "não se pode concluir que \\(B=C\\)", "\\(B=C=\\mathbf 0\\)", "\\(A=\\Id\\)"], 1, "Em geral, a lei do corte não é válida para matrizes. Por exemplo, com \\(A=\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}\\), as segundas linhas de \\(B\\) e de \\(C\\) podem ser diferentes."],
+  ["Se \\(D=\\begin{bmatrix}2&0\\\\0&-1\\end{bmatrix}\\), então \\(D^5\\) é igual a…", ["\\(\\begin{bmatrix}10&0\\\\0&-5\\end{bmatrix}\\)", "\\(\\begin{bmatrix}32&0\\\\0&1\\end{bmatrix}\\)", "\\(\\begin{bmatrix}32&0\\\\0&-1\\end{bmatrix}\\)", "\\(\\begin{bmatrix}32&1\\\\1&-1\\end{bmatrix}\\)"], 2, "Numa matriz diagonal eleva-se cada entrada da diagonal: \\(2^5=32\\) e \\((-1)^5=-1\\)."]],
+ inv:[
+  ["Uma matriz \\(3\\times3\\) é invertível exatamente quando…", ["não tem zeros", "\\(\\car(A)=3\\)", "tem traço diferente de zero", "a diagonal não tem zeros"], 1, "A matriz tem de ser não singular, ou seja, ter três pivots. Por exemplo, \\(\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}\\) tem a diagonal nula e traço \\(0\\), mas é invertível."],
+  ["Se \\(A\\) e \\(B\\) são invertíveis, \\((AB)^{-1}\\) é igual a…", ["\\(A^{-1}B^{-1}\\)", "\\(B^{-1}A^{-1}\\)", "\\(\\frac1{AB}\\)", "\\(BA\\)"], 1, "\\((AB)(B^{-1}A^{-1})=\\Id\\). A ordem troca, tal como na transposta."],
+  ["Se \\(XA=B\\) e \\(A\\) é invertível, então \\(X\\) é igual a…", ["\\(A^{-1}B\\)", "\\(BA^{-1}\\)", "\\(AB^{-1}\\)", "\\(B^{-1}A\\)"], 1, "Multiplica-se à direita por \\(A^{-1}\\): \\(XAA^{-1}=BA^{-1}\\)."],
+  ["Se \\(A^{-1}=\\begin{bmatrix}1&2\\\\3&7\\end{bmatrix}\\), então \\((2A)^{-1}\\) é igual a…", ["\\(\\begin{bmatrix}2&4\\\\6&14\\end{bmatrix}\\)", "\\(\\frac12\\begin{bmatrix}1&2\\\\3&7\\end{bmatrix}\\)", "\\(2\\begin{bmatrix}7&-2\\\\-3&1\\end{bmatrix}\\)", "\\(\\begin{bmatrix}2&2\\\\3&14\\end{bmatrix}\\)"], 1, "\\((2A)^{-1}=\\frac12A^{-1}\\)."],
+  ["A matriz \\(A=\\begin{bmatrix}3&-6\\\\1&-2\\end{bmatrix}\\)…", ["é invertível, porque \\(A^2=A\\)", "é invertível, porque não tem zeros", "não é invertível, porque \\(\\car(A)=1\\)", "não é invertível, porque \\(\\tr(A)=1\\)"], 2, "A 1.ª linha é o triplo da 2.ª, logo só há um pivot."],
+  ["Se \\(A\\) é invertível, o sistema \\(AX=b\\) é…", ["possível determinado, para qualquer \\(b\\)", "possível indeterminado", "impossível para alguns \\(b\\)", "possível só se \\(b=0\\)"], 0, "A única solução é \\(X=A^{-1}b\\)."],
+  ["Se \\(A\\) é invertível e \\(AB=AC\\), então…", ["\\(B=C\\)", "não se pode concluir nada", "\\(B=C=\\mathbf 0\\)", "\\(A=\\Id\\)"], 0, "Como \\(A\\) é invertível, podemos cortar: multiplica-se à esquerda por \\(A^{-1}\\)."],
+  ["Se \\(AX+X=B\\) e \\(A+\\Id\\) é invertível, então…", ["\\(X=(A+1)^{-1}B\\)", "\\(X=B(A+\\Id)^{-1}\\)", "\\(X=(A+\\Id)^{-1}B\\)", "\\(X=A^{-1}B-B\\)"], 2, "\\(AX+X=(A+\\Id)X\\). O \\(X\\) sai à direita, por isso multiplica-se à esquerda."]]});
+
+const nz=m=>{let x=0;while(!x)x=rnd(2*m+1)-m;return x};
+const mAl=(n,m,k)=>[...Array(n)].map(()=>[...Array(m)].map(()=>rnd(2*k+1)-k));
+const mOp=(M,N,f)=>M.map((r,i)=>r.map((x,j)=>f(x,N?N[i][j]:0)));
+/* conta da entrada (i,j) do produto: números da linha a azul, da coluna a verde */
+const contaT=(A,B,i,j)=>A[i].map((x,k)=>'\\vn{'+ppT(x)+'}\\cdot\\vm{'+ppT(B[k][j])+'}').join('+');
+
+/* capa: a entrada (i,j) do produto, linha por coluna */
+W.capa={init(s){const A=[[1,3],[2,5],[3,1]],B=[[4,5],[2,1]],C=imul(A,B),a=hMat($('[data-out=A]',s),A),b=hMat($('[data-out=B]',s),B),c=hMat($('[data-out=C]',s),C),cap=$('[data-out=cap]',s);let k=0,tm=0;
+  function mostra(){const i=Math.floor(k/2),j=k%2;a.forEach((r,p)=>r.forEach(x=>x.className=p===i?'h1':''));b.forEach(r=>r.forEach((x,q)=>x.className=q===j?'h3':''));c.forEach((r,p)=>r.forEach((x,q)=>{const v=p*2+q;x.className=v===k?'h2':'';x.style.visibility=v<=k?'visible':'hidden'}));
+    setTeX(cap,'Linha '+(i+1)+' por coluna '+(j+1)+': \\('+contaT(A,B,i,j)+'=\\class{pp}{'+C[i][j]+'}\\).')}
+  function anda(){k=(k+1)%6;mostra();tm=setTimeout(anda,k===5?4500:2600)}
+  mostra();s._enter=()=>{clearTimeout(tm);if(RM){k=5;mostra()}else tm=setTimeout(anda,2600)};s._leave=()=>{clearTimeout(tm);k=0;mostra()}}};
+
+/* produto passo a passo */
+W.prod={init(s){const PR={a:[[[-3,5,1],[2,0,-1]],[[2,0,-3,1],[1,-2,1,0],[3,3,-4,7]]],b:[[[2,0,1],[-2,1,0],[0,-3,-2]],[[-1,3],[1,2],[-2,0]]],l:[[[1,3,-1]],[[1],[2],[7]]],c:[[[1],[2],[-1]],[[3,0,2]]]},ct=$('[data-out=ct]',s);let A,B,C,a,b,c,k=0,tp='a';
+  function mostra(){const m=C[0].length,i=Math.floor(k/m),j=k%m;a.forEach((r,p)=>r.forEach(x=>x.className=p===i?'h1':''));b.forEach(r=>r.forEach((x,q)=>x.className=q===j?'h3':''));
+    c.forEach((r,p)=>r.forEach((x,q)=>{const v=p*m+q;x.className=v===k?'h2':'';x.innerHTML=v<=k||x._v?String(C[p][q]).replace('-','−'):'·'}));
+    setTeX(ct,'Linha '+(i+1)+' por coluna '+(j+1)+': \\(\\ (AB)_{'+(i+1)+(j+1)+'}='+contaT(A,B,i,j)+'=\\class{pp}{'+C[i][j]+'}\\)')}
+  function nova(p){A=p[0];B=p[1];C=imul(A,B);k=0;a=hMat($('[data-out=A]',s),A);b=hMat($('[data-out=B]',s),B);c=hMat($('[data-out=C]',s),C);c.forEach((r,i)=>r.forEach((x,j)=>{x.style.cursor='pointer';x.style.minWidth='2.6em';x.addEventListener('click',()=>{k=i*C[0].length+j;mostra()})}));mostra()}
+  segBtns($('[data-out=pre]',s),[['a','2×3 por 3×4'],['b','3×3 por 3×2'],['l','Linha por coluna'],['c','Coluna por linha']],q=>{tp=q;nova(PR[q])});
+  $('[data-act=new]',s).addEventListener('click',()=>{const[P,R]=PR[tp];let X,Y;do{X=mAl(P.length,P[0].length,4);Y=mAl(R.length,R[0].length,4)}while(maxAbs(imul(X,Y))>20||X.flat().filter(x=>!x).length>2||Y.flat().filter(x=>!x).length>2);nova([X,Y])});
+  $('[data-act=next]',s).addEventListener('click',()=>{k=Math.min(k+1,C.length*C[0].length-1);mostra()});$('[data-act=prev]',s).addEventListener('click',()=>{k=Math.max(k-1,0);mostra()});
+  $('[data-act=all]',s).addEventListener('click',()=>{c.flat().forEach(x=>x._v=true);mostra()});$('[data-act=reset]',s).addEventListener('click',()=>{c.flat().forEach(x=>x._v=false);k=0;mostra()});nova(PR.a)}};
+
+/* preencher um produto */
+W.prodin={init(s){const fb=$('[data-out=fb]',s);let A,B,C,a,b,I,tp='22';const T={'22':[2,2,2],'23':[2,3,2],'33':[3,3,3],'32':[3,2,3]};
+  function real(i,j){a.forEach((r,p)=>r.forEach(x=>x.className=p===i?'h1':''));b.forEach(r=>r.forEach((x,q)=>x.className=q===j?'h3':''))}
+  function nova(){const[n,k,m]=T[tp];do{A=mAl(n,k,3);B=mAl(k,m,3);C=imul(A,B)}while(maxAbs(C)>15||A.flat().filter(x=>!x).length>n||B.flat().filter(x=>!x).length>k);
+    a=hMat($('[data-out=A]',s),A);b=hMat($('[data-out=B]',s),B);const el=$('[data-out=C]',s);el.className='hm';el.style.gridTemplateColumns='repeat('+m+',auto)';el.innerHTML='';
+    I=C.map((r,i)=>r.map((_,j)=>{const x=document.createElement('input');x.setAttribute('inputmode','text');x.setAttribute('aria-label','entrada ('+(i+1)+','+(j+1)+')');x.addEventListener('focus',()=>{if(x.classList.contains('wrong'))real(i,j);else real(-1,-1)});x.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')ver()});el.appendChild(x);return x}));
+    fb.innerHTML='<span class="muted small">Escreva os valores e carregue em Verificar.</span>'}
+  function ver(){let ok=0,vz=0,t=0;I.forEach((r,i)=>r.forEach((x,j)=>{t++;const v=x.value.trim().replace('−','-');x.classList.remove('right','wrong');if(v===''){vz++;return}if(Number(v)===C[i][j]){ok++;x.classList.add('right')}else x.classList.add('wrong')}));
+    fb.innerHTML=ok===t?'<span class="good">Tudo certo!</span> Experimente uma dimensão maior.':ok+' de '+t+' certas'+(vz?', '+vz+' por preencher':'')+(ok+vz<t?'. Clique numa entrada a vermelho para ver a linha e a coluna a usar.':'.')}
+  segBtns($('[data-out=pre]',s),[['22','2×2 por 2×2'],['23','2×3 por 3×2'],['32','3×2 por 2×3'],['33','3×3 por 3×3']],k=>{tp=k;nova()});
+  $('[data-act=ver]',s).addEventListener('click',ver);$('[data-act=new]',s).addEventListener('click',nova);
+  $('[data-act=sol]',s).addEventListener('click',()=>{I.forEach((r,i)=>r.forEach((x,j)=>{x.value=C[i][j];x.classList.remove('wrong');x.classList.add('right')}));setTeX(fb,'Por exemplo, a entrada \\((1,1)\\) é \\('+contaT(A,B,0,0)+'='+C[0][0]+'\\).')});nova()}};
+
+/* treinos de classificação */
+BANCOS.tip={ops:['diagonal','triangular superior','triangular inferior','nenhum destes tipos'],gen(){const tp=rnd(4),n=pick([3,3,4]);
+  if(tp===3&&Math.random()<.35){const M=mAl(3,4,4).map((r,i)=>r.map((x,j)=>j<i?0:x||1));return['\\['+matT(M)+'\\]',3,'Não é quadrada: os nomes «diagonal» e «triangular» só se usam para matrizes quadradas.']}
+  const M=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>i===j?rnd(9)-4:(tp===0?0:tp===1?(j>i?rnd(9)-4:0):tp===2?(j<i?rnd(9)-4:0):rnd(7)-3)));
+  if(tp===1&&!M.some((r,i)=>r.some((x,j)=>j>i&&x)))M[0][n-1]=2;if(tp===2&&!M.some((r,i)=>r.some((x,j)=>j<i&&x)))M[n-1][0]=-3;
+  if(tp===3){const i=rnd(n-1);M[i][i+1]=nz(3);M[n-1][rnd(n-1)]=nz(3)}
+  return['\\['+matT(M)+'\\]',tp,['Só há zeros fora da diagonal principal. (Na diagonal pode haver qualquer número.)','Por baixo da diagonal principal só há zeros, e por cima há números diferentes de zero.','Por cima da diagonal principal só há zeros, e por baixo há números diferentes de zero.','Há números diferentes de zero acima e abaixo da diagonal principal.'][tp]]}};
+/* identificar a transposta: as opções erradas são os enganos habituais (não trocar, trocar a ordem das colunas, trocar uma entrada) */
+const transp=M=>M[0].map((_,j)=>M.map(r=>r[j]));
+BANCOS.trp={gen(){for(;;){const[n,m]=pick([[2,3],[3,2],[3,3],[2,2],[2,4]]),M=mAl(n,m,6);if(M.flat().filter(x=>!x).length>1)continue;const C=transp(M),e1=C.map(r=>r.slice().reverse()),e2=n===m?M.slice().reverse():M,e3=C.map(r=>r.slice());if(n===m){e3[0][n-1]=C[n-1][0];e3[n-1][0]=-C[0][n-1]}else e3.reverse();
+  const O=[C,e1,e2,e3].map(matT);if(new Set(O).size<4)continue;const P=shuf([0,1,2,3]);
+  return['<p>Qual é a matriz transposta de \\(A='+matT(M)+'\\)?</p>',P.indexOf(0),'A 1.ª linha de \\(A\\), \\('+vecT(M[0])+'\\), é a 1.ª coluna de \\(A^T\\)'+(n===m?'. A diagonal principal não muda.':', e \\(A^T\\) é \\('+m+'\\times '+n+'\\).'),P.map(i=>'\\('+O[i]+'\\)')]}}};
+BANCOS.dim={gen(){const d=(n,m)=>'\\('+n+'\\times '+m+'\\)',tp=rnd(4),r=()=>1+rnd(5);let n=r(),k=1+rnd(4)+1,m=r(),q,c,ex,E=[];if(n===m)m=m%5+1;if(k===n)k=k%5+2;
+  if(tp===0){q='\\(A\\) é \\('+n+'\\times '+k+'\\) e \\(B\\) é \\('+k+'\\times '+m+'\\). O produto \\(AB\\)…';c='é '+d(n,m);ex='Os números do meio são iguais ('+k+'). Ficam os de fora: \\('+n+'\\times '+m+'\\).';E=['é '+d(k,k),'é '+d(m,n),'não está definido']}
+  else if(tp===1){let l=k%5+1;if(l===m)l=l%5+1;if(l===k)l=k+1;q='\\(A\\) é \\('+n+'\\times '+k+'\\) e \\(B\\) é \\('+l+'\\times '+m+'\\). O produto \\(AB\\)…';c='não está definido';ex='\\(A\\) tem '+k+' colunas e \\(B\\) tem '+l+(l===1?' linha':' linhas')+'. Teriam de ser iguais.';E=['é '+d(n,m),'é '+d(k,l),'é '+d(m,n)]}
+  else if(tp===2){q='\\(A\\) é \\('+n+'\\times '+k+'\\) e \\(B\\) é \\('+m+'\\times '+k+'\\). O produto \\(AB^T\\)…';c='é '+d(n,m);ex='\\(B^T\\) é \\('+k+'\\times '+m+'\\), por isso o produto está definido e é \\('+n+'\\times '+m+'\\).';E=['não está definido','é '+d(k,k),'é '+d(m,n)]}
+  else{let p=r();if(p===n)p=p%5+1;q='\\(A\\) é \\('+n+'\\times '+k+'\\), \\(B\\) é \\('+k+'\\times '+m+'\\) e \\(C\\) é \\('+m+'\\times '+p+'\\). O produto \\(ABC\\)…';c='é '+d(n,p);ex='\\(AB\\) é \\('+n+'\\times '+m+'\\), e multiplicando por \\(C\\) fica \\('+n+'\\times '+p+'\\).';E=['é '+d(n,m),'é '+d(p,n),'não está definido']}
+  E=[...new Set(E)].filter(x=>x!==c);const O=shuf([c].concat(E));return['<p>'+q+'</p>',O.indexOf(c),ex,O]}};
+
+/* AB e BA: as três situações em que são diferentes */
+W.nco={init(s){let ini=true;const dT=M=>M.length+'\\times '+M[0].length;
+  exAleat(s,[['m','Mesma dimensão, matrizes diferentes'],['d','Dimensões diferentes'],['u','Só um dos produtos existe']],tp=>{let A,B;
+    if(tp==='m'){if(ini){A=[[1,0],[2,3]];B=[[2,-1],[1,3]];ini=false}else{A=mAl(2,2,3);B=mAl(2,2,3)}}else{const[n,k]=pick([[2,3],[3,2],[1,3],[3,1],[1,2]]);let m=n;if(tp==='u')do{m=1+rnd(3)}while(m===n);A=mAl(n,k,3);B=mAl(k,m,3)}
+    const P=imul(A,B),R=tp==='u'?null:imul(B,A);if(maxAbs(P)>15||(R&&JSON.stringify(P)===JSON.stringify(R))||A.flat().concat(B.flat()).filter(x=>!x).length>2)return null;
+    let h=XS('1. Produto \\(AB\\)','\\(A\\) é \\('+dT(A)+'\\) e \\(B\\) é \\('+dT(B)+'\\): o produto está definido e é \\('+dT(P)+'\\).\\[AB='+matT(A)+matT(B)+'='+matT(P)+'\\]');
+    h+=XS('2. Produto \\(BA\\)','\\(B\\) é \\('+dT(B)+'\\) e \\(A\\) é \\('+dT(A)+'\\): '+(R?'o produto está definido e é \\('+dT(R)+'\\).\\[BA='+matT(B)+matT(A)+'='+matT(R)+'\\]':'o produto <b>não está definido</b>, porque \\('+B[0].length+'\\neq'+A.length+'\\).'));
+    h+=XS('Conclusão',{m:'\\(AB\\) e \\(BA\\) têm a mesma dimensão, mas \\(AB\\neq BA\\).',d:'\\(AB\\) e \\(BA\\) existem, mas têm dimensões diferentes, logo \\(AB\\neq BA\\).',u:'\\(AB\\) existe e \\(BA\\) não existe.'}[tp],true);
+    return{en:'<p>Calcule, se possível, \\(AB\\) e \\(BA\\), com</p>\\[A='+matT(A)+'\\qquad B='+matT(B)+'\\]',h:h}})}};
+/* (AB)² e (A+B)²: as igualdades dos números falham porque o produto não é comutativo */
+W.cnot={init(s){let ini=true;exAleat(s,[['p','\\((AB)^2\\) e \\(A^2B^2\\)'],['s','\\((A+B)^2\\) e \\(A^2+2AB+B^2\\)']],tp=>{const A=ini?[[1,-1],[2,0]]:mAl(2,2,3),B=ini?[[2,-1],[1,3]]:mAl(2,2,3),mais=(...L)=>L.reduce((X,Y)=>mOp(X,Y,(x,y)=>x+y));
+    const AB=imul(A,B),BA=imul(B,A),A2=imul(A,A),B2=imul(B,B),e=tp==='p'?imul(AB,AB):imul(mais(A,B),mais(A,B)),f=tp==='p'?imul(A2,B2):mais(A2,AB,AB,B2);
+    if(JSON.stringify(e)===JSON.stringify(f)||maxAbs(e)>60||maxAbs(f)>60||A.flat().concat(B.flat()).filter(x=>!x).length>2)return null;ini=false;let h;
+    if(tp==='p'){h=XS('1. Calcular \\((AB)^2\\)','\\[AB='+matT(AB)+'\\qquad(AB)^2='+matT(AB)+matT(AB)+'='+matT(e)+'\\]')+XS('2. Calcular \\(A^2B^2\\)','\\[A^2='+matT(A2)+'\\qquad B^2='+matT(B2)+'\\qquad A^2B^2='+matT(f)+'\\]')+XS('Conclusão','\\((AB)^2\\neq A^2B^2\\)',true)
+      +XS('Justificação','\\[(AB)^2=A\\,\\pv{BA}\\,B\\qquad\\qquad A^2B^2=A\\,\\vn{AB}\\,B\\]O produto de matrizes não é comutativo: em geral, \\(\\pv{BA}\\neq\\vn{AB}\\).')}
+    else{h=XS('1. Calcular \\((A+B)^2\\)','\\[A+B='+matT(mais(A,B))+'\\qquad(A+B)^2='+matT(e)+'\\]')+XS('2. Calcular \\(A^2+2AB+B^2\\)','\\['+matT(A2)+'+2'+matT(AB)+'+'+matT(B2)+'='+matT(f)+'\\]')+XS('Conclusão','\\((A+B)^2\\neq A^2+2AB+B^2\\)',true)
+      +XS('Justificação','\\[(A+B)^2=(A+B)(A+B)=A^2+AB+\\pv{BA}+B^2\\]O produto de matrizes não é comutativo: em geral, \\(\\pv{BA}\\neq AB\\), por isso não podemos substituir \\(AB+\\pv{BA}\\) por \\(2AB\\).')}
+    return{en:'<p>Verifique se \\('+(tp==='p'?'(AB)^2=A^2B^2':'(A+B)^2=A^2+2AB+B^2')+'\\), com</p>\\[A='+matT(A)+'\\qquad B='+matT(B)+'\\]',h:h}})}};
+
+/* expressões e equações com somas */
+const cX=(a,X,first)=>{a=toQ(a);if(qz(a))return'';const b=a.n<0?qn(a):a;return(a.n<0?'-':(first?'':'+'))+(qeq(b,Q(1))?'':qT(b))+X};
+W.exexpr={init(s){exAleat(s,[['c','Calcular'],['x','Resolver em ordem a X']],tp=>{const n=2,m=pick([2,3]),A=mAl(n,m,4),B=mAl(n,m,4);if(A.flat().filter(x=>!x).length>2||B.flat().filter(x=>!x).length>2)return null;const dad='\\[A='+matT(A)+'\\qquad B='+matT(B)+'\\]';
+    const comb=(a,b)=>mOp(A,B,(x,y)=>qadd(qmul(toQ(a),Q(x)),qmul(toQ(b),Q(y))));
+    if(tp==='c'){const a=nz(3),b=pick([2,3,-2]),c=nz(3),d=pick([2,-2,3]);const ca=a+b-d,cb=b*c+d;if(!ca||!cb||Math.abs(ca)>6||Math.abs(cb)>8)return null;
+      const ex=cX(a,'A',true)+cX(b,'(A'+cX(c,'B')+')')+cX(d,'(B-A)');
+      let h=XS('1. Eliminar os parênteses','\\['+cX(a,'A',true)+cX(b,'A')+cX(b*c,'B')+cX(d,'B')+cX(-d,'A')+'\\]');h+=XS('2. Juntar os termos','\\['+cX(ca,'A',true)+cX(cb,'B')+'\\]');
+      h+=XS('3. Substituir','\\['+(ca===1?'':ca===-1?'-':ca)+matT(A)+(cb<0?'-':'+')+(Math.abs(cb)===1?'':Math.abs(cb))+matT(B)+'\\]');h+=XS('Resultado','\\['+matT(comb(ca,cb))+'\\]',true);return{en:'<p>Calcule \\(\\ '+ex+'\\), em que</p>'+dad,h:h}}
+    const p=pick([3,4,5,2]),q=pick([1,2,3]);const df=p-q;if(![1,2,-1,-2].includes(df))return null;const a=nz(3),b=pick([1,2,-1]);/* pX + aA = q(X + bB) */
+    const ca=Q(-a,df),cb=Q(q*b,df);let h=XS('1. Eliminar os parênteses','\\['+cX(p,'X',true)+cX(a,'A')+'='+cX(q,'X',true)+cX(q*b,'B')+'\\]');h+=XS('2. Isolar o \\(X\\)','\\['+cX(df,'X',true)+'='+cX(q*b,'B',true)+cX(-a,'A')+(df===1?'':'\\ \\Leftrightarrow\\ X='+(df===-1?'-('+cX(q*b,'B',true)+cX(-a,'A')+')':'\\tfrac1{'+df+'}('+cX(q*b,'B',true)+cX(-a,'A')+')'))+'\\]');
+    h+=XS('Resultado','\\[X='+matT(comb(ca,cb))+'\\]',true);return{en:'<p>Resolva em ordem a \\(X\\): \\(\\ '+cX(p,'X',true)+cX(a,'A')+'='+cX(q,'(X'+cX(b,'B')+')',true)+'\\), com</p>'+dad,h:h}})}};
+
+/* matriz inversa por Gauss–Jordan */
+const comId=A=>A.map((r,i)=>r.concat(A.map((_,j)=>i===j?1:0)));
+const invGJ=A=>{const n=A.length,e=elim(comId(A),{cols:n,jordan:true});return{e:e,inv:e.piv.length===n?e.R.map(r=>r.slice(n)):null}};
+const simples=(e,l,d)=>e.ch.every(c=>c.M.every(r=>r.every(x=>{x=toQ(x);return Math.abs(x.n)<=l&&x.d<=(d||3)})));
+/* cerca de um terço das matrizes não é invertível */
+function gerInv(n){const sg=Math.random()<.35;for(let t=0;t<4000;t++){let A;if(sg){A=mAl(n,n,n===2?4:3);const i=rnd(n),j=(i+1)%n,k=(i+2)%n,f=pick([1,-1,2,-2,3,-3]),g=n===3?rnd(3)-1:0;A[i]=A[j].map((x,c)=>f*x+(g?g*A[k][c]:0));if(n===3&&rnd(2)&&isPar(A[j],A[k]))continue}else if(n===2)A=mAl(2,2,5);else A=randUni(3,5).map(r=>r.slice());
+    if(maxAbs(A)>(n===2?8:6)||A.flat().filter(x=>!x).length>(n===2?1:3)||A.some(r=>r.every(x=>!x)))continue;const g=invGJ(A),d=idet(A);if(sg?d!==0:(!d||Math.abs(d)>3))continue;if(!simples(g.e,sg?24:18,4))continue;if(g.inv&&maxAbs(g.inv.map(r=>r.map(x=>x.n)))>14)continue;return{A:A,g:g}}return null}
+W.exinv={init(s){exAleat(s,[['2','2 × 2'],['3','3 × 3']],tp=>{const G=gerInv(+tp);if(!G)return null;const A=G.A,n=A.length,e=G.g.e,inv=G.g.inv,ec=e.ch.slice(0,e.esc+1),jc=e.ch.slice(e.esc),en='<p>Determine se a matriz é invertível e, em caso afirmativo, calcule a inversa.</p>\\[A='+matT(A)+'\\]';
+    let h=XS('1. Escrever a identidade ao lado e fazer Gauss',cadH(ec,n));const c=e.piv.length;
+    if(!inv){h+=XS('2. Contar os pivots','Do lado esquerdo há uma linha de zeros: \\(\\car(A)='+c+'\\lt'+n+'\\).');h+=XS('Conclusão','\\(A\\) é singular, logo <b>não é invertível</b>.',true);return{en:en,h:h}}
+    h+=XS('2. Contar os pivots','\\(\\car(A)='+n+'\\): a matriz é <b>invertível</b>.');if(jc.length>1)h+=XS('3. Gauss–Jordan, de baixo para cima',cadH(jc,n));
+    h+=XS('Resultado','\\[A^{-1}='+matT(inv)+'\\]<span class="small">Verificação: \\(AA^{-1}='+matT(A)+matT(inv)+'=\\Id\\)</span>',true);return{en:en,h:h}})}};
+
+/* equações matriciais 2×2 */
+const qmulM=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((t,x,k)=>qadd(t,qmul(toQ(x),toQ(B[k][j]))),Q(0))));
+W.exeqm={init(s){exAleat(s,[['e','AX = B'],['d','XA = B'],['s','AX + B = C'],['v','AX + X = B']],tp=>{let A;do{A=mAl(2,2,4)}while(Math.abs(idet(A))!==1||A.flat().filter(x=>!x).length>1||maxAbs(A)<2);const X=mAl(2,2,3);if(X.flat().filter(x=>!x).length>1)return null;const D=idet(A),iv=[[A[1][1]*D,-A[0][1]*D],[-A[1][0]*D,A[0][0]*D]],g=invGJ(A);let en,h,mat='A',M=A;
+    const inv=nm=>XS('2. Calcular \\('+nm+'^{-1}\\) por Gauss–Jordan',cadH(g.e.ch,2));
+    if(tp==='e'||tp==='d'){const B=tp==='e'?imul(A,X):imul(X,A);if(maxAbs(B)>15)return null;en='<p>Resolva a equação \\('+(tp==='e'?'AX':'XA')+'=B\\), com</p>\\[A='+matT(A)+'\\qquad B='+matT(B)+'\\]';
+      h=XS('1. Isolar o \\(X\\)','Multiplica-se à <b>'+(tp==='e'?'esquerda':'direita')+'</b> por \\(A^{-1}\\): \\(\\ X='+(tp==='e'?'A^{-1}B':'BA^{-1}')+'\\).')+inv('A')+XS('3. Multiplicar, por esta ordem','\\[X='+(tp==='e'?matT(iv)+matT(B):matT(B)+matT(iv))+'\\]')+XS('Resultado','\\[X='+matT(X)+'\\]',true)}
+    else if(tp==='s'){const B=mAl(2,2,4),C=mOp(imul(A,X),B,(x,y)=>x+y);if(maxAbs(C)>15)return null;en='<p>Resolva a equação \\(AX+B=C\\), com</p>\\[A='+matT(A)+'\\quad B='+matT(B)+'\\quad C='+matT(C)+'\\]';
+      h=XS('1. Isolar o \\(X\\)','\\(AX=C-B\\), e multiplicando à <b>esquerda</b> por \\(A^{-1}\\): \\(\\ X=A^{-1}(C-B)\\).')+inv('A')+XS('3. Calcular','\\[X='+matT(iv)+matT(mOp(C,B,(x,y)=>x-y))+'\\]')+XS('Resultado','\\[X='+matT(X)+'\\]',true)}
+    else{const A0=A.map((r,i)=>r.map((x,j)=>x-(i===j?1:0))),B=imul(A,X);if(maxAbs(B)>15)return null;en='<p>Resolva a equação \\(AX+X=B\\), com</p>\\[A='+matT(A0)+'\\qquad B='+matT(B)+'\\]';
+      h=XS('1. Pôr o \\(X\\) em evidência','\\(AX+X=(A+\\Id)X\\), logo \\(X=(A+\\Id)^{-1}B\\), com \\(A+\\Id='+matT(A)+'\\).')+inv('(A+\\Id)')+XS('3. Multiplicar, por esta ordem','\\[X='+matT(iv)+matT(B)+'\\]')+XS('Resultado','\\[X='+matT(X)+'\\]',true)}
+    return{en:en,h:h}})}};
+
+/* rede de quatro pontos: A^k conta caminhos com k passos */
+W.grafo={init(s){const svg=$('svg',s),kI=$('[data-in=k]',s),ro=$('[data-out=ro]',s),lk=$('[data-out=lk]',s),N=[[110,60],[330,60],[330,190],[110,190]];let A=[[0,1,0,1],[0,0,1,0],[1,0,0,0],[0,0,1,0]],se=[0,2];const g=S('g',{},svg);
+  function curva(i,j,on){const p=N[i],q=N[j],dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,b=A[j][i]?22:0,c=[(p[0]+q[0])/2+nx*b,(p[1]+q[1])/2+ny*b];const u=[c[0]-p[0],c[1]-p[1]],l=Math.hypot(...u),a=[p[0]+u[0]/l*20,p[1]+u[1]/l*20],w=[q[0]-c[0],q[1]-c[1]],m=Math.hypot(...w),e=[q[0]-w[0]/m*22,q[1]-w[1]/m*22];
+    const col=on?'var(--accent)':'var(--teal)';S('path',{d:'M'+a+' Q'+c+' '+(e[0]-w[0]/m*8)+','+(e[1]-w[1]/m*8),style:'fill:none;stroke-width:'+(on?4:2.6)+';stroke:'+col},g);const h=S('path',{d:AH,style:'fill:'+col},g);arrowAt(h,e[0],e[1],Math.atan2(w[1],w[0])*180/Math.PI)}
+  function laco(i,on){const p=N[i],l=p[0]<220?-1:1,col=on?'var(--accent)':'var(--teal)';S('path',{d:'M'+(p[0]+l*14)+' '+(p[1]-13)+' C'+(p[0]+l*62)+' '+(p[1]-44)+' '+(p[0]+l*62)+' '+(p[1]+44)+' '+(p[0]+l*20)+' '+(p[1]+15),style:'fill:none;stroke-width:'+(on?4:2.6)+';stroke:'+col},g);const h=S('path',{d:AH,style:'fill:'+col},g);arrowAt(h,p[0]+l*16,p[1]+12,l<0?-38:218)}
+  function cam(i,j,k){let r=[[i]];for(let t=0;t<k;t++){r=r.flatMap(c=>A[c[c.length-1]].map((x,q)=>x?c.concat(q):null).filter(Boolean))}return r.filter(c=>c[k]===j)}
+  function dr(){const k=+kI.value;let P=A;for(let t=1;t<k;t++)P=imul(P,A);const[i,j]=se,cs=cam(i,j,k),us={};if(cs[0])for(let t=0;t<k;t++)us[cs[0][t]+'-'+cs[0][t+1]]=1;
+    g.innerHTML='';A.forEach((r,a)=>r.forEach((x,b)=>{if(x)(a===b?laco(a,us[a+'-'+b]):curva(a,b,us[a+'-'+b]))}));N.forEach((p,a)=>{S('circle',{cx:p[0],cy:p[1],r:19,style:'fill:var(--surface);stroke-width:2;stroke:'+(a===i||a===j?'var(--accent)':'var(--ink)')},g);T(g,p[0],p[1]+5,String(a+1),'',{'text-anchor':'middle',style:'font-weight:600'})});
+    hMat($('[data-out=A]',s),A).forEach((r,a)=>r.forEach((x,b)=>{x.style.cursor='pointer';if(A[a][b])x.className='h1';x.addEventListener('click',()=>{A=A.map(q=>q.slice());A[a][b]=1-A[a][b];dr()})}));
+    lk.innerHTML='<i>A</i>'+(k>1?'<sup>'+k+'</sup>':'')+' =';hMat($('[data-out=P]',s),P).forEach((r,a)=>r.forEach((x,b)=>{x.style.cursor='pointer';if(a===i&&b===j)x.className='h2';x.addEventListener('click',()=>{se=[a,b];dr()})}));
+    ro.innerHTML='<b>De '+(i+1)+' para '+(j+1)+' com '+k+(k===1?' passo':' passos')+': '+P[i][j]+(P[i][j]===1?' caminho':' caminhos')+'</b><br>'+cs.slice(0,6).map(c=>c.map(x=>x+1).join('→')).join('<br>')+(cs.length>6?'<br>…':'')}
+  kI.addEventListener('input',dr);dr()}};
+
+/* cifra: C = KM */
+W.cifra={init(s){const t=$('[data-in=t]',s),o=$('[data-out=o]',s),KS=[[[2,1],[5,3]],[[3,2],[4,3]],[[1,2],[1,3]],[[2,3],[1,2]],[[4,3],[1,1]]];let q=0;const L=' ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  function dr(){const K=KS[q],iK=[[K[1][1],-K[0][1]],[-K[1][0],K[0][0]]];let m=t.value.toUpperCase().normalize('NFD').replace(/[^A-Z ]/g,'');if(!m)m=' ';if(m.length%2)m+=' ';const v=[...m].map(c=>L.indexOf(c)),n=v.length/2,M=[v.slice(0,n),v.slice(n)],C=imul(K,M),D=imul(iK,C);
+    setTeX(o,'<p class="small"><b>1. Letras em números</b>, primeira metade na 1.ª linha:</p>\\[M='+matT(M)+'\\]<p class="small"><b>2. Cifrar</b> com \\(K='+matT(K)+'\\):</p>\\[C=KM='+matT(C)+'\\]<p class="small"><b>3. Decifrar</b> com \\(K^{-1}='+matT(iK)+'\\): \\(\\ K^{-1}C=M\\), que se lê «<b>'+D.flat().map(x=>L[x]).join('').trim()+'</b>».</p>')}
+  t.addEventListener('input',dr);t.addEventListener('keydown',e=>e.stopPropagation());$('[data-act=k]',s).addEventListener('click',()=>{q=(q+1)%KS.length;dr()});dr()}};
+
+start();
+</script>
+</body>
+</html>
