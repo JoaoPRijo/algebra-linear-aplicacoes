@@ -73,4 +73,5 @@ preciso ligação à internet.
 
 `→` / `↓` / `PageDown` avançar · `←` / `↑` / `PageUp` recuar (funciona com o apontador) · `I` índice ·
 `E` modo estudo (mostra todos os passos; é o modo por omissão no telemóvel) · `F` ecrã inteiro.
+O botão «Página inicial», na barra de baixo e no índice, volta à lista dos temas.
 Cada slide tem endereço próprio, por exemplo `slides/valores-vetores-proprios/#flashcards`.

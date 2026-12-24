@@ -35,16 +35,18 @@ const urlTema=(n,id)=>SITE+'slides/'+TEMAS[n-1][0]+'/index.html'+(id?'#'+id:'');
 /* ---------- barras, índice e diapositivo final (iguais em todos os baralhos) ---------- */
 (function(){
   const ic=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+  const casa=ic('M3 11l9-8 9 8M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5M10 21v-6h4v6');
   document.body.insertAdjacentHTML('afterbegin',
-    '<header class="topbar"><div class="tb-in"><a class="brand" href="'+SITE+'index.html" title="Todos os temas">Álgebra Linear e Aplicações <i>·</i> 2026/2027</a><span class="sec" id="secLbl"></span><span class="ttl" id="ttlLbl"></span></div><div class="prog"><i id="progBar"></i></div></header>');
+    '<header class="topbar"><div class="tb-in"><a class="brand" href="'+SITE+'index.html" title="Página inicial">Álgebra Linear e Aplicações <i>·</i> 2026/2027</a><span class="sec" id="secLbl"></span><span class="ttl" id="ttlLbl"></span></div><div class="prog"><i id="progBar"></i></div></header>');
   document.body.insertAdjacentHTML('beforeend',
     '<nav class="bottombar" aria-label="Navegação"><div class="bb-in">'
     +'<button class="nbtn round" id="bPrev" aria-label="Anterior">'+ic('M15 18l-6-6 6-6')+'</button><span class="counter" id="counter"></span><button class="nbtn round" id="bNext" aria-label="Seguinte">'+ic('M9 18l6-6-6-6')+'</button><span class="sp"></span>'
+    +'<a class="nbtn" href="'+SITE+'index.html" aria-label="Página inicial">'+casa+'<span class="lb">Página inicial</span></a>'
     +'<button class="nbtn" id="bIdx" aria-label="Índice">'+ic('M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01')+'<span class="lb">Índice</span></button>'
     +'<button class="nbtn" id="bStudy" aria-pressed="false" aria-label="Modo estudo: mostrar todos os passos">'+ic('M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z')+'<span class="lb">Modo estudo</span></button>'
     +'<button class="nbtn" id="bFs" aria-label="Ecrã inteiro">'+ic('M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3')+'<span class="lb">Ecrã inteiro</span></button></div></nav>'
-    +'<div class="idx" id="idx" hidden><div class="idx-in" role="dialog" aria-label="Índice"><div class="idx-top"><h3>Índice</h3><button class="btn" id="idxClose">Fechar</button></div>'
-    +'<div class="temas" aria-label="Temas">'+TEMAS.map((t,i)=>i+1===TEMA?'<span aria-current="page" title="'+t[1]+'">Tema '+(i+1)+'</span>':'<a href="'+urlTema(i+1)+'" title="'+t[1]+'">Tema '+(i+1)+'</a>').join('')+'<a href="'+SITE+'index.html">Todos</a></div>'
+    +'<div class="idx" id="idx" hidden><div class="idx-in" role="dialog" aria-label="Índice"><div class="idx-cab"><div class="idx-top"><h3>Índice</h3><a class="btn" href="'+SITE+'index.html">'+casa+'Página inicial</a><button class="btn" id="idxClose">Fechar</button></div>'
+    +'<div class="temas" aria-label="Temas">'+TEMAS.map((t,i)=>i+1===TEMA?'<span aria-current="page" title="'+t[1]+'">Tema '+(i+1)+'</span>':'<a href="'+urlTema(i+1)+'" title="'+t[1]+'">Tema '+(i+1)+'</a>').join('')+'</div></div>'
     +'<div id="idxList"></div></div></div><div class="toast" id="toast"></div>');
   if(TEMA){
     const cartao=(n,rot,cor)=>'<a class="card linkcard" style="--c:var(--'+cor+')" href="'+urlTema(n)+'"><p class="kicker">'+rot+'</p><h3>Tema '+n+' · '+TEMAS[n-1][1]+'</h3></a>';
