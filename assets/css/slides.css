@@ -60,6 +60,8 @@ button{font:inherit;color:inherit}
 .slide li{margin:.18em 0}
 .box li{margin:.4em 0}
 .box p.alto{margin:.4em 0}
+.folga{margin:.3em 0}
+.folga+.folga{margin-top:.75em}
 .box p.alto mjx-container:not([display="true"])>svg{margin:.28em 0}
 .box.fluxo>p{display:inline-block;vertical-align:middle;margin-right:1.4em}
 .box.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.5em;align-items:center}

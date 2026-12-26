@@ -1084,7 +1084,7 @@ W.exgs={init(s){const en=$('[data-out=enun]',s),st=$('[data-out=steps]',s);const
       h+=XS((i+1)+'.º vetor',b)});
     const B=g.basis;const pairs=[];for(let i=0;i<m;i++)for(let j=i+1;j<m;j++)pairs.push('\\('+wn(i)+'\\cdot '+wn(j)+'='+prodSumT(B[i],B[j])+'=0\\)');
     h+=XS('Verificação',pairs.join('<br>'));
-    h+=XS('Bases','Base ortogonal: \\(\\{'+B.map(vecT).join(',\\ ')+'\\}\\).<br>Base ortonormada: \\(\\Big\\{'+B.map(ortoNT).join(',\\ ')+'\\Big\\}\\).',1);
+    h+=XS('Bases',folga(['Base ortogonal: \\(\\{'+B.map(vecT).join(',\\ ')+'\\}\\).','Base ortonormada: \\(\\Big\\{'+B.map(ortoNT).join(',\\ ')+'\\Big\\}\\).']),1);
     sp.set(h)}
   $('[data-act=new]',s).addEventListener('click',nw);nw()}};
 

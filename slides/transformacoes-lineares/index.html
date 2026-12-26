@@ -88,9 +88,9 @@
 <div class="wrap">
   <h2>Exemplo: funções de \(\R\) em \(\R\)</h2>
 <div class="box erro"><span class="k">Enunciado</span>Quais das seguintes funções \(T\colon\R\to\R\) são transformações lineares?<div class="alineas"><span>a) \(T(x)=3x\)</span><span>b) \(T(x)=3x+1\)</span><span>c) \(T(x)=x^2\)</span></div></div><div class="cols3">
-<div class="box ex"><span class="k">a) \(T(x)=3x\) é linear</span><p class="step"><b>Soma:</b></p>\[\begin{aligned}T(x+y)&=3(x+y)\\&=3x+3y\\&=T(x)+T(y)\end{aligned}\]<p class="step"><b>Multiplicação por escalares:</b></p>\[T(\alpha x)=3\alpha x=\alpha\,3x=\alpha\,T(x)\]</div>
-<div class="box ex step"><span class="k">b) \(T(x)=3x+1\) não é linear</span><p class="step">\(T(0)=1\neq0\). Não é preciso verificar mais nada.</p><p class="step">Também podemos ver que a condição da soma falha:</p>\[\begin{aligned}T(x+y)&=3x+3y+1\\T(x)+T(y)&=3x+3y+2\end{aligned}\]</div>
-<div class="box ex step"><span class="k">c) \(T(x)=x^2\) não é linear</span><p class="step">\(T(0)=0\), por isso é preciso verificar as condições.</p>\[\begin{aligned}T(x+y)&=x^2+2xy+y^2\\T(x)+T(y)&=x^2+y^2\end{aligned}\]<p class="step">Por exemplo, com \(x=1\) e \(y=2\): \(T(1+2)=9\), mas \(T(1)+T(2)=1+4=5\).</p></div>
+<div class="box ex"><span class="k">a) \(T(x)=3x\) é linear</span><p class="step"><b>Soma:</b>\[\begin{aligned}T(x+y)&=3(x+y)\\&=3x+3y\\&=T(x)+T(y)\end{aligned}\]</p><p class="step"><b>Multiplicação por escalares:</b>\[T(\alpha x)=3\alpha x=\alpha\,3x=\alpha\,T(x)\]</p></div>
+<div class="box ex step"><span class="k">b) \(T(x)=3x+1\) não é linear</span><p class="step">\(T(0)=1\neq0\). Não é preciso verificar mais nada.</p><p class="step">Também podemos ver que a condição da soma falha:\[\begin{aligned}T(x+y)&=3x+3y+1\\T(x)+T(y)&=3x+3y+2\end{aligned}\]</p></div>
+<div class="box ex step"><span class="k">c) \(T(x)=x^2\) não é linear</span><p class="step">\(T(0)=0\), por isso é preciso verificar as condições.</p><p class="step">\[\begin{aligned}T(x+y)&=x^2+2xy+y^2\\T(x)+T(y)&=x^2+y^2\end{aligned}\]</p><p class="step">Por exemplo, com \(x=1\) e \(y=2\): \(T(1+2)=9\), mas \(T(1)+T(2)=1+4=5\).</p></div>
 </div>
 </div>
 </section>
@@ -117,9 +117,9 @@
 <div class="wrap">
   <h2>Exemplo: funções de \(\R^2\) em \(\R^2\)</h2>
 <div class="box erro"><span class="k">Enunciado</span>Quais das seguintes funções \(T\colon\R^2\to\R^2\) são transformações lineares?<div class="alineas"><span>a) \(T(x,y)=(2x+y,\,-x+y)\)</span><span>b) \(T(x,y)=(x+1,\,y)\)</span><span>c) \(T(x,y)=(xy,\,x)\)</span></div></div><div class="cols3">
-<div class="box ex"><span class="k">a) É linear</span><p class="step">Sejam \(u=(x_1,y_1)\) e \(v=(x_2,y_2)\).</p><p class="step"><b>Soma:</b></p>\[\begin{aligned}T(u+v)&=\big(2(x_1+x_2)+(y_1+y_2),\\&\quad\,-(x_1+x_2)+(y_1+y_2)\big)\\&=(2x_1+y_1,\,-x_1+y_1)\\&\quad+(2x_2+y_2,\,-x_2+y_2)\\&=T(u)+T(v)\end{aligned}\]<p class="step"><b>Multiplicação por escalares:</b></p>\[\begin{aligned}T(\alpha u)&=(2\alpha x_1+\alpha y_1,\,-\alpha x_1+\alpha y_1)\\&=\alpha\,T(u)\end{aligned}\]</div>
+<div class="box ex"><span class="k">a) É linear</span><p class="step">Sejam \(u=(x_1,y_1)\) e \(v=(x_2,y_2)\).</p><p class="step"><b>Soma:</b>\[\begin{aligned}T(u+v)&=\big(2(x_1+x_2)+(y_1+y_2),\\&\quad\,-(x_1+x_2)+(y_1+y_2)\big)\\&=(2x_1+y_1,\,-x_1+y_1)\\&\quad+(2x_2+y_2,\,-x_2+y_2)\\&=T(u)+T(v)\end{aligned}\]</p><p class="step"><b>Multiplicação por escalares:</b>\[\begin{aligned}T(\alpha u)&=(2\alpha x_1+\alpha y_1,\,-\alpha x_1+\alpha y_1)\\&=\alpha\,T(u)\end{aligned}\]</p></div>
 <div class="box ex step"><span class="k">b) Não é linear</span><p class="step">\(T(0,0)=(1,0)\neq(0,0)\).</p><p class="step">Não é preciso verificar mais nada.</p></div>
-<div class="box ex step"><span class="k">c) Não é linear</span><p class="step">\(T(0,0)=(0,0)\), por isso é preciso verificar as condições.</p><p class="step">Com \(u=(1,1)\) e \(\alpha=2\):</p>\[\begin{aligned}T(2u)&=T(2,2)=(4,2)\\2\,T(u)&=2\,(1,1)=(2,2)\end{aligned}\]<p class="step">A condição 2 falha.</p></div>
+<div class="box ex step"><span class="k">c) Não é linear</span><p class="step">\(T(0,0)=(0,0)\), por isso é preciso verificar as condições.</p><p class="step">Com \(u=(1,1)\) e \(\alpha=2\):\[\begin{aligned}T(2u)&=T(2,2)=(4,2)\\2\,T(u)&=2\,(1,1)=(2,2)\end{aligned}\]</p><p class="step">A condição 2 falha.</p></div>
 </div><div class="box prop step"><span class="k">De \(\R^m\) em \(\R^n\)</span>\(T\) é linear quando cada entrada de \(T\) é uma soma de múltiplos das variáveis, como \(2x+y\). Se aparecerem termos independentes, produtos de variáveis, potências ou módulos, \(T\) não é linear.</div>
 </div>
 </section>
