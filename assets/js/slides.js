@@ -198,6 +198,8 @@ function stepper(box,bN,bA){let k=0;
     if(scroll&&k>0){const l=xs[Math.min(k,xs.length)-1];try{l.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}catch(e){}}}
   bN.addEventListener('click',()=>{k++;upd(true)});bA.addEventListener('click',()=>{k=999;upd(true)});
   return{set(html){k=0;const p=setTeX(box,html);upd(false);return p.then(()=>upd(false))}}}
+/* linhas umas por baixo das outras, com folga entre elas (para fórmulas altas, como matrizes e frações) */
+const folga=L=>L.map(x=>'<div class="folga">'+x+'</div>').join('');
 const XS=(k,body,fin)=>'<div class="xstep'+(fin?' fin':'')+'"><span class="xs-k">'+k+'</span>'+body+'</div>';
 
 
@@ -245,7 +247,7 @@ function nullSol(R,piv,n){const vars=VARS.slice(0,n),free=[...Array(n).keys()].f
   const scaled=basis.map((b,i)=>b.some(x=>x.d!==1));
   return{free:free,eqs:eqs,basis:basis,ib:ib,scaled:scaled,vars:vars}}
 function eigStep(A,lam,n,noMg){/* devolve HTML do passo E_λ */const B=A.map((r,i)=>r.map((x,j)=>i===j?x-lam:x));const g=elim(B.map(r=>r.concat(0)),{cols:n,jordan:true}),s=nullSol(g.R,g.piv,n);
-  let h='\\('+mI(lam)+'='+matT(B)+'\\). Resolver \\('+mIv(lam)+'=\\mathbf 0\\):'+cadH(g.ch,1,g.piv);
+  let h=folga(['\\('+mI(lam)+'='+matT(B)+'\\). Resolver \\('+mIv(lam)+'=\\mathbf 0\\):'])+cadH(g.ch,1,g.piv);
   if(s.free.length===n)h+='Todas as variáveis são livres: \\(E_{'+lam+'}=\\R^'+n+'\\).';
   else{h+='\\('+s.eqs.join(',\\ ')+'\\)'+(s.free.length?', com '+s.free.map(f=>'\\('+s.vars[f]+'\\)').join(' e ')+(s.free.length>1?' livres':' livre'):'')+'. ';
     h+='\\(('+s.vars.join(',')+')='+s.free.map((f,i)=>s.vars[f]+vecT(s.basis[i])).join('+')+'\\)';
